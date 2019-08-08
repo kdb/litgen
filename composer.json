@@ -1,7 +1,6 @@
 {
-    "name": "laravel/lumen",
-    "description": "The Laravel Lumen Framework.",
-    "keywords": ["framework", "laravel", "lumen"],
+    "name": "reload/litgen",
+    "description": "litteraturlisteautomaten.dk",
     "license": "MIT",
     "type": "project",
     "require": {
