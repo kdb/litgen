@@ -1,18 +1,22 @@
 /* VARIABLES ------------------------------------------ */
 
 $main-color: #026E80;
-$text-color: #03282F;
+$secondary-color: #03282F;
 
 $background-color: #F8F8F8;
 $menu-header-background: #DBDBDB;
 $footer-background: #EFEFEF;
 $list-background-color: #FFFFFF;
 $border-color: #edeaea;
-$hero-background-color: $text-color;
+$hero-background-color: $secondary-color;
 
 $link-color: $main-color;
 $accent-color: #50E3C2;
+
 $text-accent-color: #FF6501;
+$text-subtle-color: #c8c6c6;
+$text-light-color: #ffffff;
+$text-dark-color: #4a4a4a;
 
 $btn-color: #0191AC;
 $btn-disabled-color: #9B9B9B;
@@ -21,6 +25,3 @@ $spacing: 30px;
 $spacing--small: 20px;
 $spacing--tiny: 10px;
 $spacing--large: $spacing * 2;
-
-$height-footer-top: 100px;
-$height-footer-bottom: 50px;
