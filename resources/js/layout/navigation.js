@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 
 import Button from '../components/button'
+import { IconArrowDown } from '../components/icons'
 
 const typeImagery = {
     title: "levende billeder",
@@ -40,16 +41,16 @@ const navigationSections = [ typeImagery, typeAudible, typeText, typeVisual ]
 const NavigationSection = ({ section }) => {
     return <div className="site-navigation-menu-item">
         <div className="site-navigation-menu-item-header">
-            <h3>{section.title}</h3>
-            <div>V</div>
+            <h3 className="text-heading-03 text-uppercase text-color-main">{section.title}</h3>
+            <IconArrowDown />
         </div>
-        <p>{section.description}</p>
+        <p className="text-heading-01 text-color-dark text-italic">{section.description}</p>
         <ul className="site-navigation-menu-item-links">
             {
                 section.types.map(type => (
                     <Link 
                         key={type} 
-                        className="" 
+                        className="text-heading-01 text-color-main"
                         to="/">
                         {type}
                     </Link>)
@@ -63,12 +64,12 @@ const Navigation = () => {
     return (
         <nav className="site-navigation">
             <div className="site-navigation-menu-header">
-                <h3>Vælg din kilde her</h3>
+                <h3 className="text-heading-03 text-uppercase text-color-secondary">Vælg din kilde her</h3>
                 <Button>Luk alle</Button>
             </div>
             <div>
                 {
-                    navigationSections.map(section => <NavigationSection section={section} />)
+                    navigationSections.map(section => <NavigationSection key={section.title} section={section} />)
                 }
             </div>
         </nav>

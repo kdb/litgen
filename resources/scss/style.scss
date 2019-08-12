@@ -28,6 +28,7 @@
 
 .site-navigation-menu-item {
   padding: $spacing;
+  border-bottom: 1px solid $border-color;
 }
 
 .site-navigation-menu-item-header {
@@ -48,6 +49,10 @@
 
 .site-main-routes {
   flex: 1
+}
+
+.site-main-home {
+  border-left: 1px solid $border-color;
 }
 
 .site-main-hero {
@@ -87,6 +92,11 @@
   border-bottom: none;
 }
 
+.site-main-list-item-buttons {
+  display: flex;
+  align-items: flex-start;
+}
+
 .site-main-bottom {
   padding: $spacing--large;
   display: flex;
@@ -112,9 +122,10 @@
 .site-footer-bottom {
   display: flex;
   justify-content: center;
+  align-items: center;
   background-color: $main-color;
   padding: $spacing--tiny 0px ;
-  
+  height: 48px;
 }
 
 .site-footer-list {

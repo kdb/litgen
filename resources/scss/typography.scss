@@ -4,6 +4,17 @@
     text-transform: uppercase;
 }
 
+.text-italic {
+    font-style: italic;
+}
+
+.text-indent {
+    text-indent:-3rem;
+    padding-left: 3rem;
+}
+
+// -----------------------------
+
 .text-color-main {
     color: $main-color;
 }
@@ -24,16 +35,29 @@
     color: $text-light-color;
 }
 
-.text-color-light {
+.text-color-dark {
     color: $text-dark-color;
 }
 
+.text-color-sky {
+    color: $text-sky-color
+}
+
+.text-color-dim {
+    color: $text-dim-color;
+}
 // -----------------------------
 
 
 .text-body-01 {
     font-size: 1rem; // 16px
     font-weight: 400;
+}
+
+.text-body-02 {
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.87;
 }
 
 // -----------------------------
@@ -50,22 +74,22 @@
 
 .text-heading-02 {
     font-size: 1rem; // 16px
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .text-heading-03 {
     font-size: 1.125rem; // 18px
-    font-weight: 1;
+    font-weight: 700;
 }
 
 .text-heading-04 {
     font-size: 1.25rem; // 20px
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .text-heading-05 {
     font-size: 1.375rem; // 22px
-    font-weight: 1;
+    font-weight: 700;
 }
 
 .text-heading-06 {
@@ -75,7 +99,7 @@
 
 .text-heading-07 {
     font-size: 2.5625rem; // 41px
-    font-weight: 600;
+    font-weight: 800;
 }
 
 // -----------------------------
@@ -90,4 +114,11 @@
     font-family: 'Raleway', sans-serif;
     font-size: 1.5625rem; // 25px
     font-weight: 700;
+}
+
+// -----------------------------
+
+.text-footer-label {
+    font-size: 0.75rem;
+    font-weight: 600;
 }
