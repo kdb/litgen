@@ -1,8 +1,10 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import Button from '../components/button'
+import Button, { ButtonUnstyled } from '../components/button'
 
 import { IconPencil, IconTrash } from '../components/icons'
+
+import HeroBackground from '../../img/heroillustration.svg'
 
 const literatureList = [
     {
@@ -57,8 +59,8 @@ const LiteratureItem = ({ listItem }) => {
             }
         </div>
         <div className="main-list-buttons">
-            <Button><IconPencil /></Button>
-            <Button><IconTrash /></Button>
+            <ButtonUnstyled><IconPencil /></ButtonUnstyled>
+            <ButtonUnstyled><IconTrash /></ButtonUnstyled>
         </div>
     </li>
    )
@@ -68,6 +70,7 @@ const Home = () => {
     return (
         <div className="main-home">
             <div className="main-hero">
+                <img src={HeroBackground} alt=""/>
                 <h1>Start din litteraturliste her</h1>
                 <h2>Find din kilde ude til venstre, så kommer du automatisk igang</h2>
                 <p>(Alle kilder vil blive vist i APA-format og eksporteret i alfabetisk rækkefølge)</p>
@@ -75,8 +78,8 @@ const Home = () => {
             <div>
                 <nav className="main-nav">
                     <div className="nav-header">
-                        <Button><IconPencil /></Button>
-                        <Button><IconTrash /></Button>
+                        <ButtonUnstyled><IconPencil /></ButtonUnstyled>
+                        <ButtonUnstyled><IconTrash /></ButtonUnstyled>
                         <h3>Din liste</h3>
                     </div>
                     <div>

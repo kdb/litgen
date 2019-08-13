@@ -6,4 +6,10 @@ const Button = ({children, ...props}) => {
     </button>
 }
 
+export const ButtonUnstyled = ({children, ...props}) => {
+    return <button className="btn-unstyled">
+        {children}
+    </button>
+}
+
 export default Button
