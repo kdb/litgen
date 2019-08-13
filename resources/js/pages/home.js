@@ -45,18 +45,18 @@ const literatureList = [
 
 const LiteratureItem = ({ listItem }) => {
    return (
-    <li className="site-main-list-item">
+    <li className="main-list-item">
         <div>
-            <h3 className="text-heading-02 text-color-secondary">{listItem.type}</h3>
-            <p className="text-body-02 text-color-dim text-indent">{listItem.reference}</p>
+            <h3>{listItem.type}</h3>
+            <p>{listItem.reference}</p>
             {
-                listItem.warnings && <p className="text-body-02 text-color-accent">
+                listItem.warnings && <p>
                     {listItem.warnings}
-                    <Link to="/" className="text-color-main"> Klik her eller på blyanten og ret kilde</Link>
+                    <Link to="/"> Klik her eller på blyanten og ret kilde</Link>
                 </p>
             }
         </div>
-        <div className="site-main-list-item-buttons">
+        <div className="main-list-buttons">
             <Button><IconPencil /></Button>
             <Button><IconTrash /></Button>
         </div>
@@ -66,18 +66,18 @@ const LiteratureItem = ({ listItem }) => {
 
 const Home = () => {
     return (
-        <div className="site-main-home">
-            <div className="site-main-hero">
-                <h1 className="text-heading-07 text-color-sky text-uppercase">Start din litteraturliste her</h1>
-                <h2 className="text-heading-04 text-color-light">Find din kilde ude til venstre, så kommer du automatisk igang</h2>
-                <p className="text-heading-01 text-color-sky text-italic">(Alle kilder vil blive vist i APA-format og eksporteret i alfabetisk rækkefølge)</p>
+        <div className="main-home">
+            <div className="main-hero">
+                <h1>Start din litteraturliste her</h1>
+                <h2>Find din kilde ude til venstre, så kommer du automatisk igang</h2>
+                <p>(Alle kilder vil blive vist i APA-format og eksporteret i alfabetisk rækkefølge)</p>
             </div>
             <div>
-                <nav className="site-main-nav">
-                    <div className="site-main-nav-header">
+                <nav className="main-nav">
+                    <div className="nav-header">
                         <Button><IconPencil /></Button>
                         <Button><IconTrash /></Button>
-                        <h3 className="text-heading-05 text-color-secondary">Din liste</h3>
+                        <h3>Din liste</h3>
                     </div>
                     <div>
                         <Button>
@@ -88,7 +88,7 @@ const Home = () => {
                         </Button>
                     </div>
                 </nav>
-                <ul className="site-main-list">
+                <ul className="main-list">
                     {
                         literatureList.map(listItem => <LiteratureItem 
                             key={listItem.id} 
@@ -96,7 +96,7 @@ const Home = () => {
                         /> )
                     }
                 </ul>
-                <div className="site-main-bottom">
+                <div className="main-bottom">
                     <Button>Kopier liste</Button>
                 </div>
             </div>

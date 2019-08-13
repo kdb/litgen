@@ -7,7 +7,7 @@ import Logo from '../components/logo'
 
 const Header = ({ history }) => {
     
-    return <header className="site-header">
+    return <header className="header">
         <Logo color="text-color-light" />
         <Button onClick={() => { console.log("Toggle FAQ") }}>
             FAQ

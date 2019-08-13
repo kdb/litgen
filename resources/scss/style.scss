@@ -5,7 +5,7 @@
 
 /* HEADER -------------------------------------------- */
 
-.site-header {
+.header {
   display: flex;
   background-color: $main-color;
   justify-content: space-between;
@@ -15,30 +15,56 @@
 
 /* NAVIGATION ----------------------------------------- */
 
-.site-navigation {
+.navigation {
   width: 356px;
 }
 
-.site-navigation-menu-header {
+.menu-header {
   background-color: $menu-header-background;
   padding: $spacing;
   display: flex;
   justify-content: space-between;
+
+  h3 {
+    font-size: $l;
+    text-transform: uppercase;
+    color: $secondary-color;
+  }
 }
 
-.site-navigation-menu-item {
+.menu-list-item {
   padding: $spacing;
   border-bottom: 1px solid $border-color;
+
+  > p {
+    font-size: $s;
+    font-weight: 600;
+    font-style: italic;
+    color: $text-dark-color;
+  }
 }
 
-.site-navigation-menu-item-header {
+.menu-item-header {
   display: flex;
   justify-content: space-between;
+
+  h3 {
+    font-size: $l;
+    text-transform: uppercase;
+    color: $main-color;
+  }
 }
 
-.site-navigation-menu-item-links {
+
+.navigation-list {
   display: flex;
   flex-direction: column;
+
+  a {
+    font-size: $s;
+    font-weight: 600;
+    color: $main-color;
+  }
 }
 
 /* MAIN ---------------------------------------------- */
@@ -51,53 +77,90 @@
   flex: 1
 }
 
-.site-main-home {
+.main-home {
   border-left: 1px solid $border-color;
 }
 
-.site-main-hero {
+.main-hero {
   min-height: 425px;
   background-color: $hero-background-color;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+
+  h1 {
+    font-size: $xxxxl;
+    font-weight: 800;
+    color: $text-sky-color;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: $xl;
+    color: $text-light-color;
+  }
+
+  p {
+    font-size: $s;
+    font-weight: 600;
+    color: $text-sky-color;
+    font-style: italic;
+  }
 }
 
-.site-main-nav {
+.main-nav {
   padding: $spacing--large;
   display: flex;
   justify-content: space-between;
   border-bottom: 1px solid $border-color;
 }
 
-.site-main-nav-header {
+.nav-header {
   display: flex;
+
+  h3 {
+    font-size: $xxl;
+    color: $secondary-color;
+  }
 }
 
-.site-main-list {
+.main-list {
   background-color: $list-background-color;
 }
 
-.site-main-list-item {
+.main-list-item {
   display: flex;
   justify-content: space-between;
   padding: $spacing 0px;
   margin: 0px $spacing--large;
   border-bottom: 1px solid $border-color;
+
+  h3 {
+    font-size: $m;
+    color: $secondary-color;
+  }
+
+  p {
+    font-size: $s;
+    line-height: 1.87;
+    color: $text-dim-color;
+    text-indent:-3rem;
+    padding-left: 3rem;
+  }
 }
 
-.site-main-list-item:last-child {
+.main-list-item:last-child {
   margin-bottom: 0;
   border-bottom: none;
 }
 
-.site-main-list-item-buttons {
+.main-list-buttons {
   display: flex;
   align-items: flex-start;
 }
 
-.site-main-bottom {
+.main-bottom {
   padding: $spacing--large;
   display: flex;
   justify-content: flex-end;
@@ -105,30 +168,49 @@
 
 /* FOOTER -------------------------------------------- */
 
-.site-footer {
+.footer {
   display: flex;
   justify-content: center;
   flex-direction: column;
 }
 
-.site-footer-top {
+.footer-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: $spacing;
   background-color: $footer-background;
+
+  p {
+    font-size: $s;
+    font-weight: 600;
+    color: $secondary-color;
+  }
 }
 
-.site-footer-bottom {
+.footer-bottom {
   display: flex;
   justify-content: center;
   align-items: center;
   background-color: $main-color;
   padding: $spacing--tiny 0px ;
   height: 48px;
+
+  p {
+    font-size: $xs;
+    font-weight: 600;
+    color: $secondary-color;
+  }
 }
 
-.site-footer-list {
+.footer-list {
   display: flex;
   justify-content: flex-end;
+
+  li {
+    color: $text-sky-color;
+    font-size: $s;
+    font-weight: 700;
+  }
 }
+

@@ -12,7 +12,7 @@ const CreateType = () => <div>CreateType</div>
 
 const App = function() {
     return (
-        <div>
+        <>
             <Header />
             <main className="site-main">
                 <Navigation />
@@ -25,7 +25,7 @@ const App = function() {
                 </div>
             </main>
             <Footer />
-        </div>
+        </>
     )
 }
 
