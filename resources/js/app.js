@@ -14,16 +14,16 @@ const App = function() {
     return (
         <>
             <Header />
-            <main className="site-main">
+            <div className="main">
                 <Navigation />
-                <div className="site-main-routes">
+                <main className="main-routes">
                     <Switch>
                         <Route path="/" exact component={Home} />
                         <Route path="/opret/:type" component={CreateType} />
                         <Route component={Page404}/>
                     </Switch>
-                </div>
-            </main>
+                </main>
+            </div>
             <Footer />
         </>
     )

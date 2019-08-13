@@ -15,22 +15,6 @@
 
 // -----------------------------
 
-.text-color-main {
-    color: $main-color;
-}
-
-.text-color-secondary {
-    color: $secondary-color;
-}
-
-.text-color-accent {
-    color: $text-accent-color;
-}
-
-.text-color-subtle {
-    color: $text-subtle-color;
-}
-
 .text-color-light {
     color: $text-light-color;
 }
@@ -39,73 +23,18 @@
     color: $text-dark-color;
 }
 
-.text-color-sky {
-    color: $text-sky-color
-}
-
-.text-color-dim {
-    color: $text-dim-color;
-}
-// -----------------------------
-
-
-.text-body-01 {
-    font-size: 1rem; // 16px
-    font-weight: 400;
-}
-
-.text-body-02 {
-    font-size: 0.9375rem;
-    font-weight: 400;
-    line-height: 1.87;
-}
-
-// -----------------------------
-
-
-.text-heading-00 {
-    font-size: 0.8125rem; // 13px
-}
-
-.text-heading-01 {
-    font-size: 0.875rem; // 14px
-}
-
-.text-heading-02 {
-    font-size: 1rem; // 16px
-}
-
-.text-heading-03 {
-    font-size: 1.125rem; // 18px
-}
-
-.text-heading-04 {
-    font-size: 1.25rem; // 20px
-}
-
-.text-heading-05 {
-    font-size: 1.375rem; // 22px
-}
-
-.text-heading-06 {
-    font-size: 1.5625rem; // 25px
-}
-
-.text-heading-07 {
-    font-size: 2.5625rem; // 41px
-    font-weight: 800;
-}
-
 // -----------------------------
 
 .text-logo-01 {
     font-family: 'Raleway', sans-serif;
     font-size: 1.5625rem; // 25px
     font-weight: 400;
+    text-transform: uppercase;
 }
 
 .text-logo-02 {
     font-family: 'Raleway', sans-serif;
     font-size: 1.5625rem; // 25px
     font-weight: 700;
+    text-transform: uppercase;
 }
