@@ -1,9 +1,9 @@
 import React from 'react'
 import { withRouter } from 'react-router-dom'
 
-import Button from '../components/button'
+import Button from '../components/Button'
 
-import Logo from '../components/logo'
+import Logo from '../components/Logo'
 
 const Header = ({ history }) => {
     

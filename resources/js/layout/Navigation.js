@@ -1,8 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
-import Button from '../components/button'
-import { IconArrowDown } from '../components/icons'
+import Button from '../components/Button'
+import { IconArrowDown } from '../components/Icons'
 
 const typeImagery = {
     title: "levende billeder",

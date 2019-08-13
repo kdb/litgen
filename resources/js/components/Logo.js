@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { IconLogoBurger } from './icons'
+import { IconLogoBurger } from './Icons'
 
 const Logo = ({ color = "text-color-light" }) => {
     return (

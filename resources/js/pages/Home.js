@@ -1,8 +1,8 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import Button, { ButtonUnstyled } from '../components/button'
+import Button, { ButtonUnstyled } from '../components/Button'
 
-import { IconPencil, IconTrash } from '../components/icons'
+import { IconPencil, IconTrash } from '../components/Icons'
 
 import HeroBackground from '../../img/heroillustration.svg'
 
@@ -80,29 +80,29 @@ const Home = () => {
                     <div className="nav-header">
                         <ButtonUnstyled><IconPencil /></ButtonUnstyled>
                         <ButtonUnstyled><IconTrash /></ButtonUnstyled>
-                        <h3>Din liste</h3>
-                    </div>
-                    <div>
-                        <Button>
-                            Vis efter A - Å
-                        </Button>
-                        <Button>
-                            Kopier liste
-                        </Button>
-                    </div>
-                </nav>
-                <ul className="main-list">
-                    {
-                        literatureList.map(listItem => <LiteratureItem 
-                            key={listItem.id} 
-                            listItem={listItem} 
-                        /> )
-                    }
-                </ul>
-                <div className="main-bottom">
-                    <Button>Kopier liste</Button>
-                </div>
-            </div>
+        <h3>Din liste</h3>
+        </div>
+        <div>
+        <Button>
+        Vis efter A - Å
+      </Button>
+        <Button>
+        Kopier liste
+      </Button>
+        </div>
+        </nav>
+        <ul className="main-list">
+        {
+          literatureList.map(listItem => <LiteratureItem
+                             key={listItem.id}
+                             listItem={listItem}
+                             /> )
+        }
+      </ul>
+        <div className="main-bottom">
+        <Button>Kopier liste</Button>
+        </div>
+        </div>
         </div>
     )
 }

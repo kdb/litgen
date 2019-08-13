@@ -1,12 +1,12 @@
 import React from 'react'
 import { Route, Switch } from "react-router-dom";
 
-import Header from './layout/header'
-import Footer from './layout/footer'
-import Navigation from './layout/navigation'
+import Header from './layout/Header'
+import Footer from './layout/Footer'
+import Navigation from './layout/Navigation'
 
-import Home from './pages/home'
-import Page404 from './pages/page404'
+import Home from './pages/Home'
+import Page404 from './pages/Page404'
 
 const CreateType = () => <div>CreateType</div>
 
