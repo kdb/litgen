@@ -1,0 +1,40 @@
+
+
+.text-uppercase {
+    text-transform: uppercase;
+}
+
+.text-italic {
+    font-style: italic;
+}
+
+.text-indent {
+    text-indent:-3rem;
+    padding-left: 3rem;
+}
+
+// -----------------------------
+
+.text-color-light {
+    color: $text-light-color;
+}
+
+.text-color-dark {
+    color: $text-dark-color;
+}
+
+// -----------------------------
+
+.text-logo-01 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5625rem; // 25px
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.text-logo-02 {
+    font-family: 'Raleway', sans-serif;
+    font-size: 1.5625rem; // 25px
+    font-weight: 700;
+    text-transform: uppercase;
+}

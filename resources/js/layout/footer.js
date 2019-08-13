@@ -1,0 +1,22 @@
+import React from 'react'
+import Logo from '../components/logo'
+import { Link } from 'react-router-dom'
+
+const Footer = () => <footer className="footer">
+    <div className="footer-top">
+        <Logo color="text-color-dark" />
+        <div>
+            <p>Lorem ipsum delle merri con filli hankat, pro famillia della bericondorado</p>
+            <ul className="footer-list">
+                <li><Link>Kontakt</Link></li>
+                <li><Link>FAQ</Link></li>
+                <li><Link>Cookie Policy</Link></li>
+            </ul>
+        </div>
+    </div>
+    <div className="footer-bottom">
+        <p>All rights Litteraturlistautomaten & Københavns Biblioteker 2019</p>
+    </div>
+</footer>
+
+export default Footer

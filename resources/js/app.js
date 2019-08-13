@@ -1,24 +1,31 @@
 import React from 'react'
-import { Route, Switch, withRouter, matchPath} from "react-router-dom";
+import { Route, Switch } from "react-router-dom";
 
-const Home = () => <div>Home</div>
+import Header from './layout/header'
+import Footer from './layout/footer'
+import Navigation from './layout/navigation'
+
+import Home from './pages/home'
+import Page404 from './pages/page404'
+
 const CreateType = () => <div>CreateType</div>
-const Page404 = () => <div>page404</div>
 
 const App = function() {
     return (
-        <div>
-            <header>Header</header>
-            <nav>Nav</nav>
-            <main>
-                <Switch>
-                    <Route path="/" exact component={Home} />
-                    <Route path="/opret/:type" component={CreateType} />
-                    <Route component={Page404}/>
-                </Switch>
-            </main>
-            <footer>footer</footer>
-        </div>
+        <>
+            <Header />
+            <div className="main">
+                <Navigation />
+                <main className="main-routes">
+                    <Switch>
+                        <Route path="/" exact component={Home} />
+                        <Route path="/opret/:type" component={CreateType} />
+                        <Route component={Page404}/>
+                    </Switch>
+                </main>
+            </div>
+            <Footer />
+        </>
     )
 }
 

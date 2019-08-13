@@ -6,7 +6,7 @@ import App from './app'
 
 import '../scss/style.scss';
 
-const root = document.getElementById("AppRoot")
+const root = document.querySelector("body")
 
 ReactDOM.render(
   <Router>
