@@ -48,7 +48,7 @@ const NavigationSection = ({ section }) => {
         <ul className="navigation-list">
             {
                 section.types.map(type => (
-                    <Link key={type} to="/"> {type} </Link>)
+                    <li key={type}><Link to="/"> {type} </Link></li>)
                 )
             }
         </ul>

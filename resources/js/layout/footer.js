@@ -8,9 +8,9 @@ const Footer = () => <footer className="footer">
         <div>
             <p>Lorem ipsum delle merri con filli hankat, pro famillia della bericondorado</p>
             <ul className="footer-list">
-                <li><Link>Kontakt</Link></li>
-                <li><Link>FAQ</Link></li>
-                <li><Link>Cookie Policy</Link></li>
+                <li><Link to="/">Kontakt</Link></li>
+                <li><Link to="/">FAQ</Link></li>
+                <li><Link to="/">Cookie Policy</Link></li>
             </ul>
         </div>
     </div>
