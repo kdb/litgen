@@ -44,6 +44,10 @@
     "mini-css-extract-plugin": "^0.8.0"
   },
   "dependencies": {
-    "react-router-dom": "^5.0.1"
+    "react-redux": "^7.1.0",
+    "react-router-dom": "^5.0.1",
+    "redux": "^4.0.4",
+    "redux-devtools-extension": "^2.13.8",
+    "uuid": "^3.3.2"
   }
 }

@@ -211,6 +211,38 @@
   justify-content: flex-end;
 }
 
+
+/* CREATE -------------------------------------------- */
+
+.create-container {
+  max-width: 600px;
+  padding: 50px;
+}
+
+.element-container {
+  border: 1px solid red;
+  padding: 20px;
+  grid-gap: $spacing--tiny;
+}
+
+
+.element-title {
+}
+
+.element-version {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.element-publisher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+
+  > div:first-child {
+    grid-column: 1 / 3;
+  }
+}
+
 /* FOOTER -------------------------------------------- */
 
 .footer {

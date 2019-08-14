@@ -11,3 +11,13 @@ h1, h2, h3, h4, h5, h6 {
 a {
     color: $main-color;
 }
+
+input {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: solid 1px $main-color;
+    padding-left: $spacing--tiny;
+    width: 100%;
+}

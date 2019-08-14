@@ -80,7 +80,7 @@ const NavigationSection = ({ section, toggleMenu, show }) => {
             >
                 {section.types.map(type => (
                     <li key={type}>
-                        <Link to='/'> {type} </Link>
+                        <Link to={`/opret/${type}`}> {type} </Link>
                     </li>
                 ))}
             </ul>

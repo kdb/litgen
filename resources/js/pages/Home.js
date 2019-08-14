@@ -6,6 +6,7 @@ import { IconPencil, IconTrash } from '../components/Icons'
 import HeroBackground from '../../img/heroillustration.svg'
 
 import Button, { ButtonIcon } from '../components/Button'
+import { connect } from 'react-redux'
 
 const literatureList = [
     {
@@ -78,7 +79,7 @@ const LiteratureItem = ({ listItem }) => {
     )
 }
 
-const Home = () => {
+const Home = ({bibliography}) => {
     return (
         <div className='main-home'>
             <div className='main-hero'>
@@ -112,9 +113,21 @@ const Home = () => {
                     </div>
                 </nav>
                 <ul className='main-list'>
-                    {literatureList.map(listItem => (
+                    {/* {literatureList.map(listItem => (
                         <LiteratureItem key={listItem.id} listItem={listItem} />
-                    ))}
+                    ))} */}
+                    {
+                        bibliography.map(item => {
+                           return (
+                            <li>
+                                <h3>Type: {item.type}</h3>
+                                <p>
+                                    Fields: {JSON.stringify(item.fields)}
+                                </p>
+                            </li>
+                           )
+                        })
+                    }
                 </ul>
                 <div className='main-bottom'>
                     <Button outline>Kopier liste</Button>
@@ -124,4 +137,11 @@ const Home = () => {
     )
 }
 
-export default Home
+
+function mapStateToProps (store) {
+    return {
+        bibliography: store.reducerBibliography.bibliography
+    }
+}
+
+export default connect(mapStateToProps)(Home)
