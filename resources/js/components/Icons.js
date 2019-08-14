@@ -22,9 +22,9 @@ export const IconTrash = () => {
     )
 }
 
-export const IconArrowDown = () => {
+export const IconFoldout = ({show}) => {
     return (
-        <svg width="14" height="7" viewBox="0 0 14 7" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg style={{ transform: `rotateZ(${show ? '180deg' : '0deg'})`}} width="14" height="7" viewBox="0 0 14 7" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path fillRule="evenodd" clipRule="evenodd" d="M7 7L0 0L14 0L7 7Z" fill="#026D80"/>
         </svg>
     )

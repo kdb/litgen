@@ -1,15 +1,18 @@
 import React from 'react'
 
-const Button = ({children, ...props}) => {
-    return <button {...props}>
-        {children}
-    </button>
+const Button = ({ children, className = '', outline, ...props }) => {
+    return (
+        <button className={`btn ${outline ? 'btn-outline' : ''} ${className}`} {...props}>
+            {children}
+        </button>
+    )
 }
 
-export const ButtonUnstyled = ({children, ...props}) => {
-    return <button className="btn-unstyled">
-        {children}
-    </button>
+export const ButtonIcon = ({ children, ...props }) => {
+    return (
+        <button {...props}>
+            {children}
+        </button>
+    )
 }
-
 export default Button

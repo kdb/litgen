@@ -12,6 +12,12 @@
   justify-content: space-between;
   align-items: center;
   padding: $spacing;
+
+  > button {
+    font-size: $m;
+    font-weight: 700;
+    color: $text-light-color;
+  }
 }
 
 /* NAVIGATION ----------------------------------------- */
@@ -50,18 +56,21 @@
 .menu-item-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
 
   h3 {
     font-size: $l;
     text-transform: uppercase;
     color: $main-color;
   }
+
 }
 
 
 .navigation-list {
-  display: flex;
   flex-direction: column;
+  display: none;
 
   > li {
     margin-top: $spacing--tiny;
@@ -73,6 +82,7 @@
     }
   }
 }
+
 
 /* MAIN ---------------------------------------------- */
 
@@ -139,6 +149,7 @@
 
 .nav-header {
   display: flex;
+  align-items: center;
 
   h3 {
     font-size: $xxl;
@@ -149,6 +160,10 @@
     margin-right: $spacing--mini;
   }
 
+}
+
+.nav-buttons > button {
+  margin-left: $spacing;
 }
 
 .main-list {
