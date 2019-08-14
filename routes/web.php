@@ -11,10 +11,12 @@
 |
 */
 
-$router->get('/', function () use ($router) {
-    return $router->app->version();
+$router->get('/', function () {
+    return view('home');
 });
 
-$router->get('/', function () {
+// Just return the React frontend for everything else and let React try to
+// route it. The any parameter is just to match the whole path.
+$router->get('/{any:.+}', function () {
     return view('home');
 });
