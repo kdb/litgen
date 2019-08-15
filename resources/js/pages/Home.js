@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
 
 import { IconPencil, IconTrash } from '../components/Icons'
 
@@ -57,15 +56,18 @@ const LiteratureItem = ({ listItem }) => {
         <li className='main-list-item'>
             <div>
                 <h3>{listItem.type}</h3>
-                <p>{listItem.reference}</p>
-                {listItem.warnings && (
+                {/* <p>{listItem.reference}</p> */}
+                <p>
+                    {JSON.stringify(listItem.data)}
+                </p>
+                {/* {listItem.warnings && (
                     <p>
                         {listItem.warnings}
                         <Link to='/'>
                             {' Klik her eller på blyanten og ret kilde'}
                         </Link>
                     </p>
-                )}
+                )} */}
             </div>
             <div className='main-list-buttons'>
                 <ButtonIcon>
@@ -113,21 +115,9 @@ const Home = ({bibliography}) => {
                     </div>
                 </nav>
                 <ul className='main-list'>
-                    {/* {literatureList.map(listItem => (
+                    {Object.values(bibliography).map(listItem => (
                         <LiteratureItem key={listItem.id} listItem={listItem} />
-                    ))} */}
-                    {
-                        bibliography.map(item => {
-                           return (
-                            <li>
-                                <h3>Type: {item.type}</h3>
-                                <p>
-                                    Fields: {JSON.stringify(item.fields)}
-                                </p>
-                            </li>
-                           )
-                        })
-                    }
+                    ))}
                 </ul>
                 <div className='main-bottom'>
                     <Button outline>Kopier liste</Button>
@@ -137,11 +127,4 @@ const Home = ({bibliography}) => {
     )
 }
 
-
-function mapStateToProps (store) {
-    return {
-        bibliography: store.reducerBibliography.bibliography
-    }
-}
-
-export default connect(mapStateToProps)(Home)
+export default connect(({reducerBibliography}) => ({bibliography: reducerBibliography}))(Home)

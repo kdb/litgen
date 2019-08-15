@@ -1,11 +1,11 @@
 import React from 'react'
-import { TitleElement, PublisherElement, VersionElement } from './elementTypes'
+import { TitleElement, PublisherElement, VersionElement, AuthorElement } from './elementTypes'
 
 const bookType = {
     id: '1',
     title: 'Bog',
     materialeType: 'tryktbog',
-    elements: [TitleElement, VersionElement, PublisherElement]
+    elements: [AuthorElement ,TitleElement, VersionElement, PublisherElement]
 }
 
 const articleType = {
@@ -24,7 +24,7 @@ const blogType = {
 
 const bibliographyTypes = {
     bog: bookType,
-    article: articleType,
+    artikel: articleType,
     blog: blogType
 }
 

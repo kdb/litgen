@@ -4,7 +4,7 @@ import uuidv4 from 'uuid/v4'
 
 import Button from '../components/Button'
 
-import { InputFieldType } from './inputTypes'
+import { InputFieldType, InputListType } from './inputTypes'
 
 const ElementWrapper = ({children, className = ''}) => {
     return (
@@ -13,6 +13,18 @@ const ElementWrapper = ({children, className = ''}) => {
         </div>
     )
 }
+
+export const AuthorElement = ({ onStateUpdate }) => {
+    return (
+        <ElementWrapper className={authorDropdownElement.className}>
+            <InputListType
+                onStateUpdate={onStateUpdate}
+                inputObject={authorDropdownElement}
+            />
+        </ElementWrapper>
+    )
+}
+
 
 export const TitleElement = ({ onStateUpdate }) => {
     return (
@@ -47,6 +59,49 @@ export const PublisherElement = ({ onStateUpdate }) => {
     )
 }
 
+const authorDropdownElement = {
+    meta: {
+        title: "forfatter",
+        keyName: 'author',
+        
+    },
+    className: "element-author",
+    fields: {
+        inputs: [
+            {
+                id: uuidv4(),
+                title: null,
+                keyName: 'author-lastname',
+                label: 'Efternavn',
+                placeholder: 'eks. Bennike',
+            },
+            {
+                id: uuidv4(),
+                title: null,
+                keyName: 'author-firstname',
+                label: 'Fornavn',
+                placeholder: 'eks. Solveig',
+            }
+        ],
+        checkboxes: [
+            {
+                id: uuidv4(),
+                title: null,
+                keyName: 'author-unknown',
+                label: 'Ingen forfatter',
+                placeholder: null,
+            },
+            {
+                id: uuidv4(),
+                title: null,
+                keyName: 'author-anonymous',
+                label: 'Ingen forfatter',
+                placeholder: null,
+            }
+        ]
+    }
+}
+
 const titleInputElement = {
     meta: null,
     className: "element-title",
@@ -76,7 +131,7 @@ const versionInputElement = {
             id: uuidv4(),
             title: 'Udgave.',
             keyName: 'udgave',
-            label: 'forlagets navn',
+            label: null,
             placeholder: 'eks. 1. udgave'
         },
         {

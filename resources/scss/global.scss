@@ -21,3 +21,11 @@ input {
     padding-left: $spacing--tiny;
     width: 100%;
 }
+
+label {
+    font-size: $xs;
+    font-weight: 600;
+    color: $secondary-color;
+    margin-bottom: $spacing--tiny;
+    display: block;
+  }
