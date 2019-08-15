@@ -53,7 +53,7 @@ export const InputFieldType = ({ onStateUpdate, inputObject, initialBibliography
     )
 }
 
-export const InputListType = ({ onStateUpdate, inputObject }) => {
+export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyState }) => {
     const { fields, meta } = inputObject
     const fieldInputs = fields.inputs.reduce((acc, element) => {
         acc[element.keyName] = ''
@@ -67,6 +67,15 @@ export const InputListType = ({ onStateUpdate, inputObject }) => {
     const initialState = {
         inputrows: [fieldInputs],
         checkboxes: fieldCheckbox
+    }
+
+    // Populating inital state
+    if (initialBibliographyState && initialBibliographyState[meta.keyName]) {
+        Object.entries(initialBibliographyState[meta.keyName]).forEach(([key, value]) => {
+            if (initialState.hasOwnProperty(key)) {
+                initialState[key] = value
+            }
+        })
     }
 
     const [state, setState] = useState(initialState)

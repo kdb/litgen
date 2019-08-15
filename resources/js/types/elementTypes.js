@@ -14,10 +14,11 @@ const ElementWrapper = ({children, className = ''}) => {
     )
 }
 
-export const AuthorElement = ({ onStateUpdate, data }) => {
+export const AuthorElement = ({ onStateUpdate, initialBibliographyState }) => {
     return (
         <ElementWrapper className={authorDropdownElement.className}>
             <InputListType
+                initialBibliographyState={initialBibliographyState}
                 onStateUpdate={onStateUpdate}
                 inputObject={authorDropdownElement}
             />
