@@ -12,6 +12,8 @@ const bibliography = (state = initialState, action) => {
           const newState = {...state}
           delete newState[payload]
           return newState
+      case 'EDIT_REFERENCE':
+          return {...state, [payload.id]: payload}
       default:
         return state
     }

@@ -14,7 +14,7 @@ const ElementWrapper = ({children, className = ''}) => {
     )
 }
 
-export const AuthorElement = ({ onStateUpdate }) => {
+export const AuthorElement = ({ onStateUpdate, data }) => {
     return (
         <ElementWrapper className={authorDropdownElement.className}>
             <InputListType
@@ -26,34 +26,37 @@ export const AuthorElement = ({ onStateUpdate }) => {
 }
 
 
-export const TitleElement = ({ onStateUpdate }) => {
+export const TitleElement = ({ onStateUpdate, initialBibliographyState }) => {
     return (
         <ElementWrapper className={titleInputElement.className}>
             <InputFieldType
                 onStateUpdate={onStateUpdate}
                 inputObject={titleInputElement}
+                initialBibliographyState={initialBibliographyState}
             />
         </ElementWrapper>
     )
 }
 
-export const VersionElement = ({ onStateUpdate }) => {
+export const VersionElement = ({ onStateUpdate, initialBibliographyState}) => {
     return (
         <ElementWrapper className={versionInputElement.className}>
             <InputFieldType
                 onStateUpdate={onStateUpdate}
                 inputObject={versionInputElement}
+                initialBibliographyState={initialBibliographyState}
             />
         </ElementWrapper>
     )
 }
 
-export const PublisherElement = ({ onStateUpdate }) => {
+export const PublisherElement = ({ onStateUpdate, initialBibliographyState }) => {
     return (
         <ElementWrapper className={publisherInputElement.className}>
             <InputFieldType
                 onStateUpdate={onStateUpdate}
                 inputObject={publisherInputElement}
+                initialBibliographyState={initialBibliographyState}
             />
         </ElementWrapper>
     )
@@ -171,3 +174,6 @@ const publisherInputElement = {
         }
     ]
 }
+
+
+// KEY NAME SKAL VÆRE SIKRE

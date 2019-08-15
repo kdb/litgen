@@ -11,3 +11,13 @@ export function removeReference (id) {
     payload: id
   }
 }
+
+
+export function editReference (data) {
+  return {
+    type: "EDIT_REFERENCE",
+    payload: data
+  }
+}
+
+

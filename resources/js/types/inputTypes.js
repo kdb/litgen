@@ -6,12 +6,23 @@ import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
 import 'rc-checkbox/assets/index.css';
 
-export const InputFieldType = ({ onStateUpdate, inputObject }) => {
+export const InputFieldType = ({ onStateUpdate, inputObject, initialBibliographyState }) => {
     const { fields, meta } = inputObject
     const initialState = fields.reduce((acc, element) => {
         acc[element.keyName] = ''
         return acc
     }, {})
+
+    // Populating inital state
+    if (initialBibliographyState) {
+        Object.entries(initialBibliographyState).forEach(([key, value]) => {
+            if (initialState.hasOwnProperty(key) && value) {
+                initialState[key] = value
+                
+            }
+        })
+    }
+   
     const [state, setState] = useState(initialState)
 
     useEffect(() => {
@@ -28,11 +39,13 @@ export const InputFieldType = ({ onStateUpdate, inputObject }) => {
                             id={id}
                             label={label}
                             placeholder={placeholder}
-                            value={state[id]}
-                            onChange={e => setState({
-                                ...state,
-                                [keyName]: e.target.value
-                            })}
+                            value={state[keyName]}
+                            onChange={e => {
+                                setState({
+                                    ...state,
+                                    [keyName]: e.target.value
+                                })
+                            }}
                         />
                     </div>
                 )

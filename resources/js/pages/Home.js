@@ -1,4 +1,5 @@
 import React from 'react'
+import { withRouter } from 'react-router-dom'
 
 import { IconPencil, IconTrash } from '../components/Icons'
 
@@ -53,7 +54,7 @@ const literatureList = [
     }
 ]
 
-const LiteratureItem = ({ listItem, removeReference }) => {
+const LiteratureItem = ({ listItem, removeReference, history }) => {
     return (
         <li className='main-list-item'>
             <div>
@@ -72,7 +73,7 @@ const LiteratureItem = ({ listItem, removeReference }) => {
                 )} */}
             </div>
             <div className='main-list-buttons'>
-                <ButtonIcon>
+                <ButtonIcon onClick={() => { history.push(`/rediger/${listItem.id}`) }}>
                     <IconPencil />
                 </ButtonIcon>
                 <ButtonIcon onClick={() => { removeReference(listItem.id) }}>
@@ -83,7 +84,7 @@ const LiteratureItem = ({ listItem, removeReference }) => {
     )
 }
 
-const Home = ({bibliography, removeReference}) => {
+const Home = ({bibliography, removeReference, history}) => {
     return (
         <div className='main-home'>
             <div className='main-hero'>
@@ -118,7 +119,12 @@ const Home = ({bibliography, removeReference}) => {
                 </nav>
                 <ul className='main-list'>
                     {Object.values(bibliography).map(listItem => (
-                        <LiteratureItem key={listItem.id} listItem={listItem} removeReference={removeReference} />
+                        <LiteratureItem 
+                            key={listItem.id} 
+                            listItem={listItem} 
+                            removeReference={removeReference} 
+                            history={history}
+                        />
                     ))}
                 </ul>
                 <div className='main-bottom'>
@@ -131,4 +137,4 @@ const Home = ({bibliography, removeReference}) => {
 
 const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
 
-export default connect(mapStateToProps, { removeReference })(Home)
+export default connect(mapStateToProps, { removeReference })(withRouter(Home))

@@ -3,22 +3,36 @@ import React from 'react'
 import Button from '../components/Button'
 import Page404 from './Page404'
 
-import { saveBibliography } from '../store/actions/actionsBibliography'
+import { saveBibliography, editReference } from '../store/actions/actionsBibliography'
 import { connect } from 'react-redux'
 
 import bibliographyTypes from '../types/bibliographyTypes'
 import uuidv4 from 'uuid/v4'
 
-const CreateReference = ({ match, saveBibliography }) => {
-    const urlType = match.params.type.toLowerCase()
-    const typeSelected = bibliographyTypes[urlType]
+const CreateReference = ({ match, saveBibliography, editReference, bibliography }) => {
+    // const urlId = match.params.id.toLowerCase()
+    const { type, id } = match.params
+    
+    const CREATE_MODE = Boolean(type)
+    const EDIT_MODE = Boolean(id)
 
-    if (!typeSelected) {
+    let bibliographyState = {}
+    let typeKey = type && type.toLowerCase()
+
+    if (EDIT_MODE) {
+        const bibliographySelected = bibliography[id]
+        if (!bibliographySelected) {
+            return <Page404 />
+        }
+        typeKey = bibliographySelected.type.toLowerCase()
+        bibliographyState = bibliographySelected.data
+    }
+
+    const typeSelected = bibliographyTypes[typeKey]
+    if (CREATE_MODE && !typeSelected) {
         return <Page404 />
     }
 
-    let bibliographyState = {}
-    
     const handleBibliographyChange = (elementState) => {
         bibliographyState = {...bibliographyState, ...elementState}
     }
@@ -26,12 +40,19 @@ const CreateReference = ({ match, saveBibliography }) => {
     const handleBibliographySave = () => {
         saveBibliography({
             id: uuidv4(),
-            type: match.params.type,
+            type: typeKey,
             data: bibliographyState
         })
     }
 
-    const materialeType = Object.values(bibliographyTypes).filter(type => type.materialeType === typeSelected.materialeType)
+    const handleBibliographyEdit = () => {
+        editReference({
+            ...bibliography[id],
+            data: bibliographyState
+        })
+    }
+
+    const materialeType = Object.values(bibliographyTypes).filter(b => b.materialeType === typeSelected.materialeType)
 
     return (
         <div className="create-container">
@@ -53,15 +74,20 @@ const CreateReference = ({ match, saveBibliography }) => {
                 </div>
             </div>
             <div className="create-element">
-                {typeSelected.elements.map((Element, index) => (
-                    <Element key={index} onStateUpdate={handleBibliographyChange} />
+                {typeSelected.elements.map((ElementType, index) => (
+                    <ElementType 
+                        key={index} 
+                        onStateUpdate={handleBibliographyChange}
+                        initialBibliographyState={bibliographyState}
+                    />
                 ))}
             </div>
             <div className="create-cta">
-                <Button onClick={handleBibliographySave}> Gem </Button>
+                {<Button onClick={CREATE_MODE ? handleBibliographySave : handleBibliographyEdit}> Gem </Button>}
             </div>
         </div>
     )
 }
 
-export default connect(null, { saveBibliography })(CreateReference)
+const mapStateToProps = ({ reducerBibliography }) => ({bibliography: reducerBibliography})
+export default connect(mapStateToProps, { saveBibliography, editReference })(CreateReference)
