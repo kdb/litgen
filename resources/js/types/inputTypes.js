@@ -4,6 +4,7 @@ import Checkbox from 'rc-checkbox';
 
 import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
+import 'rc-checkbox/assets/index.css';
 
 export const InputFieldType = ({ onStateUpdate, inputObject }) => {
     const { fields, meta } = inputObject
@@ -57,8 +58,16 @@ export const InputListType = ({ onStateUpdate, inputObject }) => {
 
     const [state, setState] = useState(initialState)
     
-    const handleInputChange = (key) => {
-        console.log(key);
+    const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
+        let newState = {
+            ...state,
+            inputrows: [
+                ...state.inputrows
+            ]
+        }
+        newState.inputrows[inputRowIndex][inputItemIndex] = value
+        
+        setState(newState)
     }
 
     const handleCheckboxChange = (key) => {
@@ -67,50 +76,83 @@ export const InputListType = ({ onStateUpdate, inputObject }) => {
             checkboxes: {...state.checkboxes, [key]: !state.checkboxes.key}
         })
     }
+
+    const handleRemoveInputRow = (inputrowIndex) => {
+        setState({
+            ...state,
+            inputrows: state.inputrows.filter((i, index) => index !== inputrowIndex)
+        })
+    }
+
+    const handleAddInputRow = () => {
+        setState({
+            ...state,
+            inputrows: [...state.inputrows, fieldInputs]
+        })
+    }
     
     useEffect(() => {
-        onStateUpdate({[meta.keyName]: state})
+        // Striping all inputrows which doesn't have any values
+        const inputrowsClean = state.inputrows.filter(row => Object.values(row).some(field => field))
+        onStateUpdate({[meta.keyName]: {
+            ...state,
+            inputrows: inputrowsClean
+        }})
     })
 
-    console.log(state.inputrows);
-    // state.inputrows[inputindex][inputkey]
     return (
         <div className="element-inputlisttype">
-            <div>
-                {
-                    state.inputrows.map((inputrow, inputRowIndex) => {
-                        return (
-                            <div className="list-row-container">
-                                <div className="list-inputs">
-                                    {
-                                        Object.entries(inputrow).map(([inputkey, inputvalue], inputItemIndex) => {
-                                            return (
-                                                <div>
-                                                        <Input
-                                                        id={"aa"}
-                                                        label={fields.inputs[inputItemIndex].label}
-                                                        placeholder={fields.inputs[inputItemIndex].placeholder}
-                                                        value={inputvalue}
-                                                        onChange={() => handleInputChange()}
-                                                    />
-                                                </div>
-                                            )
-                                        })
-                                    }
+            <h3>{meta.title}</h3>
+            <div className="element-inputs">
+                <div>
+                    {
+                        state.inputrows.map((inputrow, inputRowIndex) => {
+                            return (
+                                <div className="list-row-container" key={inputRowIndex}>
+                                    <div className="list-inputs">
+                                        {
+                                            Object.entries(inputrow).map(([inputkey, inputvalue], inputItemIndex) => {
+                                                return (
+                                                    <div key={inputItemIndex}>
+                                                            <Input
+                                                            id={"aa"}
+                                                            label={fields.inputs[inputItemIndex].label}
+                                                            placeholder={fields.inputs[inputItemIndex].placeholder}
+                                                            value={inputvalue}
+                                                            onChange={(e) => handleInputChange(inputRowIndex, inputkey, e.target.value)}
+                                                        />
+                                                    </div>
+                                                )
+                                            })
+                                        }
+                                    </div>
+                                    <div className="list-close">
+                                        {
+                                            <ButtonIcon> <IconClose onClick={() => handleRemoveInputRow(inputRowIndex)} /> </ButtonIcon>
+                                        }
+                                    </div>
                                 </div>
-                                <div className="list-close">
-                                    <ButtonIcon> <IconClose /> </ButtonIcon>
-                                </div>
-                            </div>
-                        )
-                    })
-                }
-                <Button outline>Tilføj {meta.title}</Button>
+                            )
+                        })
+                    }
+                </div>
+                <div className="element-add-inputrow">
+                    <Button outline onClick={handleAddInputRow}>Tilføj {meta.title}</Button>
+                </div>
             </div>
-            <div>
+            <div className="element-checkbox">
                 {
-                    Object.entries(state.checkboxes).map(([key, value]) => (
-                        <Checkbox key={key} onChange={() => handleCheckboxChange(key)} />
+                    Object.entries(state.checkboxes).map(([key, value], checkboxIndex) => (
+                        <label key={key} htmlFor="">
+                            <Checkbox 
+                                defaultChecked
+                                key={key} 
+                                onChange={() => handleCheckboxChange(key)}
+                            />
+                            {
+                                fields.checkboxes[checkboxIndex].label
+                            }
+                        </label>
                     ))
                 }
             </div>

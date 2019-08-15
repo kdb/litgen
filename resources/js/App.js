@@ -8,7 +8,6 @@ import Navigation from './layout/Navigation'
 import Home from './pages/Home'
 import CreateReference from './pages/CreateReference'
 import Page404 from './pages/Page404'
-import CreateType from './pages/CreateType'
 
 const App = function() {
     return (
@@ -19,7 +18,7 @@ const App = function() {
                 <main className="main-routes">
                     <Switch>
                         <Route path="/" exact component={Home} />
-                        <Route path="/opret/:type" component={CreateType} />
+                        <Route path="/opret/:type" component={CreateReference} />
                         <Route component={Page404}/>
                     </Switch>
                 </main>

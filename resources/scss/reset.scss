@@ -58,8 +58,30 @@ button {
 	box-sizing: border-box
 }
 
-.rc-checkbox {
-	> input {
-	  height: inherit;
+.rc-checkbox  {
+	> * {
+		height: inherit;
+		width: 20px;
+		height: 20px;
 	}
+
+
+	.rc-checkbox-inner {
+		border: solid 1px $main-color;
+		border-radius: 0;
+
+		&:after {
+			top: 3px;
+			left: 5px;
+		}
+	}
+  }
+
+  .rc-checkbox-checked .rc-checkbox-inner {
+	  background-color: $main-color;
+	  border-color: $main-color;
+  }
+
+  .rc-checkbox:hover .rc-checkbox-inner, .rc-checkbox-input:focus + .rc-checkbox-inner {
+	border-color: $secondary-color;
   }

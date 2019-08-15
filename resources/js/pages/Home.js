@@ -7,6 +7,8 @@ import HeroBackground from '../../img/heroillustration.svg'
 import Button, { ButtonIcon } from '../components/Button'
 import { connect } from 'react-redux'
 
+import { removeReference } from '../store/actions/actionsBibliography'
+
 const literatureList = [
     {
         id: '12nkl123n12l',
@@ -51,7 +53,7 @@ const literatureList = [
     }
 ]
 
-const LiteratureItem = ({ listItem }) => {
+const LiteratureItem = ({ listItem, removeReference }) => {
     return (
         <li className='main-list-item'>
             <div>
@@ -73,15 +75,15 @@ const LiteratureItem = ({ listItem }) => {
                 <ButtonIcon>
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon>
-                    <IconTrash />
+                <ButtonIcon onClick={() => { removeReference(listItem.id) }}>
+                    <IconTrash/>
                 </ButtonIcon>
             </div>
         </li>
     )
 }
 
-const Home = ({bibliography}) => {
+const Home = ({bibliography, removeReference}) => {
     return (
         <div className='main-home'>
             <div className='main-hero'>
@@ -116,7 +118,7 @@ const Home = ({bibliography}) => {
                 </nav>
                 <ul className='main-list'>
                     {Object.values(bibliography).map(listItem => (
-                        <LiteratureItem key={listItem.id} listItem={listItem} />
+                        <LiteratureItem key={listItem.id} listItem={listItem} removeReference={removeReference} />
                     ))}
                 </ul>
                 <div className='main-bottom'>
@@ -127,4 +129,6 @@ const Home = ({bibliography}) => {
     )
 }
 
-export default connect(({reducerBibliography}) => ({bibliography: reducerBibliography}))(Home)
+const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
+
+export default connect(mapStateToProps, { removeReference })(Home)

@@ -61,7 +61,7 @@ export const PublisherElement = ({ onStateUpdate }) => {
 
 const authorDropdownElement = {
     meta: {
-        title: "forfatter",
+        title: "Forfatter",
         keyName: 'author',
         
     },
@@ -95,7 +95,7 @@ const authorDropdownElement = {
                 id: uuidv4(),
                 title: null,
                 keyName: 'author-anonymous',
-                label: 'Ingen forfatter',
+                label: 'Anonym forfatter',
                 placeholder: null,
             }
         ]
