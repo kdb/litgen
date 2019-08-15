@@ -9,6 +9,8 @@ import { connect } from 'react-redux'
 import bibliographyTypes from '../types/bibliographyTypes'
 import uuidv4 from 'uuid/v4'
 
+import { ElementType } from '../types/elementTypes'
+
 const CreateReference = ({ match, saveBibliography, editReference, bibliography }) => {
     // const urlId = match.params.id.toLowerCase()
     const { type, id } = match.params
@@ -74,13 +76,14 @@ const CreateReference = ({ match, saveBibliography, editReference, bibliography 
                 </div>
             </div>
             <div className="create-element">
-                {typeSelected.elements.map((ElementType, index) => (
-                    <ElementType 
+                {typeSelected.elements.map((element, index) => {
+                    return <ElementType
                         key={index} 
                         onStateUpdate={handleBibliographyChange}
                         initialBibliographyState={bibliographyState}
+                        elementTypeData={element}
                     />
-                ))}
+                })}
             </div>
             <div className="create-cta">
                 {<Button onClick={CREATE_MODE ? handleBibliographySave : handleBibliographyEdit}> Gem </Button>}

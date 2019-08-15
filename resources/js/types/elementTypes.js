@@ -1,75 +1,33 @@
 import React, { useState, useEffect } from 'react'
-import Input from '../components/Input'
 import uuidv4 from 'uuid/v4'
-
-import Button from '../components/Button'
 
 import { InputFieldType, InputListType } from './inputTypes'
 
-const ElementWrapper = ({children, className = ''}) => {
+export const ElementType = (props) => {
+    const { onStateUpdate, initialBibliographyState, elementTypeData } = props
+    const { componentType, className, options } = elementTypeData
+    const ComponentType = componentType
     return (
         <div className={`element-container ${className}`}>
-            {children}
+            <ComponentType 
+                initialBibliographyState={initialBibliographyState}
+                onStateUpdate={onStateUpdate}
+                inputObject={options}
+            />
         </div>
     )
 }
 
-export const AuthorElement = ({ onStateUpdate, initialBibliographyState }) => {
-    return (
-        <ElementWrapper className={authorDropdownElement.className}>
-            <InputListType
-                initialBibliographyState={initialBibliographyState}
-                onStateUpdate={onStateUpdate}
-                inputObject={authorDropdownElement}
-            />
-        </ElementWrapper>
-    )
-}
-
-
-export const TitleElement = ({ onStateUpdate, initialBibliographyState }) => {
-    return (
-        <ElementWrapper className={titleInputElement.className}>
-            <InputFieldType
-                onStateUpdate={onStateUpdate}
-                inputObject={titleInputElement}
-                initialBibliographyState={initialBibliographyState}
-            />
-        </ElementWrapper>
-    )
-}
-
-export const VersionElement = ({ onStateUpdate, initialBibliographyState}) => {
-    return (
-        <ElementWrapper className={versionInputElement.className}>
-            <InputFieldType
-                onStateUpdate={onStateUpdate}
-                inputObject={versionInputElement}
-                initialBibliographyState={initialBibliographyState}
-            />
-        </ElementWrapper>
-    )
-}
-
-export const PublisherElement = ({ onStateUpdate, initialBibliographyState }) => {
-    return (
-        <ElementWrapper className={publisherInputElement.className}>
-            <InputFieldType
-                onStateUpdate={onStateUpdate}
-                inputObject={publisherInputElement}
-                initialBibliographyState={initialBibliographyState}
-            />
-        </ElementWrapper>
-    )
+const COMPONENT_TYPES = {
+    INPUT_FIELD: InputFieldType,
+    INPUT_LIST: InputListType
 }
 
 const authorDropdownElement = {
     meta: {
         title: "Forfatter",
-        keyName: 'author',
-        
+        keyName: 'author'
     },
-    className: "element-author",
     fields: {
         inputs: [
             {
@@ -108,7 +66,6 @@ const authorDropdownElement = {
 
 const titleInputElement = {
     meta: null,
-    className: "element-title",
     fields: [
         {
             id: uuidv4(),
@@ -122,7 +79,6 @@ const titleInputElement = {
 
 const versionInputElement = {
     meta: null,
-    className: `element-version`,
     fields: [
         {
             id: uuidv4(),
@@ -150,7 +106,6 @@ const versionInputElement = {
 
 const publisherInputElement = {
     meta: null,
-    className: `element-publisher`,
     fields: [
         {
             id: uuidv4(),
@@ -176,5 +131,29 @@ const publisherInputElement = {
     ]
 }
 
-
-// KEY NAME SKAL VÆRE SIKRE
+export const ELEMENT_TYPES = {
+    ELEMENT_AUTHOR: {
+        key: "ELEMENT_AUTHOR",
+        componentType: COMPONENT_TYPES.INPUT_LIST,
+        className: "element-author",
+        options: authorDropdownElement
+    },
+    ELEMENT_TITLE: {
+        key: "ELEMENT_TITLE",
+        componentType: COMPONENT_TYPES.INPUT_FIELD,
+        className: "element-title",
+        options: titleInputElement
+    },
+    ELEMENT_VERSION: {
+        key: "ELEMENT_VERSION",
+        componentType: COMPONENT_TYPES.INPUT_FIELD,
+        className: `element-version`,
+        options: versionInputElement
+    },
+    ELEMENT_PUBLISHER: {
+        key: "ELEMENT_PUBLISHER",
+        componentType: COMPONENT_TYPES.INPUT_FIELD,
+        className: `element-publisher`,
+        options: publisherInputElement
+    }
+}

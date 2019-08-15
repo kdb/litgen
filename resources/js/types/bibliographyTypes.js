@@ -1,12 +1,18 @@
-import React from 'react'
-import { TitleElement, PublisherElement, VersionElement, AuthorElement } from './elementTypes'
+import { ELEMENT_TYPES } from './elementTypes'
+
+const { 
+    ELEMENT_AUTHOR, 
+    ELEMENT_TITLE, 
+    ELEMENT_VERSION, 
+    ELEMENT_PUBLISHER 
+} =  ELEMENT_TYPES
 
 const bookType = {
     id: '1',
     title: 'Bog',
     type: 'book',
     materialeType: 'tryktbog',
-    elements: [AuthorElement ,TitleElement, VersionElement, PublisherElement]
+    elements: [ELEMENT_AUTHOR ,ELEMENT_TITLE, ELEMENT_VERSION, ELEMENT_PUBLISHER]
 }
 
 const articleType = {
@@ -14,7 +20,7 @@ const articleType = {
     title: 'Artikel',
     type: 'article',
     materialeType: 'tryktbog',
-    elements: [PublisherElement, VersionElement]
+    elements: [ELEMENT_PUBLISHER, ELEMENT_VERSION]
 }
 
 const blogType = {
@@ -22,7 +28,7 @@ const blogType = {
     title: 'Blog',
     type: 'blog',
     materialeType: 'article',
-    elements: [VersionElement, VersionElement, VersionElement, TitleElement]
+    elements: [ELEMENT_AUTHOR, ELEMENT_TITLE]
 }
 
 const bibliographyTypes = {
