@@ -13,7 +13,6 @@ import { ElementType } from '../types/elementTypes'
 
 const CreateReference = (props) => {
     const { match, saveBibliography, editReference, bibliography, history } = props
-    // const urlId = match.params.id.toLowerCase()
     const { type, id } = match.params
     
     const CREATE_MODE = Boolean(type)
@@ -31,8 +30,8 @@ const CreateReference = (props) => {
         bibliographyState = bibliographySelected.data
     }
 
-    const typeSelected = bibliographyTypes[typeKey]
-    if (CREATE_MODE && !typeSelected) {
+    const bibSelected = bibliographyTypes.find(bib => bib.urlSlug === type)
+    if (CREATE_MODE && !bibSelected) {
         return <Page404 />
     }
 
@@ -57,7 +56,8 @@ const CreateReference = (props) => {
         history.push('/')
     }
 
-    const materialeType = Object.values(bibliographyTypes).filter(b => b.materialeType === typeSelected.materialeType)
+    const materialeType = bibliographyTypes
+        .filter(({materialeType}) => materialeType === bibSelected.materialeType)
 
     return (
         <div className="create-container">
@@ -65,7 +65,7 @@ const CreateReference = (props) => {
                 <div>
                     <div className="title">
                         <h2>Du har valgt: </h2>
-                        <h3>{ typeSelected.title }</h3>
+                        <h3>{ bibSelected.title }</h3>
                     </div>
                     <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
                     <h3>Format<span>*</span></h3>
@@ -79,7 +79,7 @@ const CreateReference = (props) => {
                 </div>
             </div>
             <div className="create-element">
-                {typeSelected.elements.map((element, index) => {
+                {bibSelected.elements.map((element, index) => {
                     return <ElementType
                         key={index} 
                         onStateUpdate={handleBibliographyChange}
