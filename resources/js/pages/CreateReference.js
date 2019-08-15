@@ -11,7 +11,8 @@ import uuidv4 from 'uuid/v4'
 
 import { ElementType } from '../types/elementTypes'
 
-const CreateReference = ({ match, saveBibliography, editReference, bibliography }) => {
+const CreateReference = (props) => {
+    const { match, saveBibliography, editReference, bibliography, history } = props
     // const urlId = match.params.id.toLowerCase()
     const { type, id } = match.params
     
@@ -45,6 +46,7 @@ const CreateReference = ({ match, saveBibliography, editReference, bibliography 
             type: typeKey,
             data: bibliographyState
         })
+        history.push('/')
     }
 
     const handleBibliographyEdit = () => {
@@ -52,6 +54,7 @@ const CreateReference = ({ match, saveBibliography, editReference, bibliography 
             ...bibliography[id],
             data: bibliographyState
         })
+        history.push('/')
     }
 
     const materialeType = Object.values(bibliographyTypes).filter(b => b.materialeType === typeSelected.materialeType)
