@@ -11,27 +11,32 @@ import uuidv4 from 'uuid/v4'
 
 import { ElementType } from '../types/elementTypes'
 
+import Banner from '../layout/Banner'
+
 const CreateReference = (props) => {
-    const { match, saveBibliography, editReference, bibliography, history } = props
+    const { match, saveBibliography, editReference, bibliographySaved, history } = props
     const { type, id } = match.params
     
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
 
     let bibliographyState = {}
-    let typeKey = type && type.toLowerCase()
+    let bibliographySelected = null
 
-    if (EDIT_MODE) {
-        const bibliographySelected = bibliography[id]
-        if (!bibliographySelected) {
-            return <Page404 />
-        }
-        typeKey = bibliographySelected.type.toLowerCase()
-        bibliographyState = bibliographySelected.data
+    if (CREATE_MODE) {
+        bibliographySelected = bibliographyTypes.find(bib => bib.urlSlug === type)
     }
 
-    const bibSelected = bibliographyTypes.find(bib => bib.urlSlug === type)
-    if (CREATE_MODE && !bibSelected) {
+    if (EDIT_MODE) {
+        if (!bibliographySaved[id]) {
+            return <Page404 />
+        }
+
+        bibliographySelected = bibliographyTypes.find(({type}) => type === bibliographySaved[id].type)
+        bibliographyState = bibliographySaved[id].data
+    }
+
+    if (!bibliographySelected) {
         return <Page404 />
     }
 
@@ -42,44 +47,33 @@ const CreateReference = (props) => {
     const handleBibliographySave = () => {
         saveBibliography({
             id: uuidv4(),
-            type: typeKey,
-            data: bibliographyState
+            type: bibliographySelected.type,
+            data: bibliographyState,
         })
         history.push('/')
     }
 
     const handleBibliographyEdit = () => {
         editReference({
-            ...bibliography[id],
+            ...bibliographySaved[id],
             data: bibliographyState
         })
         history.push('/')
     }
 
     const materialeType = bibliographyTypes
-        .filter(({materialeType}) => materialeType === bibSelected.materialeType)
+        .filter(({materialeType}) => materialeType === bibliographySelected.materialeType)
 
     return (
         <div className="create-container">
             <div className="create-banner">
-                <div>
-                    <div className="title">
-                        <h2>Du har valgt: </h2>
-                        <h3>{ bibSelected.title }</h3>
-                    </div>
-                    <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
-                    <h3>Format<span>*</span></h3>
-                    {
-                        <ul>
-                            {
-                                materialeType.map(item => <li key={item.title}>{item.title}</li> )
-                            }
-                        </ul>
-                    }
-                </div>
+                <Banner 
+                    bibliographySelected={bibliographySelected}
+                    materialeType={materialeType}
+                />
             </div>
             <div className="create-element">
-                {bibSelected.elements.map((element, index) => {
+                {bibliographySelected.elements.map((element, index) => {
                     return <ElementType
                         key={index} 
                         onStateUpdate={handleBibliographyChange}
@@ -95,5 +89,5 @@ const CreateReference = (props) => {
     )
 }
 
-const mapStateToProps = ({ reducerBibliography }) => ({bibliography: reducerBibliography})
+const mapStateToProps = ({ reducerBibliography }) => ({bibliographySaved: reducerBibliography})
 export default connect(mapStateToProps, { saveBibliography, editReference })(CreateReference)

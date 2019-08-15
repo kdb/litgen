@@ -10,3 +10,23 @@ export const MATERIAL_TYPES = {
     MATERIAL_PART_BOOK: 'menuAudible',
     MATERIAL_THESIS: 'materialThesis'
 }
+
+// TO DO:
+// Bindnr
+// Forlag
+// Forlagets hjemsted
+// Format 
+// Land:
+// Publiceringsdato:
+// Redaktør: 
+// Sidetal: 
+// Titel: 
+// Titel på del
+// Type 
+// Uddybende oplysninger
+// Udgave:
+// Uddannelses- og institutionsnavn
+// Udgivelsesår:
+// Undertitel:
+// URL eller databasenavn
+// DOI-nummer

@@ -1,5 +1,5 @@
 import { ELEMENT_TYPES } from './elementTypes'
-import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from '../types/navigationTypes'
+import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
 
 const { 
     NAVIGATION_IMAGERY, 
