@@ -10,6 +10,8 @@ import { connect } from 'react-redux'
 
 import { removeReference } from '../store/actions/actionsBibliography'
 
+import { copyToClipboard } from '../util/clipboard'
+
 const literatureList = [
     {
         id: '12nkl123n12l',
@@ -85,6 +87,13 @@ const LiteratureItem = ({ listItem, removeReference, history }) => {
 }
 
 const Home = ({bibliography, removeReference, history}) => {
+    const handleCopyToClipboard = () => {
+        const bibliographyFormatted = Object.values(bibliography)
+            .map(bib => bib.data)
+
+        copyToClipboard(JSON.stringify(bibliographyFormatted))
+    }
+
     return (
         <div className='main-home'>
             <div className='main-hero'>
@@ -114,7 +123,7 @@ const Home = ({bibliography, removeReference, history}) => {
                         <Button outline>
                             Vis efter A - Å
                         </Button>
-                        <Button>Kopier liste</Button>
+                        <Button onClick={ handleCopyToClipboard }>Kopier liste</Button>
                     </div>
                 </nav>
                 <ul className='main-list'>
@@ -128,7 +137,9 @@ const Home = ({bibliography, removeReference, history}) => {
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <Button outline>Kopier liste</Button>
+                    <Button outline onClick={ handleCopyToClipboard }>
+                        Kopier liste
+                    </Button>
                 </div>
             </div>
         </div>
