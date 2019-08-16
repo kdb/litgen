@@ -14,80 +14,80 @@ import { ElementType } from '../types/elementTypes'
 import Banner from '../layout/Banner'
 
 const Citation = (props) => {
-    const { match, saveCitation, bibliographySaved, history } = props
+    const { match, saveCitation, storedBibliography, history } = props
     const { type, id } = match.params
     
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
 
-    let bibliographyState = {}
-    let bibliographySelected = null
+    let citationState = {}
+    let citationType = null
 
     if (CREATE_MODE) {
-        bibliographySelected = bibliographyTypes.find(bib => bib.urlSlug === type)
+        citationType = bibliographyTypes.find(bib => bib.urlSlug === type)
     }
 
     if (EDIT_MODE) {
-        if (!bibliographySaved[id]) {
+        if (!storedBibliography[id]) {
             return <Page404 />
         }
 
-        bibliographySelected = bibliographyTypes.find(({type}) => type === bibliographySaved[id].type)
-        bibliographyState = bibliographySaved[id].data
+        citationType = bibliographyTypes.find(({type}) => type === storedBibliography[id].type)
+        citationState = storedBibliography[id].data
     }
 
-    if (!bibliographySelected) {
+    if (!citationType) {
         return <Page404 />
     }
 
-    const handleBibliographyChange = (elementState) => {
-        bibliographyState = {...bibliographyState, ...elementState}
+    const handleCitationChange = (elementState) => {
+        citationState = {...citationState, ...elementState}
     }
 
-    const handleBibliographySave = () => {
+    const handleCitationSave = () => {
         saveCitation({
             id: uuidv4(),
-            type: bibliographySelected.type,
-            data: bibliographyState,
+            type: citationType.type,
+            data: citationState,
         })
         history.push('/')
     }
 
-    const handleBibliographyEdit = () => {
+    const handleCitationEdit = () => {
         saveCitation({
-            ...bibliographySaved[id],
-            data: bibliographyState
+            ...storedBibliography[id],
+            data: citationState
         })
         history.push('/')
     }
 
     const materialeType = bibliographyTypes
-        .filter(({materialeType}) => materialeType === bibliographySelected.materialeType)
+          .filter(({materialeType}) => materialeType === citationType.materialeType)
 
     return (
         <div className="create-container">
             <div className="create-banner">
                 <Banner 
-                    bibliographySelected={bibliographySelected}
+                    citationType={citationType}
                     materialeType={materialeType}
                 />
             </div>
             <div className="create-element">
-                {bibliographySelected.elements.map((element, index) => {
+                {citationType.elements.map((element, index) => {
                     return <ElementType
-                        key={index} 
-                        onStateUpdate={handleBibliographyChange}
-                        initialBibliographyState={bibliographyState}
-                        elementTypeData={element}
-                    />
+                               key={index}
+                               onStateUpdate={handleCitationChange}
+                               initialCitationState={citationState}
+                               elementTypeData={element}
+                           />
                 })}
             </div>
             <div className="create-cta">
-                {<Button onClick={CREATE_MODE ? handleBibliographySave : handleBibliographyEdit}> Gem </Button>}
+                {<Button onClick={CREATE_MODE ? handleCitationSave : handleCitationEdit}> Gem </Button>}
             </div>
         </div>
     )
 }
 
-const mapStateToProps = ({ reducerBibliography }) => ({storedBibliography: reducerBibliography})
+const mapStateToProps = ({ reducerBibliography }) => ({bibliography: reducerBibliography})
 export default connect(mapStateToProps, { saveCitation })(Citation)
