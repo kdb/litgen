@@ -8,7 +8,7 @@ import HeroBackground from '../../img/heroillustration.svg'
 import Button, { ButtonIcon } from '../components/Button'
 import { connect } from 'react-redux'
 
-import { removeReference } from '../store/actions/actionsBibliography'
+import { removeCitation } from '../store/actions/actionsCitation'
 
 import { copyToClipboard } from '../util/clipboard'
 import { Modal } from '../components/Modal'
@@ -57,7 +57,7 @@ const literatureList = [
     }
 ]
 
-const LiteratureItem = ({ listItem, removeReference, history }) => {
+const LiteratureItem = ({ listItem, removeCitation, history }) => {
     return (
         <li className='main-list-item'>
             <div>
@@ -79,7 +79,7 @@ const LiteratureItem = ({ listItem, removeReference, history }) => {
                 <ButtonIcon onClick={() => { history.push(`/rediger/${listItem.id}`) }}>
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon onClick={() => { removeReference(listItem.id) }}>
+                <ButtonIcon onClick={() => { removeCitation(listItem.id) }}>
                     <IconTrash/>
                 </ButtonIcon>
             </div>
@@ -87,9 +87,9 @@ const LiteratureItem = ({ listItem, removeReference, history }) => {
     )
 }
 
-const Home = ({bibliography, removeReference, history}) => {
+const Home = ({bibliography, removeCitation, history}) => {
     const [state, setState] = useState({modalActive: false})
-    
+
     const handleCopyToClipboard = () => {
         const bibliographyFormatted = Object.values(bibliography)
             .map(bib => bib.data)
@@ -102,7 +102,7 @@ const Home = ({bibliography, removeReference, history}) => {
         handleCopyToClipboard()
         setState({ modalActive: true})
     }
-    
+
     const setModalClose = () => {
         setState({ modalActive: false})
     }
@@ -141,10 +141,10 @@ const Home = ({bibliography, removeReference, history}) => {
                 </nav>
                 <ul className='main-list'>
                     {Object.values(bibliography).map(listItem => (
-                        <LiteratureItem 
-                            key={listItem.id} 
-                            listItem={listItem} 
-                            removeReference={removeReference} 
+                        <LiteratureItem
+                            key={listItem.id}
+                            listItem={listItem}
+                            removeCitation={removeCitation}
                             history={history}
                         />
                     ))}
@@ -161,4 +161,4 @@ const Home = ({bibliography, removeReference, history}) => {
 
 const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
 
-export default connect(mapStateToProps, { removeReference })(withRouter(Home))
+export default connect(mapStateToProps, { removeCitation })(withRouter(Home))

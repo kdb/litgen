@@ -3,7 +3,7 @@ import React from 'react'
 import Button from '../components/Button'
 import Page404 from './Page404'
 
-import { saveBibliography, editReference } from '../store/actions/actionsBibliography'
+import { saveCitation } from '../store/actions/actionsCitation'
 import { connect } from 'react-redux'
 
 import bibliographyTypes from '../types/bibliographyTypes'
@@ -14,7 +14,7 @@ import { ElementType } from '../types/elementTypes'
 import Banner from '../layout/Banner'
 
 const Citation = (props) => {
-    const { match, saveBibliography, editReference, bibliographySaved, history } = props
+    const { match, saveCitation, bibliographySaved, history } = props
     const { type, id } = match.params
     
     const CREATE_MODE = Boolean(type)
@@ -45,7 +45,7 @@ const Citation = (props) => {
     }
 
     const handleBibliographySave = () => {
-        saveBibliography({
+        saveCitation({
             id: uuidv4(),
             type: bibliographySelected.type,
             data: bibliographyState,
@@ -54,7 +54,7 @@ const Citation = (props) => {
     }
 
     const handleBibliographyEdit = () => {
-        editReference({
+        saveCitation({
             ...bibliographySaved[id],
             data: bibliographyState
         })
@@ -89,5 +89,5 @@ const Citation = (props) => {
     )
 }
 
-const mapStateToProps = ({ reducerBibliography }) => ({bibliographySaved: reducerBibliography})
-export default connect(mapStateToProps, { saveBibliography, editReference })(Citation)
+const mapStateToProps = ({ reducerBibliography }) => ({storedBibliography: reducerBibliography})
+export default connect(mapStateToProps, { saveCitation })(Citation)
