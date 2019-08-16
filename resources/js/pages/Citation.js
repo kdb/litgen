@@ -6,7 +6,7 @@ import Page404 from './Page404'
 import { saveCitation } from '../store/actions/actionsCitation'
 import { connect } from 'react-redux'
 
-import bibliographyTypes from '../types/bibliographyTypes'
+import citationTypes from '../types/citationTypes'
 import uuidv4 from 'uuid/v4'
 
 import { ElementType } from '../types/elementTypes'
@@ -24,7 +24,7 @@ const Citation = (props) => {
     let citationType = null
 
     if (CREATE_MODE) {
-        citationType = bibliographyTypes.find(bib => bib.urlSlug === type)
+        citationType = citationTypes.find(bib => bib.urlSlug === type)
     }
 
     if (EDIT_MODE) {
@@ -32,7 +32,7 @@ const Citation = (props) => {
             return <Page404 />
         }
 
-        citationType = bibliographyTypes.find(({type}) => type === storedBibliography[id].type)
+        citationType = citationTypes.find(({type}) => type === storedBibliography[id].type)
         citationState = storedBibliography[id].data
     }
 
@@ -61,7 +61,7 @@ const Citation = (props) => {
         history.push('/')
     }
 
-    const materialeType = bibliographyTypes
+    const materialeType = citationTypes
           .filter(({materialeType}) => materialeType === citationType.materialeType)
 
     return (

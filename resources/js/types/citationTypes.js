@@ -90,7 +90,7 @@ const thesisType = {
     elements: [ELEMENT_TITLE]
 }
 
-const bibliographyTypes = [
+const citationTypes = [
     bookType,
     eBookType,
     bookPartType,
@@ -98,4 +98,4 @@ const bibliographyTypes = [
     thesisType
 ]
 
-export default bibliographyTypes
+export default citationTypes
