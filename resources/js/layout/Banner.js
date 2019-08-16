@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Banner = ({ citationType, materialeType }) => {
+const Banner = ({ citationType, materialType }) => {
     return (
         <div>
             <div className="title">
@@ -12,7 +12,7 @@ const Banner = ({ citationType, materialeType }) => {
             {
                 <ul>
                     {
-                        materialeType.map(item => <li key={item.title}>{item.title}</li> )
+                        materialType.map(item => <li key={item.title}>{item.title}</li> )
                     }
                 </ul>
             }

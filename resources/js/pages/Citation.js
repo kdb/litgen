@@ -61,15 +61,15 @@ const Citation = (props) => {
         history.push('/')
     }
 
-    const materialeType = citationTypes
-          .filter(({materialeType}) => materialeType === citationType.materialeType)
+    const materialType = citationTypes
+          .filter(({materialType}) => materialType === citationType.materialType)
 
     return (
         <div className="create-container">
             <div className="create-banner">
                 <Banner 
                     citationType={citationType}
-                    materialeType={materialeType}
+                    materialType={materialType}
                 />
             </div>
             <div className="create-element">
