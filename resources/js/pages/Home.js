@@ -10,6 +10,8 @@ import { connect } from 'react-redux'
 
 import { removeReference } from '../store/actions/actionsBibliography'
 
+import { copyToClipboard } from '../util/clipboard'
+
 const literatureList = [
     {
         id: '12nkl123n12l',
@@ -128,7 +130,9 @@ const Home = ({bibliography, removeReference, history}) => {
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <Button outline>Kopier liste</Button>
+                    <Button outline onClick={ () => { copyToClipboard("TEST") }}>
+                        Kopier liste
+                    </Button>
                 </div>
             </div>
         </div>
