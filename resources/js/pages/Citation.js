@@ -14,7 +14,7 @@ import { ElementType } from '../types/elementTypes'
 import Banner from '../layout/Banner'
 
 const Citation = (props) => {
-    const { match, saveCitation, storedBibliography, history } = props
+    const { match, saveCitation, bibliography, history } = props
     const { type, id } = match.params
     
     const CREATE_MODE = Boolean(type)
@@ -28,12 +28,12 @@ const Citation = (props) => {
     }
 
     if (EDIT_MODE) {
-        if (!storedBibliography[id]) {
+        if (!bibliography[id]) {
             return <Page404 />
         }
 
-        citationType = citationTypes.find(({type}) => type === storedBibliography[id].type)
-        citationState = storedBibliography[id].data
+        citationType = citationTypes.find(({type}) => type === bibliography[id].type)
+        citationState = bibliography[id].data
     }
 
     if (!citationType) {
@@ -55,7 +55,7 @@ const Citation = (props) => {
 
     const handleCitationEdit = () => {
         saveCitation({
-            ...storedBibliography[id],
+            ...bibliography[id],
             data: citationState
         })
         history.push('/')

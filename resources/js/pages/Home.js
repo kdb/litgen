@@ -13,7 +13,7 @@ import { removeCitation } from '../store/actions/actionsCitation'
 import { copyToClipboard } from '../util/clipboard'
 import { Modal } from '../components/Modal'
 
-const LiteratureItem = ({ listItem, removeCitation, history }) => {
+const BibliographyItem = ({ listItem, removeCitation, history }) => {
     return (
         <li className='main-list-item'>
             <div>
@@ -97,7 +97,7 @@ const Home = ({bibliography, removeCitation, history}) => {
                 </nav>
                 <ul className='main-list'>
                     {Object.values(bibliography).map(listItem => (
-                        <LiteratureItem
+                        <BibliographyItem
                             key={listItem.id}
                             listItem={listItem}
                             removeCitation={removeCitation}
