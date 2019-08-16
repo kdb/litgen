@@ -13,50 +13,6 @@ import { removeCitation } from '../store/actions/actionsCitation'
 import { copyToClipboard } from '../util/clipboard'
 import { Modal } from '../components/Modal'
 
-const literatureList = [
-    {
-        id: '12nkl123n12l',
-        type: 'Tekst / trykt bog',
-        reference:
-            'Bennike, S., Nyborg, L. & Trangbæk Hammer, M. (2005). Faglige forbindelser i dansk: Sprog, litteratur og film. [Frederiksberg], Dansklærerforeningens Forlag.',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n15',
-        type: 'Tekst / trykt bog',
-        reference:
-            'Bennike, S., Nyborg, L. & Trangbæk Hammer, M. (2005). Faglige forbindelser i dansk: Sprog, litteratur og film. [Frederiksberg], Dansklærerforeningens Forlag.',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n36l',
-        type: 'Tekst / blog',
-        reference:
-            'Stougård, N. (2019, 8. maj). Finalen. [blogindlæg] Lokaliseret på: http://www.nikolinest.dk/finalen.html',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n16l',
-        type: 'Tekst / webside',
-        reference:
-            'Holten, N. (2008, 20. februar). Etik. Lokaliseret d. 23. november 2009 på: http://fysio.dk/fafo/Etik/',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n26l',
-        type: 'Tekst / trykt bog',
-        reference: 'Bennike, S., Nyborg, L. & Trangbæk Hammer, M. (2005). ',
-        warnings: '! Denne kilde mangler info for at være udfyldt korrekt.'
-    },
-    {
-        id: '12nkl123n19l',
-        type: 'Tekst / webside',
-        reference:
-            'Skov, A. (2007). Referér korrekt!: Om udarbejdelse af bibliografiske referencer. København: Danmarks Biblioteksskole. Lokaliseret den 22. september 2009 på: http://vip.db.dk/tutorials/referencer/default.htm',
-        warnings: undefined
-    }
-]
-
 const LiteratureItem = ({ listItem, removeCitation, history }) => {
     return (
         <li className='main-list-item'>
