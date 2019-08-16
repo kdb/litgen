@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { withRouter } from 'react-router-dom'
 
 import { IconPencil, IconTrash } from '../components/Icons'
@@ -11,6 +11,7 @@ import { connect } from 'react-redux'
 import { removeReference } from '../store/actions/actionsBibliography'
 
 import { copyToClipboard } from '../util/clipboard'
+import { Modal } from '../components/Modal'
 
 const literatureList = [
     {
@@ -87,6 +88,8 @@ const LiteratureItem = ({ listItem, removeReference, history }) => {
 }
 
 const Home = ({bibliography, removeReference, history}) => {
+    const [state, setState] = useState({modalActive: false})
+    
     const handleCopyToClipboard = () => {
         const bibliographyFormatted = Object.values(bibliography)
             .map(bib => bib.data)
@@ -94,8 +97,18 @@ const Home = ({bibliography, removeReference, history}) => {
         copyToClipboard(JSON.stringify(bibliographyFormatted))
     }
 
+
+    const setModalOpen = () => {
+        handleCopyToClipboard()
+        setState({ modalActive: true})
+    }
+    
+    const setModalClose = () => {
+        setState({ modalActive: false})
+    }
     return (
         <div className='main-home'>
+            <Modal active={state.modalActive} handleModalClose={setModalClose} />
             <div className='main-hero'>
                 <img src={HeroBackground} alt='' />
                 <h1>Start din litteraturliste her</h1>
@@ -137,7 +150,7 @@ const Home = ({bibliography, removeReference, history}) => {
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <Button outline onClick={ handleCopyToClipboard }>
+                    <Button outline onClick={setModalOpen}>
                         Kopier liste
                     </Button>
                 </div>

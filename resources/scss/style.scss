@@ -3,6 +3,7 @@
 @import 'global';
 @import 'typography';
 @import 'buttons';
+@import 'modal';
 
 /* HEADER -------------------------------------------- */
 
@@ -12,6 +13,8 @@
   justify-content: space-between;
   align-items: center;
   padding: $spacing;
+  position: relative;
+  z-index: 2;
 
   > button {
     font-size: $m;
@@ -118,7 +121,7 @@
   }
 
   h1 {
-    font-size: $xxxxl;
+    font-size: $xxxxxl;
     font-weight: 800;
     color: $text-sky-color;
     text-transform: uppercase;
@@ -136,7 +139,7 @@
     color: $text-sky-color;
     font-style: italic;
     margin-top: $xxl;
-    margin-bottom: $xxxxl;
+    margin-bottom: $xxxxxl;
   }
 }
 
