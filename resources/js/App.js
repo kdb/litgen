@@ -19,6 +19,7 @@ const App = function() {
                     <Switch>
                         <Route path="/" exact component={Home} />
                         <Route path="/opret/:type" component={CreateReference} />
+                        <Route path="/rediger/:id" component={CreateReference} />
                         <Route component={Page404}/>
                     </Switch>
                 </main>

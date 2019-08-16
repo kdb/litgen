@@ -11,9 +11,9 @@ export const IconLogoBurger = () => {
     )
 }
 
-export const IconTrash = () => {
+export const IconTrash = ({ props }) => {
     return (
-        <svg width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg {...props} width="18" height="21" viewBox="0 0 18 21" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M1 5H2.77778H17" stroke="#9B9B9B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             <path d="M6 5V3C6 1.89543 6.67157 1 7.5 1H10.5C11.3284 1 12 1.89543 12 3V5M15 5V18.125C15 19.1605 14.2325 20 13.2857 20H4.71429C3.76751 20 3 19.1605 3 18.125V5H15Z" stroke="#9B9B9B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             <path d="M7 10V15" stroke="#9B9B9B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -65,9 +65,9 @@ export const IconPencil = () => {
     )   
 }
 
-export const IconClose = () => {
+export const IconClose = ({...props}) => {
     return (
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg  {...props} width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M11 21C16.5228 21 21 16.5228 21 11C21 5.47715 16.5228 1 11 1C5.47715 1 1 5.47715 1 11C1 16.5228 5.47715 21 11 21Z" stroke="#9B9B9B" strokeWidth="2"/>
             <path d="M14.871 7.14636L7.03324 14.9841" stroke="#9B9B9B" strokeWidth="2" strokeLinecap="square"/>
             <path d="M7.41663 6.82263L15.2544 14.6604" stroke="#9B9B9B" strokeWidth="2" strokeLinecap="square"/>

@@ -38,3 +38,15 @@ $xl: 1.25rem; // 20px
 $xxl: 1.375rem; // 22px
 $xxxl: 1.5625rem; // 25px
 $xxxxl: 2.5625rem; // 25px
+
+$container-width: 700px;
+
+
+%visually-hidden {
+    position: absolute !important;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    width: 1px;
+    height: 1px;
+    word-wrap: normal;
+  }

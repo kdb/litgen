@@ -1,11 +1,14 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { withRouter } from 'react-router-dom'
 
 import { IconPencil, IconTrash } from '../components/Icons'
 
 import HeroBackground from '../../img/heroillustration.svg'
 
 import Button, { ButtonIcon } from '../components/Button'
+import { connect } from 'react-redux'
+
+import { removeReference } from '../store/actions/actionsBibliography'
 
 const literatureList = [
     {
@@ -51,34 +54,37 @@ const literatureList = [
     }
 ]
 
-const LiteratureItem = ({ listItem }) => {
+const LiteratureItem = ({ listItem, removeReference, history }) => {
     return (
         <li className='main-list-item'>
             <div>
                 <h3>{listItem.type}</h3>
-                <p>{listItem.reference}</p>
-                {listItem.warnings && (
+                {/* <p>{listItem.reference}</p> */}
+                <p>
+                    {JSON.stringify(listItem.data)}
+                </p>
+                {/* {listItem.warnings && (
                     <p>
                         {listItem.warnings}
                         <Link to='/'>
                             {' Klik her eller på blyanten og ret kilde'}
                         </Link>
                     </p>
-                )}
+                )} */}
             </div>
             <div className='main-list-buttons'>
-                <ButtonIcon>
+                <ButtonIcon onClick={() => { history.push(`/rediger/${listItem.id}`) }}>
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon>
-                    <IconTrash />
+                <ButtonIcon onClick={() => { removeReference(listItem.id) }}>
+                    <IconTrash/>
                 </ButtonIcon>
             </div>
         </li>
     )
 }
 
-const Home = () => {
+const Home = ({bibliography, removeReference, history}) => {
     return (
         <div className='main-home'>
             <div className='main-hero'>
@@ -112,8 +118,13 @@ const Home = () => {
                     </div>
                 </nav>
                 <ul className='main-list'>
-                    {literatureList.map(listItem => (
-                        <LiteratureItem key={listItem.id} listItem={listItem} />
+                    {Object.values(bibliography).map(listItem => (
+                        <LiteratureItem 
+                            key={listItem.id} 
+                            listItem={listItem} 
+                            removeReference={removeReference} 
+                            history={history}
+                        />
                     ))}
                 </ul>
                 <div className='main-bottom'>
@@ -124,4 +135,6 @@ const Home = () => {
     )
 }
 
-export default Home
+const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
+
+export default connect(mapStateToProps, { removeReference })(withRouter(Home))

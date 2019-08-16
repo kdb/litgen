@@ -4,69 +4,50 @@ import { Link } from 'react-router-dom'
 import { IconFoldout } from '../components/Icons'
 import { ButtonIcon } from '../components/Button'
 
-const typeImagery = {
-    id: 'typeImagery',
-    title: 'levende billeder',
-    description: 'Eks.: Youtube, Online streaming, DVD, Anden video mm.',
-    types: [
-        'Youtube',
-        'Film',
-        'TV-udsendelse',
-        'Online streaming',
-        'DVD',
-        'Mobiloptagelse'
-    ]
+import bibliographyTypes from '../types/bibliographyTypes'
+import { NAVIGATION_MENU_TYPES } from '../types/navigationTypes'
+
+const { 
+    NAVIGATION_IMAGERY, 
+    NAVIGATION_AUDIBLE, 
+    NAVIGATION_TEXT, 
+    NAVIGATION_VISUAL 
+} = NAVIGATION_MENU_TYPES
+
+const menuSections = {
+    [NAVIGATION_IMAGERY]: {
+        id: NAVIGATION_IMAGERY,
+        title: 'levende billeder',
+        description: 'Eks.: Youtube, Online streaming, DVD, Anden video mm.',
+        bibliographies: []
+    },
+    [NAVIGATION_AUDIBLE]: {
+        id: NAVIGATION_AUDIBLE,
+        title: 'lyd',
+        description: 'Eks.: Youtube (kun led), Online Streaming, CP, LP, Anden lydoptagelse mm.',
+        bibliographies: []
+    },
+    [NAVIGATION_TEXT]: {
+        id: NAVIGATION_TEXT,
+        title: 'tekst',
+        description: 'Eks.: Trykt bog, e-bog, i-bog, Pdf, Tekst fra website, Blog mm.',
+        bibliographies: []
+    },
+    [NAVIGATION_VISUAL]: {
+        id: NAVIGATION_VISUAL,
+        title: 'visuelt',
+        description: 'Eks.: Foto, Online billede, Illustrationer, Malerier, Tegneserie osv.',
+        bibliographies: []
+    }
 }
 
-const typeAudible = {
-    id: 'typeAudible',
-    title: 'lyd',
-    description:
-        'Eks.: Youtube (kun led), Online Streaming, CP, LP, Anden lydoptagelse mm.',
-    types: [
-        'Youtube (kun lyd)',
-        'Musik(CD, LP, Kasettebånd mm. ',
-        'Online streaming (Spotify, iTunes mm)',
-        'Podcast',
-        'Lydbog',
-        'Radio'
-    ]
-}
+// Pushing each bibliography type onto a menuSection
+bibliographyTypes.map((bibType) => {
+    if (bibType.navigationVisible === false) { return }
+    menuSections[bibType.navigationType].bibliographies.push(bibType)
+})
 
-const typeText = {
-    id: 'typeText',
-    title: 'tekst',
-    description:
-        'Eks.: Trykt bog, e-bog, i-bog, Pdf, Tekst fra website, Blog mm.',
-    types: [
-        'Bog',
-        'Artikel',
-        'Afsnit i bog',
-        'Website/Internetkilde',
-        'Blog',
-        'Tidsskrift',
-        'Opgave',
-        'Online document (pdf, word)'
-    ]
-}
-
-const typeVisual = {
-    id: 'typeVisual',
-    title: 'visuelt',
-    description:
-        'Eks.: Foto, Online billede, Illustrationer, Malerier, Tegneserie osv.',
-    types: [
-        'Foto',
-        'Online billede',
-        'Illustration',
-        'Maleri',
-        'Kunstværk',
-        'Tegneserie',
-        'Eget optaget foto'
-    ]
-}
-
-const NavigationSection = ({ section, toggleMenu, show }) => {
+const NavigationSection = ({ section, toggleMenu, show }) => {    
     return (
         <li className='menu-list-item'>
             <div className='menu-item-header' onClick={toggleMenu}>
@@ -78,9 +59,9 @@ const NavigationSection = ({ section, toggleMenu, show }) => {
                 className='navigation-list'
                 style={{ display: show ? 'flex' : 'none' }}
             >
-                {section.types.map(type => (
-                    <li key={type}>
-                        <Link to='/'> {type} </Link>
+                {section.bibliographies.map(({title, urlSlug}) => (
+                    <li key={urlSlug}>
+                        <Link to={`/opret/${urlSlug}`}> {title} </Link>
                     </li>
                 ))}
             </ul>
@@ -89,7 +70,6 @@ const NavigationSection = ({ section, toggleMenu, show }) => {
 }
 
 const Navigation = () => {
-    const navigationSections = [typeImagery, typeAudible, typeText, typeVisual]
     const initialState = {
         typeImagery: false,
         typeAudible: false,
@@ -105,7 +85,7 @@ const Navigation = () => {
             [key]: !state[key]
         })
     }
-
+    menuSections
     const showCloseAllButton = Object.values(state).some(i => i)
 
     return (
@@ -121,9 +101,9 @@ const Navigation = () => {
                 </ButtonIcon>
             </div>
             <ul className='menu-list'>
-                {navigationSections.map(section => (
+                {Object.values(menuSections).map(section => (
                     <NavigationSection
-                        key={section.title}
+                        key={section.id}
                         section={section}
                         toggleMenu={() => toggleNavMenu(section.id)}
                         show={state[section.id]}
