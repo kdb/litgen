@@ -1,0 +1,55 @@
+.modal-outer-container {
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: $modal-backbackground-color;
+    z-index: 1;
+    align-items: center;
+    justify-content: center;
+
+    display: none;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.modal-inner-container {
+    max-width: 600px;
+    max-height: 300px;
+    width: 100%;
+    height: 100%;
+    background-color: $list-background-color;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    h2 {
+        font-weight: 700;
+        font-size: $xxxxl;
+        margin-bottom: $spacing;
+    }
+
+    p {
+        max-width: 80%;
+    }
+}
+
+.modal-active {
+    opacity: 1;
+    display: flex;
+}
+
+
+.modal-accept-icon {
+    margin: $spacing--tiny 0px;
+}
+
+.modal-close-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}

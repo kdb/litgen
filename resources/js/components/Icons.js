@@ -75,11 +75,11 @@ export const IconClose = ({...props}) => {
     )
 }
 
-export const IconCheckmark = () => {
+export const IconCheckmark = ({...props}) => {
     return (
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="10" cy="10" r="10" fill="#C4C4C4"/>
-            <path fillRule="evenodd" clipRule="evenodd" d="M9.92981 14.8269H8.92456L7.45239 10.7784H6.4856V9.6084H8.27087L9.39697 12.723L12.0886 5.09851H13.2916L9.92981 14.8269Z" fill="#DC3B31"/>
+        <svg width="20" height="20" viewBox="0 0 20 20" {...props} fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="10" cy="10" r="10" fill="#0191AC"/>
+            <path fillRule="evenodd" clipRule="evenodd" d="M9.92981 14.8269H8.92456L7.45239 10.7784H6.4856V9.6084H8.27087L9.39697 12.723L12.0886 5.09851H13.2916L9.92981 14.8269Z" fill="#FFFFFF"/>
         </svg>
     )
 }
