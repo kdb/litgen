@@ -65,14 +65,14 @@ const Citation = (props) => {
           .filter(({materialType}) => materialType === citationType.materialType)
 
     return (
-        <div className="create-container">
-            <div className="create-banner">
+        <div className="citation-container">
+            <div className="citation-banner">
                 <Banner 
                     citationType={citationType}
                     materialType={materialType}
                 />
             </div>
-            <div className="create-element">
+            <div className="citation-element">
                 {citationType.elements.map((element, index) => {
                     return <ElementType
                                key={index}
@@ -82,7 +82,7 @@ const Citation = (props) => {
                            />
                 })}
             </div>
-            <div className="create-cta">
+            <div className="citation-cta">
                 {<Button onClick={CREATE_MODE ? handleCitationSave : handleCitationEdit}> Gem </Button>}
             </div>
         </div>
