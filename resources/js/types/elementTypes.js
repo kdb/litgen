@@ -4,13 +4,13 @@ import uuidv4 from 'uuid/v4'
 import { InputFieldType, InputListType } from './inputTypes'
 
 export const ElementType = (props) => {
-    const { onStateUpdate, initialBibliographyState, elementTypeData } = props
+    const { onStateUpdate, initialCitationState, elementTypeData } = props
     const { componentType, className, options } = elementTypeData
     const ComponentType = componentType
     return (
         <div className={`element-container ${className}`}>
-            <ComponentType 
-                initialBibliographyState={initialBibliographyState}
+            <ComponentType
+                initialCitationState={initialCitationState}
                 onStateUpdate={onStateUpdate}
                 inputObject={options}
             />

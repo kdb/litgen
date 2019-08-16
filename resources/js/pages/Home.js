@@ -8,56 +8,12 @@ import HeroBackground from '../../img/heroillustration.svg'
 import Button, { ButtonIcon } from '../components/Button'
 import { connect } from 'react-redux'
 
-import { removeReference } from '../store/actions/actionsBibliography'
+import { removeCitation } from '../store/actions/actionsCitation'
 
 import { copyToClipboard } from '../util/clipboard'
 import { Modal } from '../components/Modal'
 
-const literatureList = [
-    {
-        id: '12nkl123n12l',
-        type: 'Tekst / trykt bog',
-        reference:
-            'Bennike, S., Nyborg, L. & Trangbæk Hammer, M. (2005). Faglige forbindelser i dansk: Sprog, litteratur og film. [Frederiksberg], Dansklærerforeningens Forlag.',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n15',
-        type: 'Tekst / trykt bog',
-        reference:
-            'Bennike, S., Nyborg, L. & Trangbæk Hammer, M. (2005). Faglige forbindelser i dansk: Sprog, litteratur og film. [Frederiksberg], Dansklærerforeningens Forlag.',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n36l',
-        type: 'Tekst / blog',
-        reference:
-            'Stougård, N. (2019, 8. maj). Finalen. [blogindlæg] Lokaliseret på: http://www.nikolinest.dk/finalen.html',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n16l',
-        type: 'Tekst / webside',
-        reference:
-            'Holten, N. (2008, 20. februar). Etik. Lokaliseret d. 23. november 2009 på: http://fysio.dk/fafo/Etik/',
-        warnings: undefined
-    },
-    {
-        id: '12nkl123n26l',
-        type: 'Tekst / trykt bog',
-        reference: 'Bennike, S., Nyborg, L. & Trangbæk Hammer, M. (2005). ',
-        warnings: '! Denne kilde mangler info for at være udfyldt korrekt.'
-    },
-    {
-        id: '12nkl123n19l',
-        type: 'Tekst / webside',
-        reference:
-            'Skov, A. (2007). Referér korrekt!: Om udarbejdelse af bibliografiske referencer. København: Danmarks Biblioteksskole. Lokaliseret den 22. september 2009 på: http://vip.db.dk/tutorials/referencer/default.htm',
-        warnings: undefined
-    }
-]
-
-const LiteratureItem = ({ listItem, removeReference, history }) => {
+const BibliographyItem = ({ listItem, removeCitation, history }) => {
     return (
         <li className='main-list-item'>
             <div>
@@ -79,7 +35,7 @@ const LiteratureItem = ({ listItem, removeReference, history }) => {
                 <ButtonIcon onClick={() => { history.push(`/rediger/${listItem.id}`) }}>
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon onClick={() => { removeReference(listItem.id) }}>
+                <ButtonIcon onClick={() => { removeCitation(listItem.id) }}>
                     <IconTrash/>
                 </ButtonIcon>
             </div>
@@ -87,9 +43,9 @@ const LiteratureItem = ({ listItem, removeReference, history }) => {
     )
 }
 
-const Home = ({bibliography, removeReference, history}) => {
+const Home = ({bibliography, removeCitation, history}) => {
     const [state, setState] = useState({modalActive: false})
-    
+
     const handleCopyToClipboard = () => {
         const bibliographyFormatted = Object.values(bibliography)
             .map(bib => bib.data)
@@ -102,7 +58,7 @@ const Home = ({bibliography, removeReference, history}) => {
         handleCopyToClipboard()
         setState({ modalActive: true})
     }
-    
+
     const setModalClose = () => {
         setState({ modalActive: false})
     }
@@ -141,10 +97,10 @@ const Home = ({bibliography, removeReference, history}) => {
                 </nav>
                 <ul className='main-list'>
                     {Object.values(bibliography).map(listItem => (
-                        <LiteratureItem 
-                            key={listItem.id} 
-                            listItem={listItem} 
-                            removeReference={removeReference} 
+                        <BibliographyItem
+                            key={listItem.id}
+                            listItem={listItem}
+                            removeCitation={removeCitation}
                             history={history}
                         />
                     ))}
@@ -161,4 +117,4 @@ const Home = ({bibliography, removeReference, history}) => {
 
 const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
 
-export default connect(mapStateToProps, { removeReference })(withRouter(Home))
+export default connect(mapStateToProps, { removeCitation })(withRouter(Home))

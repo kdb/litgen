@@ -6,7 +6,7 @@ import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
 import 'rc-checkbox/assets/index.css';
 
-export const InputFieldType = ({ onStateUpdate, inputObject, initialBibliographyState }) => {
+export const InputFieldType = ({ onStateUpdate, inputObject, initialCitationState }) => {
     const { fields, meta } = inputObject
     const initialState = fields.reduce((acc, element) => {
         acc[element.keyName] = ''
@@ -14,15 +14,15 @@ export const InputFieldType = ({ onStateUpdate, inputObject, initialBibliography
     }, {})
 
     // Populating inital state
-    if (initialBibliographyState) {
-        Object.entries(initialBibliographyState).forEach(([key, value]) => {
+    if (initialCitationState) {
+        Object.entries(initialCitationState).forEach(([key, value]) => {
             if (initialState.hasOwnProperty(key) && value) {
                 initialState[key] = value
-                
+
             }
         })
     }
-   
+
     const [state, setState] = useState(initialState)
 
     useEffect(() => {
@@ -53,7 +53,7 @@ export const InputFieldType = ({ onStateUpdate, inputObject, initialBibliography
     )
 }
 
-export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyState }) => {
+export const InputListType = ({ onStateUpdate, inputObject, initialCitationState }) => {
     const { fields, meta } = inputObject
     const fieldInputs = fields.inputs.reduce((acc, element) => {
         acc[element.keyName] = ''
@@ -70,8 +70,8 @@ export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyS
     }
 
     // Populating inital state
-    if (initialBibliographyState && initialBibliographyState[meta.keyName]) {
-        Object.entries(initialBibliographyState[meta.keyName]).forEach(([key, value]) => {
+    if (initialCitationState && initialCitationState[meta.keyName]) {
+        Object.entries(initialCitationState[meta.keyName]).forEach(([key, value]) => {
             if (initialState.hasOwnProperty(key)) {
                 initialState[key] = value
             }
@@ -79,7 +79,7 @@ export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyS
     }
 
     const [state, setState] = useState(initialState)
-    
+
     const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
         let newState = {
             ...state,
@@ -88,7 +88,7 @@ export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyS
             ]
         }
         newState.inputrows[inputRowIndex][inputItemIndex] = value
-        
+
         setState(newState)
     }
 
@@ -112,7 +112,7 @@ export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyS
             inputrows: [...state.inputrows, fieldInputs]
         })
     }
-    
+
     useEffect(() => {
         // Striping all inputrows which doesn't have any values
         const inputrowsClean = state.inputrows.filter(row => Object.values(row).some(field => field))
@@ -166,9 +166,9 @@ export const InputListType = ({ onStateUpdate, inputObject, initialBibliographyS
                 {
                     Object.entries(state.checkboxes).map(([key, value], checkboxIndex) => (
                         <label key={key} htmlFor="">
-                            <Checkbox 
+                            <Checkbox
                                 defaultChecked
-                                key={key} 
+                                key={key}
                                 onChange={() => handleCheckboxChange(key)}
                             />
                             {

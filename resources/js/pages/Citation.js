@@ -1,0 +1,93 @@
+import React from 'react'
+
+import Button from '../components/Button'
+import Page404 from './Page404'
+
+import { saveCitation } from '../store/actions/actionsCitation'
+import { connect } from 'react-redux'
+
+import citationTypes from '../types/citationTypes'
+import uuidv4 from 'uuid/v4'
+
+import { ElementType } from '../types/elementTypes'
+
+import Banner from '../layout/Banner'
+
+const Citation = (props) => {
+    const { match, saveCitation, bibliography, history } = props
+    const { type, id } = match.params
+    
+    const CREATE_MODE = Boolean(type)
+    const EDIT_MODE = Boolean(id)
+
+    let citationState = {}
+    let citationType = null
+
+    if (CREATE_MODE) {
+        citationType = citationTypes.find(bib => bib.urlSlug === type)
+    }
+
+    if (EDIT_MODE) {
+        if (!bibliography[id]) {
+            return <Page404 />
+        }
+
+        citationType = citationTypes.find(({type}) => type === bibliography[id].type)
+        citationState = bibliography[id].data
+    }
+
+    if (!citationType) {
+        return <Page404 />
+    }
+
+    const handleCitationChange = (elementState) => {
+        citationState = {...citationState, ...elementState}
+    }
+
+    const handleCitationSave = () => {
+        saveCitation({
+            id: uuidv4(),
+            type: citationType.type,
+            data: citationState,
+        })
+        history.push('/')
+    }
+
+    const handleCitationEdit = () => {
+        saveCitation({
+            ...bibliography[id],
+            data: citationState
+        })
+        history.push('/')
+    }
+
+    const materialType = citationTypes
+          .filter(({materialType}) => materialType === citationType.materialType)
+
+    return (
+        <div className="citation-container">
+            <div className="citation-banner">
+                <Banner 
+                    citationType={citationType}
+                    materialType={materialType}
+                />
+            </div>
+            <div className="citation-element">
+                {citationType.elements.map((element, index) => {
+                    return <ElementType
+                               key={index}
+                               onStateUpdate={handleCitationChange}
+                               initialCitationState={citationState}
+                               elementTypeData={element}
+                           />
+                })}
+            </div>
+            <div className="citation-cta">
+                {<Button onClick={CREATE_MODE ? handleCitationSave : handleCitationEdit}> Gem </Button>}
+            </div>
+        </div>
+    )
+}
+
+const mapStateToProps = ({ reducerBibliography }) => ({bibliography: reducerBibliography})
+export default connect(mapStateToProps, { saveCitation })(Citation)

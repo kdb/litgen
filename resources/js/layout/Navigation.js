@@ -4,14 +4,14 @@ import { Link } from 'react-router-dom'
 import { IconFoldout } from '../components/Icons'
 import { ButtonIcon } from '../components/Button'
 
-import bibliographyTypes from '../types/bibliographyTypes'
+import citationTypes from '../types/citationTypes'
 import { NAVIGATION_MENU_TYPES } from '../types/navigationTypes'
 
-const { 
-    NAVIGATION_IMAGERY, 
-    NAVIGATION_AUDIBLE, 
-    NAVIGATION_TEXT, 
-    NAVIGATION_VISUAL 
+const {
+    NAVIGATION_IMAGERY,
+    NAVIGATION_AUDIBLE,
+    NAVIGATION_TEXT,
+    NAVIGATION_VISUAL
 } = NAVIGATION_MENU_TYPES
 
 const menuSections = {
@@ -42,12 +42,12 @@ const menuSections = {
 }
 
 // Pushing each bibliography type onto a menuSection
-bibliographyTypes.map((bibType) => {
+citationTypes.map((bibType) => {
     if (bibType.navigationVisible === false) { return }
     menuSections[bibType.navigationType].bibliographies.push(bibType)
 })
 
-const NavigationSection = ({ section, toggleMenu, show }) => {    
+const NavigationSection = ({ section, toggleMenu, show }) => {
     return (
         <li className='menu-list-item'>
             <div className='menu-item-header' onClick={toggleMenu}>

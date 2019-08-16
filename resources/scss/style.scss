@@ -215,9 +215,9 @@
 }
 
 
-/* CREATE -------------------------------------------- */
+/* CITATION  -------------------------------------------- */
 
-.create-container {
+.citation-container {
   width: 100%;
   background-color: $list-background-color;
 
@@ -233,29 +233,29 @@
   }
 }
 
-.create-banner {
-    background-color: $background-color;
+.citation-banner {
+  background-color: $background-color;
 
-    > div {
-      width: 100%;
-      height: 300px;
+  > div {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+
+    .title {
       display: flex;
-      justify-content: center;
-      flex-direction: column;
-      
-      .title {
-        display: flex;
-        align-items: flex-end;
-    
-        > h3 {
-          margin-left: $spacing--tiny;
-        }
-    
-        > h2 {
-          font-size: $xxl;
-          color: $secondary-color;
-          font-weight: 700;
-        }
+      align-items: flex-end;
+
+      > h3 {
+        margin-left: $spacing--tiny;
+      }
+
+      > h2 {
+        font-size: $xxl;
+        color: $secondary-color;
+        font-weight: 700;
+      }
     }
   }
 
@@ -272,11 +272,11 @@
   }
 }
 
-.create-element {
+.citation-element {
   max-width: $container-width;
 }
 
-.create-cta {
+.citation-cta {
   max-width: $container-width;
   display: flex;
   justify-content: flex-end;
@@ -420,4 +420,3 @@
     margin-left: $spacing--tiny;
   }
 }
-
