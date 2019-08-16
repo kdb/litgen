@@ -6,7 +6,7 @@ import Footer from './layout/Footer'
 import Navigation from './layout/Navigation'
 
 import Home from './pages/Home'
-import CreateReference from './pages/CreateReference'
+import Citation  from './pages/Citation'
 import Page404 from './pages/Page404'
 
 const App = function() {
@@ -18,8 +18,8 @@ const App = function() {
                 <main className="main-routes">
                     <Switch>
                         <Route path="/" exact component={Home} />
-                        <Route path="/opret/:type" component={CreateReference} />
-                        <Route path="/rediger/:id" component={CreateReference} />
+                        <Route path="/opret/:type" component={Citation} />
+                        <Route path="/rediger/:id" component={Citation} />
                         <Route component={Page404}/>
                     </Switch>
                 </main>

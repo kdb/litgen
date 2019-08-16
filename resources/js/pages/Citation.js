@@ -13,7 +13,7 @@ import { ElementType } from '../types/elementTypes'
 
 import Banner from '../layout/Banner'
 
-const CreateReference = (props) => {
+const Citation = (props) => {
     const { match, saveBibliography, editReference, bibliographySaved, history } = props
     const { type, id } = match.params
     
@@ -90,4 +90,4 @@ const CreateReference = (props) => {
 }
 
 const mapStateToProps = ({ reducerBibliography }) => ({bibliographySaved: reducerBibliography})
-export default connect(mapStateToProps, { saveBibliography, editReference })(CreateReference)
+export default connect(mapStateToProps, { saveBibliography, editReference })(Citation)
