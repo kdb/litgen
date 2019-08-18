@@ -33,7 +33,7 @@ export const InputFieldType = ({ onStateUpdate, inputObject, initialCitationStat
             fields.map(element => {
                 const { id, title, label, placeholder, keyName } = element
                 return (
-                    <div className="element-inputfieldtype" key={id}>
+                    <div className="section-inputfieldtype" key={id}>
                         <h3>{title}</h3>
                         <Input
                             id={id}
@@ -123,9 +123,9 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
     })
 
     return (
-        <div className="element-inputlisttype">
+        <div className="section-inputlisttype">
             <h3>{meta.title}</h3>
-            <div className="element-inputs">
+            <div className="section-inputs">
                 <div>
                     {
                         state.inputrows.map((inputrow, inputRowIndex) => {
@@ -158,11 +158,11 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
                         })
                     }
                 </div>
-                <div className="element-add-inputrow">
+                <div className="section-add-inputrow">
                     <Button outline onClick={handleAddInputRow}>Tilføj {meta.title}</Button>
                 </div>
             </div>
-            <div className="element-checkbox">
+            <div className="section-checkbox">
                 {
                     Object.entries(state.checkboxes).map(([key, value], checkboxIndex) => (
                         <label key={key} htmlFor="">
