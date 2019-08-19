@@ -293,6 +293,8 @@
 
 
 .section-title {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .section-version {

@@ -12,7 +12,12 @@ const {
     SECTION_AUTHOR__website,
     SECTION_VERSION__book,
     SECTION_VERSION,
-    SECTION_VERSION__thesis
+    SECTION_VERSION__thesis,
+    SECTION_EDITOR,
+    SECTION_TITLE,
+    SECTION_PUBLISHER,
+    SECTION_PUBLISHER__eBook,
+    SECTION_PUBLISHER__thesis
 } = SECTIONS_TYPES
 
 const { 
@@ -52,7 +57,10 @@ const bookType = {
     navigationVisible: true,
     sections: [
         SECTION_AUTHOR__book,
+        SECTION_EDITOR,
+        SECTION_TITLE,
         SECTION_VERSION__book,
+        SECTION_PUBLISHER
     ]
 }
 
@@ -105,7 +113,7 @@ const eBookType = {
 
 const citationTypes = [
     bookType,
-    // eBookType,
+    eBookType,
     // bookPartType,
     // eBookPartType,
     // thesisType
