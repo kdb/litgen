@@ -10,6 +10,9 @@ const {
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__eBookPart_part,
     SECTION_AUTHOR__website,
+    SECTION_VERSION__book,
+    SECTION_VERSION,
+    SECTION_VERSION__thesis
 } = SECTIONS_TYPES
 
 const { 
@@ -48,22 +51,24 @@ const bookType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
     sections: [
-        SECTION_AUTHOR__book
+        SECTION_AUTHOR__book,
+        SECTION_VERSION__book,
     ]
 }
 
-// const eBookType = {
-//     id: '2',
-//     title: 'eBog / online',
-//     type: 'eBook',
-//     urlSlug: 'ebog-eller-online',
-//     materialType: MATERIAL_BOOK,
-//     navigationType: NAVIGATION_TEXT,
-//     navigationVisible: false,
-//     fields: {
-
-//     }
-// }
+const eBookType = {
+    id: '2',
+    title: 'eBog / online',
+    type: 'eBook',
+    urlSlug: 'ebog-eller-online',
+    materialType: MATERIAL_BOOK,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_AUTHOR__eBook,
+        SECTION_VERSION,
+    ]
+}
 
 // const bookPartType = {
 //     id: '3',

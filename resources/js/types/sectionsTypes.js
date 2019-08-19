@@ -242,16 +242,63 @@ const SECTION_TITLE = {
         FIELD_SOURCE_TITLE
     ]
 }
+
+// ----------------------------------------------------------------
+
+const SECTION_VERSION__book = {
+    keyName: "SECTION_VERSION",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-version`,
+    fields: [
+        {
+            field: FIELD_PUBLICATION_SERIE,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_EDITION,
+            required: true
+        },
+        {
+            field: FIELD_PUBLICATION_YEAR,
+            required: true
+        },
+    ]
+}
+
 const SECTION_VERSION = {
     keyName: "SECTION_VERSION",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-version`,
     fields: [
-        FIELD_PUBLICATION_SERIE,
-        FIELD_PUBLICATION_EDITION,
-        FIELD_PUBLICATION_YEAR,
+        {
+            field: FIELD_PUBLICATION_SERIE,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_EDITION,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_YEAR,
+            required: true
+        },
     ]
 }
+
+const SECTION_VERSION__thesis = {
+    keyName: "SECTION_VERSION",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-version`,
+    fields: [
+        {
+            field: FIELD_PUBLICATION_YEAR,
+            required: true
+        },
+    ]
+}
+
+// ----------------------------------------------------------------
+
 const SECTION_PUBLISHER = {
     keyName: "SECTION_PUBLISHER",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -272,4 +319,7 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__eBookPart_part,
     SECTION_AUTHOR__website,
+    SECTION_VERSION__book,
+    SECTION_VERSION,
+    SECTION_VERSION__thesis
 }

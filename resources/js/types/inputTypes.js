@@ -7,8 +7,10 @@ import { IconClose } from '../components/Icons'
 import 'rc-checkbox/assets/index.css';
 
 export const InputFieldType = (props) => {
-    const { onStateUpdate, initialCitationState, type, params } = props
-    const { fields } = type
+    console.log(props);
+    
+    const { onStateUpdate, initialCitationState, section } = props
+    const { fields } = section
     const initialState = fields.reduce((acc, element) => {
         acc[element.keyName] = ''
         return acc
@@ -34,10 +36,10 @@ export const InputFieldType = (props) => {
 
     return (
             fields.map(element => {
-                const { id, title, label, placeholder, keyName } = element
+                const { id, name, label, placeholder, keyName } = element.field
                 return (
                     <div className="section-inputfieldtype" key={id}>
-                        <h3>{title}</h3>
+                        <h3>{name}</h3>
                         <Input
                             id={id}
                             label={label}
