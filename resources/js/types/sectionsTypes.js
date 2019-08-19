@@ -249,11 +249,11 @@ const SECTION_EDITOR = {
     fields: [
         {
             field: FIELD_EDITOR_FIRST_NAME,
-            required: true
+            required: false
         },
         {
             field: FIELD_EDITOR_LAST_NAME,
-            required: true
+            required: false
         }
     ],
     checkboxes: []

@@ -74,7 +74,11 @@ const eBookType = {
     navigationVisible: false,
     sections: [
         SECTION_AUTHOR__eBook,
+        SECTION_EDITOR,
+        SECTION_TITLE,
         SECTION_VERSION,
+        SECTION_PUBLISHER__eBook,
+
     ]
 }
 
