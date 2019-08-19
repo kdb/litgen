@@ -9,7 +9,7 @@ import { connect } from 'react-redux'
 import citationTypes from '../types/citationTypes'
 import uuidv4 from 'uuid/v4'
 
-import { Sections } from '../types/elementTypes'
+import { Sections } from '../types/sectionsTypes'
 
 import Banner from '../layout/Banner'
 

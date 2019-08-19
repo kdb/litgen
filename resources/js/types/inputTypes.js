@@ -6,22 +6,25 @@ import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
 import 'rc-checkbox/assets/index.css';
 
-export const InputFieldType = ({ onStateUpdate, inputObject, initialCitationState }) => {
-    const { fields, meta } = inputObject
+export const InputFieldType = (props) => {
+    const { onStateUpdate, initialCitationState, type, params } = props
+    const { fields } = type
     const initialState = fields.reduce((acc, element) => {
         acc[element.keyName] = ''
         return acc
     }, {})
 
     // Populating inital state
-    if (initialCitationState) {
-        Object.entries(initialCitationState).forEach(([key, value]) => {
-            if (initialState.hasOwnProperty(key) && value) {
-                initialState[key] = value
+    // if (initialCitationState) {
+    //     Object.entries(initialCitationState).forEach(([key, value]) => {
+    //         if (initialState.hasOwnProperty(key) && value) {
+    //             initialState[key] = value
 
-            }
-        })
-    }
+    //         }
+    //     })
+    // }
+
+    
 
     const [state, setState] = useState(initialState)
 
@@ -53,13 +56,15 @@ export const InputFieldType = ({ onStateUpdate, inputObject, initialCitationStat
     )
 }
 
-export const InputListType = ({ onStateUpdate, inputObject, initialCitationState }) => {
-    const { fields, meta } = inputObject
-    const fieldInputs = fields.inputs.reduce((acc, element) => {
-        acc[element.keyName] = ''
+export const InputListType = (props) => {
+    const { onStateUpdate, initialCitationState, section } = props
+    const { title, fields, checkboxes } = section
+    
+    const fieldInputs = fields.reduce((acc, element) => {        
+        acc[element.field.keyName] = ''
         return acc
     }, {})
-    const fieldCheckbox = fields.checkboxes.reduce((acc, element) => {
+    const fieldCheckbox = checkboxes.reduce((acc, element) => {
         acc[element.keyName] = false
         return acc
     }, {})
@@ -69,14 +74,14 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
         checkboxes: fieldCheckbox
     }
 
-    // Populating inital state
-    if (initialCitationState && initialCitationState[meta.keyName]) {
-        Object.entries(initialCitationState[meta.keyName]).forEach(([key, value]) => {
-            if (initialState.hasOwnProperty(key)) {
-                initialState[key] = value
-            }
-        })
-    }
+    // // Populating inital state
+    // if (initialCitationState && initialCitationState[section.keyName]) {
+    //     Object.entries(initialCitationState[section.keyName]).forEach(([key, value]) => {
+    //         if (initialState.hasOwnProperty(key)) {
+    //             initialState[key] = value
+    //         }
+    //     })
+    // }
 
     const [state, setState] = useState(initialState)
 
@@ -116,15 +121,16 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
     useEffect(() => {
         // Striping all inputrows which doesn't have any values
         const inputrowsClean = state.inputrows.filter(row => Object.values(row).some(field => field))
-        onStateUpdate({[meta.keyName]: {
+        onStateUpdate({[section.keyName]: {
             ...state,
             inputrows: inputrowsClean
         }})
     })
 
+
     return (
         <div className="section-inputlisttype">
-            <h3>{meta.title}</h3>
+            <h3>{title}</h3>
             <div className="section-inputs">
                 <div>
                     {
@@ -138,8 +144,8 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
                                                     <div key={inputItemIndex}>
                                                             <Input
                                                             id={"aa"}
-                                                            label={fields.inputs[inputItemIndex].label}
-                                                            placeholder={fields.inputs[inputItemIndex].placeholder}
+                                                            label={fields[inputItemIndex].field.label}
+                                                            placeholder={fields[inputItemIndex].field.placeholder}
                                                             value={inputvalue}
                                                             onChange={(e) => handleInputChange(inputRowIndex, inputkey, e.target.value)}
                                                         />
@@ -159,7 +165,7 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
                     }
                 </div>
                 <div className="section-add-inputrow">
-                    <Button outline onClick={handleAddInputRow}>Tilføj {meta.title}</Button>
+                    <Button outline onClick={handleAddInputRow}>Tilføj {title}</Button>
                 </div>
             </div>
             <div className="section-checkbox">
@@ -172,7 +178,7 @@ export const InputListType = ({ onStateUpdate, inputObject, initialCitationState
                                 onChange={() => handleCheckboxChange(key)}
                             />
                             {
-                                fields.checkboxes[checkboxIndex].label
+                                checkboxes[checkboxIndex].label
                             }
                         </label>
                     ))

@@ -1,5 +1,16 @@
 import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
-import { INPUT_FIELD_TYPES } from './inputFieldTypes'
+import { SECTIONS_TYPES } from './sectionsTypes'
+
+const {
+    SECTION_AUTHOR__book,
+    SECTION_AUTHOR__eBook,
+    SECTION_AUTHOR__thesis,
+    SECTION_AUTHOR__bookPart_fullBook,
+    SECTION_AUTHOR__eBookPart_fullBook,
+    SECTION_AUTHOR__bookPart_part,
+    SECTION_AUTHOR__eBookPart_part,
+    SECTION_AUTHOR__website,
+} = SECTIONS_TYPES
 
 const { 
     NAVIGATION_IMAGERY, 
@@ -13,36 +24,6 @@ const {
     MATERIAL_PART_BOOK,
     MATERIAL_THESIS,
 } = MATERIAL_TYPES
-
-
-const {
-    FIELD_PUBLICATION_DATE,
-    FIELD_PUBLICATION_YEAR,
-    FIELD_PUBLICATION_EDITION,
-    FIELD_PUBLICATION_SERIE,
-    FIELD_PUBLISHER_NAME,
-    FIELD_PUBLISHER_COUNTRY,
-    FIELD_PUBLISHER_CITY,
-    FIELD_PAGENR_FROM,
-    FIELD_PAGENR_TO,
-    FIELD_SOURCE_TITLE,
-    FIELD_UNDER_TITLE,
-    FIELD_PART_TITLE,
-    FIELD_DOI,
-    FIELD_URL_OR_DB,
-    FIELD_EDUCATION_AND_INSTITUTION,
-    FIELD_ADDTIONAL_ANNOTATIONS,
-    FIELD_AUTHOR_FIRST_NAME,
-    FIELD_AUTHOR_LAST_NAME,
-    FIELD_AUTHOR_ALIAS,
-    FIELD_AUTHOR_UNKNOWN,
-    FIELD_AUTHOR_UNKNOWN_PART,
-    FIELD_AUTHOR_ANONYMOUS,
-    FIELD_AUTHOR_ANONYMOUS_PART,
-    FIELD_AUTHOR_EDITOR,
-    FIELD_EDITOR_FIRST_NAME,
-    FIELD_EDITOR_LAST_NAME
-} = INPUT_FIELD_TYPES
 
 
 /*
@@ -66,27 +47,9 @@ const bookType = {
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
-    fields: {
-        required: [
-            FIELD_AUTHOR_FIRST_NAME,
-            FIELD_AUTHOR_LAST_NAME,
-            FIELD_AUTHOR_UNKNOWN,
-            FIELD_AUTHOR_ANONYMOUS,
-            FIELD_AUTHOR_EDITOR,
-            FIELD_PUBLISHER_NAME,
-            FIELD_PUBLISHER_COUNTRY,
-            FIELD_PUBLISHER_CITY,
-            FIELD_SOURCE_TITLE,
-            FIELD_PUBLICATION_EDITION,
-            FIELD_PUBLICATION_YEAR
-        ],
-        notRequired: [
-            FIELD_PUBLICATION_SERIE,
-            FIELD_EDITOR_FIRST_NAME,
-            FIELD_EDITOR_LAST_NAME,
-            FIELD_UNDER_TITLE
-        ]
-    }
+    sections: [
+        SECTION_AUTHOR__book
+    ]
 }
 
 // const eBookType = {
@@ -121,7 +84,7 @@ const bookType = {
 //     materialType: MATERIAL_PART_BOOK,
 //     navigationType: NAVIGATION_TEXT,
 //     navigationVisible: false,
-//     elements: [ELEMENT_TITLE]
+//     elements: [ELEMENT_TITLE, SECTION_AUTHOR]
 // }
 
 // const thesisType = {
