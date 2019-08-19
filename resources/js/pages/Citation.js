@@ -9,7 +9,7 @@ import { connect } from 'react-redux'
 import citationTypes from '../types/citationTypes'
 import uuidv4 from 'uuid/v4'
 
-import { ElementType } from '../types/elementTypes'
+import { Sections } from '../types/sectionsTypes'
 
 import Banner from '../layout/Banner'
 
@@ -67,20 +67,17 @@ const Citation = (props) => {
     return (
         <div className="citation-container">
             <div className="citation-banner">
-                <Banner 
+                <Banner
                     citationType={citationType}
                     materialType={materialType}
                 />
             </div>
             <div className="citation-element">
-                {citationType.elements.map((element, index) => {
-                    return <ElementType
-                               key={index}
-                               onStateUpdate={handleCitationChange}
-                               initialCitationState={citationState}
-                               elementTypeData={element}
-                           />
-                })}
+                <Sections
+                    onStateUpdate={handleCitationChange}
+                    citationType={citationType}
+                    initialCitationState={citationState}
+                />
             </div>
             <div className="citation-cta">
                 {<Button onClick={CREATE_MODE ? handleCitationSave : handleCitationEdit}> Gem </Button>}

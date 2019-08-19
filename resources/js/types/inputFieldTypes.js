@@ -1,0 +1,267 @@
+import uuidv4 from 'uuid/v4'
+
+const FIELD_PUBLICATION_DATE = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_DATE",
+    fieldType: "input",
+    name: "Publiceringsdato",
+    label: null,
+    placeholder: null
+}
+
+const FIELD_PUBLICATION_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_YEAR",
+    fieldType: "input",
+    name: "Udgivelsesår",
+    label: null,
+    placeholder: "eks. 2005"
+}
+
+const FIELD_PUBLICATION_EDITION = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_EDITION",
+    fieldType: "input",
+    name: "Udgave",
+    label: null,
+    placeholder: "eks. 1. udgave"
+}
+
+const FIELD_PUBLICATION_SERIE = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_SERIE",
+    fieldType: "input",
+    name: "Bind nr",
+    label: null,
+    placeholder: "eks. 1"
+}
+
+const FIELD_PUBLISHER_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLISHER_NAME",
+    fieldType: "input",
+    name: "Forlag",
+    label: "Forlagest navn",
+    placeholder: "eks. Dansklærerforenings Forlag"
+}
+
+const FIELD_PUBLISHER_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLISHER_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "eks. Danmark"
+}
+
+const FIELD_PUBLISHER_CITY = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLISHER_CITY",
+    fieldType: "input",
+    name: null,
+    label: "By",
+    placeholder: "eks. Frederiksberg"
+}
+
+const FIELD_PAGENR_FROM = {
+    id: uuidv4(),
+    keyName: "FIELD_PAGENR_FROM",
+    fieldType: "input",
+    name: "Sidetal fra",
+    label: null,
+    placeholder: ""
+}
+
+const FIELD_PAGENR_TO = {
+    id: uuidv4(),
+    keyName: "FIELD_PAGENR_TO",
+    fieldType: "input",
+    name: "Sidetal til",
+    label: null,
+    placeholder: null
+}
+
+const FIELD_SOURCE_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_SOURCE_TITLE",
+    fieldType: "input",
+    name: "Titel",
+    label: null,
+    placeholder: "eks. Faglige forbindelser i dansk"
+}
+
+const FIELD_UNDER_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_UNDER_TITLE",
+    fieldType: "input",
+    name: "Undertitel",
+    label: null,
+    placeholder: null
+}
+
+const FIELD_PART_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_PART_TITLE",
+    fieldType: "input",
+    name: "Titel på del",
+    label: null,
+    placeholder: "eks. Faglige forbindelser i dansk"
+}
+
+const FIELD_DOI = {
+    id: uuidv4(),
+    keyName: "FIELD_DOI",
+    fieldType: "input",
+    name: "DOI-nummer",
+    label: null,
+    placeholder: null
+}
+
+const FIELD_URL_OR_DB = {
+    id: uuidv4(),
+    keyName: "FIELD_URL_OR_DB",
+    fieldType: "input",
+    name: "URL eller databasenavn",
+    label: null,
+    placeholder: null
+}
+
+const FIELD_EDUCATION_AND_INSTITUTION = {
+    id: uuidv4(),
+    keyName: "FIELD_EDUCATION_OR_INSTITUTION",
+    fieldType: "input",
+    name: "Uddannelses- og institutionsnavn",
+    label: null,
+    placeholder: null
+}
+
+const FIELD_ADDTIONAL_ANNOTATIONS = {
+    id: uuidv4(),
+    keyName: "FIELD_ADDTIONAL_ANNOTATIONS",
+    fieldType: "input",
+    name: "Uddybende oplysninger",
+    label: null,
+    placeholder: null
+}
+
+
+//--------------------------------------------------------------
+
+const FIELD_EDITOR_FIRST_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_EDITOR_FIRST_NAME",
+    fieldType: "input",
+    name: "Fornavnsinitialer",
+    label: "Efternavn",
+    placeholder: "eks. Bennike"
+}
+
+const FIELD_EDITOR_LAST_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_EDITOR_LAST_NAME",
+    fieldType: "input",
+    name: "Fornavnsinitialer",
+    label: "Efternavn",
+    placeholder: "eks. Solveig"
+}
+
+const FIELD_AUTHOR_FIRST_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_FIRST_NAME",
+    fieldType: "input",
+    name: "Fornavnsinitialer",
+    label: "Efternavn",
+    placeholder: "eks. Solveig"
+}
+
+const FIELD_AUTHOR_LAST_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_LAST_NAME",
+    fieldType: "input",
+    name: "Efternavn",
+    label: "Fornavn",
+    placeholder: "eks. Bennike"
+}
+
+const FIELD_AUTHOR_ALIAS = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_ALIAS",
+    fieldType: "slider",
+    name: null,
+    label: "Alias",
+    placeholder: null
+}
+
+const FIELD_AUTHOR_UNKNOWN = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_UNKNOWN",
+    fieldType: "checkbox",
+    name: null,
+    label: "Ukendt forfatter",
+    placeholder: null
+}
+
+const FIELD_AUTHOR_UNKNOWN_PART = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_UNKNOWN_PART",
+    fieldType: "checkbox",
+    name: null,
+    label: "Ukendt forfatter til del",
+    placeholder: null
+}
+
+const FIELD_AUTHOR_ANONYMOUS = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_ANONYMOUS",
+    fieldType: "checkbox",
+    name: null,
+    label: "Anonym forfatter",
+    placeholder: null
+}
+
+const FIELD_AUTHOR_ANONYMOUS_PART = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_ANONYMOUS_PART",
+    fieldType: "checkbox",
+    name: null,
+    label: "Anonym forfatter til del",
+    placeholder: null
+}
+
+const FIELD_AUTHOR_EDITOR = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_EDITOR",
+    fieldType: "checkbox",
+    name: null,
+    label: "Kun redaktør",
+    placeholder: null
+}
+
+export const INPUT_FIELD_TYPES = {
+    FIELD_PUBLICATION_DATE,
+    FIELD_PUBLICATION_YEAR,
+    FIELD_PUBLICATION_EDITION,
+    FIELD_PUBLICATION_SERIE,
+    FIELD_PUBLISHER_NAME,
+    FIELD_PUBLISHER_COUNTRY,
+    FIELD_PUBLISHER_CITY,
+    FIELD_PAGENR_FROM,
+    FIELD_PAGENR_TO,
+    FIELD_SOURCE_TITLE,
+    FIELD_UNDER_TITLE,
+    FIELD_PART_TITLE,
+    FIELD_DOI,
+    FIELD_URL_OR_DB,
+    FIELD_EDUCATION_AND_INSTITUTION,
+    FIELD_ADDTIONAL_ANNOTATIONS,
+    FIELD_AUTHOR_FIRST_NAME,
+    FIELD_AUTHOR_LAST_NAME,
+    FIELD_AUTHOR_ALIAS,
+    FIELD_AUTHOR_UNKNOWN,
+    FIELD_AUTHOR_UNKNOWN_PART,
+    FIELD_AUTHOR_ANONYMOUS,
+    FIELD_AUTHOR_ANONYMOUS_PART,
+    FIELD_AUTHOR_EDITOR,
+    FIELD_EDITOR_FIRST_NAME,
+    FIELD_EDITOR_LAST_NAME
+}

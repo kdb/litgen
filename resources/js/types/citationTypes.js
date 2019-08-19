@@ -1,5 +1,16 @@
-import { ELEMENT_TYPES } from './elementTypes'
 import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
+import { SECTIONS_TYPES } from './sectionsTypes'
+
+const {
+    SECTION_AUTHOR__book,
+    SECTION_AUTHOR__eBook,
+    SECTION_AUTHOR__thesis,
+    SECTION_AUTHOR__bookPart_fullBook,
+    SECTION_AUTHOR__eBookPart_fullBook,
+    SECTION_AUTHOR__bookPart_part,
+    SECTION_AUTHOR__eBookPart_part,
+    SECTION_AUTHOR__website,
+} = SECTIONS_TYPES
 
 const { 
     NAVIGATION_IMAGERY, 
@@ -14,13 +25,6 @@ const {
     MATERIAL_THESIS,
 } = MATERIAL_TYPES
 
-
-const { 
-    ELEMENT_AUTHOR, 
-    ELEMENT_TITLE, 
-    ELEMENT_VERSION, 
-    ELEMENT_PUBLISHER 
-} =  ELEMENT_TYPES
 
 /*
 const bibType = {
@@ -43,59 +47,63 @@ const bookType = {
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
-    elements: [ELEMENT_AUTHOR ,ELEMENT_TITLE, ELEMENT_VERSION, ELEMENT_PUBLISHER]
+    sections: [
+        SECTION_AUTHOR__book
+    ]
 }
 
-const eBookType = {
-    id: '2',
-    title: 'eBog / online',
-    type: 'eBook',
-    urlSlug: 'ebog-eller-online',
-    materialType: MATERIAL_BOOK,
-    navigationType: NAVIGATION_TEXT,
-    navigationVisible: false,
-    elements: [ELEMENT_AUTHOR]
-}
+// const eBookType = {
+//     id: '2',
+//     title: 'eBog / online',
+//     type: 'eBook',
+//     urlSlug: 'ebog-eller-online',
+//     materialType: MATERIAL_BOOK,
+//     navigationType: NAVIGATION_TEXT,
+//     navigationVisible: false,
+//     fields: {
 
-const bookPartType = {
-    id: '3',
-    title: 'Del af bog',
-    type: 'bookPart',
-    urlSlug: 'del-af-bog',
-    materialType: MATERIAL_PART_BOOK,
-    navigationType: NAVIGATION_TEXT,
-    navigationVisible: true,
-    elements: [ELEMENT_TITLE]
-}
+//     }
+// }
 
-const eBookPartType = {
-    id: '4',
-    title: 'Del af eBog / online',
-    type: 'eBookPart',
-    urlSlug: 'del-af-ebog-eller-online',
-    materialType: MATERIAL_PART_BOOK,
-    navigationType: NAVIGATION_TEXT,
-    navigationVisible: false,
-    elements: [ELEMENT_TITLE]
-}
+// const bookPartType = {
+//     id: '3',
+//     title: 'Del af bog',
+//     type: 'bookPart',
+//     urlSlug: 'del-af-bog',
+//     materialType: MATERIAL_PART_BOOK,
+//     navigationType: NAVIGATION_TEXT,
+//     navigationVisible: true,
+//     elements: [ELEMENT_TITLE]
+// }
 
-const thesisType = {
-    id: '5',
-    title: 'Afhandling',
-    type: 'thesis',
-    urlSlug: 'afhandling',
-    materialType: MATERIAL_THESIS,
-    navigationType: NAVIGATION_TEXT,
-    navigationVisible: true,
-    elements: [ELEMENT_TITLE]
-}
+// const eBookPartType = {
+//     id: '4',
+//     title: 'Del af eBog / online',
+//     type: 'eBookPart',
+//     urlSlug: 'del-af-ebog-eller-online',
+//     materialType: MATERIAL_PART_BOOK,
+//     navigationType: NAVIGATION_TEXT,
+//     navigationVisible: false,
+//     elements: [ELEMENT_TITLE, SECTION_AUTHOR]
+// }
+
+// const thesisType = {
+//     id: '5',
+//     title: 'Afhandling',
+//     type: 'thesis',
+//     urlSlug: 'afhandling',
+//     materialType: MATERIAL_THESIS,
+//     navigationType: NAVIGATION_TEXT,
+//     navigationVisible: true,
+//     elements: [ELEMENT_TITLE]
+// }
 
 const citationTypes = [
     bookType,
-    eBookType,
-    bookPartType,
-    eBookPartType,
-    thesisType
+    // eBookType,
+    // bookPartType,
+    // eBookPartType,
+    // thesisType
 ]
 
 export default citationTypes

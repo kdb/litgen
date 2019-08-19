@@ -285,22 +285,22 @@
 
 }
 
-.element-container {
+.SECTION_container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
   grid-gap: $spacing--tiny;
 }
 
 
-.element-title {
+.section-title {
 }
 
-.element-version {
+.section-version {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
 
-.element-publisher {
+.section-publisher {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
 
@@ -310,7 +310,7 @@
 }
 
 
-.element-inputlisttype {
+.section-inputlisttype {
 
   .list-row-container {
     display: flex;
@@ -347,16 +347,16 @@
   }
 }
 
-.element-inputs {
+.section-inputs {
 
-  .element-add-inputrow {
+  .section-add-inputrow {
     display: flex;
     justify-content: flex-end;
     margin: $spacing 0px ;
   }
 }
 
-.element-checkbox {
+.section-checkbox {
   display: flex;
 
   > label {
