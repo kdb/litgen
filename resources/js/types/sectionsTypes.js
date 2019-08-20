@@ -49,7 +49,6 @@ export const Sections = (props) => {
                     <SectionComponent
                         section={section}
                         onStateUpdate={onStateChange}
-                        initialCitationState={initialCitationState}
                         initialState={initialCitationState[section.keyName]}
                     />
                 </div>
