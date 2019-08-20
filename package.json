@@ -47,6 +47,7 @@
     "rc-checkbox": "^2.1.7",
     "react-redux": "^7.1.0",
     "react-router-dom": "^5.0.1",
+    "react-toggle": "^4.0.2",
     "redux": "^4.0.4",
     "redux-devtools-extension": "^2.13.8",
     "redux-persist": "^5.10.0",

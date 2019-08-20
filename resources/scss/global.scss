@@ -22,6 +22,15 @@ input {
     width: 100%;
 }
 
+input[disabled] {
+    // background-color: $border-color;
+    border-color: $menu-header-background;
+
+    &::placeholder {
+        color: $menu-header-background;
+    }
+}
+
 label {
     font-size: $xs;
     font-weight: 600;

@@ -11,3 +11,9 @@ export function removeCitation (id) {
         payload: id
     }
 }
+
+export function removeBibliography (id) {
+    return {
+        type: "REMOVE_BIBLIOGRAPHY"
+    }
+}

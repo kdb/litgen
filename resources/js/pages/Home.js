@@ -8,7 +8,7 @@ import HeroBackground from '../../img/heroillustration.svg'
 import Button, { ButtonIcon } from '../components/Button'
 import { connect } from 'react-redux'
 
-import { removeCitation } from '../store/actions/actionsCitation'
+import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
 import { copyToClipboard } from '../util/clipboard'
 import { Modal } from '../components/Modal'
@@ -43,7 +43,7 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
     )
 }
 
-const Home = ({bibliography, removeCitation, history}) => {
+const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     const [state, setState] = useState({modalActive: false})
 
     const handleCopyToClipboard = () => {
@@ -80,10 +80,7 @@ const Home = ({bibliography, removeCitation, history}) => {
             <div>
                 <nav className='main-nav'>
                     <div className='nav-header'>
-                        <ButtonIcon>
-                            <IconPencil />
-                        </ButtonIcon>
-                        <ButtonIcon>
+                        <ButtonIcon onClick={removeBibliography}>
                             <IconTrash />
                         </ButtonIcon>
                         <h3>Din liste</h3>
@@ -117,4 +114,4 @@ const Home = ({bibliography, removeCitation, history}) => {
 
 const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
 
-export default connect(mapStateToProps, { removeCitation })(withRouter(Home))
+export default connect(mapStateToProps, { removeCitation, removeBibliography })(withRouter(Home))
