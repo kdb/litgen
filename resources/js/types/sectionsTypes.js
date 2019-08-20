@@ -34,18 +34,23 @@ const {
 
 export const Sections = (props) => {
     const { onStateUpdate, initialCitationState, citationType } = props
-    
+
     return (
         citationType.sections.map(section => {
             const { componentType, className } = section
             const SectionComponent = componentType
-            
+
+            const onStateChange = (state) => {
+                onStateUpdate({[section.keyName]: state})
+            }
+
             return (
-                <div className={`section-container ${className}`}>
+                <div key={section.keyName} className={`section-container ${className}`}>
                     <SectionComponent
                         section={section}
-                        onStateUpdate={onStateUpdate}
+                        onStateUpdate={onStateChange}
                         initialCitationState={initialCitationState}
+                        initialState={initialCitationState[section.keyName]}
                     />
                 </div>
             )
