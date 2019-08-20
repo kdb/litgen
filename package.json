@@ -45,6 +45,7 @@
   },
   "dependencies": {
     "rc-checkbox": "^2.1.7",
+    "react-dropdown": "^1.6.4",
     "react-redux": "^7.1.0",
     "react-router-dom": "^5.0.1",
     "react-toggle": "^4.0.2",

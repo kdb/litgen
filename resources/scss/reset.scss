@@ -103,24 +103,71 @@ button {
 
   // ---------------------------------
 
-  .react-toggle--checked .react-toggle-track {
-	background-color: $main-color;
-  }
+.react-toggle--checked .react-toggle-track {
+background-color: $main-color;
+}
 
-  .react-toggle--checked:hover:not(.react-toggle--disabled) .react-toggle-track {
-	  background-color: $secondary-color;
-  }
+.react-toggle--checked:hover:not(.react-toggle--disabled) .react-toggle-track {
+	background-color: $secondary-color;
+}
 
-  .react-toggle--checked .react-toggle-thumb {
-	  border-color: $link-color;
-  }
+.react-toggle--checked .react-toggle-thumb {
+	border-color: $link-color;
+}
 
 
-  .react-toggle--focus .react-toggle-thumb {
-	box-shadow: 0px 0px 2px 2px rgba($btn-color, 0.8) !important;
-  }
+.react-toggle--focus .react-toggle-thumb {
+box-shadow: 0px 0px 2px 2px rgba($btn-color, 0.8) !important;
+}
 
-  .react-toggle-track {
-	background-color: $text-subtle-color;
+.react-toggle-track {
+background-color: $text-subtle-color;
 
-  }
+}
+
+// ---------------------------------
+$dropdown-width: 350px;
+
+.Dropdown-root {
+	margin-top: $spacing--tiny;
+}
+
+.Dropdown-control {
+	width: $dropdown-width;
+	height: 50px;
+	border-radius: 25px;
+	border: solid 1px #026d80;
+	background-color: #ffffff;
+	display: flex;
+	align-items: center;
+	cursor: pointer;
+}
+
+.Dropdown-arrow {
+	top: inherit;
+	right: 20px;
+	border-width: 7px 7px 0px;
+	border-color: $main-color transparent transparent;
+}
+
+.is-open .Dropdown-arrow {
+	border-width: 0px 7px 7px;
+	border-color: transparent transparent $main-color;
+}
+
+.Dropdown-placeholder {
+	margin-left: $spacing--tiny;
+}
+
+.Dropdown-menu {
+	width: $dropdown-width;
+	box-shadow: 0 -2px 4px 0 rgba(0, 0, 0, 0.16), 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+	top: calc(100% + 15px);
+
+	> * {
+		font-size: 0.875rem;
+		font-weight: 600;
+		color: #026E80;
+		padding: 15px;
+	}
+}
