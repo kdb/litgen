@@ -25,14 +25,6 @@ const Banner = ({ citationType, materialType, history, match }) => {
                 }}
                 placeholder="Select an option"
             />
-{/* 
-            {
-                <ul>
-                    {
-                        materialType.map(item => <li key={item.title}>{item.title}</li> )
-                    }
-                </ul>
-            } */}
         </div>
     )
 }
