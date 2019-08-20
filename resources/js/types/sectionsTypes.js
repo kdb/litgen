@@ -41,7 +41,7 @@ export const Sections = (props) => {
             const SectionComponent = componentType
             
             return (
-                <div className={`SECTION_container ${className}`}>
+                <div className={`section-container ${className}`}>
                     <SectionComponent
                         section={section}
                         onStateUpdate={onStateUpdate}
