@@ -96,7 +96,7 @@ const FIELD_UNDER_TITLE = {
     fieldType: "input",
     name: "Undertitel",
     label: null,
-    placeholder: null
+    placeholder: "eks. Faglige forbindelser i dansk"
 }
 
 const FIELD_PART_TITLE = {

@@ -285,7 +285,7 @@
 
 }
 
-.SECTION_container {
+.section-container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
   grid-gap: $spacing--tiny;
@@ -293,6 +293,8 @@
 
 
 .section-title {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .section-version {
