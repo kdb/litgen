@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react'
 import Input from '../components/Input'
 import Checkbox from 'rc-checkbox';
+import Toggle from 'react-toggle'
 
 import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
 import 'rc-checkbox/assets/index.css';
+import "react-toggle/style.css" // for ES6 modules
 
 export const InputFieldType = (props) => {
     const { onStateUpdate, initialState, section } = props
@@ -21,8 +23,9 @@ export const InputFieldType = (props) => {
             const { id, name, label, placeholder, keyName } = element.field
             return (
                 <div className="section-inputfieldtype" key={id}>
-                    <h3>{name}</h3>
+                    <h3 className={(element.required && !label) ? 'input-required' : ''}>{name}</h3>
                     <Input
+                        required={element.required}
                         id={id}
                         label={label}
                         placeholder={placeholder}
@@ -42,7 +45,7 @@ export const InputFieldType = (props) => {
 
 export const InputListType = (props) => {
     const { onStateUpdate, initialState, section } = props
-    const { title, fields, checkboxes } = section
+    const { title, fields, checkboxes } = section    
 
     const fieldInputs = fields.reduce((acc, element) => {
         acc[element.field.keyName] = ''
@@ -53,7 +56,8 @@ export const InputListType = (props) => {
         return acc
     }, {})
 
-    const [state, setState] = useState({inputrows: [fieldInputs], checkboxes: [], ...initialState})
+
+    const [state, setState] = useState({inputrows: [fieldInputs], checkboxes: fieldCheckbox, ...initialState})
 
     const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
         let newState = {
@@ -68,9 +72,10 @@ export const InputListType = (props) => {
     }
 
     const handleCheckboxChange = (key) => {
+        
         setState({
             ...state,
-            checkboxes: {...state.checkboxes, [key]: !state.checkboxes[key]}
+            checkboxes: {...fieldCheckbox, [key]: !state.checkboxes[key]}
         })
     }
 
@@ -89,9 +94,13 @@ export const InputListType = (props) => {
     }
 
     useEffect(() => {
-        // Strip all inputrows which doesn't have any values.
-        const inputrowsClean = state.inputrows.filter(row => Object.values(row).some(field => field))
         onStateUpdate(state)
+    })
+
+    const ALIAS_MODE_ACTIVE = state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && state.checkboxes["FIELD_AUTHOR_ALIAS"]
+    const inputDisabled = Object.entries(state.checkboxes).some(([key, value]) => {
+        if (key === "FIELD_AUTHOR_ALIAS") { return false }
+        return value
     })
 
     return (
@@ -103,17 +112,30 @@ export const InputListType = (props) => {
                         state.inputrows.map((inputrow, inputRowIndex) => {
                             return (
                                 <div className="list-row-container" key={inputRowIndex}>
-                                    <div className="list-inputs">
+                                    <div className={`list-inputs ${ALIAS_MODE_ACTIVE ? 'list-alias-active' : ''}`}>
                                         {
                                             fields.map((field, index) => {
+                                                let { keyName, label, placeholder } = field.field
+
+                                                // This might not be the best solution. The list usually consist of
+                                                // a last-name followed up by a first-name
+                                                if (ALIAS_MODE_ACTIVE) {
+                                                    if (index !== 1) {
+                                                        return
+                                                    }
+                                                    label = "Navn"
+                                                }
+                                                
                                                 return (
-                                                    <div key={field.field.keyName}>
+                                                    <div key={keyName}>
                                                         <Input
-                                                            id={field.field.keyName}
-                                                            label={field.field.label}
-                                                            placeholder={field.field.placeholder}
-                                                            value={inputrow[field.field.keyName]}
-                                                            onChange={(e) => handleInputChange(inputRowIndex, field.field.keyName, e.target.value)}
+                                                            required={field.required}
+                                                            disabled={inputDisabled}
+                                                            id={keyName}
+                                                            label={label}
+                                                            placeholder={placeholder}
+                                                            value={inputrow[keyName]}
+                                                            onChange={(e) => handleInputChange(inputRowIndex, keyName, e.target.value)}
                                                         />
                                                     </div>
                                                 )
@@ -122,7 +144,7 @@ export const InputListType = (props) => {
                                     </div>
                                     <div className="list-close">
                                         {
-                                            <ButtonIcon> <IconClose onClick={() => handleRemoveInputRow(inputRowIndex)} /> </ButtonIcon>
+                                            (state.inputrows.length > 1) && <ButtonIcon> <IconClose onClick={() => handleRemoveInputRow(inputRowIndex)} /> </ButtonIcon>
                                         }
                                     </div>
                                 </div>
@@ -131,23 +153,37 @@ export const InputListType = (props) => {
                     }
                 </div>
                 <div className="section-add-inputrow">
+                    {
+                        state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && <label>
+                            <Toggle
+                                checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
+                                onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")} />
+                            <span>Alias</span>
+                        </label>
+                    }
                     <Button outline onClick={handleAddInputRow}>Tilføj {title}</Button>
                 </div>
             </div>
             <div className="section-checkbox">
                 {
-                    checkboxes.map(field => (
-                        <label key={field.keyName} >
-                            <Checkbox
-                                checked={state.checkboxes[field.keyName]}
-                                key={field.keyName}
-                                onChange={() => handleCheckboxChange(field.keyName)}
-                            />
-                            {
-                                field.label
-                            }
-                        </label>
-                    ))
+                    checkboxes.map(field => {
+                        if (field.fieldType === "toggle") {
+                            return 
+                        }
+                        
+                        return (
+                            <label key={field.keyName} >
+                                <Checkbox
+                                    checked={state.checkboxes[field.keyName]}
+                                    key={field.keyName}
+                                    onChange={() => handleCheckboxChange(field.keyName)}
+                                />
+                                {
+                                    field.label
+                                }
+                            </label>
+                        )
+                    })
                 }
             </div>
         </div>

@@ -186,7 +186,7 @@ const FIELD_AUTHOR_LAST_NAME = {
 const FIELD_AUTHOR_ALIAS = {
     id: uuidv4(),
     keyName: "FIELD_AUTHOR_ALIAS",
-    fieldType: "slider",
+    fieldType: "toggle",
     name: null,
     label: "Alias",
     placeholder: null

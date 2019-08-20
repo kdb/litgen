@@ -189,8 +189,8 @@
     font-size: $s;
     line-height: 1.87;
     color: $text-dim-color;
-    text-indent:-3rem;
     padding-left: 3rem;
+    word-break: break-word;
   }
 }
 
@@ -335,6 +335,10 @@
     grid-gap: $spacing--tiny;
   }
 
+  .list-alias-active {
+    display: block;
+  }
+
   .list-close {
     position: absolute;
     right: -50px;
@@ -353,8 +357,18 @@
 
   .section-add-inputrow {
     display: flex;
-    justify-content: flex-end;
-    margin: $spacing 0px ;
+    justify-content: space-between;
+    align-items: center;
+    margin: $spacing 0px;
+
+    label {
+      display: flex;
+      align-items: center;
+
+      span {
+        margin-left: $spacing--tiny;
+      }
+    }
   }
 }
 

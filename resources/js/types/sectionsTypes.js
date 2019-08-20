@@ -81,15 +81,13 @@ const SECTION_AUTHOR__book = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR
+        FIELD_AUTHOR_EDITOR,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 
@@ -104,15 +102,13 @@ const SECTION_AUTHOR__eBook = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR
+        FIELD_AUTHOR_EDITOR,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 

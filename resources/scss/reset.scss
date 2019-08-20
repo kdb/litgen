@@ -71,6 +71,8 @@ button {
 	box-sizing: border-box
 }
 
+// ---------------------------------
+
 .rc-checkbox  {
 	> * {
 		height: inherit;
@@ -97,4 +99,28 @@ button {
 
   .rc-checkbox:hover .rc-checkbox-inner, .rc-checkbox-input:focus + .rc-checkbox-inner {
 	border-color: $secondary-color;
+  }
+
+  // ---------------------------------
+
+  .react-toggle--checked .react-toggle-track {
+	background-color: $main-color;
+  }
+
+  .react-toggle--checked:hover:not(.react-toggle--disabled) .react-toggle-track {
+	  background-color: $secondary-color;
+  }
+
+  .react-toggle--checked .react-toggle-thumb {
+	  border-color: $link-color;
+  }
+
+
+  .react-toggle--focus .react-toggle-thumb {
+	box-shadow: 0px 0px 2px 2px rgba($btn-color, 0.8) !important;
+  }
+
+  .react-toggle-track {
+	background-color: $text-subtle-color;
+
   }
