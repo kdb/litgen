@@ -23,8 +23,9 @@ export const InputFieldType = (props) => {
             const { id, name, label, placeholder, keyName } = element.field
             return (
                 <div className="section-inputfieldtype" key={id}>
-                    <h3>{name}</h3>
+                    <h3 className={(element.required && !label) ? 'input-required' : ''}>{name}</h3>
                     <Input
+                        required={element.required}
                         id={id}
                         label={label}
                         placeholder={placeholder}
@@ -128,6 +129,7 @@ export const InputListType = (props) => {
                                                 return (
                                                     <div key={keyName}>
                                                         <Input
+                                                            required={field.required}
                                                             disabled={inputDisabled}
                                                             id={keyName}
                                                             label={label}

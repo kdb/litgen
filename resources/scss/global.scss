@@ -38,3 +38,10 @@ label {
     margin-bottom: $spacing--tiny;
     display: block;
   }
+
+  .input-required {
+    &::after {
+        content: "*";
+        color: $text-accent-color;
+    }
+  }

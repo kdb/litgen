@@ -1,9 +1,15 @@
 import React from 'react'
 
-const Input = ({ id, label, placeholder = '', ...props }) => {
+const getLabel = (label, required) => {
+    return label 
+        ? <span className={required ? 'input-required' : ''}>{label} </span>
+        : <span>&nbsp;</span> 
+}
+
+const Input = ({ id, label, required, placeholder = '', ...props }) => {
     return (
         <>
-            {<label htmlFor={id}>{label || <span>&nbsp;</span>}</label>}
+            {<label htmlFor={id}>{ getLabel(label, required) }</label>}
             <input
                 placeholder={placeholder}
                 type='text'
