@@ -89,7 +89,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <Button outline>
                             Vis efter A - Å
                         </Button>
-                        <Button onClick={ handleCopyToClipboard }>Kopier liste</Button>
+                        <Button onClick={ setModalOpen }>Kopier liste</Button>
                     </div>
                 </nav>
                 <ul className='main-list'>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 
 import Button from '../components/Button'
 import Page404 from './Page404'
@@ -60,6 +60,8 @@ const Citation = (props) => {
         })
         history.push('/')
     }
+
+    useEffect(() => { window.scrollTo(0,0) })
 
     const materialType = citationTypes
           .filter(({materialType}) => materialType === citationType.materialType)

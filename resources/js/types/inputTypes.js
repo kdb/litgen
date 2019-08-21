@@ -144,7 +144,7 @@ export const InputListType = (props) => {
                                     </div>
                                     <div className="list-close">
                                         {
-                                            (state.inputrows.length > 1) && <ButtonIcon> <IconClose onClick={() => handleRemoveInputRow(inputRowIndex)} /> </ButtonIcon>
+                                            (state.inputrows.length > 1) && <ButtonIcon onClick={() => handleRemoveInputRow(inputRowIndex)} > <IconClose/> </ButtonIcon>
                                         }
                                     </div>
                                 </div>
@@ -153,14 +153,16 @@ export const InputListType = (props) => {
                     }
                 </div>
                 <div className="section-add-inputrow">
-                    {
-                        state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && <label>
-                            <Toggle
-                                checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
-                                onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")} />
-                            <span>Alias</span>
-                        </label>
-                    }
+                    <div>
+                        {
+                            state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && <label>
+                                <Toggle
+                                    checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
+                                    onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")} />
+                                <span>Alias</span>
+                            </label>
+                        }
+                    </div>
                     <Button outline onClick={handleAddInputRow}>Tilføj {title}</Button>
                 </div>
             </div>
