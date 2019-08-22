@@ -41,7 +41,7 @@ const FIELD_PUBLISHER_NAME = {
     keyName: "FIELD_PUBLISHER_NAME",
     fieldType: "input",
     name: "Forlag",
-    label: "Forlagest navn",
+    label: "Navn",
     placeholder: "eks. Dansklærerforenings Forlag"
 }
 
