@@ -75,11 +75,11 @@ const SECTION_AUTHOR__book = {
     keyName: "SECTION_AUTHOR__book",
     fields: [
         {
-            field: FIELD_AUTHOR_FIRST_NAME,
+            field: FIELD_AUTHOR_LAST_NAME,
             required: true
         },
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_AUTHOR_FIRST_NAME,
             required: true
         }
     ],
@@ -248,13 +248,13 @@ const SECTION_EDITOR = {
     title: "Redaktør",
     fields: [
         {
-            field: FIELD_EDITOR_FIRST_NAME,
+            field: FIELD_EDITOR_LAST_NAME,
             required: false
         },
         {
-            field: FIELD_EDITOR_LAST_NAME,
+            field: FIELD_EDITOR_FIRST_NAME,
             required: false
-        }
+        },
     ],
     checkboxes: []
 }

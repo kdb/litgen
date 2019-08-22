@@ -151,8 +151,8 @@ const FIELD_EDITOR_FIRST_NAME = {
     id: uuidv4(),
     keyName: "FIELD_EDITOR_FIRST_NAME",
     fieldType: "input",
-    name: "Fornavnsinitialer",
-    label: "Efternavn",
+    name: "Fornavnsinitial",
+    label: "Fornavnsinitial",
     placeholder: "eks. Bennike"
 }
 
@@ -160,7 +160,7 @@ const FIELD_EDITOR_LAST_NAME = {
     id: uuidv4(),
     keyName: "FIELD_EDITOR_LAST_NAME",
     fieldType: "input",
-    name: "Fornavnsinitialer",
+    name: "Efternavn",
     label: "Efternavn",
     placeholder: "eks. Solveig"
 }
@@ -169,8 +169,8 @@ const FIELD_AUTHOR_FIRST_NAME = {
     id: uuidv4(),
     keyName: "FIELD_AUTHOR_FIRST_NAME",
     fieldType: "input",
-    name: "Fornavnsinitialer",
-    label: "Efternavn",
+    name: "Fornavnsinitial",
+    label: "Fornavnsinitial",
     placeholder: "eks. Solveig"
 }
 
@@ -179,7 +179,7 @@ const FIELD_AUTHOR_LAST_NAME = {
     keyName: "FIELD_AUTHOR_LAST_NAME",
     fieldType: "input",
     name: "Efternavn",
-    label: "Fornavn",
+    label: "Efternavn",
     placeholder: "eks. Bennike"
 }
 
