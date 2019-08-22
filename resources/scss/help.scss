@@ -1,0 +1,24 @@
+
+.help {
+  font-size: $xs;
+  line-height: normal;
+
+  .text {
+    display: none;
+    border: solid 1px #979797;
+    padding: 16px;
+  }
+
+  &.shown .text {
+    display: block;
+  }
+
+  b {
+    font-weight: bold;
+  }
+
+  footer {
+    font-size: $xxs;
+    display: block;
+  }
+}
