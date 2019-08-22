@@ -103,7 +103,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <Button outline onClick={setModalOpen}>
+                    <Button onClick={setModalOpen}>
                         Kopier liste
                     </Button>
                 </div>
