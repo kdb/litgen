@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 
 import { InputFieldType, InputListType } from './inputTypes'
 import { INPUT_FIELD_TYPES } from './inputFieldTypes'
+import { HelpButton } from '../components/HelpButton'
 
 const {
     FIELD_PUBLICATION_DATE,
@@ -51,6 +52,10 @@ export const Sections = (props) => {
                         onStateUpdate={onStateChange}
                         initialState={initialCitationState[section.keyName]}
                     />
+                    <Suspense fallback="">
+                        <HelpButton sectionType={section.keyName} citationType={citationType.type}/>
+                    </Suspense>
+
                 </div>
             )
         })
