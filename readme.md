@@ -4,6 +4,13 @@ Codebase for http://litteraturlisteautomaten.dk/
 
 ## Development
 
+### Automatic with Makefile
+```
+make
+```
+
+### Manually
+
 1. Make sure you run a php version 7.2 or newer.
 2. Run `composer install`.
 3. Run `npm install`.
