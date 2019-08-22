@@ -15,9 +15,12 @@ const {
     SECTION_VERSION__thesis,
     SECTION_EDITOR,
     SECTION_TITLE,
+    SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
-    SECTION_PUBLISHER__thesis
+    SECTION_PUBLISHER__thesis,
+    SECTION_MATERIAL_ID,
+    SECTION_PAGE_NR
 } = SECTIONS_TYPES
 
 const { 
@@ -94,17 +97,57 @@ const onlineBookType = {
 }
 
 
-// const bookPartType = {
-//     id: '3',
-//     title: 'Del af bog',
-//     type: 'bookPart',
-//     urlSlug: 'del-af-bog',
-//     materialType: MATERIAL_PART_BOOK,
-//     navigationType: NAVIGATION_TEXT,
-//     navigationVisible: true,
-//     elements: [ELEMENT_TITLE]
-// }
+const bookPartType = {
+    id: '4',
+    title: 'Del af bog',
+    type: 'bookPart',
+    urlSlug: 'del-af-bog',
+    materialType: MATERIAL_PART_BOOK,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_PART_TITLE__bookPart,
+        SECTION_PAGE_NR,
+        SECTION_VERSION,
+        SECTION_AUTHOR__bookPart_part,
+        SECTION_AUTHOR__bookPart_fullBook,
+        SECTION_EDITOR,
+        SECTION_TITLE,
+        SECTION_VERSION,
+        SECTION_PUBLISHER
+    ]
+}
 
+const eBookPartType = {
+    id: '5',
+    title: 'Del af E-bog',
+    type: 'eBookPart',
+    urlSlug: 'del-af-ebog',
+    materialType: MATERIAL_PART_BOOK,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_PART_TITLE__bookPart,
+        SECTION_PAGE_NR,
+        SECTION_VERSION,
+        SECTION_AUTHOR__bookPart_part,
+        SECTION_AUTHOR__bookPart_fullBook,
+        SECTION_EDITOR,
+        SECTION_TITLE,
+        SECTION_VERSION
+    ]
+}
+
+const onlineBookPartType = {
+    id: '6',
+    title: 'Del af E-bog online',
+    type: 'onlineBookPart',
+    urlSlug: 'del-af-ebog-online',
+    materialType: MATERIAL_PART_BOOK,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: eBookPartType.sections
+}
 // const eBookPartType = {
 //     id: '4',
 //     title: 'Del af eBog / online',
@@ -131,7 +174,9 @@ const citationTypes = [
     bookType,
     eBookType,
     onlineBookType,
-    // bookPartType,
+    bookPartType,
+    eBookPartType,
+    onlineBookPartType
     // eBookPartType,
     // thesisType
 ]

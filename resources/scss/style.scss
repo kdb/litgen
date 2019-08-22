@@ -312,7 +312,10 @@
 .section-container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
-  grid-gap: $spacing--tiny;
+  
+  > div {
+    grid-gap: $spacing--tiny;
+  }
 }
 
 
@@ -335,6 +338,22 @@
   }
 }
 
+.section-pagenr {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.section-inputtoggletype {
+  .section-toggle-btn {
+    display: flex;
+    align-items: center;
+    margin: $spacing 0px;
+  }
+
+  .react-toggle {
+    margin-right: $spacing--tiny;
+  }
+}
 
 .section-inputlisttype {
 
