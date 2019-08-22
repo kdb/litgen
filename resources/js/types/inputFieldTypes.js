@@ -1,5 +1,14 @@
 import uuidv4 from 'uuid/v4'
 
+const FIELD_ORIGINAL_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_ORIGINAL_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "Originalår",
+    placeholder: "2006"
+}
+
 const FIELD_PUBLICATION_DATE = {
     id: uuidv4(),
     keyName: "FIELD_PUBLICATION_DATE",
@@ -13,8 +22,8 @@ const FIELD_PUBLICATION_YEAR = {
     id: uuidv4(),
     keyName: "FIELD_PUBLICATION_YEAR",
     fieldType: "input",
-    name: "Udgivelsesår",
-    label: null,
+    name: null,
+    label: "Udgivelsesår",
     placeholder: "eks. 2005"
 }
 
@@ -22,8 +31,8 @@ const FIELD_PUBLICATION_EDITION = {
     id: uuidv4(),
     keyName: "FIELD_PUBLICATION_EDITION",
     fieldType: "input",
-    name: "Udgave",
-    label: null,
+    name: null,
+    label: "Udgave",
     placeholder: "eks. 1. udgave"
 }
 
@@ -31,8 +40,8 @@ const FIELD_PUBLICATION_SERIE = {
     id: uuidv4(),
     keyName: "FIELD_PUBLICATION_SERIE",
     fieldType: "input",
-    name: "Bind nr",
-    label: null,
+    name: null,
+    label: "Bind nr",
     placeholder: "eks. 1"
 }
 
@@ -238,6 +247,7 @@ const FIELD_AUTHOR_EDITOR = {
 }
 
 export const INPUT_FIELD_TYPES = {
+    FIELD_ORIGINAL_YEAR,
     FIELD_PUBLICATION_DATE,
     FIELD_PUBLICATION_YEAR,
     FIELD_PUBLICATION_EDITION,

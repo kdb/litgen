@@ -66,9 +66,9 @@ const bookType = {
 
 const eBookType = {
     id: '2',
-    title: 'eBog / online',
+    title: 'E-bog',
     type: 'eBook',
-    urlSlug: 'ebog-eller-online',
+    urlSlug: 'ebog',
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
@@ -81,6 +81,18 @@ const eBookType = {
 
     ]
 }
+
+const onlineBookType = {
+    id: '3',
+    title: 'Online bog',
+    type: 'onlineBook',
+    urlSlug: 'online-bog',
+    materialType: MATERIAL_BOOK,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: eBookType.sections
+}
+
 
 // const bookPartType = {
 //     id: '3',
@@ -118,6 +130,7 @@ const eBookType = {
 const citationTypes = [
     bookType,
     eBookType,
+    onlineBookType,
     // bookPartType,
     // eBookPartType,
     // thesisType
