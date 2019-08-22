@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, withRouter } from 'react-router-dom'
 
-import { IconFoldout } from '../components/Icons'
+import { IconFoldout, IconClose } from '../components/Icons'
 import { ButtonIcon } from '../components/Button'
 
 import citationTypes from '../types/citationTypes'
@@ -47,7 +47,7 @@ citationTypes.map((bibType) => {
     menuSections[bibType.navigationType].bibliographies.push(bibType)
 })
 
-const NavigationSection = ({ section, toggleMenu, show }) => {
+const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavigation }) => {
     return (
         <li className='menu-list-item'>
             <div className='menu-item-header' onClick={toggleMenu}>
@@ -59,17 +59,26 @@ const NavigationSection = ({ section, toggleMenu, show }) => {
                 className='navigation-list'
                 style={{ display: show ? 'flex' : 'none' }}
             >
-                {section.bibliographies.map(({title, urlSlug}) => (
-                    <li key={urlSlug}>
-                        <Link to={`/opret/${urlSlug}`}> {title} </Link>
-                    </li>
-                ))}
+                {section.bibliographies.map(({title, urlSlug}) => {
+                    const route = `/opret/${urlSlug}`
+                    return (
+                        <li key={urlSlug} className={`${currentRoute === route ? 'list-active' : ''}`}>
+                            <Link to={route}> {title} </Link>
+                            {
+                                currentRoute === route && <ButtonIcon 
+                                    onClick={handleNavigation} > 
+                                    <IconClose bgColor="black" strokeColor="white"/> 
+                                </ButtonIcon>
+                            }
+                        </li>
+                    )
+                })}
             </ul>
         </li>
     )
 }
 
-const Navigation = () => {
+const Navigation = ({ history, location }) => {
     const initialState = {
         typeImagery: false,
         typeAudible: false,
@@ -85,9 +94,11 @@ const Navigation = () => {
             [key]: !state[key]
         })
     }
-    menuSections
-    const showCloseAllButton = Object.values(state).some(i => i)
 
+    const handleNavigation = () => history.push('/')
+
+    const showCloseAllButton = Object.values(state).some(i => i)
+    const currentRoute = location.pathname
     return (
         <nav className='navigation'>
             <div className='menu-header'>
@@ -107,6 +118,8 @@ const Navigation = () => {
                         section={section}
                         toggleMenu={() => toggleNavMenu(section.id)}
                         show={state[section.id]}
+                        currentRoute={currentRoute}
+                        handleNavigation={handleNavigation}
                     />
                 ))}
             </ul>
@@ -114,4 +127,4 @@ const Navigation = () => {
     )
 }
 
-export default Navigation
+export default withRouter(Navigation)

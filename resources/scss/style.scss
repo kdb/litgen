@@ -43,8 +43,12 @@
 }
 
 .menu-list-item {
-  padding: $spacing;
+  padding: $spacing 0;
   border-bottom: 1px solid $border-color;
+
+  > div, p {
+    padding: 0 $spacing;
+  }
 
   > p {
     font-size: $s;
@@ -75,8 +79,26 @@
   flex-direction: column;
   display: none;
 
+  button {
+    display: flex;
+    align-items: center;
+    padding: 0px;
+  }
+
+  > li.list-active {
+    background-color: $main-color;
+    > a {
+      color: $text-light-color;
+    }
+  }
+
   > li {
     margin-top: $spacing--tiny;
+    padding: 0 $spacing;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
     > a {
       font-size: $s;
