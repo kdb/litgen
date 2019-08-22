@@ -247,15 +247,17 @@
       display: flex;
       align-items: flex-end;
 
-      > h3 {
-        margin-left: $spacing--tiny;
-      }
-
       > h2 {
         font-size: $xxl;
         color: $secondary-color;
         font-weight: 700;
       }
+
+      > h2:last-child {
+        margin-left: $spacing--tiny;
+        color: $main-color;
+      }
+
     }
   }
 
