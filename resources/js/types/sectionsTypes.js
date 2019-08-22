@@ -1,7 +1,8 @@
 import React from 'react'
 
-import { InputFieldType, InputListType } from './inputTypes'
+import { COMPONENT_TYPES } from './inputTypes'
 import { INPUT_FIELD_TYPES } from './inputFieldTypes'
+
 
 const {
     FIELD_ORIGINAL_YEAR,
@@ -58,10 +59,6 @@ export const Sections = (props) => {
     )
 }
 
-const COMPONENT_TYPES = {
-    INPUT_FIELD: InputFieldType,
-    INPUT_LIST: InputListType
-}
 
 // ----------------------------------------------------------------
 
@@ -394,6 +391,23 @@ const SECTION_TITLE = {
     ]
 }
 
+// ----------------------------------------------------------------
+
+const SECTION_MATERIAL_ID = {
+    keyName: "SECTION_MATERIAL_ID",
+    componentType: COMPONENT_TYPES.INPUT_TOGGLE_FIELD,
+    className: `section-material-id`,
+    fields: [
+        {
+            field: FIELD_DOI,
+            required: true
+        },
+        {
+            field: FIELD_URL_OR_DB,
+            required: true
+        }
+    ]
+}
 
 
 // ----------------------------------------------------------------
@@ -415,5 +429,6 @@ export const SECTIONS_TYPES = {
     SECTION_TITLE,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
-    SECTION_PUBLISHER__thesis
+    SECTION_PUBLISHER__thesis,
+    SECTION_MATERIAL_ID
 }

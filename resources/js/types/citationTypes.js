@@ -17,7 +17,8 @@ const {
     SECTION_TITLE,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
-    SECTION_PUBLISHER__thesis
+    SECTION_PUBLISHER__thesis,
+    SECTION_MATERIAL_ID
 } = SECTIONS_TYPES
 
 const { 
@@ -78,7 +79,7 @@ const eBookType = {
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
-
+        SECTION_MATERIAL_ID
     ]
 }
 
