@@ -4,6 +4,7 @@ import { InputFieldType, InputListType } from './inputTypes'
 import { INPUT_FIELD_TYPES } from './inputFieldTypes'
 
 const {
+    FIELD_ORIGINAL_YEAR,
     FIELD_PUBLICATION_DATE,
     FIELD_PUBLICATION_YEAR,
     FIELD_PUBLICATION_EDITION,
@@ -278,6 +279,10 @@ const SECTION_VERSION__book = {
             field: FIELD_PUBLICATION_YEAR,
             required: true
         },
+        {
+            field: FIELD_ORIGINAL_YEAR,
+            required: false
+        }
     ]
 }
 
@@ -298,6 +303,10 @@ const SECTION_VERSION = {
             field: FIELD_PUBLICATION_YEAR,
             required: true
         },
+        {
+            field: FIELD_ORIGINAL_YEAR,
+            required: false
+        }
     ]
 }
 
