@@ -5,7 +5,7 @@ const FIELD_ORIGINAL_YEAR = {
     keyName: "FIELD_ORIGINAL_YEAR",
     fieldType: "input",
     name: null,
-    label: "Originalår",
+    label: "Original år",
     placeholder: "2006"
 }
 
@@ -76,8 +76,8 @@ const FIELD_PAGENR_FROM = {
     id: uuidv4(),
     keyName: "FIELD_PAGENR_FROM",
     fieldType: "input",
-    name: "Sidetal fra",
-    label: null,
+    name: null,
+    label: "Sidetal fra",
     placeholder: ""
 }
 
@@ -85,8 +85,8 @@ const FIELD_PAGENR_TO = {
     id: uuidv4(),
     keyName: "FIELD_PAGENR_TO",
     fieldType: "input",
-    name: "Sidetal til",
-    label: null,
+    name: null,
+    label: "Sidetal til",
     placeholder: null
 }
 
@@ -94,8 +94,8 @@ const FIELD_SOURCE_TITLE = {
     id: uuidv4(),
     keyName: "FIELD_SOURCE_TITLE",
     fieldType: "input",
-    name: "Titel",
-    label: null,
+    name: null,
+    label: "Titel",
     placeholder: "eks. Faglige forbindelser i dansk"
 }
 
@@ -103,8 +103,8 @@ const FIELD_UNDER_TITLE = {
     id: uuidv4(),
     keyName: "FIELD_UNDER_TITLE",
     fieldType: "input",
-    name: "Undertitel",
-    label: null,
+    name: null,
+    label: "Undertitel",
     placeholder: "eks. Faglige forbindelser i dansk"
 }
 
@@ -112,8 +112,8 @@ const FIELD_PART_TITLE = {
     id: uuidv4(),
     keyName: "FIELD_PART_TITLE",
     fieldType: "input",
-    name: "Titel på del",
-    label: null,
+    name: null,
+    label: "Titel på del",
     placeholder: "eks. Faglige forbindelser i dansk"
 }
 

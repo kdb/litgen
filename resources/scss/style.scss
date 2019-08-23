@@ -312,7 +312,10 @@
 .section-container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
-  grid-gap: $spacing--tiny;
+  
+  > div {
+    grid-gap: $spacing--tiny;
+  }
 }
 
 
@@ -333,6 +336,11 @@
   > div:first-child {
     grid-column: 1 / 3;
   }
+}
+
+.section-pagenr {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
 
 .section-inputtoggletype {

@@ -47,13 +47,17 @@ export const Sections = (props) => {
             }
 
             return (
-                <div key={section.keyName} className={`section-container ${className}`}>
-                    <SectionComponent
-                        section={section}
-                        onStateUpdate={onStateChange}
-                        initialState={initialCitationState[section.keyName]}
-                    />
+                <div className="section-container">
+                    <h3>{section.title}</h3>
+                    <div key={section.keyName} className={`${className}`}>
+                        <SectionComponent
+                            section={section}
+                            onStateUpdate={onStateChange}
+                            initialState={initialCitationState[section.keyName]}
+                        />
+                    </div>
                 </div>
+         
             )
         })
     )
@@ -65,11 +69,11 @@ export const Sections = (props) => {
 const SECTION_AUTHOR__base = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
-    title: "Forfatter"
 }
 
 const SECTION_AUTHOR__book = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til bog",
     keyName: "SECTION_AUTHOR__book",
     fields: [
         {
@@ -91,6 +95,7 @@ const SECTION_AUTHOR__book = {
 
 const SECTION_AUTHOR__eBook = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til E-bog",
     keyName: "SECTION_AUTHOR__eBook",
     fields: [
         {
@@ -112,6 +117,7 @@ const SECTION_AUTHOR__eBook = {
 
 const SECTION_AUTHOR__thesis = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til afhandling",
     keyName: "SECTION_AUTHOR__thesis",
     fields: [
         {
@@ -127,6 +133,7 @@ const SECTION_AUTHOR__thesis = {
 
 const SECTION_AUTHOR__bookPart_fullBook = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til bog",
     keyName: "SECTION_AUTHOR__bookPart_fullBook",
     fields: [
         {
@@ -136,20 +143,19 @@ const SECTION_AUTHOR__bookPart_fullBook = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
-        }
+        }   
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR
+        FIELD_AUTHOR_EDITOR,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 
 const SECTION_AUTHOR__eBookPart_fullBook = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til E-bog",
     keyName: "SECTION_AUTHOR__eBookPart_fullBook",
     fields: [
         {
@@ -159,20 +165,19 @@ const SECTION_AUTHOR__eBookPart_fullBook = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR
+        FIELD_AUTHOR_EDITOR,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 
 const SECTION_AUTHOR__bookPart_part = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til del",
     keyName: "SECTION_AUTHOR__bookPart_part",
     fields: [
         {
@@ -182,19 +187,18 @@ const SECTION_AUTHOR__bookPart_part = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
-        FIELD_AUTHOR_ANONYMOUS_PART
+        FIELD_AUTHOR_ANONYMOUS_PART,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 
 const SECTION_AUTHOR__eBookPart_part = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til del",
     keyName: "SECTION_AUTHOR__eBookPart_part",
     fields: [
         {
@@ -204,19 +208,18 @@ const SECTION_AUTHOR__eBookPart_part = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
-        FIELD_AUTHOR_ANONYMOUS_PART
+        FIELD_AUTHOR_ANONYMOUS_PART,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 
 const SECTION_AUTHOR__website = {
     ...SECTION_AUTHOR__base,
+    title: "Forfatter til webside",
     keyName: "SECTION_AUTHOR__website",
     fields: [
         {
@@ -226,14 +229,12 @@ const SECTION_AUTHOR__website = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        },
-        {
-            field: FIELD_AUTHOR_ALIAS
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
-        FIELD_AUTHOR_ANONYMOUS_PART
+        FIELD_AUTHOR_ANONYMOUS_PART,
+        FIELD_AUTHOR_ALIAS
     ]
 }
 
@@ -259,10 +260,15 @@ const SECTION_EDITOR = {
 
 // ----------------------------------------------------------------
 
-const SECTION_VERSION__book = {
-    keyName: "SECTION_VERSION",
+const SECTION_VERSION__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-version`,
+    title: "MANGLER",
+}
+
+const SECTION_VERSION__book = {
+    ...SECTION_VERSION__base,
+    keyName: "SECTION_VERSION__book",
     fields: [
         {
             field: FIELD_PUBLICATION_SERIE,
@@ -284,9 +290,8 @@ const SECTION_VERSION__book = {
 }
 
 const SECTION_VERSION = {
+    ...SECTION_VERSION__base,
     keyName: "SECTION_VERSION",
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-version`,
     fields: [
         {
             field: FIELD_PUBLICATION_SERIE,
@@ -308,9 +313,8 @@ const SECTION_VERSION = {
 }
 
 const SECTION_VERSION__thesis = {
+    ...SECTION_VERSION__base,
     keyName: "SECTION_VERSION",
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-version`,
     fields: [
         {
             field: FIELD_PUBLICATION_YEAR,
@@ -320,11 +324,16 @@ const SECTION_VERSION__thesis = {
 }
 
 // ----------------------------------------------------------------
-
-const SECTION_PUBLISHER = {
-    keyName: "SECTION_PUBLISHER",
+const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-publisher`,
+    title: "MANGLER"
+}
+
+
+const SECTION_PUBLISHER = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER",
     fields: [
         {
             field: FIELD_PUBLISHER_NAME,
@@ -342,9 +351,8 @@ const SECTION_PUBLISHER = {
 }
 
 const SECTION_PUBLISHER__eBook = {
+    ...SECTION_PUBLISHER__base,
     keyName: "SECTION_PUBLISHER__eBook",
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-publisher`,
     fields: [
         {
             field: FIELD_PUBLISHER_NAME,
@@ -354,9 +362,8 @@ const SECTION_PUBLISHER__eBook = {
 }
 
 const SECTION_PUBLISHER__thesis = {
+    ...SECTION_PUBLISHER__base,
     keyName: "SECTION_PUBLISHER__thesis",
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-publisher`,
     fields: [
         {
             field: FIELD_PUBLISHER_CITY,
@@ -375,10 +382,15 @@ const SECTION_PUBLISHER__thesis = {
 
 // ----------------------------------------------------------------
 
-const SECTION_TITLE = {
-    keyName: "SECTION_TITLE",
+const SECTION_TITLE__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-title`,
+    title: "MANGLER"
+}
+
+const SECTION_TITLE = {
+    ...SECTION_TITLE__base,
+    keyName: "SECTION_TITLE",
     fields: [
         {
             field: FIELD_SOURCE_TITLE,
@@ -391,12 +403,42 @@ const SECTION_TITLE = {
     ]
 }
 
+const SECTION_PART_TITLE__bookPart = {
+    ...SECTION_TITLE__base,
+    keyName: "SECTION_TITLE__bookPart",
+    fields: [
+        {
+            field: FIELD_PART_TITLE,
+            required: true
+        }   
+    ]
+}
+// ----------------------------------------------------------------
+
+const SECTION_PAGE_NR = {
+    keyName: "SECTION_PAGE_NR",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-pagenr`,
+    title: "Sidetal",
+    fields: [
+        {
+            field: FIELD_PAGENR_FROM,
+            required: false
+        },
+        {
+            field: FIELD_PAGENR_TO,
+            required: false
+        }
+    ]
+}
+
 // ----------------------------------------------------------------
 
 const SECTION_MATERIAL_ID = {
     keyName: "SECTION_MATERIAL_ID",
     componentType: COMPONENT_TYPES.INPUT_TOGGLE_FIELD,
     className: `section-material-id`,
+    title: "MANGLER",
     fields: [
         {
             field: FIELD_DOI,
@@ -427,8 +469,14 @@ export const SECTIONS_TYPES = {
     SECTION_VERSION__thesis,
     SECTION_EDITOR,
     SECTION_TITLE,
+    SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
+<<<<<<< HEAD
     SECTION_MATERIAL_ID
+=======
+    SECTION_MATERIAL_ID,
+    SECTION_PAGE_NR
+>>>>>>> master
 }
