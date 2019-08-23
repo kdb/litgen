@@ -473,10 +473,6 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
-<<<<<<< HEAD
-    SECTION_MATERIAL_ID
-=======
     SECTION_MATERIAL_ID,
     SECTION_PAGE_NR
->>>>>>> master
 }
