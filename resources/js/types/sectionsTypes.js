@@ -49,7 +49,7 @@ export const Sections = (props) => {
             }
 
             return (
-                <div className="section-container">
+                <div className="section-container" key={section.keyName}>
                     <h3>{section.title}</h3>
                     <div key={section.keyName} className={`${className}`}>
                         <SectionComponent
@@ -476,6 +476,29 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-education-and-institution`,
     title: "Uddannelse & Institution",
+    fields: [
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
+            required: false
+        },
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_CITY,
+            required: false
+        },
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
+            required: false
+        },
+    ]
+}
+
+// ----------------------------------------------------------------
+
+const SECTION_THESIS_TYPES = {
+    keyName: "SECTION_THESIS_TYPES",
+    componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
+    className: `section-thesis-types`,
+    title: "Type",
     fields: [
         {
             field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
