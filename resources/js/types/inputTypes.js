@@ -12,7 +12,10 @@ const InputFieldType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { fields } = section
 
-    const [state, setState] = useState(initialState || {})
+    const [state, setState] = useState(initialState || fields.reduce((acc, element) => {
+        acc[element.field.keyName] = '';
+        return acc
+    }, {}))
 
     useEffect(() => {
         onStateUpdate(state)
@@ -25,7 +28,7 @@ const InputFieldType = (props) => {
                 <div className="section-inputfieldtype" key={id}>
                     <Input
                         required={element.required}
-                        id={id}
+                        id={keyName}
                         label={label}
                         placeholder={placeholder}
                         value={state[keyName]}
@@ -35,6 +38,7 @@ const InputFieldType = (props) => {
                                 [keyName]: e.target.value
                             })
                         }}
+                        className={`test-${keyName}`}
                     />
                 </div>
             )
@@ -44,7 +48,7 @@ const InputFieldType = (props) => {
 
 const InputListType = (props) => {
     const { onStateUpdate, initialState, section } = props
-    const { title, fields, checkboxes } = section    
+    const { title, fields, checkboxes } = section
 
     const fieldInputs = fields.reduce((acc, element) => {
         acc[element.field.keyName] = ''
@@ -124,17 +128,18 @@ const InputListType = (props) => {
                                                     }
                                                     label = "Navn"
                                                 }
-                                                
+
                                                 return (
                                                     <div key={keyName}>
                                                         <Input
                                                             required={field.required}
                                                             disabled={inputDisabled}
-                                                            id={keyName}
+                                                            id={keyName + '-' + inputRowIndex}
                                                             label={label}
                                                             placeholder={placeholder}
                                                             value={inputrow[keyName]}
                                                             onChange={(e) => handleInputChange(inputRowIndex, keyName, e.target.value)}
+                                                            className={'test-' + keyName + '-' + inputRowIndex}
                                                         />
                                                     </div>
                                                 )
@@ -169,15 +174,16 @@ const InputListType = (props) => {
                 {
                     checkboxes.map(field => {
                         if (field.fieldType === "toggle") {
-                            return 
+                            return
                         }
-                        
+
                         return (
                             <label key={field.keyName} >
                                 <Checkbox
                                     checked={state.checkboxes[field.keyName]}
                                     key={field.keyName}
                                     onChange={() => handleCheckboxChange(field.keyName)}
+                                    className={'test-' + field.keyName}
                                 />
                                 {
                                     field.label
@@ -197,47 +203,47 @@ const InputToggleType = (props) => {
     const defaultState = fields.map(i => i.field.keyName)
         .reduce((acc, i) => { acc[i] = ""; return acc }, {toggleIndex: 0, currentKeyName: fields[0].field.keyName })
     const [state, setState] = useState(initialState || defaultState)
-    
+
     const handleToggle = () => {
         const nextToggleIndex = Number(!state.toggleIndex)
         setState({
-            ...state, 
+            ...state,
             toggleIndex: nextToggleIndex,
             currentKeyName: fields[nextToggleIndex].field.keyName
         })
     }
-    
+
     useEffect(() => {
         onStateUpdate(state)
     })
-    
+
     const selectedField = fields[state.toggleIndex]
     const { id, name, label, placeholder, keyName } = selectedField.field
-    
+
     return (
-            <div className="section-inputtoggletype" key={id}>
-                {
-                    <Input
-                        required={selectedField.required}
-                        id={id}
-                        label={label}
-                        placeholder={placeholder}
-                        value={state[keyName]}
-                        onChange={e => {
-                            setState({
-                                ...state,
-                                [keyName]: e.target.value
-                            })
-                        }}
-                    />
-                }
-                <label className="section-toggle-btn">
-                    <Toggle
-                        checked={Boolean(state.toggleIndex)}
-                        onChange={handleToggle} />
-                    <span>Skift til { fields[Number(!state.toggleIndex)].field.label  }</span>
-                </label>
-            </div>
+        <div className="section-inputtoggletype" key={id}>
+            {
+                <Input
+                    required={selectedField.required}
+                    id={id}
+                    label={label}
+                    placeholder={placeholder}
+                    value={state[keyName]}
+                    onChange={e => {
+                        setState({
+                            ...state,
+                            [keyName]: e.target.value
+                        })
+                    }}
+                />
+            }
+            <label className="section-toggle-btn">
+                <Toggle
+                    checked={Boolean(state.toggleIndex)}
+                    onChange={handleToggle} />
+                <span>Skift til { fields[Number(!state.toggleIndex)].field.label  }</span>
+            </label>
+        </div>
     )
 }
 
@@ -247,23 +253,23 @@ const InputDropdownType = (props) => {
     // const defaultState = fields.map(i => i.field.keyName)
     //     .reduce((acc, i) => { acc[i] = ""; return acc }, {toggleIndex: 0, currentKeyName: fields[0].field.keyName })
     // const [state, setState] = useState(initialState || defaultState)
-    
+
     // const handleToggle = () => {
     //     const nextToggleIndex = Number(!state.toggleIndex)
     //     setState({
-    //         ...state, 
+    //         ...state,
     //         toggleIndex: nextToggleIndex,
     //         currentKeyName: fields[nextToggleIndex].field.keyName
     //     })
     // }
-    
+
     // useEffect(() => {
     //     onStateUpdate(state)
     // })
-    
+
     // const selectedField = fields[state.toggleIndex]
     // const { id, name, label, placeholder, keyName } = selectedField.field
-    
+
     return (
             <div className="section-inputdropdown" key={id}>
                 "hello"

@@ -13,10 +13,10 @@ import { Sections } from '../types/sectionsTypes'
 
 import Banner from '../layout/Banner'
 
-const Citation = (props) => {
+export const Citation = (props) => {
     const { match, saveCitation, bibliography, history } = props
     const { type, id } = match.params
-    
+
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
 
@@ -72,6 +72,7 @@ const Citation = (props) => {
                 <Banner
                     citationType={citationType}
                     materialType={materialType}
+                    match={match}
                 />
             </div>
             <div className="citation-element">

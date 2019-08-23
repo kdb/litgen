@@ -1,5 +1,4 @@
 import React from 'react'
-import { withRouter } from 'react-router-dom'
 import Dropdown from 'react-dropdown'
 import 'react-dropdown/style.css'
 
@@ -19,7 +18,7 @@ const Banner = ({ citationType, materialType, history, match }) => {
             <h3>Format</h3>
             <Dropdown
                 value={options[materialType.findIndex(materiale => materiale.urlSlug === match.params.type)]}
-                options={options} 
+                options={options}
                 onChange={(e) => {
                     history.push(`/opret/${materialType[e.value].urlSlug}`)
                 }}
@@ -29,4 +28,4 @@ const Banner = ({ citationType, materialType, history, match }) => {
     )
 }
 
-export default withRouter(Banner)
+export default Banner
