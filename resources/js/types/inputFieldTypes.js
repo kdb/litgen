@@ -121,18 +121,18 @@ const FIELD_DOI = {
     id: uuidv4(),
     keyName: "FIELD_DOI",
     fieldType: "input",
-    name: "DOI-nummer",
-    label: null,
-    placeholder: null
+    name: null,
+    label: "DOI-nummer",
+    placeholder: "MANGLER"
 }
 
 const FIELD_URL_OR_DB = {
     id: uuidv4(),
     keyName: "FIELD_URL_OR_DB",
     fieldType: "input",
-    name: "URL eller databasenavn",
-    label: null,
-    placeholder: null
+    name: null,
+    label: "URL eller databasenavn",
+    placeholder: "MANGLER"
 }
 
 const FIELD_EDUCATION_AND_INSTITUTION = {

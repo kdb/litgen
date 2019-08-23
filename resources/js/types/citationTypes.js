@@ -81,7 +81,7 @@ const eBookType = {
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
-
+        SECTION_MATERIAL_ID
     ]
 }
 

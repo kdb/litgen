@@ -8,7 +8,7 @@ import { IconClose } from '../components/Icons'
 import 'rc-checkbox/assets/index.css';
 import "react-toggle/style.css" // for ES6 modules
 
-export const InputFieldType = (props) => {
+const InputFieldType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { fields } = section
 
@@ -42,7 +42,7 @@ export const InputFieldType = (props) => {
     )
 }
 
-export const InputListType = (props) => {
+const InputListType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { title, fields, checkboxes } = section    
 
@@ -188,4 +188,61 @@ export const InputListType = (props) => {
             </div>
         </div>
     )
+}
+
+
+const InputToggleType = (props) => {
+    const { onStateUpdate, initialState, section } = props
+    const { fields } = section
+    const defaultState = fields.map(i => i.field.keyName)
+        .reduce((acc, i) => { acc[i] = ""; return acc }, {toggleIndex: 0, currentKeyName: fields[0].field.keyName })
+    const [state, setState] = useState(initialState || defaultState)
+    
+    const handleToggle = () => {
+        const nextToggleIndex = Number(!state.toggleIndex)
+        setState({
+            ...state, 
+            toggleIndex: nextToggleIndex,
+            currentKeyName: fields[nextToggleIndex].field.keyName
+        })
+    }
+    
+    useEffect(() => {
+        onStateUpdate(state)
+    })
+    
+    const selectedField = fields[state.toggleIndex]
+    const { id, name, label, placeholder, keyName } = selectedField.field
+    
+    return (
+            <div className="section-inputtoggletype" key={id}>
+                {
+                    <Input
+                        required={selectedField.required}
+                        id={id}
+                        label={label}
+                        placeholder={placeholder}
+                        value={state[keyName]}
+                        onChange={e => {
+                            setState({
+                                ...state,
+                                [keyName]: e.target.value
+                            })
+                        }}
+                    />
+                }
+                <label className="section-toggle-btn">
+                    <Toggle
+                        checked={Boolean(state.toggleIndex)}
+                        onChange={handleToggle} />
+                    <span>Skift til { fields[Number(!state.toggleIndex)].field.label  }</span>
+                </label>
+            </div>
+    )
+}
+
+export const COMPONENT_TYPES = {
+    INPUT_FIELD: InputFieldType,
+    INPUT_LIST: InputListType,
+    INPUT_TOGGLE_FIELD: InputToggleType
 }

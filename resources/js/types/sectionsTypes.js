@@ -1,7 +1,8 @@
 import React from 'react'
 
-import { InputFieldType, InputListType } from './inputTypes'
+import { COMPONENT_TYPES } from './inputTypes'
 import { INPUT_FIELD_TYPES } from './inputFieldTypes'
+
 
 const {
     FIELD_ORIGINAL_YEAR,
@@ -62,10 +63,6 @@ export const Sections = (props) => {
     )
 }
 
-const COMPONENT_TYPES = {
-    INPUT_FIELD: InputFieldType,
-    INPUT_LIST: InputListType
-}
 
 // ----------------------------------------------------------------
 
@@ -476,6 +473,10 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
+<<<<<<< HEAD
+    SECTION_MATERIAL_ID
+=======
     SECTION_MATERIAL_ID,
     SECTION_PAGE_NR
+>>>>>>> master
 }
