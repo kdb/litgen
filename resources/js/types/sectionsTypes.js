@@ -52,10 +52,7 @@ export const Sections = (props) => {
                         onStateUpdate={onStateChange}
                         initialState={initialCitationState[section.keyName]}
                     />
-                    <Suspense fallback="">
-                        <HelpButton sectionType={section.keyName} citationType={citationType.type}/>
-                    </Suspense>
-
+                    <HelpButton sectionType={section.keyName} citationType={citationType.type}/>
                 </div>
             )
         })
