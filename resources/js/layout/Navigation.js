@@ -59,11 +59,11 @@ const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavi
                 className='navigation-list'
                 style={{ display: show ? 'flex' : 'none' }}
             >
-                {section.bibliographies.map(({title, urlSlug}) => {
+                {section.bibliographies.map(({formatTitle, urlSlug}) => {
                     const route = `/opret/${urlSlug}`
                     return (
                         <li key={urlSlug} className={`${currentRoute === route ? 'list-active' : ''}`}>
-                            <Link to={route}> {title} </Link>
+                            <Link to={route}> {formatTitle} </Link>
                             {
                                 currentRoute === route && <ButtonIcon 
                                     onClick={handleNavigation} > 
