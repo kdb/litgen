@@ -10,18 +10,36 @@ const FIELD_ORIGINAL_YEAR = {
     placeholder: "2006"
 }
 
-const FIELD_PUBLICATION_DATE = {
+const FIELD_PUBLICATION_DAY = {
     id: uuidv4(),
-    keyName: "FIELD_PUBLICATION_DATE",
+    keyName: "FIELD_PUBLICATION_DAY",
     fieldType: "input",
-    name: "Publiceringsdato",
-    label: null,
-    placeholder: null
+    name: null,
+    label: "Dag",
+    placeholder: "MANGLER"
+}
+
+const FIELD_PUBLICATION_MONTH = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_MONTH",
+    fieldType: "input",
+    name: null,
+    label: "Måned",
+    placeholder: "MANGLER"
 }
 
 const FIELD_PUBLICATION_YEAR = {
     id: uuidv4(),
     keyName: "FIELD_PUBLICATION_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "År",
+    placeholder: "MANGLER"
+}
+
+const FIELD_PUBLICATION_YEAR_RELEASE = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_YEAR_RELEASE",
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
@@ -78,8 +96,8 @@ const FIELD_PAGENR_FROM = {
     keyName: "FIELD_PAGENR_FROM",
     fieldType: "input",
     name: null,
-    label: "Sidetal fra",
-    placeholder: ""
+    label: "Fra side",
+    placeholder: null
 }
 
 const FIELD_PAGENR_TO = {
@@ -87,7 +105,7 @@ const FIELD_PAGENR_TO = {
     keyName: "FIELD_PAGENR_TO",
     fieldType: "input",
     name: null,
-    label: "Sidetal til",
+    label: "Til side",
     placeholder: null
 }
 
@@ -163,12 +181,30 @@ const FIELD_EDUCATION_AND_INSTITUTION_NAME = {
     placeholder: "MANGLER"
 }
 
-const FIELD_ADDTIONAL_ANNOTATIONS = {
+const FIELD_ADDITIONAL_ANNOTATIONS = {
     id: uuidv4(),
-    keyName: "FIELD_ADDTIONAL_ANNOTATIONS",
+    keyName: "FIELD_ADDITIONAL_ANNOTATIONS",
     fieldType: "input",
-    name: "Uddybende oplysninger",
-    label: null,
+    name: null,
+    label: "Uddybende oplysninger",
+    placeholder: "MANGLER"
+}
+
+const FIELD_NAME_SECTION_OR_APPENDIX = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_SECTION_OR_APPENDIX",
+    fieldType: "input",
+    name: null,
+    label: "Navn på sektion / tillæg",
+    placeholder: "MANGLER"
+}
+
+const FIELD_NAME_NEWSPAPER = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_NEWSPAPER",
+    fieldType: "input",
+    name: null,
+    label: "Navn på avisartikel",
     placeholder: "MANGLER"
 }
 
@@ -267,8 +303,10 @@ const FIELD_AUTHOR_EDITOR = {
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
-    FIELD_PUBLICATION_DATE,
+    FIELD_PUBLICATION_DAY,
+    FIELD_PUBLICATION_MONTH,
     FIELD_PUBLICATION_YEAR,
+    FIELD_PUBLICATION_YEAR_RELEASE,
     FIELD_PUBLICATION_EDITION,
     FIELD_PUBLICATION_SERIE,
     FIELD_PUBLISHER_NAME,
@@ -284,7 +322,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
     FIELD_EDUCATION_AND_INSTITUTION_NAME,
     FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
-    FIELD_ADDTIONAL_ANNOTATIONS,
+    FIELD_ADDITIONAL_ANNOTATIONS,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,
     FIELD_AUTHOR_ALIAS,
@@ -294,5 +332,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
     FIELD_EDITOR_FIRST_NAME,
-    FIELD_EDITOR_LAST_NAME
+    FIELD_EDITOR_LAST_NAME,
+    FIELD_NAME_SECTION_OR_APPENDIX,
+    FIELD_NAME_NEWSPAPER
 }

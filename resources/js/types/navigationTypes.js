@@ -8,5 +8,6 @@ export const NAVIGATION_MENU_TYPES = {
 export const MATERIAL_TYPES = {
     MATERIAL_BOOK: 'menuImagery',
     MATERIAL_PART_BOOK: 'menuAudible',
-    MATERIAL_THESIS: 'materialThesis'
+    MATERIAL_THESIS: 'materialThesis',
+    MATERIAL_NEWSPAPER: 'materialNewspaper'
 }

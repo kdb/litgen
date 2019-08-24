@@ -6,8 +6,10 @@ import { INPUT_FIELD_TYPES } from './inputFieldTypes'
 
 const {
     FIELD_ORIGINAL_YEAR,
-    FIELD_PUBLICATION_DATE,
+    FIELD_PUBLICATION_DAY,
+    FIELD_PUBLICATION_MONTH,
     FIELD_PUBLICATION_YEAR,
+    FIELD_PUBLICATION_YEAR_RELEASE,
     FIELD_PUBLICATION_EDITION,
     FIELD_PUBLICATION_SERIE,
     FIELD_PUBLISHER_NAME,
@@ -23,7 +25,7 @@ const {
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
     FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
     FIELD_EDUCATION_AND_INSTITUTION_NAME,
-    FIELD_ADDTIONAL_ANNOTATIONS,
+    FIELD_ADDITIONAL_ANNOTATIONS,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,
     FIELD_AUTHOR_ALIAS,
@@ -33,7 +35,9 @@ const {
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
     FIELD_EDITOR_FIRST_NAME,
-    FIELD_EDITOR_LAST_NAME
+    FIELD_EDITOR_LAST_NAME,
+    FIELD_NAME_SECTION_OR_APPENDIX,
+    FIELD_NAME_NEWSPAPER
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -277,7 +281,7 @@ const SECTION_VERSION__book = {
             required: true
         },
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
         {
@@ -300,7 +304,7 @@ const SECTION_VERSION = {
             required: false
         },
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
         {
@@ -315,7 +319,7 @@ const SECTION_VERSION__thesis = {
     keyName: "SECTION_VERSION",
     fields: [
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
     ]
@@ -430,6 +434,25 @@ const SECTION_PAGE_NR = {
     ]
 }
 
+const SECTION_PAGE_NR__list = {
+    keyName: "SECTION_PAGE_NR__list",
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: '',
+    title: "Sidetal",
+    fields: [
+        {
+            field: FIELD_PAGENR_FROM,
+            required: false
+        },
+        {
+            field: FIELD_PAGENR_TO,
+            required: false
+        }
+    ],
+    checkboxes: []
+}
+
+
 // ----------------------------------------------------------------
 
 const SECTION_MATERIAL_ID = {
@@ -489,6 +512,7 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
 
 // ----------------------------------------------------------------
 
+// MISSING
 const SECTION_THESIS_TYPES = {
     keyName: "SECTION_THESIS_TYPES",
     componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
@@ -510,6 +534,75 @@ const SECTION_THESIS_TYPES = {
     ]
 }
 
+// ----------------------------------------------------------------
+
+const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
+    keyName: "SECTION_NAME_OF_SECTION_OR_APPENDIX",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-section-or-appendix`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_NAME_SECTION_OR_APPENDIX,
+            required: false
+        },
+    ]
+}
+
+const SECTION_NAME_OF_NEWSPAPER = {
+    keyName: "SECTION_NAME_OF_NEWSPAPER",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-newspaper`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_NAME_NEWSPAPER,
+            required: false
+        },
+    ]
+}
+
+
+// ----------------------------------------------------------------
+
+
+const SECTION_RELEASEDATE = {
+    keyName: "SECTION_RELEASEDATE",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-release-date`,
+    title: "Udgivelsesår",
+    fields: [
+        {
+            field: FIELD_PUBLICATION_DAY,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_YEAR,
+            required: false
+        },
+    ]
+}
+
+
+// ----------------------------------------------------------------
+
+
+const SECTION_ADDTIONAL_ANNOTATIONS = {
+    keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-additional-annotations`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_ADDITIONAL_ANNOTATIONS,
+            required: false
+        }
+    ]
+}
 
 
 // ----------------------------------------------------------------
@@ -536,5 +629,11 @@ export const SECTIONS_TYPES = {
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__thesis,
     SECTION_PAGE_NR,
-    SECTION_EDUCATION_AND_INSTITUTION
+    SECTION_PAGE_NR__list,
+    SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_NAME_OF_SECTION_OR_APPENDIX,
+    SECTION_NAME_OF_NEWSPAPER,
+    SECTION_RELEASEDATE,
+    SECTION_ADDTIONAL_ANNOTATIONS,
 }
+

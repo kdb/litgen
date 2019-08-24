@@ -311,6 +311,10 @@
 .section-container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
+
+  > h3 {
+    margin-bottom: $spacing--tiny;
+  }
   
   > div {
     grid-gap: $spacing--tiny;
@@ -324,6 +328,11 @@
 }
 
 .section-version {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.section-release-date {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }

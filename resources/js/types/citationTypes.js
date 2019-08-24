@@ -22,7 +22,12 @@ const {
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__thesis,
     SECTION_PAGE_NR,
-    SECTION_EDUCATION_AND_INSTITUTION
+    SECTION_PAGE_NR__list,
+    SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_NAME_OF_SECTION_OR_APPENDIX,
+    SECTION_NAME_OF_NEWSPAPER,
+    SECTION_RELEASEDATE,
+    SECTION_ADDTIONAL_ANNOTATIONS,
 } = SECTIONS_TYPES
 
 const { 
@@ -36,6 +41,7 @@ const {
     MATERIAL_BOOK,
     MATERIAL_PART_BOOK,
     MATERIAL_THESIS,
+    MATERIAL_NEWSPAPER,
 } = MATERIAL_TYPES
 
 
@@ -151,12 +157,34 @@ const thesisType = {
     ]
 }
 
+const newspaperType = {
+    id: '6',
+    formatTitle: 'Avisartikel',
+    type: 'newspaper',
+    urlSlug: 'avisartikel',
+    materialTitle: 'Avisartikel',
+    materialType: MATERIAL_NEWSPAPER,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__website,
+        SECTION_NAME_OF_SECTION_OR_APPENDIX,
+        SECTION_NAME_OF_NEWSPAPER,
+        SECTION_RELEASEDATE,
+        SECTION_PAGE_NR__list,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__thesis,
+    ]
+}
+
 const citationTypes = [
     bookType,
     eBookType,
     bookPartType,
     eBookPartType,
-    thesisType
+    thesisType,
+    newspaperType,
     // eBookPartType,
     // thesisType
 ]
