@@ -6,14 +6,14 @@ import 'react-dropdown/style.css'
 const Banner = ({ citationType, materialType, history, match }) => {
     const options = materialType.map((item, index) => ({
         value: index,
-        label: item.title
+        label: item.materialTitle
     }))
 
     return (
         <div>
             <div className="title">
                 <h2>Du har valgt: </h2>
-                <h2>{ citationType.title }</h2>
+                <h2>{ citationType.formatTitle }</h2>
             </div>
             <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
             <h3>Format</h3>

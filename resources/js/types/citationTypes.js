@@ -20,7 +20,9 @@ const {
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_MATERIAL_ID,
-    SECTION_PAGE_NR
+    SECTION_MATERIAL_ID__thesis,
+    SECTION_PAGE_NR,
+    SECTION_EDUCATION_AND_INSTITUTION
 } = SECTIONS_TYPES
 
 const { 
@@ -40,9 +42,10 @@ const {
 /*
 const bibType = {
     id                  => id for bibliography type
-    title               => danish title getting show multiple places
+    formatTitle         => danish title visible in Banner and Navigation
     type                => type of bibliography
     urlSlug             => slug getting showed in the url
+    materialTitle       => format title visible in Banner dropdown
     materialType        => which bibliograpies should be grouped on the /create page
     navigationType      => which menu section in the navigation the bibliography reside
     navigationVisible   => whether the bibliography should be visbile
@@ -52,9 +55,10 @@ const bibType = {
 
 const bookType = {
     id: '1',
-    title: 'Bog',
+    formatTitle: 'Bog',
     type: 'book',
     urlSlug: 'bog',
+    materialTitle: 'Trykt bog',
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
@@ -69,9 +73,10 @@ const bookType = {
 
 const eBookType = {
     id: '2',
-    title: 'E-bog',
+    formatTitle: 'Bog',
     type: 'eBook',
-    urlSlug: 'ebog',
+    urlSlug: 'ebog-eller-online',
+    materialTitle: 'E-bog / online',
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
@@ -85,23 +90,12 @@ const eBookType = {
     ]
 }
 
-const onlineBookType = {
-    id: '3',
-    title: 'Online bog',
-    type: 'onlineBook',
-    urlSlug: 'online-bog',
-    materialType: MATERIAL_BOOK,
-    navigationType: NAVIGATION_TEXT,
-    navigationVisible: false,
-    sections: eBookType.sections
-}
-
-
 const bookPartType = {
-    id: '4',
-    title: 'Del af bog',
+    id: '3',
+    formatTitle: 'Del af bog',
     type: 'bookPart',
     urlSlug: 'del-af-bog',
+    materialTitle: 'Trykt bog',
     materialType: MATERIAL_PART_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
@@ -119,10 +113,11 @@ const bookPartType = {
 }
 
 const eBookPartType = {
-    id: '5',
-    title: 'Del af E-bog',
+    id: '4',
+    formatTitle: 'Del af bog',
     type: 'eBookPart',
-    urlSlug: 'del-af-ebog',
+    urlSlug: 'del-af-bog-ebog-eller-online',
+    materialTitle: 'E-bog / online',
     materialType: MATERIAL_PART_BOOK,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
@@ -134,49 +129,35 @@ const eBookPartType = {
         SECTION_AUTHOR__bookPart_fullBook,
         SECTION_EDITOR,
         SECTION_TITLE,
-        SECTION_VERSION
+        SECTION_VERSION,
+        SECTION_MATERIAL_ID
     ]
 }
 
-const onlineBookPartType = {
-    id: '6',
-    title: 'Del af E-bog online',
-    type: 'onlineBookPart',
-    urlSlug: 'del-af-ebog-online',
-    materialType: MATERIAL_PART_BOOK,
+const thesisType = {
+    id: '5',
+    formatTitle: 'Afhandling',
+    type: 'thesis',
+    urlSlug: 'afhandling',
+    materialTitle: 'Afhandling',
+    materialType: MATERIAL_THESIS,
     navigationType: NAVIGATION_TEXT,
-    navigationVisible: false,
-    sections: eBookPartType.sections
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__thesis,
+        SECTION_VERSION__thesis,
+        SECTION_EDUCATION_AND_INSTITUTION,
+        SECTION_MATERIAL_ID__thesis
+    ]
 }
-// const eBookPartType = {
-//     id: '4',
-//     title: 'Del af eBog / online',
-//     type: 'eBookPart',
-//     urlSlug: 'del-af-ebog-eller-online',
-//     materialType: MATERIAL_PART_BOOK,
-//     navigationType: NAVIGATION_TEXT,
-//     navigationVisible: false,
-//     elements: [ELEMENT_TITLE, SECTION_AUTHOR]
-// }
-
-// const thesisType = {
-//     id: '5',
-//     title: 'Afhandling',
-//     type: 'thesis',
-//     urlSlug: 'afhandling',
-//     materialType: MATERIAL_THESIS,
-//     navigationType: NAVIGATION_TEXT,
-//     navigationVisible: true,
-//     elements: [ELEMENT_TITLE]
-// }
 
 const citationTypes = [
     bookType,
     eBookType,
-    onlineBookType,
     bookPartType,
     eBookPartType,
-    onlineBookPartType
+    thesisType
     // eBookPartType,
     // thesisType
 ]

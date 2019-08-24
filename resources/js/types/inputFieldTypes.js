@@ -1,5 +1,6 @@
 import uuidv4 from 'uuid/v4'
 
+
 const FIELD_ORIGINAL_YEAR = {
     id: uuidv4(),
     keyName: "FIELD_ORIGINAL_YEAR",
@@ -135,13 +136,31 @@ const FIELD_URL_OR_DB = {
     placeholder: "MANGLER"
 }
 
-const FIELD_EDUCATION_AND_INSTITUTION = {
+const FIELD_EDUCATION_AND_INSTITUTION_CITY = {
     id: uuidv4(),
-    keyName: "FIELD_EDUCATION_OR_INSTITUTION",
+    keyName: "FIELD_EDUCATION_AND_INSTITUTION_CITY",
     fieldType: "input",
-    name: "Uddannelses- og institutionsnavn",
-    label: null,
-    placeholder: null
+    name: null,
+    label: "By",
+    placeholder: "MANGLER"
+}
+
+const FIELD_EDUCATION_AND_INSTITUTION_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_EDUCATION_AND_INSTITUTION_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "MANGLER"
+}
+
+const FIELD_EDUCATION_AND_INSTITUTION_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_EDUCATION_AND_INSTITUTION_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "MANGLER"
 }
 
 const FIELD_ADDTIONAL_ANNOTATIONS = {
@@ -150,7 +169,7 @@ const FIELD_ADDTIONAL_ANNOTATIONS = {
     fieldType: "input",
     name: "Uddybende oplysninger",
     label: null,
-    placeholder: null
+    placeholder: "MANGLER"
 }
 
 
@@ -262,7 +281,9 @@ export const INPUT_FIELD_TYPES = {
     FIELD_PART_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
-    FIELD_EDUCATION_AND_INSTITUTION,
+    FIELD_EDUCATION_AND_INSTITUTION_CITY,
+    FIELD_EDUCATION_AND_INSTITUTION_NAME,
+    FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
     FIELD_ADDTIONAL_ANNOTATIONS,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,

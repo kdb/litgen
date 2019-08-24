@@ -56,22 +56,23 @@ const InputListType = (props) => {
     }, {})
 
 
-    const [state, setState] = useState({inputrows: [fieldInputs], checkboxes: fieldCheckbox, ...initialState})
+    const [state, setState] = useState({inputrows: [JSON.parse(JSON.stringify(fieldInputs))], checkboxes: fieldCheckbox, ...initialState})
 
     const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
+
         let newState = {
             ...state,
             inputrows: [
                 ...state.inputrows
             ]
         }
+
         newState.inputrows[inputRowIndex][inputItemIndex] = value
 
         setState(newState)
     }
 
     const handleCheckboxChange = (key) => {
-        
         setState({
             ...state,
             checkboxes: {...fieldCheckbox, [key]: !state.checkboxes[key]}
@@ -190,7 +191,6 @@ const InputListType = (props) => {
     )
 }
 
-
 const InputToggleType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { fields } = section
@@ -241,8 +241,39 @@ const InputToggleType = (props) => {
     )
 }
 
+const InputDropdownType = (props) => {
+    const { onStateUpdate, initialState, section } = props
+    const { fields } = section
+    // const defaultState = fields.map(i => i.field.keyName)
+    //     .reduce((acc, i) => { acc[i] = ""; return acc }, {toggleIndex: 0, currentKeyName: fields[0].field.keyName })
+    // const [state, setState] = useState(initialState || defaultState)
+    
+    // const handleToggle = () => {
+    //     const nextToggleIndex = Number(!state.toggleIndex)
+    //     setState({
+    //         ...state, 
+    //         toggleIndex: nextToggleIndex,
+    //         currentKeyName: fields[nextToggleIndex].field.keyName
+    //     })
+    // }
+    
+    // useEffect(() => {
+    //     onStateUpdate(state)
+    // })
+    
+    // const selectedField = fields[state.toggleIndex]
+    // const { id, name, label, placeholder, keyName } = selectedField.field
+    
+    return (
+            <div className="section-inputdropdown" key={id}>
+                "hello"
+            </div>
+    )
+}
+
 export const COMPONENT_TYPES = {
     INPUT_FIELD: InputFieldType,
     INPUT_LIST: InputListType,
-    INPUT_TOGGLE_FIELD: InputToggleType
+    INPUT_TOGGLE_FIELD: InputToggleType,
+    INPUT_DROPDOWN: InputDropdownType
 }

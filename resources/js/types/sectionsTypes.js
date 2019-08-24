@@ -20,7 +20,9 @@ const {
     FIELD_PART_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
-    FIELD_EDUCATION_AND_INSTITUTION,
+    FIELD_EDUCATION_AND_INSTITUTION_CITY,
+    FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
+    FIELD_EDUCATION_AND_INSTITUTION_NAME,
     FIELD_ADDTIONAL_ANNOTATIONS,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,
@@ -47,7 +49,7 @@ export const Sections = (props) => {
             }
 
             return (
-                <div className="section-container">
+                <div className="section-container" key={section.keyName}>
                     <h3>{section.title}</h3>
                     <div key={section.keyName} className={`${className}`}>
                         <SectionComponent
@@ -128,7 +130,8 @@ const SECTION_AUTHOR__thesis = {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
         }
-    ]
+    ],
+    checkboxes: []
 }
 
 const SECTION_AUTHOR__bookPart_fullBook = {
@@ -451,6 +454,68 @@ const SECTION_MATERIAL_ID = {
     ]
 }
 
+const SECTION_MATERIAL_ID__thesis = {
+    keyName: "SECTION_MATERIAL_ID",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-material-id`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_URL_OR_DB,
+            required: false
+        }
+    ]
+}
+
+
+
+// ----------------------------------------------------------------
+
+const SECTION_EDUCATION_AND_INSTITUTION = {
+    keyName: "SECTION_EDUCATION_AND_INSTITUTION",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-education-and-institution`,
+    title: "Uddannelse & Institution",
+    fields: [
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
+            required: false
+        },
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_CITY,
+            required: false
+        },
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
+            required: false
+        },
+    ]
+}
+
+// ----------------------------------------------------------------
+
+const SECTION_THESIS_TYPES = {
+    keyName: "SECTION_THESIS_TYPES",
+    componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
+    className: `section-thesis-types`,
+    title: "Type",
+    fields: [
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
+            required: false
+        },
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_CITY,
+            required: false
+        },
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
+            required: false
+        },
+    ]
+}
+
+
 
 // ----------------------------------------------------------------
 
@@ -474,5 +539,7 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_MATERIAL_ID,
-    SECTION_PAGE_NR
+    SECTION_MATERIAL_ID__thesis,
+    SECTION_PAGE_NR,
+    SECTION_EDUCATION_AND_INSTITUTION
 }
