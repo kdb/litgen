@@ -19,7 +19,8 @@ const {
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_MATERIAL_ID,
-    SECTION_MATERIAL_ID__url_or_db,
+    SECTION_MATERIAL_ID__url_false,
+    SECTION_MATERIAL_ID__url_true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_EDUCATION_AND_INSTITUTION,
@@ -156,7 +157,7 @@ const thesisType = {
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,
         SECTION_EDUCATION_AND_INSTITUTION,
-        SECTION_MATERIAL_ID__url_or_db
+        SECTION_MATERIAL_ID__url_false
     ]
 }
 
@@ -177,14 +178,14 @@ const newspaperType = {
         SECTION_RELEASEDATE,
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
-        SECTION_MATERIAL_ID__url_or_db,
+        SECTION_MATERIAL_ID__url_false,
     ]
 }
 
 const movieBlurayDvdType = {
     id: '7',
     formatTitle: 'Film',
-    type: 'newspaper',
+    type: 'movieBlurayDvd',
     urlSlug: 'film-bluray-eller-dvd',
     materialTitle: 'Bluray / Dvd',
     materialType: MATERIAL_MOVIE,
@@ -196,7 +197,47 @@ const movieBlurayDvdType = {
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION,
-        SECTION_MATERIAL_ID__url_or_db,
+        SECTION_MATERIAL_ID__url_false,
+        SECTION_ADDTIONAL_ANNOTATIONS
+    ]
+}
+
+const movieStreamingType = {
+    id: '8',
+    formatTitle: 'Film',
+    type: 'movieStreaming',
+    urlSlug: 'film-streaming',
+    materialTitle: 'Streaming',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE__movie,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_MOVIE_PRODUCTION,
+        SECTION_MATERIAL_ID__url_true,
+        SECTION_ADDTIONAL_ANNOTATIONS
+    ]
+}
+
+const movieOtherFormatType = {
+    id: '9',
+    formatTitle: 'Film',
+    type: 'movieOtherFormat',
+    urlSlug: 'film-andet-format',
+    materialTitle: 'Andet format',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE__movie,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_MOVIE_PRODUCTION,
+        SECTION_MATERIAL_ID__url_false,
         SECTION_ADDTIONAL_ANNOTATIONS
     ]
 }
@@ -209,8 +250,8 @@ const citationTypes = [
     thesisType,
     newspaperType,
     movieBlurayDvdType,
-    // eBookPartType,
-    // thesisType
+    movieStreamingType,
+    movieOtherFormatType,
 ]
 
 export default citationTypes

@@ -455,8 +455,8 @@ const SECTION_MATERIAL_ID = {
     ]
 }
 
-const SECTION_MATERIAL_ID__url_or_db = {
-    keyName: "SECTION_MATERIAL_ID",
+const SECTION_MATERIAL_ID__url_false = {
+    keyName: "SECTION_MATERIAL_ID__url_false",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
     title: "MANGLER",
@@ -468,6 +468,18 @@ const SECTION_MATERIAL_ID__url_or_db = {
     ]
 }
 
+const SECTION_MATERIAL_ID__url_true = {
+    keyName: "SECTION_MATERIAL_ID__url_true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-material-id`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_URL_OR_DB,
+            required: true
+        }
+    ]
+}
 
 
 // ----------------------------------------------------------------
@@ -671,7 +683,8 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_MATERIAL_ID,
-    SECTION_MATERIAL_ID__url_or_db,
+    SECTION_MATERIAL_ID__url_false,
+    SECTION_MATERIAL_ID__url_true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_EDUCATION_AND_INSTITUTION,
