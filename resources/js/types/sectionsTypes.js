@@ -46,7 +46,7 @@ export const Sections = (props) => {
 
             const onStateChange = (state) => {
                 onStateUpdate({[section.keyName]: state})
-            }
+            }          
 
             return (
                 <div className="section-container" key={section.keyName}>
@@ -71,11 +71,11 @@ export const Sections = (props) => {
 const SECTION_AUTHOR__base = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
+    title: "Forfatter"
 }
 
 const SECTION_AUTHOR__book = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til bog",
     keyName: "SECTION_AUTHOR__book",
     fields: [
         {
@@ -97,17 +97,16 @@ const SECTION_AUTHOR__book = {
 
 const SECTION_AUTHOR__eBook = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til E-bog",
     keyName: "SECTION_AUTHOR__eBook",
     fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
         {
             field: FIELD_AUTHOR_FIRST_NAME,
             required: true
         },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
@@ -119,7 +118,6 @@ const SECTION_AUTHOR__eBook = {
 
 const SECTION_AUTHOR__thesis = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til afhandling",
     keyName: "SECTION_AUTHOR__thesis",
     fields: [
         {
@@ -136,8 +134,8 @@ const SECTION_AUTHOR__thesis = {
 
 const SECTION_AUTHOR__bookPart_fullBook = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til bog",
     keyName: "SECTION_AUTHOR__bookPart_fullBook",
+    title: "Forfatter til bog",
     fields: [
         {
             field: FIELD_AUTHOR_FIRST_NAME,
@@ -158,7 +156,6 @@ const SECTION_AUTHOR__bookPart_fullBook = {
 
 const SECTION_AUTHOR__eBookPart_fullBook = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til E-bog",
     keyName: "SECTION_AUTHOR__eBookPart_fullBook",
     fields: [
         {
@@ -201,7 +198,6 @@ const SECTION_AUTHOR__bookPart_part = {
 
 const SECTION_AUTHOR__eBookPart_part = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til del",
     keyName: "SECTION_AUTHOR__eBookPart_part",
     fields: [
         {
@@ -222,7 +218,6 @@ const SECTION_AUTHOR__eBookPart_part = {
 
 const SECTION_AUTHOR__website = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til webside",
     keyName: "SECTION_AUTHOR__website",
     fields: [
         {
@@ -330,7 +325,7 @@ const SECTION_VERSION__thesis = {
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-publisher`,
-    title: "MANGLER"
+    title: "Forlag"
 }
 
 

@@ -49,7 +49,7 @@ const bibType = {
     materialType        => which bibliograpies should be grouped on the /create page
     navigationType      => which menu section in the navigation the bibliography reside
     navigationVisible   => whether the bibliography should be visbile
-    elements            => which elements it consist of
+    sections            => which sections a citation consist of
 }
 */
 
@@ -63,9 +63,9 @@ const bookType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
     sections: [
+        SECTION_TITLE,
         SECTION_AUTHOR__book,
         SECTION_EDITOR,
-        SECTION_TITLE,
         SECTION_VERSION__book,
         SECTION_PUBLISHER
     ]
@@ -81,9 +81,9 @@ const eBookType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
     sections: [
+        SECTION_TITLE,
         SECTION_AUTHOR__eBook,
         SECTION_EDITOR,
-        SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
         SECTION_MATERIAL_ID
@@ -102,7 +102,6 @@ const bookPartType = {
     sections: [
         SECTION_PART_TITLE__bookPart,
         SECTION_PAGE_NR,
-        SECTION_VERSION,
         SECTION_AUTHOR__bookPart_part,
         SECTION_AUTHOR__bookPart_fullBook,
         SECTION_EDITOR,
@@ -124,11 +123,11 @@ const eBookPartType = {
     sections: [
         SECTION_PART_TITLE__bookPart,
         SECTION_PAGE_NR,
-        SECTION_VERSION,
         SECTION_AUTHOR__bookPart_part,
         SECTION_AUTHOR__bookPart_fullBook,
         SECTION_EDITOR,
         SECTION_TITLE,
+        SECTION_VERSION,
         SECTION_VERSION,
         SECTION_MATERIAL_ID
     ]
