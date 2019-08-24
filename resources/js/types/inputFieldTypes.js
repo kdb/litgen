@@ -118,6 +118,15 @@ const FIELD_SOURCE_TITLE = {
     placeholder: "eks. Faglige forbindelser i dansk"
 }
 
+const FIELD_SERIE_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_SERIE_TITLE",
+    fieldType: "input",
+    name: null,
+    label: "Serietitle",
+    placeholder: "MANGLER"
+}
+
 const FIELD_UNDER_TITLE = {
     id: uuidv4(),
     keyName: "FIELD_UNDER_TITLE",
@@ -301,6 +310,44 @@ const FIELD_AUTHOR_EDITOR = {
     placeholder: null
 }
 
+//--------------------------------------------------------------
+
+const FIELD_MOVIE_PRODUCTION_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_PRODUCTION_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MOVIE_PRODUCTION_CITY = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_PRODUCTION_CITY",
+    fieldType: "input",
+    name: null,
+    label: "By",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MOVIE_PRODUCTION_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_PRODUCTION_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER",
+    fieldType: "checkbox",
+    name: null,
+    label: "Instruktør er også producer",
+    placeholder: null
+}
+
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
     FIELD_PUBLICATION_DAY,
@@ -317,6 +364,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_SOURCE_TITLE,
     FIELD_UNDER_TITLE,
     FIELD_PART_TITLE,
+    FIELD_SERIE_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
@@ -334,5 +382,9 @@ export const INPUT_FIELD_TYPES = {
     FIELD_EDITOR_FIRST_NAME,
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
-    FIELD_NAME_NEWSPAPER
+    FIELD_NAME_NEWSPAPER,
+    FIELD_MOVIE_PRODUCTION_NAME,
+    FIELD_MOVIE_PRODUCTION_CITY,
+    FIELD_MOVIE_PRODUCTION_COUNTRY,
+    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
 }

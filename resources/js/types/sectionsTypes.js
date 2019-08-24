@@ -20,6 +20,7 @@ const {
     FIELD_SOURCE_TITLE,
     FIELD_UNDER_TITLE,
     FIELD_PART_TITLE,
+    FIELD_SERIE_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
@@ -37,7 +38,11 @@ const {
     FIELD_EDITOR_FIRST_NAME,
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
-    FIELD_NAME_NEWSPAPER
+    FIELD_NAME_NEWSPAPER,
+    FIELD_MOVIE_PRODUCTION_NAME,
+    FIELD_MOVIE_PRODUCTION_CITY,
+    FIELD_MOVIE_PRODUCTION_COUNTRY,
+    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -158,51 +163,10 @@ const SECTION_AUTHOR__bookPart_fullBook = {
     ]
 }
 
-const SECTION_AUTHOR__eBookPart_fullBook = {
-    ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__eBookPart_fullBook",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ANONYMOUS,
-        FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
 const SECTION_AUTHOR__bookPart_part = {
     ...SECTION_AUTHOR__base,
     title: "Forfatter til del",
     keyName: "SECTION_AUTHOR__bookPart_part",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_UNKNOWN_PART,
-        FIELD_AUTHOR_ANONYMOUS_PART,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
-const SECTION_AUTHOR__eBookPart_part = {
-    ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__eBookPart_part",
     fields: [
         {
             field: FIELD_AUTHOR_FIRST_NAME,
@@ -239,6 +203,7 @@ const SECTION_AUTHOR__website = {
         FIELD_AUTHOR_ALIAS
     ]
 }
+
 
 // ----------------------------------------------------------------
 
@@ -314,8 +279,9 @@ const SECTION_VERSION = {
     ]
 }
 
-const SECTION_VERSION__thesis = {
+const SECTION_VERSION__release_year = {
     ...SECTION_VERSION__base,
+    className: ``,
     keyName: "SECTION_VERSION",
     fields: [
         {
@@ -405,6 +371,21 @@ const SECTION_TITLE = {
     ]
 }
 
+const SECTION_TITLE__movie = {
+    ...SECTION_TITLE__base,
+    keyName: "SECTION_TITLE__movie",
+    fields: [
+        {
+            field: FIELD_SOURCE_TITLE,
+            required: true
+        },
+        {
+            field: FIELD_SERIE_TITLE,
+            required: false
+        }  
+    ]
+}
+
 const SECTION_PART_TITLE__bookPart = {
     ...SECTION_TITLE__base,
     keyName: "SECTION_TITLE__bookPart",
@@ -415,6 +396,8 @@ const SECTION_PART_TITLE__bookPart = {
         }   
     ]
 }
+
+
 // ----------------------------------------------------------------
 
 const SECTION_PAGE_NR = {
@@ -472,7 +455,7 @@ const SECTION_MATERIAL_ID = {
     ]
 }
 
-const SECTION_MATERIAL_ID__thesis = {
+const SECTION_MATERIAL_ID__url_or_db = {
     keyName: "SECTION_MATERIAL_ID",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
@@ -587,14 +570,36 @@ const SECTION_RELEASEDATE = {
     ]
 }
 
-
 // ----------------------------------------------------------------
 
+const SECTION_MOVIE_PRODUCTION = {
+    keyName: "SECTION_MOVIE_PRODUCTION",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Filmselskab",
+    fields: [
+        {
+            field: FIELD_MOVIE_PRODUCTION_NAME,
+            required: false
+        },
+        {
+            field: FIELD_MOVIE_PRODUCTION_CITY,
+            required: false
+        },
+        {
+            field: FIELD_MOVIE_PRODUCTION_COUNTRY,
+            required: false
+        },
+    ]
+}
+
+
+// ----------------------------------------------------------------
 
 const SECTION_ADDTIONAL_ANNOTATIONS = {
     keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-additional-annotations`,
+    className: `section-1-col`,
     title: "MANGLER",
     fields: [
         {
@@ -602,6 +607,46 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
             required: false
         }
     ]
+}
+
+// ----------------------------------------------------------------
+
+const SECTION_INSTRUCTOR = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Instruktør",
+    keyName: "SECTION_INSTRUCTOR",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
+    ]
+}
+
+const SECTION_PRODUCER = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Producer",
+    keyName: "SECTION_PRODUCER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: []
 }
 
 
@@ -613,21 +658,20 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
-    SECTION_AUTHOR__eBookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
-    SECTION_AUTHOR__eBookPart_part,
     SECTION_AUTHOR__website,
     SECTION_VERSION__book,
     SECTION_VERSION,
-    SECTION_VERSION__thesis,
+    SECTION_VERSION__release_year,
     SECTION_EDITOR,
     SECTION_TITLE,
+    SECTION_TITLE__movie,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_MATERIAL_ID,
-    SECTION_MATERIAL_ID__thesis,
+    SECTION_MATERIAL_ID__url_or_db,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_EDUCATION_AND_INSTITUTION,
@@ -635,5 +679,8 @@ export const SECTIONS_TYPES = {
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASEDATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
+    SECTION_MOVIE_PRODUCTION,
+    SECTION_INSTRUCTOR,
+    SECTION_PRODUCER,
 }
 

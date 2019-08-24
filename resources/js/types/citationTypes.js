@@ -6,21 +6,20 @@ const {
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
-    SECTION_AUTHOR__eBookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
-    SECTION_AUTHOR__eBookPart_part,
     SECTION_AUTHOR__website,
     SECTION_VERSION__book,
     SECTION_VERSION,
-    SECTION_VERSION__thesis,
+    SECTION_VERSION__release_year,
     SECTION_EDITOR,
     SECTION_TITLE,
+    SECTION_TITLE__movie,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_MATERIAL_ID,
-    SECTION_MATERIAL_ID__thesis,
+    SECTION_MATERIAL_ID__url_or_db,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_EDUCATION_AND_INSTITUTION,
@@ -28,6 +27,9 @@ const {
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASEDATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
+    SECTION_MOVIE_PRODUCTION,
+    SECTION_INSTRUCTOR,
+    SECTION_PRODUCER,
 } = SECTIONS_TYPES
 
 const { 
@@ -42,6 +44,7 @@ const {
     MATERIAL_PART_BOOK,
     MATERIAL_THESIS,
     MATERIAL_NEWSPAPER,
+    MATERIAL_MOVIE,
 } = MATERIAL_TYPES
 
 
@@ -151,9 +154,9 @@ const thesisType = {
     sections: [
         SECTION_TITLE,
         SECTION_AUTHOR__thesis,
-        SECTION_VERSION__thesis,
+        SECTION_VERSION__release_year,
         SECTION_EDUCATION_AND_INSTITUTION,
-        SECTION_MATERIAL_ID__thesis
+        SECTION_MATERIAL_ID__url_or_db
     ]
 }
 
@@ -174,7 +177,27 @@ const newspaperType = {
         SECTION_RELEASEDATE,
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
-        SECTION_MATERIAL_ID__thesis,
+        SECTION_MATERIAL_ID__url_or_db,
+    ]
+}
+
+const movieBlurayDvdType = {
+    id: '7',
+    formatTitle: 'Film',
+    type: 'newspaper',
+    urlSlug: 'film-bluray-eller-dvd',
+    materialTitle: 'Bluray / Dvd',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE__movie,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_MOVIE_PRODUCTION,
+        SECTION_MATERIAL_ID__url_or_db,
+        SECTION_ADDTIONAL_ANNOTATIONS
     ]
 }
 
@@ -185,6 +208,7 @@ const citationTypes = [
     eBookPartType,
     thesisType,
     newspaperType,
+    movieBlurayDvdType,
     // eBookPartType,
     // thesisType
 ]

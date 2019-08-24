@@ -9,5 +9,6 @@ export const MATERIAL_TYPES = {
     MATERIAL_BOOK: 'menuImagery',
     MATERIAL_PART_BOOK: 'menuAudible',
     MATERIAL_THESIS: 'materialThesis',
-    MATERIAL_NEWSPAPER: 'materialNewspaper'
+    MATERIAL_NEWSPAPER: 'materialNewspaper',
+    MATERIAL_MOVIE: 'materialMovie'
 }

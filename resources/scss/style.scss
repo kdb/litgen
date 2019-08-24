@@ -308,6 +308,16 @@
 
 }
 
+.section-3-col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.section-2-col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .section-container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
