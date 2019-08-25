@@ -2,7 +2,7 @@ import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
 import { SECTIONS_TYPES } from './sectionsTypes'
 
 const {
-    SECTION_AUTHOR__book,
+    SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
@@ -18,6 +18,8 @@ const {
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
+    SECTION_PUBLISHER__all_true,
+    SECTION_PUBLISHER__all_false,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -31,6 +33,14 @@ const {
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
+    SECTION_MUSIC_COMPOSER,
+    SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_TITLE,
+    SECTION_MUSIC_TITLE_album,
+    SECTION_MUSIC_ARTIST,
+    SECTION_MUSIC_SONG_WRITER,
+    SECTION_MUSIC_YEAR,
+    SECTION_MUSIC_YEAR__copyright_true,
 } = SECTIONS_TYPES
 
 const { 
@@ -46,6 +56,8 @@ const {
     MATERIAL_THESIS,
     MATERIAL_NEWSPAPER,
     MATERIAL_MOVIE,
+    MATERIAL_SOUNDBOOK,
+    MATERIAL_MUSIC,
 } = MATERIAL_TYPES
 
 
@@ -74,7 +86,7 @@ const bookType = {
     navigationVisible: true,
     sections: [
         SECTION_TITLE,
-        SECTION_AUTHOR__book,
+        SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
         SECTION_VERSION__book,
         SECTION_PUBLISHER
@@ -242,6 +254,135 @@ const movieOtherFormatType = {
     ]
 }
 
+const audiobookCdType = {
+    id: '10',
+    formatTitle: 'Lydbog',
+    type: 'audiobookCd',
+    urlSlug: 'lydbog-cd',
+    materialTitle: 'CD',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
+        SECTION_PUBLISHER__all_true,
+        SECTION_VERSION__release_year
+    ]
+}
+
+const audiobookKasetteType = {
+    id: '11',
+    formatTitle: 'Lydbog',
+    type: 'audiobookKasette',
+    urlSlug: 'lydbog-kasette',
+    materialTitle: 'Kasette',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: audiobookCdType.sections
+}
+
+const audiobookStreamingType = {
+    id: '12',
+    formatTitle: 'Lydbog',
+    type: 'audiobookStreaming',
+    urlSlug: 'lydbog-streaming',
+    materialTitle: 'Streaming',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
+        SECTION_PUBLISHER__all_false,
+        SECTION_VERSION__release_year,
+        SECTION_MATERIAL_ID__url_true
+    ]
+}
+
+const audiobookOtherFormatsType = {
+    id: '13',
+    formatTitle: 'Lydbog',
+    type: 'audiobookOtherFormats',
+    urlSlug: 'lydbog-andre-formater',
+    materialTitle: 'Andre formater',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
+        SECTION_PUBLISHER__all_false,
+        SECTION_VERSION__release_year,
+        SECTION_MATERIAL_ID__url_false
+    ]
+}
+
+const musicOtherFormatsType = {
+    id: '14',
+    formatTitle: 'Musik',
+    type: 'musicOtherFormats',
+    urlSlug: 'musik-andre-formater',
+    materialTitle: 'Andre formater',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: true,
+    sections: [
+        SECTION_MUSIC_TITLE_album,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_YEAR,
+        SECTION_MUSIC_RECORD,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_false,
+    ]
+}
+
+const musicSreamingType = {
+    id: '15',
+    formatTitle: 'Musik',
+    type: 'musicSreaming',
+    urlSlug: 'musik-streaming',
+    materialTitle: 'Streaming',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_SONG_WRITER,
+        SECTION_MUSIC_YEAR,
+        SECTION_MUSIC_RECORD,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_true,
+    ]
+}
+
+const musicCDType = {
+    id: '16',
+    formatTitle: 'Musik',
+    type: 'musicCD',
+    urlSlug: 'musik-cd',
+    materialTitle: 'CD',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_SONG_WRITER,
+        SECTION_MUSIC_YEAR__copyright_true,
+        SECTION_MUSIC_RECORD,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+    ]
+}
+
 const citationTypes = [
     bookType,
     eBookType,
@@ -252,6 +393,13 @@ const citationTypes = [
     movieBlurayDvdType,
     movieStreamingType,
     movieOtherFormatType,
+    audiobookCdType,
+    audiobookKasetteType,
+    audiobookStreamingType,
+    audiobookOtherFormatsType,
+    musicOtherFormatsType,
+    musicSreamingType,
+    musicCDType,
 ]
 
 export default citationTypes

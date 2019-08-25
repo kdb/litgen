@@ -348,6 +348,83 @@ const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
     placeholder: null
 }
 
+//--------------------------------------------------------------
+
+
+const FIELD_MUSIC_COMPOSER_UKNOWN = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_COMPOSER_UKNOWN",
+    fieldType: "checkbox",
+    name: null,
+    label: "Ukendt komponist",
+    placeholder: null
+}
+
+const FIELD_MUSIC_RECORD_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_RECORD_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_RECORD_CITY = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_RECORD_CITY",
+    fieldType: "input",
+    name: null,
+    label: "By",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_RECORD_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_RECORD_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_SONG_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_SONG_TITLE",
+    fieldType: "input",
+    name: null,
+    label: "Sangtitel",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_TITLE_OF_ALBUM = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_TITLE_OF_ALBUM",
+    fieldType: "input",
+    name: null,
+    label: "Titel på album",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_YEAR_COPYRIGHT = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_YEAR_COPYRIGHT",
+    fieldType: "input",
+    name: null,
+    label: "År for copyright",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_YEAR_RECORDING = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_YEAR_RECORDING",
+    fieldType: "input",
+    name: null,
+    label: "År for indspilning",
+    placeholder: "MANGLER"
+}
+
+
+
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
     FIELD_PUBLICATION_DAY,
@@ -387,4 +464,12 @@ export const INPUT_FIELD_TYPES = {
     FIELD_MOVIE_PRODUCTION_CITY,
     FIELD_MOVIE_PRODUCTION_COUNTRY,
     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MUSIC_COMPOSER_UKNOWN,
+    FIELD_MUSIC_RECORD_NAME,
+    FIELD_MUSIC_RECORD_CITY,
+    FIELD_MUSIC_RECORD_COUNTRY,
+    FIELD_MUSIC_SONG_TITLE,
+    FIELD_MUSIC_TITLE_OF_ALBUM,
+    FIELD_MUSIC_YEAR_COPYRIGHT,
+    FIELD_MUSIC_YEAR_RECORDING,
 }

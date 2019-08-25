@@ -43,6 +43,14 @@ const {
     FIELD_MOVIE_PRODUCTION_CITY,
     FIELD_MOVIE_PRODUCTION_COUNTRY,
     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MUSIC_COMPOSER_UKNOWN,
+    FIELD_MUSIC_RECORD_NAME,
+    FIELD_MUSIC_RECORD_CITY,
+    FIELD_MUSIC_RECORD_COUNTRY,
+    FIELD_MUSIC_SONG_TITLE,
+    FIELD_MUSIC_TITLE_OF_ALBUM,
+    FIELD_MUSIC_YEAR_COPYRIGHT,
+    FIELD_MUSIC_YEAR_RECORDING,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -83,9 +91,9 @@ const SECTION_AUTHOR__base = {
     title: "Forfatter"
 }
 
-const SECTION_AUTHOR__book = {
+const SECTION_AUTHOR__all_true = {
     ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__book",
+    keyName: "SECTION_AUTHOR__all_true",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
@@ -341,6 +349,45 @@ const SECTION_PUBLISHER__thesis = {
             field: FIELD_PUBLISHER_COUNTRY,
             required: false
         }
+    ]
+}
+
+const SECTION_PUBLISHER__all_true = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: true
+        },
+        {
+            field: FIELD_PUBLISHER_CITY,
+            required: true
+        },
+        {
+            field: FIELD_PUBLISHER_COUNTRY,
+            required: true
+        },
+    ]
+}
+
+
+const SECTION_PUBLISHER__all_false = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: false
+        },
+        {
+            field: FIELD_PUBLISHER_CITY,
+            required: false
+        },
+        {
+            field: FIELD_PUBLISHER_COUNTRY,
+            required: false
+        },
     ]
 }
 
@@ -661,12 +708,163 @@ const SECTION_PRODUCER = {
     checkboxes: []
 }
 
+// ----------------------------------------------------------------
+
+const SECTION_MUSIC_COMPOSER = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Komponist",
+    keyName: "SECTION_MUSIC_COMPOSER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+        FIELD_MUSIC_COMPOSER_UKNOWN,
+    ]
+}
+
+const SECTION_MUSIC_ARTIST = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Udøvende kunstner",
+    keyName: "SECTION_MUSIC_ARTIST",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
+
+const SECTION_MUSIC_SONG_WRITER = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Tekstforfatter",
+    keyName: "SECTION_MUSIC_SONG_WRITER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
+
+
+const SECTION_MUSIC_RECORD = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "Pladeselskab",
+    keyName: "SECTION_MUSIC_RECORD",
+    fields: [
+        {
+            field: FIELD_MUSIC_RECORD_NAME,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_RECORD_CITY,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_RECORD_COUNTRY,
+            required: false
+        }
+    ]
+}
+
+const SECTION_MUSIC_TITLE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_TITLE",
+    fields: [
+        {
+            field: FIELD_MUSIC_SONG_TITLE,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_TITLE_OF_ALBUM,
+            required: true
+        }
+    ]
+}
+
+const SECTION_MUSIC_TITLE_album = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_TITLE_album",
+    fields: [
+        {
+            field: FIELD_MUSIC_TITLE_OF_ALBUM,
+            required: true
+        }
+    ]
+}
+
+const SECTION_MUSIC_YEAR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_YEAR",
+    fields: [
+        {
+            field: FIELD_MUSIC_YEAR_COPYRIGHT,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_YEAR_RECORDING,
+            required: false
+        }
+    ]
+}
+
+const SECTION_MUSIC_YEAR__copyright_true = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_YEAR__copyright_true",
+    fields: [
+        {
+            field: FIELD_MUSIC_YEAR_COPYRIGHT,
+            required: true
+        },
+        {
+            field: FIELD_MUSIC_YEAR_RECORDING,
+            required: false
+        }
+    ]
+}
+
+
+
 
 // ----------------------------------------------------------------
 
 
 export const SECTIONS_TYPES = {
-    SECTION_AUTHOR__book,
+    SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
@@ -682,6 +880,8 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
+    SECTION_PUBLISHER__all_true,
+    SECTION_PUBLISHER__all_false,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -695,5 +895,13 @@ export const SECTIONS_TYPES = {
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
+    SECTION_MUSIC_COMPOSER,
+    SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_TITLE,
+    SECTION_MUSIC_TITLE_album,
+    SECTION_MUSIC_ARTIST,
+    SECTION_MUSIC_SONG_WRITER,
+    SECTION_MUSIC_YEAR,
+    SECTION_MUSIC_YEAR__copyright_true,
 }
 
