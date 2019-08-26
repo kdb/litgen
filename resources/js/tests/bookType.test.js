@@ -83,14 +83,14 @@ describe('bookType', () => {
     // Alle obligatoriske felter udfyldt
     it('renders simple case', () => {
         const data = {
-            SECTION_AUTHOR__book: {
+            SECTION_AUTHOR__all_true: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
             SECTION_VERSION__book: {
-                FIELD_PUBLICATION_YEAR: '{år}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {
@@ -102,20 +102,21 @@ describe('bookType', () => {
                 FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
+
         const citation = submitCitation('bog', data)
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udgave). {by}, {land}: {forlag}.')
     })
 
     it('handles 1st edition', () => {
         const data = {
-            SECTION_AUTHOR__book: {
+            SECTION_AUTHOR__all_true: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
             SECTION_VERSION__book: {
-                FIELD_PUBLICATION_YEAR: '{år}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '1'
             },
             SECTION_TITLE: {
@@ -134,14 +135,14 @@ describe('bookType', () => {
     // Alle obligatoriske felter + undertitel.
     it('renders with subtitle', () => {
         const data = {
-            SECTION_AUTHOR__book: {
+            SECTION_AUTHOR__all_true: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
             SECTION_VERSION__book: {
-                FIELD_PUBLICATION_YEAR: '{år}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {
@@ -164,7 +165,7 @@ describe('bookType', () => {
     // Alle obligatoriske felter udfyldt og 2-7 forfattere.
     it('handles multiple authors', () => {
         const data = {
-            SECTION_AUTHOR__book: {
+            SECTION_AUTHOR__all_true: {
                 fields: [
                     {
                         FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
@@ -181,7 +182,7 @@ describe('bookType', () => {
                 ],
             },
             SECTION_VERSION__book: {
-                FIELD_PUBLICATION_YEAR: '{år}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {
@@ -206,13 +207,13 @@ describe('bookType', () => {
     // Anonym forfatter
     it('renders with anonymous author', () => {
         const data = {
-            SECTION_AUTHOR__book: {
+            SECTION_AUTHOR__all_true: {
                 checkboxes: {
                     FIELD_AUTHOR_ANONYMOUS: true
                 }
             },
             SECTION_VERSION__book: {
-                FIELD_PUBLICATION_YEAR: '{år}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {

@@ -99,7 +99,7 @@ const bookType = {
         const edition = sectionRender(SECTION_VERSION__book, citation)
         const editionRender = edition[1] == 1 ? '' : ' (' + edition[1] + '. udgave)'
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
-        return sectionRender(SECTION_AUTHOR__book, citation) + '. ('
+        return sectionRender(SECTION_AUTHOR__all_true, citation) + '. ('
             + edition[0] + '). '
             + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.';

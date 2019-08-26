@@ -111,7 +111,6 @@ const SECTION_AUTHOR__all_true = {
         FIELD_AUTHOR_ALIAS
     ],
     render: function (data) {
-        console.log(data)
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym"
         }
@@ -279,7 +278,7 @@ const SECTION_VERSION__book = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR, data.FIELD_PUBLICATION_EDITION]
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, data.FIELD_PUBLICATION_EDITION]
     }
 }
 
