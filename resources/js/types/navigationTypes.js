@@ -13,4 +13,5 @@ export const MATERIAL_TYPES = {
     MATERIAL_MOVIE: 'materialMovie',
     MATERIAL_SOUNDBOOK: 'materialSoundbook',
     MATERIAL_MUSIC: 'materialMusic',
+    MATERIAL_WEBSITE: 'materialWebside',
 }

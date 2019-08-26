@@ -8,6 +8,7 @@ const {
     SECTION_AUTHOR__bookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__website,
+    SECTION_AUTHOR__unknown_anonymous,
     SECTION_VERSION__book,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
@@ -28,7 +29,9 @@ const {
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
-    SECTION_RELEASEDATE,
+    SECTION_RELEASE_DATE,
+    SECTION_LOCALIZATION_DATE,
+    SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
@@ -42,6 +45,7 @@ const {
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,
+    SECTION_REVIEW,
 } = SECTIONS_TYPES
 
 const {
@@ -59,6 +63,7 @@ const {
     MATERIAL_MOVIE,
     MATERIAL_SOUNDBOOK,
     MATERIAL_MUSIC,
+    MATERIAL_WEBSITE,
 } = MATERIAL_TYPES
 
 
@@ -213,13 +218,125 @@ const newspaperType = {
     navigationVisible: true,
     sections: [
         SECTION_TITLE,
-        SECTION_AUTHOR__website,
+        SECTION_AUTHOR__unknown_anonymous,
         SECTION_NAME_OF_SECTION_OR_APPENDIX,
         SECTION_NAME_OF_NEWSPAPER,
-        SECTION_RELEASEDATE,
+        SECTION_RELEASE_DATE,
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
+    ]
+}
+
+
+// Webside_Internetkilde: 
+
+// blog post
+// blog kommentar
+// information på en webside
+// Pressemeddelse
+// wikipedia artikel
+// blog kommentar
+
+
+const websiteBlogPostType = {
+    id: '11',
+    formatTitle: 'Webside / Internetkilde',
+    type: 'websiteBlogPost',
+    urlSlug: 'webside-blog-post',
+    materialTitle: 'Blog post',
+    materialType: MATERIAL_WEBSITE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_PUBLICATION_DATE,
+        SECTION_LOCALIZATION_DATE,
+        SECTION_MATERIAL_ID__url_true,
+    ]
+}
+
+// Multiple webside citations is identical, so a base is helpful
+const website_BASE = {
+    formatTitle: 'Webside / Internetkilde',
+    navigationVisible: false,
+    materialType: MATERIAL_WEBSITE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: websiteBlogPostType.sections
+}
+
+const websiteBlogCommentType = {
+    id: '12',
+    type: 'websiteBlogComment',
+    urlSlug: 'webside-blog-kommentar',
+    materialTitle: 'Blog kommentar',
+    ...website_BASE
+}
+
+const websiteInformationType = {
+    id: '14',
+    type: 'websiteInformation',
+    urlSlug: 'webside-med-information',
+    materialTitle: 'Information på en webside',
+    ...website_BASE
+}
+
+const websitePressReleaseType = {
+    id: '15',
+    type: 'websitePressRelease',
+    urlSlug: 'webside-pressemeddelse',
+    materialTitle: 'Pressemeddelse',
+    ...website_BASE
+}
+
+const websiteWikipediaArticleType = {
+    id: '16',
+    type: 'websiteWikipediaArticle',
+    urlSlug: 'webside-wikipedia-artikel',
+    materialTitle: 'Wikipedia artikel',
+    ...website_BASE
+}
+
+const websiteOtherformatType = {
+    id: '17',
+    type: 'websiteOtherformat',
+    urlSlug: 'webside-andet-format',
+    materialTitle: 'Andet format',
+    formatTitle: 'Webside / Internetkilde',
+    navigationVisible: false,
+    materialType: MATERIAL_WEBSITE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_DESCRIBE_FORMAT,
+        SECTION_TITLE,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_PUBLICATION_DATE,
+        SECTION_LOCALIZATION_DATE,
+        SECTION_MATERIAL_ID__url_true,
+    ]
+}
+
+const websiteReviewType = {
+    id: '17',
+    type: 'websiteReview',
+    urlSlug: 'webside-anmeldelse',
+    materialTitle: 'Anmeldelse',
+    formatTitle: 'Webside / Internetkilde',
+    navigationVisible: false,
+    materialType: MATERIAL_WEBSITE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_DESCRIBE_FORMAT,
+        SECTION_TITLE,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_REVIEW,
+        SECTION_PUBLICATION_DATE,
+        SECTION_LOCALIZATION_DATE,
+        SECTION_MATERIAL_ID__url_true,
     ]
 }
 
@@ -458,6 +575,13 @@ const citationTypes = [
     eBookPartType,
     thesisType,
     newspaperType,
+    websiteBlogPostType,
+    websiteBlogCommentType,
+    websiteInformationType,
+    websitePressReleaseType,
+    websiteWikipediaArticleType,
+    websiteOtherformatType,
+    websiteReviewType,
     movieBlurayType,
     movieDvdType,
     movieStreamingType,
