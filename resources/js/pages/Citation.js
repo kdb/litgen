@@ -73,6 +73,7 @@ export const Citation = (props) => {
                     citationType={citationType}
                     materialType={materialType}
                     match={match}
+                    history={history}
                 />
             </div>
             <div className="citation-element">
