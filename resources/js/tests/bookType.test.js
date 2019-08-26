@@ -1,6 +1,5 @@
 import React from 'react';
 import { mount } from 'enzyme';
-import TestUtils from 'react-dom/test-utils'; // ES6
 
 // Note that the braces means we're importing the unwrapped component.
 import { Citation } from '../pages/Citation'
