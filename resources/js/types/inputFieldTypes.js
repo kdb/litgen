@@ -10,18 +10,36 @@ const FIELD_ORIGINAL_YEAR = {
     placeholder: "2006"
 }
 
-const FIELD_PUBLICATION_DATE = {
+const FIELD_PUBLICATION_DAY = {
     id: uuidv4(),
-    keyName: "FIELD_PUBLICATION_DATE",
+    keyName: "FIELD_PUBLICATION_DAY",
     fieldType: "input",
-    name: "Publiceringsdato",
-    label: null,
-    placeholder: null
+    name: null,
+    label: "Dag",
+    placeholder: "MANGLER"
+}
+
+const FIELD_PUBLICATION_MONTH = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_MONTH",
+    fieldType: "input",
+    name: null,
+    label: "Måned",
+    placeholder: "MANGLER"
 }
 
 const FIELD_PUBLICATION_YEAR = {
     id: uuidv4(),
     keyName: "FIELD_PUBLICATION_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "År",
+    placeholder: "MANGLER"
+}
+
+const FIELD_PUBLICATION_YEAR_RELEASE = {
+    id: uuidv4(),
+    keyName: "FIELD_PUBLICATION_YEAR_RELEASE",
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
@@ -78,8 +96,8 @@ const FIELD_PAGENR_FROM = {
     keyName: "FIELD_PAGENR_FROM",
     fieldType: "input",
     name: null,
-    label: "Sidetal fra",
-    placeholder: ""
+    label: "Fra side",
+    placeholder: null
 }
 
 const FIELD_PAGENR_TO = {
@@ -87,7 +105,7 @@ const FIELD_PAGENR_TO = {
     keyName: "FIELD_PAGENR_TO",
     fieldType: "input",
     name: null,
-    label: "Sidetal til",
+    label: "Til side",
     placeholder: null
 }
 
@@ -98,6 +116,15 @@ const FIELD_SOURCE_TITLE = {
     name: null,
     label: "Titel",
     placeholder: "eks. Faglige forbindelser i dansk"
+}
+
+const FIELD_SERIE_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_SERIE_TITLE",
+    fieldType: "input",
+    name: null,
+    label: "Serietitle",
+    placeholder: "MANGLER"
 }
 
 const FIELD_UNDER_TITLE = {
@@ -163,12 +190,30 @@ const FIELD_EDUCATION_AND_INSTITUTION_NAME = {
     placeholder: "MANGLER"
 }
 
-const FIELD_ADDTIONAL_ANNOTATIONS = {
+const FIELD_ADDITIONAL_ANNOTATIONS = {
     id: uuidv4(),
-    keyName: "FIELD_ADDTIONAL_ANNOTATIONS",
+    keyName: "FIELD_ADDITIONAL_ANNOTATIONS",
     fieldType: "input",
-    name: "Uddybende oplysninger",
-    label: null,
+    name: null,
+    label: "Uddybende oplysninger",
+    placeholder: "MANGLER"
+}
+
+const FIELD_NAME_SECTION_OR_APPENDIX = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_SECTION_OR_APPENDIX",
+    fieldType: "input",
+    name: null,
+    label: "Navn på sektion / tillæg",
+    placeholder: "MANGLER"
+}
+
+const FIELD_NAME_NEWSPAPER = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_NEWSPAPER",
+    fieldType: "input",
+    name: null,
+    label: "Navn på avisartikel",
     placeholder: "MANGLER"
 }
 
@@ -265,10 +310,127 @@ const FIELD_AUTHOR_EDITOR = {
     placeholder: null
 }
 
+//--------------------------------------------------------------
+
+const FIELD_MOVIE_PRODUCTION_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_PRODUCTION_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MOVIE_PRODUCTION_CITY = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_PRODUCTION_CITY",
+    fieldType: "input",
+    name: null,
+    label: "By",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MOVIE_PRODUCTION_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_PRODUCTION_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER",
+    fieldType: "checkbox",
+    name: null,
+    label: "Instruktør er også producer",
+    placeholder: null
+}
+
+//--------------------------------------------------------------
+
+
+const FIELD_MUSIC_COMPOSER_UKNOWN = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_COMPOSER_UKNOWN",
+    fieldType: "checkbox",
+    name: null,
+    label: "Ukendt komponist",
+    placeholder: null
+}
+
+const FIELD_MUSIC_RECORD_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_RECORD_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_RECORD_CITY = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_RECORD_CITY",
+    fieldType: "input",
+    name: null,
+    label: "By",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_RECORD_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_RECORD_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_SONG_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_SONG_TITLE",
+    fieldType: "input",
+    name: null,
+    label: "Sangtitel",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_TITLE_OF_ALBUM = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_TITLE_OF_ALBUM",
+    fieldType: "input",
+    name: null,
+    label: "Titel på album",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_YEAR_COPYRIGHT = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_YEAR_COPYRIGHT",
+    fieldType: "input",
+    name: null,
+    label: "År for copyright",
+    placeholder: "MANGLER"
+}
+
+const FIELD_MUSIC_YEAR_RECORDING = {
+    id: uuidv4(),
+    keyName: "FIELD_MUSIC_YEAR_RECORDING",
+    fieldType: "input",
+    name: null,
+    label: "År for indspilning",
+    placeholder: "MANGLER"
+}
+
+
+
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
-    FIELD_PUBLICATION_DATE,
+    FIELD_PUBLICATION_DAY,
+    FIELD_PUBLICATION_MONTH,
     FIELD_PUBLICATION_YEAR,
+    FIELD_PUBLICATION_YEAR_RELEASE,
     FIELD_PUBLICATION_EDITION,
     FIELD_PUBLICATION_SERIE,
     FIELD_PUBLISHER_NAME,
@@ -279,12 +441,13 @@ export const INPUT_FIELD_TYPES = {
     FIELD_SOURCE_TITLE,
     FIELD_UNDER_TITLE,
     FIELD_PART_TITLE,
+    FIELD_SERIE_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
     FIELD_EDUCATION_AND_INSTITUTION_NAME,
     FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
-    FIELD_ADDTIONAL_ANNOTATIONS,
+    FIELD_ADDITIONAL_ANNOTATIONS,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,
     FIELD_AUTHOR_ALIAS,
@@ -294,5 +457,19 @@ export const INPUT_FIELD_TYPES = {
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
     FIELD_EDITOR_FIRST_NAME,
-    FIELD_EDITOR_LAST_NAME
+    FIELD_EDITOR_LAST_NAME,
+    FIELD_NAME_SECTION_OR_APPENDIX,
+    FIELD_NAME_NEWSPAPER,
+    FIELD_MOVIE_PRODUCTION_NAME,
+    FIELD_MOVIE_PRODUCTION_CITY,
+    FIELD_MOVIE_PRODUCTION_COUNTRY,
+    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MUSIC_COMPOSER_UKNOWN,
+    FIELD_MUSIC_RECORD_NAME,
+    FIELD_MUSIC_RECORD_CITY,
+    FIELD_MUSIC_RECORD_COUNTRY,
+    FIELD_MUSIC_SONG_TITLE,
+    FIELD_MUSIC_TITLE_OF_ALBUM,
+    FIELD_MUSIC_YEAR_COPYRIGHT,
+    FIELD_MUSIC_YEAR_RECORDING,
 }

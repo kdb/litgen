@@ -6,8 +6,10 @@ import { INPUT_FIELD_TYPES } from './inputFieldTypes'
 
 const {
     FIELD_ORIGINAL_YEAR,
-    FIELD_PUBLICATION_DATE,
+    FIELD_PUBLICATION_DAY,
+    FIELD_PUBLICATION_MONTH,
     FIELD_PUBLICATION_YEAR,
+    FIELD_PUBLICATION_YEAR_RELEASE,
     FIELD_PUBLICATION_EDITION,
     FIELD_PUBLICATION_SERIE,
     FIELD_PUBLISHER_NAME,
@@ -18,12 +20,13 @@ const {
     FIELD_SOURCE_TITLE,
     FIELD_UNDER_TITLE,
     FIELD_PART_TITLE,
+    FIELD_SERIE_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
     FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
     FIELD_EDUCATION_AND_INSTITUTION_NAME,
-    FIELD_ADDTIONAL_ANNOTATIONS,
+    FIELD_ADDITIONAL_ANNOTATIONS,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,
     FIELD_AUTHOR_ALIAS,
@@ -33,7 +36,21 @@ const {
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
     FIELD_EDITOR_FIRST_NAME,
-    FIELD_EDITOR_LAST_NAME
+    FIELD_EDITOR_LAST_NAME,
+    FIELD_NAME_SECTION_OR_APPENDIX,
+    FIELD_NAME_NEWSPAPER,
+    FIELD_MOVIE_PRODUCTION_NAME,
+    FIELD_MOVIE_PRODUCTION_CITY,
+    FIELD_MOVIE_PRODUCTION_COUNTRY,
+    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MUSIC_COMPOSER_UKNOWN,
+    FIELD_MUSIC_RECORD_NAME,
+    FIELD_MUSIC_RECORD_CITY,
+    FIELD_MUSIC_RECORD_COUNTRY,
+    FIELD_MUSIC_SONG_TITLE,
+    FIELD_MUSIC_TITLE_OF_ALBUM,
+    FIELD_MUSIC_YEAR_COPYRIGHT,
+    FIELD_MUSIC_YEAR_RECORDING,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -46,7 +63,7 @@ export const Sections = (props) => {
 
             const onStateChange = (state) => {
                 onStateUpdate({[section.keyName]: state})
-            }
+            }          
 
             return (
                 <div className="section-container" key={section.keyName}>
@@ -71,12 +88,12 @@ export const Sections = (props) => {
 const SECTION_AUTHOR__base = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
+    title: "Forfatter"
 }
 
-const SECTION_AUTHOR__book = {
+const SECTION_AUTHOR__all_true = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til bog",
-    keyName: "SECTION_AUTHOR__book",
+    keyName: "SECTION_AUTHOR__all_true",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
@@ -94,7 +111,6 @@ const SECTION_AUTHOR__book = {
         FIELD_AUTHOR_ALIAS
     ],
     render: function (data) {
-        console.log(data)
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym"
         }
@@ -113,17 +129,16 @@ const SECTION_AUTHOR__book = {
 
 const SECTION_AUTHOR__eBook = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til E-bog",
     keyName: "SECTION_AUTHOR__eBook",
     fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
         {
             field: FIELD_AUTHOR_FIRST_NAME,
             required: true
         },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
@@ -135,7 +150,6 @@ const SECTION_AUTHOR__eBook = {
 
 const SECTION_AUTHOR__thesis = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til afhandling",
     keyName: "SECTION_AUTHOR__thesis",
     fields: [
         {
@@ -152,30 +166,8 @@ const SECTION_AUTHOR__thesis = {
 
 const SECTION_AUTHOR__bookPart_fullBook = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til bog",
     keyName: "SECTION_AUTHOR__bookPart_fullBook",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ANONYMOUS,
-        FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
-const SECTION_AUTHOR__eBookPart_fullBook = {
-    ...SECTION_AUTHOR__base,
-    title: "Forfatter til E-bog",
-    keyName: "SECTION_AUTHOR__eBookPart_fullBook",
+    title: "Forfatter til bog",
     fields: [
         {
             field: FIELD_AUTHOR_FIRST_NAME,
@@ -215,30 +207,8 @@ const SECTION_AUTHOR__bookPart_part = {
     ]
 }
 
-const SECTION_AUTHOR__eBookPart_part = {
-    ...SECTION_AUTHOR__base,
-    title: "Forfatter til del",
-    keyName: "SECTION_AUTHOR__eBookPart_part",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_UNKNOWN_PART,
-        FIELD_AUTHOR_ANONYMOUS_PART,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
 const SECTION_AUTHOR__website = {
     ...SECTION_AUTHOR__base,
-    title: "Forfatter til webside",
     keyName: "SECTION_AUTHOR__website",
     fields: [
         {
@@ -256,6 +226,7 @@ const SECTION_AUTHOR__website = {
         FIELD_AUTHOR_ALIAS
     ]
 }
+
 
 // ----------------------------------------------------------------
 
@@ -298,7 +269,7 @@ const SECTION_VERSION__book = {
             required: true
         },
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
         {
@@ -307,7 +278,7 @@ const SECTION_VERSION__book = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR, data.FIELD_PUBLICATION_EDITION]
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, data.FIELD_PUBLICATION_EDITION]
     }
 }
 
@@ -324,7 +295,7 @@ const SECTION_VERSION = {
             required: false
         },
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
         {
@@ -334,12 +305,12 @@ const SECTION_VERSION = {
     ]
 }
 
-const SECTION_VERSION__thesis = {
+const SECTION_VERSION__release_year = {
     ...SECTION_VERSION__base,
-    keyName: "SECTION_VERSION__thesis",
+    keyName: "SECTION_VERSION__release_year",
     fields: [
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
     ]
@@ -349,7 +320,7 @@ const SECTION_VERSION__thesis = {
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-publisher`,
-    title: "MANGLER"
+    title: "Forlag"
 }
 
 
@@ -402,6 +373,45 @@ const SECTION_PUBLISHER__thesis = {
     ]
 }
 
+const SECTION_PUBLISHER__all_true = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: true
+        },
+        {
+            field: FIELD_PUBLISHER_CITY,
+            required: true
+        },
+        {
+            field: FIELD_PUBLISHER_COUNTRY,
+            required: true
+        },
+    ]
+}
+
+
+const SECTION_PUBLISHER__all_false = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: false
+        },
+        {
+            field: FIELD_PUBLISHER_CITY,
+            required: false
+        },
+        {
+            field: FIELD_PUBLISHER_COUNTRY,
+            required: false
+        },
+    ]
+}
+
 
 
 
@@ -432,6 +442,21 @@ const SECTION_TITLE = {
     }
 }
 
+const SECTION_TITLE__movie = {
+    ...SECTION_TITLE__base,
+    keyName: "SECTION_TITLE__movie",
+    fields: [
+        {
+            field: FIELD_SOURCE_TITLE,
+            required: true
+        },
+        {
+            field: FIELD_SERIE_TITLE,
+            required: false
+        }  
+    ]
+}
+
 const SECTION_PART_TITLE__bookPart = {
     ...SECTION_TITLE__base,
     keyName: "SECTION_TITLE__bookPart",
@@ -442,6 +467,8 @@ const SECTION_PART_TITLE__bookPart = {
         }
     ]
 }
+
+
 // ----------------------------------------------------------------
 
 const SECTION_PAGE_NR = {
@@ -460,6 +487,25 @@ const SECTION_PAGE_NR = {
         }
     ]
 }
+
+const SECTION_PAGE_NR__list = {
+    keyName: "SECTION_PAGE_NR__list",
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: '',
+    title: "Sidetal",
+    fields: [
+        {
+            field: FIELD_PAGENR_FROM,
+            required: false
+        },
+        {
+            field: FIELD_PAGENR_TO,
+            required: false
+        }
+    ],
+    checkboxes: []
+}
+
 
 // ----------------------------------------------------------------
 
@@ -480,8 +526,8 @@ const SECTION_MATERIAL_ID = {
     ]
 }
 
-const SECTION_MATERIAL_ID__thesis = {
-    keyName: "SECTION_MATERIAL_ID",
+const SECTION_MATERIAL_ID__url_false = {
+    keyName: "SECTION_MATERIAL_ID__url_false",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
     title: "MANGLER",
@@ -493,6 +539,18 @@ const SECTION_MATERIAL_ID__thesis = {
     ]
 }
 
+const SECTION_MATERIAL_ID__url_true = {
+    keyName: "SECTION_MATERIAL_ID__url_true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-material-id`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_URL_OR_DB,
+            required: true
+        }
+    ]
+}
 
 
 // ----------------------------------------------------------------
@@ -520,6 +578,7 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
 
 // ----------------------------------------------------------------
 
+// MISSING
 const SECTION_THESIS_TYPES = {
     keyName: "SECTION_THESIS_TYPES",
     componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
@@ -541,31 +600,332 @@ const SECTION_THESIS_TYPES = {
     ]
 }
 
+// ----------------------------------------------------------------
+
+const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
+    keyName: "SECTION_NAME_OF_SECTION_OR_APPENDIX",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-section-or-appendix`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_NAME_SECTION_OR_APPENDIX,
+            required: false
+        },
+    ]
+}
+
+const SECTION_NAME_OF_NEWSPAPER = {
+    keyName: "SECTION_NAME_OF_NEWSPAPER",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-newspaper`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_NAME_NEWSPAPER,
+            required: false
+        },
+    ]
+}
+
+
+// ----------------------------------------------------------------
+
+
+const SECTION_RELEASEDATE = {
+    keyName: "SECTION_RELEASEDATE",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-release-date`,
+    title: "Udgivelsesår",
+    fields: [
+        {
+            field: FIELD_PUBLICATION_DAY,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_PUBLICATION_YEAR,
+            required: false
+        },
+    ]
+}
+
+// ----------------------------------------------------------------
+
+const SECTION_MOVIE_PRODUCTION = {
+    keyName: "SECTION_MOVIE_PRODUCTION",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Filmselskab",
+    fields: [
+        {
+            field: FIELD_MOVIE_PRODUCTION_NAME,
+            required: false
+        },
+        {
+            field: FIELD_MOVIE_PRODUCTION_CITY,
+            required: false
+        },
+        {
+            field: FIELD_MOVIE_PRODUCTION_COUNTRY,
+            required: false
+        },
+    ]
+}
+
+
+// ----------------------------------------------------------------
+
+const SECTION_ADDTIONAL_ANNOTATIONS = {
+    keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_ADDITIONAL_ANNOTATIONS,
+            required: false
+        }
+    ]
+}
+
+// ----------------------------------------------------------------
+
+const SECTION_INSTRUCTOR = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Instruktør",
+    keyName: "SECTION_INSTRUCTOR",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
+    ]
+}
+
+const SECTION_PRODUCER = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Producer",
+    keyName: "SECTION_PRODUCER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: []
+}
+
+// ----------------------------------------------------------------
+
+const SECTION_MUSIC_COMPOSER = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Komponist",
+    keyName: "SECTION_MUSIC_COMPOSER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+        FIELD_MUSIC_COMPOSER_UKNOWN,
+    ]
+}
+
+const SECTION_MUSIC_ARTIST = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Udøvende kunstner",
+    keyName: "SECTION_MUSIC_ARTIST",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
+
+const SECTION_MUSIC_SONG_WRITER = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Tekstforfatter",
+    keyName: "SECTION_MUSIC_SONG_WRITER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
+
+
+const SECTION_MUSIC_RECORD = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "Pladeselskab",
+    keyName: "SECTION_MUSIC_RECORD",
+    fields: [
+        {
+            field: FIELD_MUSIC_RECORD_NAME,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_RECORD_CITY,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_RECORD_COUNTRY,
+            required: false
+        }
+    ]
+}
+
+const SECTION_MUSIC_TITLE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_TITLE",
+    fields: [
+        {
+            field: FIELD_MUSIC_SONG_TITLE,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_TITLE_OF_ALBUM,
+            required: true
+        }
+    ]
+}
+
+const SECTION_MUSIC_TITLE_album = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_TITLE_album",
+    fields: [
+        {
+            field: FIELD_MUSIC_TITLE_OF_ALBUM,
+            required: true
+        }
+    ]
+}
+
+const SECTION_MUSIC_YEAR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_YEAR",
+    fields: [
+        {
+            field: FIELD_MUSIC_YEAR_COPYRIGHT,
+            required: false
+        },
+        {
+            field: FIELD_MUSIC_YEAR_RECORDING,
+            required: false
+        }
+    ]
+}
+
+const SECTION_MUSIC_YEAR__copyright_true = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_MUSIC_YEAR__copyright_true",
+    fields: [
+        {
+            field: FIELD_MUSIC_YEAR_COPYRIGHT,
+            required: true
+        },
+        {
+            field: FIELD_MUSIC_YEAR_RECORDING,
+            required: false
+        }
+    ]
+}
+
+
 
 
 // ----------------------------------------------------------------
 
 
 export const SECTIONS_TYPES = {
-    SECTION_AUTHOR__book,
+    SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
-    SECTION_AUTHOR__eBookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
-    SECTION_AUTHOR__eBookPart_part,
     SECTION_AUTHOR__website,
     SECTION_VERSION__book,
     SECTION_VERSION,
-    SECTION_VERSION__thesis,
+    SECTION_VERSION__release_year,
     SECTION_EDITOR,
     SECTION_TITLE,
+    SECTION_TITLE__movie,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
+    SECTION_PUBLISHER__all_true,
+    SECTION_PUBLISHER__all_false,
     SECTION_MATERIAL_ID,
-    SECTION_MATERIAL_ID__thesis,
+    SECTION_MATERIAL_ID__url_false,
+    SECTION_MATERIAL_ID__url_true,
     SECTION_PAGE_NR,
-    SECTION_EDUCATION_AND_INSTITUTION
+    SECTION_PAGE_NR__list,
+    SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_NAME_OF_SECTION_OR_APPENDIX,
+    SECTION_NAME_OF_NEWSPAPER,
+    SECTION_RELEASEDATE,
+    SECTION_ADDTIONAL_ANNOTATIONS,
+    SECTION_MOVIE_PRODUCTION,
+    SECTION_INSTRUCTOR,
+    SECTION_PRODUCER,
+    SECTION_MUSIC_COMPOSER,
+    SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_TITLE,
+    SECTION_MUSIC_TITLE_album,
+    SECTION_MUSIC_ARTIST,
+    SECTION_MUSIC_SONG_WRITER,
+    SECTION_MUSIC_YEAR,
+    SECTION_MUSIC_YEAR__copyright_true,
 }
+

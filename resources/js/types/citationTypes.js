@@ -2,27 +2,45 @@ import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
 import { SECTIONS_TYPES } from './sectionsTypes'
 
 const {
-    SECTION_AUTHOR__book,
+    SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
-    SECTION_AUTHOR__eBookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
-    SECTION_AUTHOR__eBookPart_part,
     SECTION_AUTHOR__website,
     SECTION_VERSION__book,
     SECTION_VERSION,
-    SECTION_VERSION__thesis,
+    SECTION_VERSION__release_year,
     SECTION_EDITOR,
     SECTION_TITLE,
+    SECTION_TITLE__movie,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
+    SECTION_PUBLISHER__all_true,
+    SECTION_PUBLISHER__all_false,
     SECTION_MATERIAL_ID,
-    SECTION_MATERIAL_ID__thesis,
+    SECTION_MATERIAL_ID__url_false,
+    SECTION_MATERIAL_ID__url_true,
     SECTION_PAGE_NR,
-    SECTION_EDUCATION_AND_INSTITUTION
+    SECTION_PAGE_NR__list,
+    SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_NAME_OF_SECTION_OR_APPENDIX,
+    SECTION_NAME_OF_NEWSPAPER,
+    SECTION_RELEASEDATE,
+    SECTION_ADDTIONAL_ANNOTATIONS,
+    SECTION_MOVIE_PRODUCTION,
+    SECTION_INSTRUCTOR,
+    SECTION_PRODUCER,
+    SECTION_MUSIC_COMPOSER,
+    SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_TITLE,
+    SECTION_MUSIC_TITLE_album,
+    SECTION_MUSIC_ARTIST,
+    SECTION_MUSIC_SONG_WRITER,
+    SECTION_MUSIC_YEAR,
+    SECTION_MUSIC_YEAR__copyright_true,
 } = SECTIONS_TYPES
 
 const {
@@ -36,6 +54,10 @@ const {
     MATERIAL_BOOK,
     MATERIAL_PART_BOOK,
     MATERIAL_THESIS,
+    MATERIAL_NEWSPAPER,
+    MATERIAL_MOVIE,
+    MATERIAL_SOUNDBOOK,
+    MATERIAL_MUSIC,
 } = MATERIAL_TYPES
 
 
@@ -49,7 +71,7 @@ const bibType = {
     materialType        => which bibliograpies should be grouped on the /create page
     navigationType      => which menu section in the navigation the bibliography reside
     navigationVisible   => whether the bibliography should be visbile
-    elements            => which elements it consist of
+    sections            => which sections a citation consist of
 }
 */
 
@@ -67,9 +89,9 @@ const bookType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
     sections: [
-        SECTION_AUTHOR__book,
-        SECTION_EDITOR,
         SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
         SECTION_VERSION__book,
         SECTION_PUBLISHER
     ],
@@ -77,7 +99,7 @@ const bookType = {
         const edition = sectionRender(SECTION_VERSION__book, citation)
         const editionRender = edition[1] == 1 ? '' : ' (' + edition[1] + '. udgave)'
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
-        return sectionRender(SECTION_AUTHOR__book, citation) + '. ('
+        return sectionRender(SECTION_AUTHOR__all_true, citation) + '. ('
             + edition[0] + '). '
             + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.';
@@ -94,9 +116,9 @@ const eBookType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
     sections: [
+        SECTION_TITLE,
         SECTION_AUTHOR__eBook,
         SECTION_EDITOR,
-        SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
         SECTION_MATERIAL_ID
@@ -118,7 +140,6 @@ const bookPartType = {
     sections: [
         SECTION_PART_TITLE__bookPart,
         SECTION_PAGE_NR,
-        SECTION_VERSION,
         SECTION_AUTHOR__bookPart_part,
         SECTION_AUTHOR__bookPart_fullBook,
         SECTION_EDITOR,
@@ -143,11 +164,11 @@ const eBookPartType = {
     sections: [
         SECTION_PART_TITLE__bookPart,
         SECTION_PAGE_NR,
-        SECTION_VERSION,
         SECTION_AUTHOR__bookPart_part,
         SECTION_AUTHOR__bookPart_fullBook,
         SECTION_EDITOR,
         SECTION_TITLE,
+        SECTION_VERSION,
         SECTION_VERSION,
         SECTION_MATERIAL_ID
     ],
@@ -168,13 +189,220 @@ const thesisType = {
     sections: [
         SECTION_TITLE,
         SECTION_AUTHOR__thesis,
-        SECTION_VERSION__thesis,
+        SECTION_VERSION__release_year,
         SECTION_EDUCATION_AND_INSTITUTION,
-        SECTION_MATERIAL_ID__thesis
-    ],
-    render: function(citation) {
-        return JSON.stringify(citation)
-    }
+        SECTION_MATERIAL_ID__url_false
+    ]
+}
+
+const newspaperType = {
+    id: '6',
+    formatTitle: 'Avisartikel',
+    type: 'newspaper',
+    urlSlug: 'avisartikel',
+    materialTitle: 'Avisartikel',
+    materialType: MATERIAL_NEWSPAPER,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__website,
+        SECTION_NAME_OF_SECTION_OR_APPENDIX,
+        SECTION_NAME_OF_NEWSPAPER,
+        SECTION_RELEASEDATE,
+        SECTION_PAGE_NR__list,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_false,
+    ]
+}
+
+const movieBlurayDvdType = {
+    id: '7',
+    formatTitle: 'Film',
+    type: 'movieBlurayDvd',
+    urlSlug: 'film-bluray-eller-dvd',
+    materialTitle: 'Bluray / Dvd',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE__movie,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_MOVIE_PRODUCTION,
+        SECTION_MATERIAL_ID__url_false,
+        SECTION_ADDTIONAL_ANNOTATIONS
+    ]
+}
+
+const movieStreamingType = {
+    id: '8',
+    formatTitle: 'Film',
+    type: 'movieStreaming',
+    urlSlug: 'film-streaming',
+    materialTitle: 'Streaming',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE__movie,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_MOVIE_PRODUCTION,
+        SECTION_MATERIAL_ID__url_true,
+        SECTION_ADDTIONAL_ANNOTATIONS
+    ]
+}
+
+const movieOtherFormatType = {
+    id: '9',
+    formatTitle: 'Film',
+    type: 'movieOtherFormat',
+    urlSlug: 'film-andet-format',
+    materialTitle: 'Andet format',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE__movie,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_MOVIE_PRODUCTION,
+        SECTION_MATERIAL_ID__url_false,
+        SECTION_ADDTIONAL_ANNOTATIONS
+    ]
+}
+
+const audiobookCdType = {
+    id: '10',
+    formatTitle: 'Lydbog',
+    type: 'audiobookCd',
+    urlSlug: 'lydbog-cd',
+    materialTitle: 'CD',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
+        SECTION_PUBLISHER__all_true,
+        SECTION_VERSION__release_year
+    ]
+}
+
+const audiobookKasetteType = {
+    id: '11',
+    formatTitle: 'Lydbog',
+    type: 'audiobookKasette',
+    urlSlug: 'lydbog-kasette',
+    materialTitle: 'Kasette',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: audiobookCdType.sections
+}
+
+const audiobookStreamingType = {
+    id: '12',
+    formatTitle: 'Lydbog',
+    type: 'audiobookStreaming',
+    urlSlug: 'lydbog-streaming',
+    materialTitle: 'Streaming',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
+        SECTION_PUBLISHER__all_false,
+        SECTION_VERSION__release_year,
+        SECTION_MATERIAL_ID__url_true
+    ]
+}
+
+const audiobookOtherFormatsType = {
+    id: '13',
+    formatTitle: 'Lydbog',
+    type: 'audiobookOtherFormats',
+    urlSlug: 'lydbog-andre-formater',
+    materialTitle: 'Andre formater',
+    materialType: MATERIAL_SOUNDBOOK,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__all_true,
+        SECTION_EDITOR,
+        SECTION_PUBLISHER__all_false,
+        SECTION_VERSION__release_year,
+        SECTION_MATERIAL_ID__url_false
+    ]
+}
+
+const musicOtherFormatsType = {
+    id: '14',
+    formatTitle: 'Musik',
+    type: 'musicOtherFormats',
+    urlSlug: 'musik-andre-formater',
+    materialTitle: 'Andre formater',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: true,
+    sections: [
+        SECTION_MUSIC_TITLE_album,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_YEAR,
+        SECTION_MUSIC_RECORD,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_false,
+    ]
+}
+
+const musicSreamingType = {
+    id: '15',
+    formatTitle: 'Musik',
+    type: 'musicSreaming',
+    urlSlug: 'musik-streaming',
+    materialTitle: 'Streaming',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_SONG_WRITER,
+        SECTION_MUSIC_YEAR,
+        SECTION_MUSIC_RECORD,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_true,
+    ]
+}
+
+const musicCDType = {
+    id: '16',
+    formatTitle: 'Musik',
+    type: 'musicCD',
+    urlSlug: 'musik-cd',
+    materialTitle: 'CD',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_SONG_WRITER,
+        SECTION_MUSIC_YEAR__copyright_true,
+        SECTION_MUSIC_RECORD,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+    ]
 }
 
 const citationTypes = [
@@ -182,9 +410,18 @@ const citationTypes = [
     eBookType,
     bookPartType,
     eBookPartType,
-    thesisType
-    // eBookPartType,
-    // thesisType
+    thesisType,
+    newspaperType,
+    movieBlurayDvdType,
+    movieStreamingType,
+    movieOtherFormatType,
+    audiobookCdType,
+    audiobookKasetteType,
+    audiobookStreamingType,
+    audiobookOtherFormatsType,
+    musicOtherFormatsType,
+    musicSreamingType,
+    musicCDType,
 ]
 
 export default citationTypes
