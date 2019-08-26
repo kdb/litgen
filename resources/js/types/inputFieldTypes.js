@@ -445,6 +445,16 @@ const FIELD_REVIEW = {
 }
 
 
+const FIELD_INTERVIEW = {
+    id: uuidv4(),
+    keyName: "FIELD_INTERVIEW",
+    fieldType: "input",
+    name: null,
+    label: "Om interview",
+    placeholder: "MANGLER"
+}
+
+
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -495,4 +505,5 @@ export const INPUT_FIELD_TYPES = {
     FIELD_MUSIC_YEAR_RECORDING,
     FIELD_DESCRIBE_FORMAT,
     FIELD_REVIEW,
+    FIELD_INTERVIEW,
 }

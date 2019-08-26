@@ -45,7 +45,8 @@ const {
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,
-    SECTION_REVIEW,
+    SECTION_ABOUT_REVIEW,
+    SECTION_ABOUT_INTERVIEW,
 } = SECTIONS_TYPES
 
 const {
@@ -333,7 +334,28 @@ const websiteReviewType = {
         SECTION_DESCRIBE_FORMAT,
         SECTION_TITLE,
         SECTION_AUTHOR__unknown_anonymous,
-        SECTION_REVIEW,
+        SECTION_ABOUT_REVIEW,
+        SECTION_PUBLICATION_DATE,
+        SECTION_LOCALIZATION_DATE,
+        SECTION_MATERIAL_ID__url_true,
+    ]
+}
+
+const websiteInterviewType = {
+    id: '17',
+    type: 'websiteInterview',
+    urlSlug: 'webside-interview',
+    materialTitle: 'Interview',
+    formatTitle: 'Webside / Internetkilde',
+    navigationVisible: false,
+    materialType: MATERIAL_WEBSITE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_DESCRIBE_FORMAT,
+        SECTION_TITLE,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_ABOUT_INTERVIEW,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
@@ -582,6 +604,7 @@ const citationTypes = [
     websiteWikipediaArticleType,
     websiteOtherformatType,
     websiteReviewType,
+    websiteInterviewType,
     movieBlurayType,
     movieDvdType,
     movieStreamingType,

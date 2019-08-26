@@ -53,6 +53,7 @@ const {
     FIELD_MUSIC_YEAR_RECORDING,
     FIELD_DESCRIBE_FORMAT,
     FIELD_REVIEW,
+    FIELD_INTERVIEW,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -990,11 +991,11 @@ const SECTION_DESCRIBE_FORMAT = {
     ]
 }
 
-const SECTION_REVIEW = {
+const SECTION_ABOUT_REVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
     title: "MANGLER",
-    keyName: "SECTION_REVIEW",
+    keyName: "SECTION_ABOUT_REVIEW",
     fields: [
         {
             field: FIELD_REVIEW,
@@ -1003,7 +1004,18 @@ const SECTION_REVIEW = {
     ]
 }
 
-
+const SECTION_ABOUT_INTERVIEW = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_ABOUT_INTERVIEW",
+    fields: [
+        {
+            field: FIELD_INTERVIEW,
+            required: true
+        }
+    ]
+}
 
 // ----------------------------------------------------------------
 
@@ -1052,5 +1064,6 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,
-    SECTION_REVIEW,
+    SECTION_ABOUT_REVIEW,
+    SECTION_ABOUT_INTERVIEW,
 }
