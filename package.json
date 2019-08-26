@@ -7,7 +7,8 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
+    "test-watch": "jest --watch",
     "watch": "NODE_ENV=development webpack -d --watch",
     "build": "NODE_ENV=production webpack",
     "serve": "serve ./public"
@@ -16,32 +17,44 @@
     "type": "git",
     "url": "git+https://github.com/reload/litgen.git"
   },
+  "jest": {
+    "setupFilesAfterEnv": [
+      "<rootDir>/resources/js/util/setupTest.js"
+    ],
+    "moduleNameMapper": {
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/resources/js/util/mocks/fileMock.js",
+      "\\.(css|less)$": "<rootDir>/resources/js/util/mocks/styleMock.js"
+    }
+  },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "homepage": "https://github.com/reload/litgen#readme",
   "devDependencies": {
     "@babel/core": "^7.4.5",
-    "@babel/plugin-proposal-object-rest-spread": "^7.4.4",
-    "@babel/preset-env": "^7.4.5",
     "@babel/plugin-proposal-class-properties": "^7.4.4",
+    "@babel/plugin-proposal-object-rest-spread": "^7.4.4",
     "@babel/polyfill": "^7.4.4",
+    "@babel/preset-env": "^7.4.5",
     "@babel/preset-react": "^7.0.0",
     "babel-loader": "^8.0.6",
     "clean-webpack-plugin": "^3.0.0",
     "copy-webpack-plugin": "^5.0.4",
     "css-loader": "^2.1.1",
+    "enzyme": "^3.10.0",
+    "enzyme-adapter-react-16": "^1.14.0",
     "file-loader": "^4.0.0",
     "html-loader": "^0.5.5",
     "img-loader": "^3.0.1",
+    "jest": "^24.9.0",
+    "mini-css-extract-plugin": "^0.8.0",
     "node-sass": "^4.12.0",
+    "react": "^16.8.6",
+    "react-dom": "^16.8.6",
     "sass-loader": "^7.1.0",
     "webpack": "^4.33.0",
     "webpack-cli": "^3.3.3",
-    "webpack-dev-server": "^3.7.1",
-    "react": "^16.8.6",
-    "react-dom": "^16.8.6",
-    "mini-css-extract-plugin": "^0.8.0"
+    "webpack-dev-server": "^3.7.1"
   },
   "dependencies": {
     "rc-checkbox": "^2.1.7",

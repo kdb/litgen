@@ -25,14 +25,14 @@ const {
     SECTION_EDUCATION_AND_INSTITUTION
 } = SECTIONS_TYPES
 
-const { 
-    NAVIGATION_IMAGERY, 
-    NAVIGATION_AUDIBLE, 
-    NAVIGATION_TEXT, 
-    NAVIGATION_VISUAL 
+const {
+    NAVIGATION_IMAGERY,
+    NAVIGATION_AUDIBLE,
+    NAVIGATION_TEXT,
+    NAVIGATION_VISUAL
 } = NAVIGATION_MENU_TYPES
 
-const { 
+const {
     MATERIAL_BOOK,
     MATERIAL_PART_BOOK,
     MATERIAL_THESIS,
@@ -53,6 +53,10 @@ const bibType = {
 }
 */
 
+const sectionRender = (section, citation) => {
+    return section.render(citation[section.keyName] || {})
+}
+
 const bookType = {
     id: '1',
     formatTitle: 'Bog',
@@ -68,7 +72,16 @@ const bookType = {
         SECTION_TITLE,
         SECTION_VERSION__book,
         SECTION_PUBLISHER
-    ]
+    ],
+    render: function(citation) {
+        const edition = sectionRender(SECTION_VERSION__book, citation)
+        const editionRender = edition[1] == 1 ? '' : ' (' + edition[1] + '. udgave)'
+        const publisher = sectionRender(SECTION_PUBLISHER, citation)
+        return sectionRender(SECTION_AUTHOR__book, citation) + '. ('
+            + edition[0] + '). '
+            + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.';
+    }
 }
 
 const eBookType = {
@@ -87,7 +100,10 @@ const eBookType = {
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
         SECTION_MATERIAL_ID
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const bookPartType = {
@@ -109,7 +125,10 @@ const bookPartType = {
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const eBookPartType = {
@@ -131,7 +150,10 @@ const eBookPartType = {
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_MATERIAL_ID
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const thesisType = {
@@ -149,7 +171,10 @@ const thesisType = {
         SECTION_VERSION__thesis,
         SECTION_EDUCATION_AND_INSTITUTION,
         SECTION_MATERIAL_ID__thesis
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const citationTypes = [
