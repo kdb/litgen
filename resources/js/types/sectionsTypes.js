@@ -63,7 +63,7 @@ export const Sections = (props) => {
 
             const onStateChange = (state) => {
                 onStateUpdate({[section.keyName]: state})
-            }          
+            }
 
             return (
                 <div className="section-container" key={section.keyName}>
@@ -113,6 +113,9 @@ const SECTION_AUTHOR__all_true = {
     render: function (data) {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym"
+        }
+        else if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
+            return
         }
         else if (data.inputrows.length == 1) {
             return data.inputrows[0].FIELD_AUTHOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_AUTHOR_FIRST_NAME;
@@ -245,7 +248,25 @@ const SECTION_EDITOR = {
             required: false
         },
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: function (data, first = false) {
+        if (first) {
+            if (data.inputrows.length == 1) {
+                return data.inputrows[0].FIELD_EDITOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_EDITOR_FIRST_NAME;
+            }
+            else if (data.inputrows.length > 1) {
+                const authors = data.inputrows.map(author => {
+                    return author.FIELD_EDITOR_LAST_NAME + ', ' + author.FIELD_EDITOR_FIRST_NAME;
+                }),
+                      lastAuthor = authors.pop()
+                return authors.join(', ') + ', & ' + lastAuthor
+            }
+        }
+        else {
+            return ''
+        }
+    }
+
 }
 
 // ----------------------------------------------------------------
@@ -278,7 +299,15 @@ const SECTION_VERSION__book = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, data.FIELD_PUBLICATION_EDITION]
+        let edition = []
+        if (data.FIELD_PUBLICATION_EDITION && data.FIELD_PUBLICATION_EDITION != '1') {
+            edition.push(data.FIELD_PUBLICATION_EDITION + '.udgave')
+        }
+        if (data.FIELD_PUBLICATION_SERIE) {
+            edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)
+        }
+
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', ')]
     }
 }
 
@@ -453,7 +482,7 @@ const SECTION_TITLE__movie = {
         {
             field: FIELD_SERIE_TITLE,
             required: false
-        }  
+        }
     ]
 }
 
@@ -928,4 +957,3 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
 }
-

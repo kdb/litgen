@@ -75,8 +75,10 @@ const bibType = {
 }
 */
 
-const sectionRender = (section, citation) => {
-    return section.render(citation[section.keyName] || {})
+const sectionRender = (section, citation, ...rest) => {
+    const data = citation[section.keyName] || {}
+
+    return section.render(data, ...rest)
 }
 
 const bookType = {
@@ -96,10 +98,14 @@ const bookType = {
         SECTION_PUBLISHER
     ],
     render: function(citation) {
+        let author = sectionRender(SECTION_AUTHOR__all_true, citation)
+        if (!author) {
+            author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.)'
+        }
         const edition = sectionRender(SECTION_VERSION__book, citation)
-        const editionRender = edition[1] == 1 ? '' : ' (' + edition[1] + '. udgave)'
+        const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
-        return sectionRender(SECTION_AUTHOR__all_true, citation) + '. ('
+        return author  + '. ('
             + edition[0] + '). '
             + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.';
