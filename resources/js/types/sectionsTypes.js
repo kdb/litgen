@@ -68,7 +68,7 @@ export const Sections = (props) => {
             return (
                 <div className="section-container" key={section.keyName}>
                     <h3>{section.title}</h3>
-                    <div key={section.keyName} className={`${className}`}>
+                    <div key={section.keyName} className={`${className} test-${section.keyName}`}>
                         <SectionComponent
                             section={section}
                             onStateUpdate={onStateChange}
@@ -76,7 +76,7 @@ export const Sections = (props) => {
                         />
                     </div>
                 </div>
-         
+
             )
         })
     )
@@ -109,7 +109,23 @@ const SECTION_AUTHOR__all_true = {
         FIELD_AUTHOR_UNKNOWN,
         FIELD_AUTHOR_EDITOR,
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: function (data) {
+        console.log(data)
+        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+            return "Anonym"
+        }
+        else if (data.inputrows.length == 1) {
+            return data.inputrows[0].FIELD_AUTHOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_AUTHOR_FIRST_NAME;
+        }
+        else if (data.inputrows.length > 1) {
+            const authors = data.inputrows.map(author => {
+                return author.FIELD_AUTHOR_LAST_NAME + ', ' + author.FIELD_AUTHOR_FIRST_NAME;
+            }),
+                  lastAuthor = authors.pop()
+            return authors.join(', ') + ', & ' + lastAuthor
+        }
+    }
 }
 
 const SECTION_AUTHOR__eBook = {
@@ -161,7 +177,7 @@ const SECTION_AUTHOR__bookPart_fullBook = {
         {
             field: FIELD_AUTHOR_LAST_NAME,
             required: true
-        }   
+        }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
@@ -261,7 +277,10 @@ const SECTION_VERSION__book = {
             field: FIELD_ORIGINAL_YEAR,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_PUBLICATION_YEAR, data.FIELD_PUBLICATION_EDITION]
+    }
 }
 
 const SECTION_VERSION = {
@@ -289,8 +308,7 @@ const SECTION_VERSION = {
 
 const SECTION_VERSION__release_year = {
     ...SECTION_VERSION__base,
-    className: ``,
-    keyName: "SECTION_VERSION",
+    keyName: "SECTION_VERSION__release_year",
     fields: [
         {
             field: FIELD_PUBLICATION_YEAR_RELEASE,
@@ -323,7 +341,11 @@ const SECTION_PUBLISHER = {
             field: FIELD_PUBLISHER_COUNTRY,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_PUBLISHER_NAME, data.FIELD_PUBLISHER_CITY, data.FIELD_PUBLISHER_COUNTRY]
+    }
+
 }
 
 const SECTION_PUBLISHER__eBook = {
@@ -415,7 +437,10 @@ const SECTION_TITLE = {
             field: FIELD_UNDER_TITLE,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return '<i>' + data.FIELD_SOURCE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : '') + '</i>'
+    }
 }
 
 const SECTION_TITLE__movie = {
@@ -440,7 +465,7 @@ const SECTION_PART_TITLE__bookPart = {
         {
             field: FIELD_PART_TITLE,
             required: true
-        }   
+        }
     ]
 }
 

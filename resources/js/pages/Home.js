@@ -8,19 +8,23 @@ import HeroBackground from '../../img/heroillustration.svg'
 import Button, { ButtonIcon } from '../components/Button'
 import { connect } from 'react-redux'
 
+import citationTypes from '../types/citationTypes'
+
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
 import { copyToClipboard } from '../util/clipboard'
 import { Modal } from '../components/Modal'
 
 const BibliographyItem = ({ listItem, removeCitation, history }) => {
+    const citationType = citationTypes.find(({type}) => type === listItem.type)
+
     return (
         <li className='main-list-item'>
             <div>
-                <h3>{listItem.type}</h3>
+                <h3>{listItem.title}</h3>
                 {/* <p>{listItem.reference}</p> */}
                 <p>
-                    {JSON.stringify(listItem.data)}
+                    {citationType.render(listItem.data)}
                 </p>
                 {/* {listItem.warnings && (
                     <p>
