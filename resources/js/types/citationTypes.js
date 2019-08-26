@@ -100,7 +100,10 @@ const eBookType = {
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
         SECTION_MATERIAL_ID
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const bookPartType = {
@@ -122,7 +125,10 @@ const bookPartType = {
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const eBookPartType = {
@@ -144,7 +150,10 @@ const eBookPartType = {
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_MATERIAL_ID
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const thesisType = {
@@ -162,7 +171,10 @@ const thesisType = {
         SECTION_VERSION__thesis,
         SECTION_EDUCATION_AND_INSTITUTION,
         SECTION_MATERIAL_ID__thesis
-    ]
+    ],
+    render: function(citation) {
+        return JSON.stringify(citation)
+    }
 }
 
 const citationTypes = [
