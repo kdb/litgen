@@ -47,7 +47,14 @@ export const submitCitation = (citationType, data) => {
         // Handle input field type.
         else {
             Object.keys(section).forEach(fieldName => {
-                populateInput(wrapper, sectionName, fieldName, section[fieldName]);
+                // Handle InputToggleType toggle.
+                if (fieldName == 'test_toggle') {
+                    const toggler = wrapper.find('.test-' + sectionName + ' Toggle input')
+                    toggler.simulate('change', { target: { value: true }})
+                }
+                else {
+                    populateInput(wrapper, sectionName, fieldName, section[fieldName]);
+                }
             })
         }
     })
@@ -62,11 +69,10 @@ const populateInput = (wrapper, sectionName, fieldName, value) => {
     // Use "input.{className}" in order to avoid hitting the
     // Input component as well as the input element.
     const element = wrapper.find('.test-' + sectionName + ' input.test-' + fieldName)
-    // console.log('.test-' + sectionName + ' input.test-' + fieldName)
     if (element.length !== 1) {
         console.log('Could not find .test-' + sectionName + ' input.test-' + fieldName)
+        return
     }
-    // console.log(element.debug())
     element.simulate('change', { target: { value: value}})
 }
 
@@ -74,10 +80,8 @@ const populateCheckbox = (wrapper, sectionName, fieldName, value) => {
     // Use "input.{className}" in order to avoid hitting the
     // Input component as well as the input element.
     const element = wrapper.find('.test-' + sectionName + ' .test-' + fieldName + ' input')
-    // console.log('.test-' + sectionName + ' input.test-' + fieldName)
     if (element.length !== 1) {
         console.log('Could not find .test-' + sectionName + ' .test-' + fieldName + ' input')
     }
-    // console.log(element.debug())
     element.simulate('change', { target: { value: value}})
 }

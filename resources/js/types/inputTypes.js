@@ -235,6 +235,7 @@ const InputToggleType = (props) => {
                             [keyName]: e.target.value
                         })
                     }}
+                    className={'test-' + keyName}
                 />
             }
             <label className="section-toggle-btn">
