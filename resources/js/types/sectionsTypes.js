@@ -51,6 +51,7 @@ const {
     FIELD_MUSIC_TITLE_OF_ALBUM,
     FIELD_MUSIC_YEAR_COPYRIGHT,
     FIELD_MUSIC_YEAR_RECORDING,
+    FIELD_DESCRIBE_FORMAT,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -910,7 +911,21 @@ const SECTION_MUSIC_YEAR__copyright_true = {
     ]
 }
 
+// ----------------------------------------------------------------
 
+
+const SECTION_DESCRIBE_FORMAT = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_DESCRIBE_FORMAT",
+    fields: [
+        {
+            field: FIELD_DESCRIBE_FORMAT,
+            required: true
+        }
+    ]
+}
 
 
 // ----------------------------------------------------------------
@@ -956,4 +971,5 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
+    SECTION_DESCRIBE_FORMAT,
 }

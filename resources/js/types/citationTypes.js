@@ -41,6 +41,7 @@ const {
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
+    SECTION_DESCRIBE_FORMAT,
 } = SECTIONS_TYPES
 
 const {
@@ -222,12 +223,12 @@ const newspaperType = {
     ]
 }
 
-const movieBlurayDvdType = {
-    id: '7',
+const movieBlurayType = {
+    id: '21',
     formatTitle: 'Film',
-    type: 'movieBlurayDvd',
-    urlSlug: 'film-bluray-eller-dvd',
-    materialTitle: 'Bluray / Dvd',
+    type: 'movieBluray',
+    urlSlug: 'film-bluray',
+    materialTitle: 'Bluray',
     materialType: MATERIAL_MOVIE,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: true,
@@ -242,8 +243,20 @@ const movieBlurayDvdType = {
     ]
 }
 
+const movieDvdType = {
+    id: '22',
+    formatTitle: 'Film',
+    type: 'movieDvd',
+    urlSlug: 'film-dvd',
+    materialTitle: 'Dvd',
+    materialType: MATERIAL_MOVIE,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: movieBlurayType.sections
+}
+
 const movieStreamingType = {
-    id: '8',
+    id: '23',
     formatTitle: 'Film',
     type: 'movieStreaming',
     urlSlug: 'film-streaming',
@@ -263,7 +276,7 @@ const movieStreamingType = {
 }
 
 const movieOtherFormatType = {
-    id: '9',
+    id: '24',
     formatTitle: 'Film',
     type: 'movieOtherFormat',
     urlSlug: 'film-andet-format',
@@ -272,6 +285,7 @@ const movieOtherFormatType = {
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: false,
     sections: [
+        SECTION_DESCRIBE_FORMAT,
         SECTION_TITLE__movie,
         SECTION_INSTRUCTOR,
         SECTION_PRODUCER,
@@ -283,7 +297,7 @@ const movieOtherFormatType = {
 }
 
 const audiobookCdType = {
-    id: '10',
+    id: '31',
     formatTitle: 'Lydbog',
     type: 'audiobookCd',
     urlSlug: 'lydbog-cd',
@@ -301,7 +315,7 @@ const audiobookCdType = {
 }
 
 const audiobookKasetteType = {
-    id: '11',
+    id: '32',
     formatTitle: 'Lydbog',
     type: 'audiobookKasette',
     urlSlug: 'lydbog-kasette',
@@ -313,7 +327,7 @@ const audiobookKasetteType = {
 }
 
 const audiobookStreamingType = {
-    id: '12',
+    id: '33',
     formatTitle: 'Lydbog',
     type: 'audiobookStreaming',
     urlSlug: 'lydbog-streaming',
@@ -332,7 +346,7 @@ const audiobookStreamingType = {
 }
 
 const audiobookOtherFormatsType = {
-    id: '13',
+    id: '34',
     formatTitle: 'Lydbog',
     type: 'audiobookOtherFormats',
     urlSlug: 'lydbog-andre-formater',
@@ -341,6 +355,7 @@ const audiobookOtherFormatsType = {
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
     sections: [
+        SECTION_DESCRIBE_FORMAT,
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
@@ -351,7 +366,7 @@ const audiobookOtherFormatsType = {
 }
 
 const musicOtherFormatsType = {
-    id: '14',
+    id: '41',
     formatTitle: 'Musik',
     type: 'musicOtherFormats',
     urlSlug: 'musik-andre-formater',
@@ -360,6 +375,7 @@ const musicOtherFormatsType = {
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: true,
     sections: [
+        SECTION_DESCRIBE_FORMAT,
         SECTION_MUSIC_TITLE_album,
         SECTION_MUSIC_COMPOSER,
         SECTION_MUSIC_ARTIST,
@@ -370,8 +386,8 @@ const musicOtherFormatsType = {
     ]
 }
 
-const musicSreamingType = {
-    id: '15',
+const musicStreamingType = {
+    id: '42',
     formatTitle: 'Musik',
     type: 'musicSreaming',
     urlSlug: 'musik-streaming',
@@ -392,7 +408,7 @@ const musicSreamingType = {
 }
 
 const musicCDType = {
-    id: '16',
+    id: '43',
     formatTitle: 'Musik',
     type: 'musicCD',
     urlSlug: 'musik-cd',
@@ -411,6 +427,30 @@ const musicCDType = {
     ]
 }
 
+const musicCassetteType = {
+    id: '44',
+    formatTitle: 'Musik',
+    type: 'musicCassette',
+    urlSlug: 'musik-kassette',
+    materialTitle: 'Kassette',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: musicCDType.sections
+}
+
+const musicLPType = {
+    id: '45',
+    formatTitle: 'Musik',
+    type: 'musicLP',
+    urlSlug: 'musik-lp',
+    materialTitle: 'LP',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: musicCDType.sections
+}
+
 const citationTypes = [
     bookType,
     eBookType,
@@ -418,7 +458,8 @@ const citationTypes = [
     eBookPartType,
     thesisType,
     newspaperType,
-    movieBlurayDvdType,
+    movieBlurayType,
+    movieDvdType,
     movieStreamingType,
     movieOtherFormatType,
     audiobookCdType,
@@ -426,8 +467,10 @@ const citationTypes = [
     audiobookStreamingType,
     audiobookOtherFormatsType,
     musicOtherFormatsType,
-    musicSreamingType,
+    musicStreamingType,
     musicCDType,
+    musicCassetteType,
+    musicLPType,
 ]
 
 export default citationTypes
