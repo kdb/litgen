@@ -423,6 +423,18 @@ const FIELD_MUSIC_YEAR_RECORDING = {
     placeholder: "MANGLER"
 }
 
+//--------------------------------------------------------------
+
+
+const FIELD_DESCRIBE_FORMAT = {
+    id: uuidv4(),
+    keyName: "FIELD_DESCRIBE_FORMAT",
+    fieldType: "input",
+    name: null,
+    label: "Beskriv andet format",
+    placeholder: "MANGLER"
+}
+
 
 
 export const INPUT_FIELD_TYPES = {
@@ -472,4 +484,5 @@ export const INPUT_FIELD_TYPES = {
     FIELD_MUSIC_TITLE_OF_ALBUM,
     FIELD_MUSIC_YEAR_COPYRIGHT,
     FIELD_MUSIC_YEAR_RECORDING,
+    FIELD_DESCRIBE_FORMAT
 }
