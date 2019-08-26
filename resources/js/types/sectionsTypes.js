@@ -149,7 +149,8 @@ const SECTION_AUTHOR__eBook = {
         FIELD_AUTHOR_UNKNOWN,
         FIELD_AUTHOR_EDITOR,
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: SECTION_AUTHOR__all_true.render
 }
 
 const SECTION_AUTHOR__thesis = {
@@ -332,7 +333,10 @@ const SECTION_VERSION = {
             field: FIELD_ORIGINAL_YEAR,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null]
+    }
 }
 
 const SECTION_VERSION__release_year = {
@@ -385,7 +389,8 @@ const SECTION_PUBLISHER__eBook = {
             field: FIELD_PUBLISHER_NAME,
             required: false
         },
-    ]
+    ],
+    render: SECTION_PUBLISHER.render
 }
 
 const SECTION_PUBLISHER__thesis = {
@@ -553,7 +558,17 @@ const SECTION_MATERIAL_ID = {
             field: FIELD_URL_OR_DB,
             required: true
         }
-    ]
+    ],
+    render: function(data) {
+        if (data.toggleIndex != 1) {
+            return 'doi:' + data.FIELD_DOI
+        }
+        else
+        {
+            return (data.FIELD_URL_OR_DB.match(/^http/) ?
+                    'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+        }
+    }
 }
 
 const SECTION_MATERIAL_ID__url_false = {

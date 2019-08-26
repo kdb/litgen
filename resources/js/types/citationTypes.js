@@ -79,6 +79,10 @@ const bibType = {
 const sectionRender = (section, citation, ...rest) => {
     const data = citation[section.keyName] || {}
 
+    if (typeof section.render === 'undefined') {
+        throw "No render for " + section.keyName
+    }
+
     return section.render(data, ...rest)
 }
 
@@ -109,7 +113,7 @@ const bookType = {
         return author  + '. ('
             + edition[0] + '). '
             + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.';
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
     }
 }
 
@@ -131,7 +135,17 @@ const eBookType = {
         SECTION_MATERIAL_ID
     ],
     render: function(citation) {
-        return JSON.stringify(citation)
+        let author = sectionRender(SECTION_AUTHOR__eBook, citation)
+        if (!author) {
+            author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.)'
+        }
+        const edition = sectionRender(SECTION_VERSION, citation)
+        const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
+        const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation)
+        return author  + '. ('
+            + edition[0] + '). '
+            + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
+            sectionRender(SECTION_MATERIAL_ID, citation)
     }
 }
 
