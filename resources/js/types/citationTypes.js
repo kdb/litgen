@@ -166,7 +166,6 @@ const eBookType = {
         }
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
-        const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation)
         return author  + '. ('
             + edition[0] + '). <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
@@ -749,7 +748,14 @@ const visualCartoonSerieType = {
         SECTION_VERSION__edition_release,
         SECTION_PUBLISHER,
         SECTION_MATERIAL_ID__url_false,
-    ]
+    ],
+    render: function(data) {
+        const edition = sectionRender(SECTION_VERSION__edition_release, data)
+        const publisher = sectionRender(SECTION_PUBLISHER, data)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + '. (' + edition[0] + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '. (' + edition[2] + ')'
+    }
 }
 
 const visualChildrenBookType = {

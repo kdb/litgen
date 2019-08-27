@@ -332,7 +332,7 @@ const SECTION_VERSION__edition_release = {
             edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)
         }
 
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', ')]
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', '), data.FIELD_ORIGINAL_YEAR]
     }
 }
 
