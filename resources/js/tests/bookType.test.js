@@ -120,7 +120,7 @@ describe('bookType', () => {
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}, {forfatter efternavn2}, {forfatter initials2}, & {forfatter efternavn3}, {forfatter initials3}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}, {forfatter efternavn2}, {forfatter initials2} & {forfatter efternavn3}, {forfatter initials3}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
     })
 
     // Alle obligatoriske felter udfyldt og  >8 forfattere.
@@ -304,7 +304,7 @@ describe('bookType', () => {
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{redaktør efternavn}, {redaktør initials}, & {redaktør efternavn2}, {redaktør initials2} (Red.). ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{redaktør efternavn}, {redaktør initials} & {redaktør efternavn2}, {redaktør initials2} (Red.). ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
     })
 
     // Ved flere bind i serien, hvor begge bind opgives

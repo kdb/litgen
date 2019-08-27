@@ -113,7 +113,7 @@ const formatNames = (names, order, separator) => {
         })
         const last = formattedNames.pop()
         if (formattedNames.length < 7) {
-            return formattedNames.join(', ') + ', & ' + last
+            return formattedNames.join(', ') + ' & ' + last
         }
         else {
             return formattedNames.slice(0, 6).join(', ') + ', . . . ' + last
