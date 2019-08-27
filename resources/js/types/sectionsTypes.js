@@ -220,7 +220,18 @@ const SECTION_AUTHOR__bookPart_part = {
         FIELD_AUTHOR_UNKNOWN_PART,
         FIELD_AUTHOR_ANONYMOUS_PART,
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: function (data) {
+        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS_PART) {
+            return "Anonym"
+        }
+        if (data.checkboxes.FIELD_AUTHOR_UNKNOWN_PART) {
+            return
+        }
+        else {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+        }
+    }
 }
 
 const SECTION_AUTHOR__unknown_anonymous = {
@@ -506,13 +517,16 @@ const SECTION_TITLE__movie = {
 
 const SECTION_PART_TITLE__bookPart = {
     ...SECTION_TITLE__base,
-    keyName: "SECTION_TITLE__bookPart",
+    keyName: "SECTION_PART_TITLE__bookPart",
     fields: [
         {
             field: FIELD_PART_TITLE,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_PART_TITLE
+    }
 }
 
 const SECTION_TITLE_title = {
@@ -543,7 +557,10 @@ const SECTION_PAGE_NR = {
             field: FIELD_PAGENR_TO,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return '(s. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO + ')'
+    }
 }
 
 const SECTION_PAGE_NR__list = {

@@ -193,7 +193,23 @@ const bookPartType = {
         SECTION_PUBLISHER
     ],
     render: function(citation) {
-        return JSON.stringify(citation)
+        let author = sectionRender(SECTION_AUTHOR__bookPart_part, citation)
+        const edition = sectionRender(SECTION_VERSION, citation)
+        const publisher = sectionRender(SECTION_PUBLISHER, citation)
+        if (author) {
+            return author  + '. ('
+                + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
+                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), ' +
+                sectionRender(SECTION_TITLE, citation) + ' ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
+                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+        }
+        else {
+            return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
+                + edition[0] + '). ' +
+                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), ' +
+                sectionRender(SECTION_TITLE, citation) + ' ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
+                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+        }
     }
 }
 
