@@ -254,7 +254,15 @@ const movieBlurayType = {
         SECTION_MOVIE_PRODUCTION,
         SECTION_MATERIAL_ID__url_false,
         SECTION_ADDTIONAL_ANNOTATIONS
-    ]
+    ],
+    render: function(citation) {
+        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        return sectionRender(SECTION_PRODUCER, citation, !instructor) +
+            (instructor ? ', & ' + instructor : '') + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            sectionRender(SECTION_TITLE__movie, citation) + " [Blueray]. " +
+            sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
+    }
 }
 
 const movieDvdType = {
@@ -266,7 +274,15 @@ const movieDvdType = {
     materialType: MATERIAL_MOVIE,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: false,
-    sections: movieBlurayType.sections
+    sections: movieBlurayType.sections,
+    render: function(citation) {
+        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        return sectionRender(SECTION_PRODUCER, citation, !instructor) +
+            (instructor ? ', & ' + instructor : '') + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            sectionRender(SECTION_TITLE__movie, citation) + " [DVD]. " +
+            sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
+    }
 }
 
 const movieStreamingType = {
@@ -286,7 +302,15 @@ const movieStreamingType = {
         SECTION_MOVIE_PRODUCTION,
         SECTION_MATERIAL_ID__url_true,
         SECTION_ADDTIONAL_ANNOTATIONS
-    ]
+    ],
+    render: function(citation) {
+        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        return sectionRender(SECTION_PRODUCER, citation, !instructor) +
+            (instructor ? ', & ' + instructor : '') + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            sectionRender(SECTION_TITLE__movie, citation) + " [Streaming]. " +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+    }
 }
 
 const movieOtherFormatType = {
