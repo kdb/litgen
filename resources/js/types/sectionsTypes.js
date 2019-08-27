@@ -181,28 +181,6 @@ const SECTION_AUTHOR__thesis = {
     checkboxes: []
 }
 
-const SECTION_AUTHOR__bookPart_fullBook = {
-    ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__bookPart_fullBook",
-    title: "Forfatter til bog",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ANONYMOUS,
-        FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
 const SECTION_AUTHOR__bookPart_part = {
     ...SECTION_AUTHOR__base,
     title: "Forfatter til del",
@@ -1111,7 +1089,6 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
-    SECTION_AUTHOR__bookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__unknown_anonymous,
     SECTION_VERSION__edition_release,
