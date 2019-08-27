@@ -119,7 +119,10 @@ const SECTION_AUTHOR__all_true = {
             return
         }
         else if (data.inputrows.length == 1) {
-            return data.inputrows[0].FIELD_AUTHOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_AUTHOR_FIRST_NAME;
+            if (data.inputrows[0].FIELD_AUTHOR_LAST_NAME && data.inputrows[0].FIELD_AUTHOR_FIRST_NAME) {
+                return data.inputrows[0].FIELD_AUTHOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_AUTHOR_FIRST_NAME;
+            }
+            return '';
         }
         else if (data.inputrows.length > 1) {
             const authors = data.inputrows.map(author => {
@@ -347,7 +350,11 @@ const SECTION_VERSION__release_year = {
             field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
         },
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_PUBLICATION_YEAR_RELEASE
+    }
+
 }
 
 // ----------------------------------------------------------------
@@ -489,7 +496,10 @@ const SECTION_TITLE__movie = {
             field: FIELD_SERIE_TITLE,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return '<i>' + data.FIELD_SOURCE_TITLE + (data.FIELD_SERIE_TITLE ? ': ' + data.FIELD_SERIE_TITLE : '') + '</i>'
+    }
 }
 
 const SECTION_PART_TITLE__bookPart = {
@@ -594,7 +604,11 @@ const SECTION_MATERIAL_ID__url_true = {
             field: FIELD_URL_OR_DB,
             required: true
         }
-    ]
+    ],
+    render: function(data) {
+        return (data.FIELD_URL_OR_DB ?
+                'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+    }
 }
 
 
@@ -718,7 +732,10 @@ const SECTION_MOVIE_PRODUCTION = {
             field: FIELD_MOVIE_PRODUCTION_COUNTRY,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_MOVIE_PRODUCTION_CITY + ', ' + data.FIELD_MOVIE_PRODUCTION_COUNTRY + ': ' + data.FIELD_MOVIE_PRODUCTION_NAME
+    }
 }
 
 
@@ -756,7 +773,11 @@ const SECTION_INSTRUCTOR = {
     ],
     checkboxes: [
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
-    ]
+    ],
+    render: function (data) {
+        const render = SECTION_AUTHOR__all_true.render(data)
+        return render ? render + ' (Instruktør)' : ''
+    }
 }
 
 const SECTION_PRODUCER = {
@@ -774,7 +795,11 @@ const SECTION_PRODUCER = {
             required: true
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: function (data, isInstructor = false) {
+        const render = SECTION_AUTHOR__all_true.render(data)
+        return render ? render + ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')' : ''
+    }
 }
 
 // ----------------------------------------------------------------
@@ -939,7 +964,10 @@ const SECTION_DESCRIBE_FORMAT = {
             field: FIELD_DESCRIBE_FORMAT,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_DESCRIBE_FORMAT
+    }
 }
 
 
