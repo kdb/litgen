@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react'
 import Input from '../components/Input'
 import Checkbox from 'rc-checkbox';
 import Toggle from 'react-toggle'
+import Dropdown from 'react-dropdown'
 
 import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
+
 import 'rc-checkbox/assets/index.css';
 import "react-toggle/style.css" // for ES6 modules
 
@@ -250,30 +252,23 @@ const InputToggleType = (props) => {
 
 const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
-    const { fields } = section
-    // const defaultState = fields.map(i => i.field.keyName)
-    //     .reduce((acc, i) => { acc[i] = ""; return acc }, {toggleIndex: 0, currentKeyName: fields[0].field.keyName })
-    // const [state, setState] = useState(initialState || defaultState)
+    const { items, placeholder } = section.fields
 
-    // const handleToggle = () => {
-    //     const nextToggleIndex = Number(!state.toggleIndex)
-    //     setState({
-    //         ...state,
-    //         toggleIndex: nextToggleIndex,
-    //         currentKeyName: fields[nextToggleIndex].field.keyName
-    //     })
-    // }
+    const defaultValue = items[0]
+    const [state, setState] = useState(initialState || {itemSelected: defaultValue})
 
-    // useEffect(() => {
-    //     onStateUpdate(state)
-    // })
-
-    // const selectedField = fields[state.toggleIndex]
-    // const { id, name, label, placeholder, keyName } = selectedField.field
+    useEffect(() => {
+        onStateUpdate(state)
+    })
 
     return (
-            <div className="section-inputdropdown" key={id}>
-                "hello"
+            <div className="section-inputdropdown" key={"a"}>
+                <Dropdown
+                    options={items}
+                    onChange={e => { setState({itemSelected: e.value}) }}
+                    placeholder={placeholder}
+                    value={state.itemSelected}
+                />
             </div>
     )
 }

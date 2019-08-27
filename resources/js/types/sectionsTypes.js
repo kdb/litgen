@@ -60,6 +60,7 @@ const {
     FIELD_TYPE_OF_ART,
     FIELD_PRODUCTION_YEAR,
     FIELD_ART_VISITED,
+    FIELD_THESIS_ITEMS,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -661,20 +662,7 @@ const SECTION_THESIS_TYPES = {
     componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
     className: `section-thesis-types`,
     title: "Type",
-    fields: [
-        {
-            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
-            required: false
-        },
-        {
-            field: FIELD_EDUCATION_AND_INSTITUTION_CITY,
-            required: false
-        },
-        {
-            field: FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
-            required: false
-        },
-    ]
+    fields: FIELD_THESIS_ITEMS
 }
 
 // ----------------------------------------------------------------
@@ -1169,4 +1157,5 @@ export const SECTIONS_TYPES = {
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
     SECTION_ART_VISITED,
+    SECTION_THESIS_TYPES,
 }
