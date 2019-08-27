@@ -199,7 +199,10 @@ const SECTION_AUTHOR__thesis = {
             required: true
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: function(data) {
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+    }
 }
 
 const SECTION_AUTHOR__bookPart_part = {
@@ -621,7 +624,11 @@ const SECTION_MATERIAL_ID__url_false = {
             field: FIELD_URL_OR_DB,
             required: false
         }
-    ]
+    ],
+    render: function(data) {
+        return (data.FIELD_URL_OR_DB ?
+                'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+    }
 }
 
 const SECTION_MATERIAL_ID__url_true = {
@@ -635,10 +642,7 @@ const SECTION_MATERIAL_ID__url_true = {
             required: true
         }
     ],
-    render: function(data) {
-        return (data.FIELD_URL_OR_DB ?
-                'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
-    }
+    render: SECTION_MATERIAL_ID__url_false.render
 }
 
 
@@ -662,7 +666,11 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
             field: FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
             required: false
         },
-    ]
+    ],
+    render: function(data) {
+        return data.FIELD_EDUCATION_AND_INSTITUTION_NAME + ', ' +
+            data.FIELD_EDUCATION_AND_INSTITUTION_CITY
+    }
 }
 
 // ----------------------------------------------------------------
@@ -673,7 +681,10 @@ const SECTION_THESIS_TYPES = {
     componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
     className: `section-thesis-types`,
     title: "Type",
-    fields: FIELD_THESIS_ITEMS
+    fields: FIELD_THESIS_ITEMS,
+    render: function(data) {
+        return data.itemSelected
+    }
 }
 
 // ----------------------------------------------------------------
