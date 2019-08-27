@@ -260,7 +260,7 @@ const movieBlurayType = {
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + " [Blueray]. " +
+            sectionRender(SECTION_TITLE__movie, citation) + " [Blu-ray]. " +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
     }
 }
