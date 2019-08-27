@@ -454,6 +454,62 @@ const FIELD_INTERVIEW = {
     placeholder: "MANGLER"
 }
 
+//--------------------------------------------------------------
+
+
+const FIELD_TYPE_OF_ART = {
+    id: uuidv4(),
+    keyName: "FIELD_TYPE_OF_ART",
+    fieldType: "input",
+    name: null,
+    label: "Type af kunstværk",
+    placeholder: "MANGLER"
+}
+
+const FIELD_COUNTRY = {
+    id: uuidv4(),
+    keyName: "FIELD_COUNTRY",
+    fieldType: "input",
+    name: null,
+    label: "Land",
+    placeholder: "MANGLER"
+}
+
+const FIELD_CITY = {
+    id: uuidv4(),
+    keyName: "FIELD_CITY",
+    fieldType: "input",
+    name: null,
+    label: "By",
+    placeholder: "MANGLER"
+}
+
+const FIELD_LOCATION = {
+    id: uuidv4(),
+    keyName: "FIELD_LOCATION",
+    fieldType: "input",
+    name: null,
+    label: "Sted",
+    placeholder: "MANGLER"
+}
+
+const FIELD_PRODUCTION_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_PRODUCTION_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "Produktionsår",
+    placeholder: "MANGLER"
+}
+
+const FIELD_ART_VISITED = {
+    id: uuidv4(),
+    keyName: "FIELD_ART_VISITED",
+    fieldType: "input",
+    name: null,
+    label: "Hvor er kunstværket set?",
+    placeholder: "MANGLER"
+}
 
 
 export const INPUT_FIELD_TYPES = {
@@ -506,4 +562,10 @@ export const INPUT_FIELD_TYPES = {
     FIELD_DESCRIBE_FORMAT,
     FIELD_REVIEW,
     FIELD_INTERVIEW,
+    FIELD_TYPE_OF_ART,
+    FIELD_COUNTRY,
+    FIELD_CITY,
+    FIELD_LOCATION,
+    FIELD_PRODUCTION_YEAR,
+    FIELD_ART_VISITED,
 }

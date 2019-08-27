@@ -13,7 +13,7 @@ describe('bookType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
@@ -39,7 +39,7 @@ describe('bookType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '1'
             },
@@ -65,7 +65,7 @@ describe('bookType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
@@ -105,7 +105,7 @@ describe('bookType', () => {
                     }
                 ],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
@@ -136,7 +136,7 @@ describe('bookType', () => {
                     FIELD_AUTHOR_ANONYMOUS: true
                 }
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
@@ -169,7 +169,7 @@ describe('bookType', () => {
                     FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
                 }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
@@ -206,7 +206,7 @@ describe('bookType', () => {
                         FIELD_EDITOR_FIRST_NAME: '{redaktør initials2}',
                     }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '{udgave}'
             },
@@ -233,7 +233,7 @@ describe('bookType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '2',
                 FIELD_PUBLICATION_SERIE: '1-3'
@@ -261,7 +261,7 @@ describe('bookType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
-            SECTION_VERSION__book: {
+            SECTION_VERSION__edition_release: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_PUBLICATION_EDITION: '2',
                 FIELD_PUBLICATION_SERIE: '3'

@@ -54,6 +54,12 @@ const {
     FIELD_DESCRIBE_FORMAT,
     FIELD_REVIEW,
     FIELD_INTERVIEW,
+    FIELD_COUNTRY,
+    FIELD_CITY,
+    FIELD_LOCATION,
+    FIELD_TYPE_OF_ART,
+    FIELD_PRODUCTION_YEAR,
+    FIELD_ART_VISITED,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -217,29 +223,9 @@ const SECTION_AUTHOR__bookPart_part = {
     ]
 }
 
-const SECTION_AUTHOR__website = {
-    ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__website",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_UNKNOWN_PART,
-        FIELD_AUTHOR_ANONYMOUS_PART,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
 const SECTION_AUTHOR__unknown_anonymous = {
     ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__website",
+    keyName: "SECTION_AUTHOR__unknown_anonymous",
     fields: [
         {
             field: FIELD_AUTHOR_FIRST_NAME,
@@ -304,9 +290,9 @@ const SECTION_VERSION__base = {
     title: "MANGLER",
 }
 
-const SECTION_VERSION__book = {
+const SECTION_VERSION__edition_release = {
     ...SECTION_VERSION__base,
-    keyName: "SECTION_VERSION__book",
+    keyName: "SECTION_VERSION__edition_release",
     fields: [
         {
             field: FIELD_PUBLICATION_SERIE,
@@ -376,7 +362,6 @@ const SECTION_VERSION__release_year = {
     render: function (data) {
         return data.FIELD_PUBLICATION_YEAR_RELEASE
     }
-
 }
 
 // ----------------------------------------------------------------
@@ -530,6 +515,17 @@ const SECTION_PART_TITLE__bookPart = {
     fields: [
         {
             field: FIELD_PART_TITLE,
+            required: true
+        }
+    ]
+}
+
+const SECTION_TITLE_title = {
+    ...SECTION_TITLE__base,
+    keyName: "SECTION_TITLE_title",
+    fields: [
+        {
+            field: FIELD_SOURCE_TITLE,
             required: true
         }
     ]
@@ -1060,6 +1056,66 @@ const SECTION_ABOUT_INTERVIEW = {
     ]
 }
 
+const SECTION_PHYSICAL_LOCATION = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "Fysisk lokation",
+    keyName: "SECTION_PHYSICAL_LOCATION",
+    fields: [
+        {
+            field: FIELD_COUNTRY,
+            required: false
+        },
+        {
+            field: FIELD_CITY,
+            required: true
+        },
+        {
+            field: FIELD_LOCATION,
+            required: true
+        }
+    ]
+}
+
+const SECTION_TYPE_OF_ART = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_TYPE_OF_ART",
+    fields: [
+        {
+            field: FIELD_TYPE_OF_ART,
+            required: true
+        }
+    ]
+}
+
+const SECTION_PRODUCTION_YEAR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_PRODUCTION_YEAR",
+    fields: [
+        {
+            field: FIELD_PRODUCTION_YEAR,
+            required: true
+        }
+    ]
+}
+
+const SECTION_ART_VISITED = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_ART_VISITED",
+    fields: [
+        {
+            field: FIELD_ART_VISITED,
+            required: true
+        }
+    ]
+}
+
 // ----------------------------------------------------------------
 
 
@@ -1069,14 +1125,14 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
-    SECTION_AUTHOR__website,
     SECTION_AUTHOR__unknown_anonymous,
-    SECTION_VERSION__book,
+    SECTION_VERSION__edition_release,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
     SECTION_EDITOR,
     SECTION_TITLE,
     SECTION_TITLE__movie,
+    SECTION_TITLE_title,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
@@ -1109,4 +1165,8 @@ export const SECTIONS_TYPES = {
     SECTION_DESCRIBE_FORMAT,
     SECTION_ABOUT_REVIEW,
     SECTION_ABOUT_INTERVIEW,
+    SECTION_PHYSICAL_LOCATION,
+    SECTION_TYPE_OF_ART,
+    SECTION_PRODUCTION_YEAR,
+    SECTION_ART_VISITED,
 }

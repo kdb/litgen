@@ -7,14 +7,14 @@ const {
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
-    SECTION_AUTHOR__website,
     SECTION_AUTHOR__unknown_anonymous,
-    SECTION_VERSION__book,
+    SECTION_VERSION__edition_release,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
     SECTION_EDITOR,
     SECTION_TITLE,
     SECTION_TITLE__movie,
+    SECTION_TITLE_title,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
@@ -47,6 +47,10 @@ const {
     SECTION_DESCRIBE_FORMAT,
     SECTION_ABOUT_REVIEW,
     SECTION_ABOUT_INTERVIEW,
+    SECTION_PHYSICAL_LOCATION,
+    SECTION_TYPE_OF_ART,
+    SECTION_PRODUCTION_YEAR,
+    SECTION_ART_VISITED,
 } = SECTIONS_TYPES
 
 const {
@@ -65,6 +69,9 @@ const {
     MATERIAL_SOUNDBOOK,
     MATERIAL_MUSIC,
     MATERIAL_WEBSITE,
+    MATERIAL_CARTOON_SERIE,
+    MATERIAL_CHILDREN_BOOK,
+    MATERIAL_ARTWORK,
 } = MATERIAL_TYPES
 
 
@@ -105,7 +112,7 @@ const bookType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_VERSION__book,
+        SECTION_VERSION__edition_release,
         SECTION_PUBLISHER
     ],
     render: function(citation) {
@@ -113,7 +120,7 @@ const bookType = {
         if (!author) {
             author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.)'
         }
-        const edition = sectionRender(SECTION_VERSION__book, citation)
+        const edition = sectionRender(SECTION_VERSION__edition_release, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
         return author  + '. ('
@@ -242,17 +249,6 @@ const newspaperType = {
         SECTION_MATERIAL_ID__url_false,
     ]
 }
-
-
-// Webside_Internetkilde: 
-
-// blog post
-// blog kommentar
-// information på en webside
-// Pressemeddelse
-// wikipedia artikel
-// blog kommentar
-
 
 const websiteBlogPostType = {
     id: '11',
@@ -637,6 +633,75 @@ const musicLPType = {
     sections: musicCDType.sections
 }
 
+
+const visualArtworkPhysical = {
+    id: '50',
+    formatTitle: 'Kunstværk',
+    type: 'visualCartoonSerie',
+    urlSlug: 'kunstværk-fysisk-sted',
+    materialTitle: 'På fysisk sted',
+    materialType: MATERIAL_ARTWORK,
+    navigationType: NAVIGATION_VISUAL,
+    navigationVisible: true,
+    sections: [
+        SECTION_TYPE_OF_ART,
+        SECTION_AUTHOR__all_true,
+        SECTION_TITLE_title,
+        SECTION_PHYSICAL_LOCATION,
+        SECTION_PRODUCTION_YEAR,
+        SECTION_ART_VISITED,
+    ]
+}
+
+const visualArtworkOnline = {
+    id: '51',
+    formatTitle: 'Kunstværk',
+    type: 'visualArtworkOnline',
+    urlSlug: 'kunstværk-online',
+    materialTitle: 'Online',
+    materialType: MATERIAL_ARTWORK,
+    navigationType: NAVIGATION_VISUAL,
+    navigationVisible: false,
+    sections: [
+        SECTION_TYPE_OF_ART,
+        SECTION_AUTHOR__all_true,
+        SECTION_TITLE_title,
+        SECTION_PRODUCTION_YEAR,
+        SECTION_ART_VISITED,
+        SECTION_MATERIAL_ID__url_true
+    ]
+}
+
+const visualCartoonSerieType = {
+    id: '52',
+    formatTitle: 'Tegneserie',
+    type: 'visualCartoonSerie',
+    urlSlug: 'tegneserie',
+    materialTitle: 'Tegneserie',
+    materialType: MATERIAL_CARTOON_SERIE,
+    navigationType: NAVIGATION_VISUAL,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_VERSION__edition_release,
+        SECTION_PUBLISHER,
+        SECTION_MATERIAL_ID__url_false,
+    ]
+}
+
+const visualChildrenBookType = {
+    id: '53',
+    formatTitle: 'Børnebilledbog',
+    type: 'visualChildrenBook',
+    urlSlug: 'børnebilledbog',
+    materialTitle: 'Børnebilledbog',
+    materialType: MATERIAL_CHILDREN_BOOK,
+    navigationType: NAVIGATION_VISUAL,
+    navigationVisible: true,
+    sections: visualCartoonSerieType.sections
+}
+
 const citationTypes = [
     bookType,
     eBookType,
@@ -665,6 +730,10 @@ const citationTypes = [
     musicCDType,
     musicCassetteType,
     musicLPType,
+    visualCartoonSerieType,
+    visualChildrenBookType,
+    visualArtworkPhysical,
+    visualArtworkOnline,
 ]
 
 export default citationTypes

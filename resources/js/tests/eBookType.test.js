@@ -1,7 +1,7 @@
 
 import {submitCitation, getCitationType } from './utils'
 
-describe('eBookType', () => {
+describe('texteBookType', () => {
     const citationType = getCitationType('ebog-eller-online')
 
     // E-bog/online med doi nr.
