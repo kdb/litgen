@@ -546,7 +546,14 @@ const audiobookCdType = {
         SECTION_EDITOR,
         SECTION_PUBLISHER__all_true,
         SECTION_VERSION__release_year
-    ]
+    ],
+    render: function (data) {
+        const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
+        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+    }
 }
 
 const audiobookKasetteType = {
@@ -558,7 +565,14 @@ const audiobookKasetteType = {
     materialType: MATERIAL_SOUNDBOOK,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
-    sections: audiobookCdType.sections
+    sections: audiobookCdType.sections,
+    render: function (data) {
+        const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
+        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> [Kasette]. ' +
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+    }
 }
 
 const audiobookStreamingType = {
@@ -577,7 +591,13 @@ const audiobookStreamingType = {
         SECTION_PUBLISHER__all_false,
         SECTION_VERSION__release_year,
         SECTION_MATERIAL_ID__url_true
-    ]
+    ],
+    render: function (data) {
+        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> [Streaming]. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, data)
+    }
 }
 
 const audiobookOtherFormatsType = {
@@ -597,7 +617,15 @@ const audiobookOtherFormatsType = {
         SECTION_PUBLISHER__all_false,
         SECTION_VERSION__release_year,
         SECTION_MATERIAL_ID__url_false
-    ]
+    ],
+    render: function (data) {
+        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> [' +
+            sectionRender(SECTION_DESCRIBE_FORMAT, data) + ']. ' +
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+    }
 }
 
 const musicOtherFormatsType = {
