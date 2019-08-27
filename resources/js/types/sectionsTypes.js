@@ -92,6 +92,34 @@ export const Sections = (props) => {
     )
 }
 
+const formatNames = (names, order, separator) => {
+    const formatName = (name) => {
+        return name[order[0]] + separator + name[order[1]];
+    }
+
+    if (!names && names.length == 0) {
+        return
+    }
+    else if (names.length == 1) {
+        // Special handling of the case that the first entry is empty.
+        if (!names[0][order[0]] && !names[0][order[1]]) {
+            return
+        }
+        return formatName(names[0])
+    }
+    else {
+        const formattedNames = names.map(name => {
+            return formatName(name)
+        })
+        const last = formattedNames.pop()
+        if (formattedNames.length < 7) {
+            return formattedNames.join(', ') + ' & ' + last
+        }
+        else {
+            return formattedNames.slice(0, 6).join(', ') + ', . . . ' + last
+        }
+    }
+}
 
 // ----------------------------------------------------------------
 
@@ -124,21 +152,14 @@ const SECTION_AUTHOR__all_true = {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym"
         }
+        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+            return
+        }
         else if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
         }
-        else if (data.inputrows.length == 1) {
-            if (data.inputrows[0].FIELD_AUTHOR_LAST_NAME && data.inputrows[0].FIELD_AUTHOR_FIRST_NAME) {
-                return data.inputrows[0].FIELD_AUTHOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_AUTHOR_FIRST_NAME;
-            }
-            return '';
-        }
-        else if (data.inputrows.length > 1) {
-            const authors = data.inputrows.map(author => {
-                return author.FIELD_AUTHOR_LAST_NAME + ', ' + author.FIELD_AUTHOR_FIRST_NAME;
-            }),
-                  lastAuthor = authors.pop()
-            return authors.join(', ') + ', & ' + lastAuthor
+        else {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
         }
     }
 }
@@ -181,28 +202,6 @@ const SECTION_AUTHOR__thesis = {
     checkboxes: []
 }
 
-const SECTION_AUTHOR__bookPart_fullBook = {
-    ...SECTION_AUTHOR__base,
-    keyName: "SECTION_AUTHOR__bookPart_fullBook",
-    title: "Forfatter til bog",
-    fields: [
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ANONYMOUS,
-        FIELD_AUTHOR_UNKNOWN,
-        FIELD_AUTHOR_EDITOR,
-        FIELD_AUTHOR_ALIAS
-    ]
-}
-
 const SECTION_AUTHOR__bookPart_part = {
     ...SECTION_AUTHOR__base,
     title: "Forfatter til del",
@@ -221,7 +220,18 @@ const SECTION_AUTHOR__bookPart_part = {
         FIELD_AUTHOR_UNKNOWN_PART,
         FIELD_AUTHOR_ANONYMOUS_PART,
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: function (data) {
+        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS_PART) {
+            return "Anonym"
+        }
+        if (data.checkboxes.FIELD_AUTHOR_UNKNOWN_PART) {
+            return
+        }
+        else {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+        }
+    }
 }
 
 const SECTION_AUTHOR__unknown_anonymous = {
@@ -264,23 +274,18 @@ const SECTION_EDITOR = {
     ],
     checkboxes: [],
     render: function (data, first = false) {
+        let order, separator;
         if (first) {
-            if (data.inputrows.length == 1) {
-                return data.inputrows[0].FIELD_EDITOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_EDITOR_FIRST_NAME;
-            }
-            else if (data.inputrows.length > 1) {
-                const authors = data.inputrows.map(author => {
-                    return author.FIELD_EDITOR_LAST_NAME + ', ' + author.FIELD_EDITOR_FIRST_NAME;
-                }),
-                      lastAuthor = authors.pop()
-                return authors.join(', ') + ', & ' + lastAuthor
-            }
+            order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
+            separator = ', '
         }
         else {
-            return ''
+            order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
+            separator = ' '
         }
-    }
 
+        return formatNames(data.inputrows, order, separator)
+    }
 }
 
 // ----------------------------------------------------------------
@@ -512,13 +517,16 @@ const SECTION_TITLE__movie = {
 
 const SECTION_PART_TITLE__bookPart = {
     ...SECTION_TITLE__base,
-    keyName: "SECTION_TITLE__bookPart",
+    keyName: "SECTION_PART_TITLE__bookPart",
     fields: [
         {
             field: FIELD_PART_TITLE,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_PART_TITLE
+    }
 }
 
 const SECTION_TITLE_title = {
@@ -549,7 +557,10 @@ const SECTION_PAGE_NR = {
             field: FIELD_PAGENR_TO,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return '(s. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO + ')'
+    }
 }
 
 const SECTION_PAGE_NR__list = {
@@ -1111,7 +1122,6 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
     SECTION_AUTHOR__thesis,
-    SECTION_AUTHOR__bookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__unknown_anonymous,
     SECTION_VERSION__edition_release,
