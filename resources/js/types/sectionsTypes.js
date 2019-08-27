@@ -401,7 +401,6 @@ const SECTION_PUBLISHER = {
     render: function (data) {
         return [data.FIELD_PUBLISHER_NAME, data.FIELD_PUBLISHER_CITY, data.FIELD_PUBLISHER_COUNTRY]
     }
-
 }
 
 const SECTION_PUBLISHER__eBook = {
@@ -540,7 +539,10 @@ const SECTION_TITLE_title = {
             field: FIELD_SOURCE_TITLE,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_SOURCE_TITLE
+    }
 }
 
 
@@ -1102,7 +1104,10 @@ const SECTION_PHYSICAL_LOCATION = {
             field: FIELD_LOCATION,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_LOCATION, data.FIELD_CITY, data.FIELD_COUNTRY]
+    }
 }
 
 const SECTION_TYPE_OF_ART = {
@@ -1115,7 +1120,10 @@ const SECTION_TYPE_OF_ART = {
             field: FIELD_TYPE_OF_ART,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_TYPE_OF_ART
+    }
 }
 
 const SECTION_PRODUCTION_YEAR = {
@@ -1128,7 +1136,10 @@ const SECTION_PRODUCTION_YEAR = {
             field: FIELD_PRODUCTION_YEAR,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_PRODUCTION_YEAR
+    }
 }
 
 const SECTION_ART_VISITED = {
