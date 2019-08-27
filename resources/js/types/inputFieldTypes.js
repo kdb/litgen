@@ -10,27 +10,27 @@ const FIELD_ORIGINAL_YEAR = {
     placeholder: "2006"
 }
 
-const FIELD_PUBLICATION_DAY = {
+const FIELD_DAY = {
     id: uuidv4(),
-    keyName: "FIELD_PUBLICATION_DAY",
+    keyName: "FIELD_DAY",
     fieldType: "input",
     name: null,
     label: "Dag",
     placeholder: "MANGLER"
 }
 
-const FIELD_PUBLICATION_MONTH = {
+const FIELD_MONTH = {
     id: uuidv4(),
-    keyName: "FIELD_PUBLICATION_MONTH",
+    keyName: "FIELD_MONTH",
     fieldType: "input",
     name: null,
     label: "Måned",
     placeholder: "MANGLER"
 }
 
-const FIELD_PUBLICATION_YEAR = {
+const FIELD_YEAR = {
     id: uuidv4(),
-    keyName: "FIELD_PUBLICATION_YEAR",
+    keyName: "FIELD_YEAR",
     fieldType: "input",
     name: null,
     label: "År",
@@ -435,13 +435,32 @@ const FIELD_DESCRIBE_FORMAT = {
     placeholder: "MANGLER"
 }
 
+const FIELD_REVIEW = {
+    id: uuidv4(),
+    keyName: "FIELD_REVIEW",
+    fieldType: "input",
+    name: null,
+    label: "Om anmeldelse",
+    placeholder: "MANGLER"
+}
+
+
+const FIELD_INTERVIEW = {
+    id: uuidv4(),
+    keyName: "FIELD_INTERVIEW",
+    fieldType: "input",
+    name: null,
+    label: "Om interview",
+    placeholder: "MANGLER"
+}
+
 
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
-    FIELD_PUBLICATION_DAY,
-    FIELD_PUBLICATION_MONTH,
-    FIELD_PUBLICATION_YEAR,
+    FIELD_DAY,
+    FIELD_MONTH,
+    FIELD_YEAR,
     FIELD_PUBLICATION_YEAR_RELEASE,
     FIELD_PUBLICATION_EDITION,
     FIELD_PUBLICATION_SERIE,
@@ -484,5 +503,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_MUSIC_TITLE_OF_ALBUM,
     FIELD_MUSIC_YEAR_COPYRIGHT,
     FIELD_MUSIC_YEAR_RECORDING,
-    FIELD_DESCRIBE_FORMAT
+    FIELD_DESCRIBE_FORMAT,
+    FIELD_REVIEW,
+    FIELD_INTERVIEW,
 }

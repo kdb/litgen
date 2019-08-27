@@ -6,9 +6,9 @@ import { INPUT_FIELD_TYPES } from './inputFieldTypes'
 
 const {
     FIELD_ORIGINAL_YEAR,
-    FIELD_PUBLICATION_DAY,
-    FIELD_PUBLICATION_MONTH,
-    FIELD_PUBLICATION_YEAR,
+    FIELD_DAY,
+    FIELD_MONTH,
+    FIELD_YEAR,
     FIELD_PUBLICATION_YEAR_RELEASE,
     FIELD_PUBLICATION_EDITION,
     FIELD_PUBLICATION_SERIE,
@@ -52,6 +52,8 @@ const {
     FIELD_MUSIC_YEAR_COPYRIGHT,
     FIELD_MUSIC_YEAR_RECORDING,
     FIELD_DESCRIBE_FORMAT,
+    FIELD_REVIEW,
+    FIELD_INTERVIEW,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -231,6 +233,26 @@ const SECTION_AUTHOR__website = {
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
         FIELD_AUTHOR_ANONYMOUS_PART,
+        FIELD_AUTHOR_ALIAS
+    ]
+}
+
+const SECTION_AUTHOR__unknown_anonymous = {
+    ...SECTION_AUTHOR__base,
+    keyName: "SECTION_AUTHOR__website",
+    fields: [
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_UNKNOWN,
+        FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_ALIAS
     ]
 }
@@ -691,22 +713,64 @@ const SECTION_NAME_OF_NEWSPAPER = {
 // ----------------------------------------------------------------
 
 
-const SECTION_RELEASEDATE = {
-    keyName: "SECTION_RELEASEDATE",
+const SECTION_RELEASE_DATE = {
+    keyName: "SECTION_RELEASE_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-release-date`,
     title: "Udgivelsesår",
     fields: [
         {
-            field: FIELD_PUBLICATION_DAY,
+            field: FIELD_DAY,
             required: false
         },
         {
-            field: FIELD_PUBLICATION_MONTH,
+            field: FIELD_MONTH,
             required: false
         },
         {
-            field: FIELD_PUBLICATION_YEAR,
+            field: FIELD_YEAR,
+            required: false
+        },
+    ]
+}
+
+const SECTION_LOCALIZATION_DATE= {
+    keyName: "SECTION_LOCALIZATION_DATE",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Lokaliseringsdato",
+    fields: [
+        {
+            field: FIELD_DAY,
+            required: false
+        },
+        {
+            field: FIELD_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_YEAR,
+            required: false
+        },
+    ]
+}
+
+const SECTION_PUBLICATION_DATE= {
+    keyName: "SECTION_PUBLICATION_DATE",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Publiceringsdato",
+    fields: [
+        {
+            field: FIELD_DAY,
+            required: false
+        },
+        {
+            field: FIELD_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_YEAR,
             required: false
         },
     ]
@@ -970,6 +1034,31 @@ const SECTION_DESCRIBE_FORMAT = {
     }
 }
 
+const SECTION_ABOUT_REVIEW = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_ABOUT_REVIEW",
+    fields: [
+        {
+            field: FIELD_REVIEW,
+            required: true
+        }
+    ]
+}
+
+const SECTION_ABOUT_INTERVIEW = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_ABOUT_INTERVIEW",
+    fields: [
+        {
+            field: FIELD_INTERVIEW,
+            required: true
+        }
+    ]
+}
 
 // ----------------------------------------------------------------
 
@@ -981,6 +1070,7 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__bookPart_fullBook,
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__website,
+    SECTION_AUTHOR__unknown_anonymous,
     SECTION_VERSION__book,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
@@ -1001,7 +1091,9 @@ export const SECTIONS_TYPES = {
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
-    SECTION_RELEASEDATE,
+    SECTION_RELEASE_DATE,
+    SECTION_LOCALIZATION_DATE,
+    SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
@@ -1015,4 +1107,6 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,
+    SECTION_ABOUT_REVIEW,
+    SECTION_ABOUT_INTERVIEW,
 }
