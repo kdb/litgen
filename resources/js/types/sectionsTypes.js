@@ -641,9 +641,8 @@ const SECTION_MATERIAL_ID__url_false = {
             required: false
         }
     ],
-    render: function(data) {
-        return (data.FIELD_URL_OR_DB ?
-                'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+    render: function (data) {
+        return data.FIELD_URL_OR_DB ? 'Lokaliseret på ' + data.FIELD_URL_OR_DB : ''
     }
 }
 
