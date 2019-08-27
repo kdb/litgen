@@ -24,7 +24,9 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
                 <h3>{listItem.title}</h3>
                 {/* <p>{listItem.reference}</p> */}
                 <p>
-                    {citationType.render(listItem.data)}
+                    {
+                        citationType.render && citationType.render(listItem.data)
+                    }
                 </p>
                 {/* {listItem.warnings && (
                     <p>

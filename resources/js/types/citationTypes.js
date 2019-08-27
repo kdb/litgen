@@ -51,6 +51,7 @@ const {
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
     SECTION_ART_VISITED,
+    SECTION_THESIS_TYPES,
 } = SECTIONS_TYPES
 
 const {
@@ -221,6 +222,7 @@ const thesisType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
     sections: [
+        SECTION_THESIS_TYPES,
         SECTION_TITLE,
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,

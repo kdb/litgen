@@ -511,6 +511,15 @@ const FIELD_ART_VISITED = {
     placeholder: "MANGLER"
 }
 
+const FIELD_THESIS_ITEMS = {
+    id: uuidv4(),
+    keyName: "FIELD_ART_VISITED",
+    fieldType: "dropdown",
+    name: null,
+    items: ["Bachelorprojekt", "Kandidatspeciale", "Master", "PhD-afhandling"],
+    placeholder: "Vælg type af afhandling",
+}
+
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -568,4 +577,5 @@ export const INPUT_FIELD_TYPES = {
     FIELD_LOCATION,
     FIELD_PRODUCTION_YEAR,
     FIELD_ART_VISITED,
+    FIELD_THESIS_ITEMS,
 }
