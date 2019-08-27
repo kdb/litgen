@@ -260,7 +260,7 @@ const movieBlurayType = {
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + " [Blu-ray]. " +
+            sectionRender(SECTION_TITLE__movie, citation) + ' [Blu-ray]. ' +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
     }
 }
@@ -308,7 +308,7 @@ const movieStreamingType = {
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + " [Streaming]. " +
+            sectionRender(SECTION_TITLE__movie, citation) + ' [Streaming]. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation)
     }
 }
