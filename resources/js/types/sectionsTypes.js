@@ -92,6 +92,34 @@ export const Sections = (props) => {
     )
 }
 
+const formatNames = (names, order, separator) => {
+    const formatName = (name) => {
+        return name[order[0]] + separator + name[order[1]];
+    }
+
+    if (!names && names.length == 0) {
+        return
+    }
+    else if (names.length == 1) {
+        // Special handling of the case that the first entry is empty.
+        if (!names[0][order[0]] && !names[0][order[1]]) {
+            return
+        }
+        return formatName(names[0])
+    }
+    else {
+        const formattedNames = names.map(name => {
+            return formatName(name)
+        })
+        const last = formattedNames.pop()
+        if (formattedNames.length < 7) {
+            return formattedNames.join(', ') + ', & ' + last
+        }
+        else {
+            return formattedNames.slice(0, 6).join(', ') + ', . . . ' + last
+        }
+    }
+}
 
 // ----------------------------------------------------------------
 
@@ -124,21 +152,14 @@ const SECTION_AUTHOR__all_true = {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym"
         }
+        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+            return
+        }
         else if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
         }
-        else if (data.inputrows.length == 1) {
-            if (data.inputrows[0].FIELD_AUTHOR_LAST_NAME && data.inputrows[0].FIELD_AUTHOR_FIRST_NAME) {
-                return data.inputrows[0].FIELD_AUTHOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_AUTHOR_FIRST_NAME;
-            }
-            return '';
-        }
-        else if (data.inputrows.length > 1) {
-            const authors = data.inputrows.map(author => {
-                return author.FIELD_AUTHOR_LAST_NAME + ', ' + author.FIELD_AUTHOR_FIRST_NAME;
-            }),
-                  lastAuthor = authors.pop()
-            return authors.join(', ') + ', & ' + lastAuthor
+        else {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
         }
     }
 }
@@ -242,23 +263,18 @@ const SECTION_EDITOR = {
     ],
     checkboxes: [],
     render: function (data, first = false) {
+        let order, separator;
         if (first) {
-            if (data.inputrows.length == 1) {
-                return data.inputrows[0].FIELD_EDITOR_LAST_NAME + ', ' + data.inputrows[0].FIELD_EDITOR_FIRST_NAME;
-            }
-            else if (data.inputrows.length > 1) {
-                const authors = data.inputrows.map(author => {
-                    return author.FIELD_EDITOR_LAST_NAME + ', ' + author.FIELD_EDITOR_FIRST_NAME;
-                }),
-                      lastAuthor = authors.pop()
-                return authors.join(', ') + ', & ' + lastAuthor
-            }
+            order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
+            separator = ', '
         }
         else {
-            return ''
+            order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
+            separator = ' '
         }
-    }
 
+        return formatNames(data.inputrows, order, separator)
+    }
 }
 
 // ----------------------------------------------------------------

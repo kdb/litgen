@@ -124,8 +124,91 @@ describe('bookType', () => {
     })
 
     // Alle obligatoriske felter udfyldt og  >8 forfattere.
+    it('handles multiple authors >7', () => {
+        const data = {
+            SECTION_AUTHOR__all_true: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn2}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials2}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn3}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials3}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn4}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials4}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn5}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials5}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn6}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials6}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn7}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials7}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn8}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials8}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn9}',
+                        FIELD_AUTHOR_FIRST_NAME: '{forfatter initials9}',
+                    }
+                ],
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_PUBLISHER: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+                FIELD_PUBLISHER_CITY: '{by}',
+                FIELD_PUBLISHER_COUNTRY: '{land}'
+            }
+        }
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}, {forfatter efternavn2}, {forfatter initials2}, {forfatter efternavn3}, {forfatter initials3}, {forfatter efternavn4}, {forfatter initials4}, {forfatter efternavn5}, {forfatter initials5}, {forfatter efternavn6}, {forfatter initials6}, . . . {forfatter efternavn9}, {forfatter initials9}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
+    })
 
     // Ukendt forfatter eller red.
+    it('renders with unknown author', () => {
+        const data = {
+            SECTION_AUTHOR__all_true: {
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true
+                }
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_PUBLISHER: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+                FIELD_PUBLISHER_CITY: '{by}',
+                FIELD_PUBLISHER_COUNTRY: '{land}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i>. ({år}). ({udgave}.udgave). {by}, {land}: {forlag}.')
+    })
 
 
     // Anonym forfatter

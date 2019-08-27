@@ -118,15 +118,27 @@ const bookType = {
     render: function(citation) {
         let author = sectionRender(SECTION_AUTHOR__all_true, citation)
         if (!author) {
-            author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.)'
+            let editor = sectionRender(SECTION_EDITOR, citation, true)
+            if (editor) {
+                author =  editor + ' (Red.)'
+            }
         }
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
-        return author  + '. ('
-            + edition[0] + '). '
-            + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+        if (!author) {
+            // Special case for neither author nor editor.
+            return sectionRender(SECTION_TITLE, citation) + '. ('
+                + edition[0] + ')'
+                + (editionRender ? '.' + editionRender : '') + '. ' +
+                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+        }
+        else {
+            return author  + '. ('
+                + edition[0] + '). '
+                + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
+                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+        }
     }
 }
 
