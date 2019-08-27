@@ -61,9 +61,10 @@ const InputListType = (props) => {
         return acc
     }, {})
 
+    const defaultState = { inputrows: [{...fieldInputs}], checkboxes: fieldCheckbox }
 
-    const [state, setState] = useState({inputrows: [JSON.parse(JSON.stringify(fieldInputs))], checkboxes: fieldCheckbox, ...initialState})
-
+    const [state, setState] = useState(initialState || defaultState)
+    
     const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
 
         let newState = {
