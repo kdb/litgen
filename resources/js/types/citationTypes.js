@@ -331,7 +331,16 @@ const movieOtherFormatType = {
         SECTION_MOVIE_PRODUCTION,
         SECTION_MATERIAL_ID__url_false,
         SECTION_ADDTIONAL_ANNOTATIONS
-    ]
+    ],
+    render: function(citation) {
+        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        return sectionRender(SECTION_PRODUCER, citation, !instructor) +
+            (instructor ? ', & ' + instructor : '') + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            sectionRender(SECTION_TITLE__movie, citation) + ' [' +
+            sectionRender(SECTION_DESCRIBE_FORMAT, citation) + ']. ' +
+            sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
+    }
 }
 
 const audiobookCdType = {

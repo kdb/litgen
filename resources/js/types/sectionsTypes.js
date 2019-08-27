@@ -964,7 +964,10 @@ const SECTION_DESCRIBE_FORMAT = {
             field: FIELD_DESCRIBE_FORMAT,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_DESCRIBE_FORMAT
+    }
 }
 
 
