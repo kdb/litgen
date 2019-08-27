@@ -251,7 +251,10 @@ const SECTION_AUTHOR__unknown_anonymous = {
         FIELD_AUTHOR_UNKNOWN,
         FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: function (data) {
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+    }
 }
 
 
@@ -493,7 +496,7 @@ const SECTION_TITLE = {
         }
     ],
     render: function (data) {
-        return '<i>' + data.FIELD_SOURCE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : '') + '</i>'
+        return data.FIELD_SOURCE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : '')
     }
 }
 
@@ -578,7 +581,20 @@ const SECTION_PAGE_NR__list = {
             required: false
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: function(data) {
+        return data.inputrows.map(item => {
+            if (item.FIELD_PAGENR_FROM && item.FIELD_PAGENR_TO) {
+                if (item.FIELD_PAGENR_FROM == item.FIELD_PAGENR_TO) {
+                    return 's. ' + item.FIELD_PAGENR_FROM
+                }
+                else {
+                    return 's. ' + item.FIELD_PAGENR_FROM + '-' + item.FIELD_PAGENR_TO
+                }
+            }
+            return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && 's. ' + val ) || last, null)
+        }).filter(item => !!item).join(', ')
+    }
 }
 
 
@@ -621,7 +637,10 @@ const SECTION_MATERIAL_ID__url_false = {
             field: FIELD_URL_OR_DB,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_URL_OR_DB ? 'Lokaliseret på ' + data.FIELD_URL_OR_DB : ''
+    }
 }
 
 const SECTION_MATERIAL_ID__url_true = {
@@ -688,7 +707,10 @@ const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
             field: FIELD_NAME_SECTION_OR_APPENDIX,
             required: false
         },
-    ]
+    ],
+    render: function(data) {
+        return data.FIELD_NAME_SECTION_OR_APPENDIX ? ', ' + data.FIELD_NAME_SECTION_OR_APPENDIX : ''
+    }
 }
 
 const SECTION_NAME_OF_NEWSPAPER = {
@@ -701,12 +723,13 @@ const SECTION_NAME_OF_NEWSPAPER = {
             field: FIELD_NAME_NEWSPAPER,
             required: false
         },
-    ]
+    ],
+    render: function(data) {
+        return data.FIELD_NAME_NEWSPAPER
+    }
 }
 
-
 // ----------------------------------------------------------------
-
 
 const SECTION_RELEASE_DATE = {
     keyName: "SECTION_RELEASE_DATE",
@@ -726,7 +749,10 @@ const SECTION_RELEASE_DATE = {
             field: FIELD_YEAR,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_YEAR + ', ' + data.FIELD_DAY + '.' + data.FIELD_MONTH
+    }
 }
 
 const SECTION_LOCALIZATION_DATE= {
@@ -810,7 +836,10 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
             field: FIELD_ADDITIONAL_ANNOTATIONS,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_ADDITIONAL_ANNOTATIONS
+    }
 }
 
 // ----------------------------------------------------------------
