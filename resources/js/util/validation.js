@@ -6,7 +6,7 @@ export function validateCitations (citationState, citationType) {
     console.log("citationState ", citationState);
     console.log("citationType ", citationType);
     console.log("citationStateValidated ", citationValidation);
-    return citationType
+    return citationValidation
 }
 
 

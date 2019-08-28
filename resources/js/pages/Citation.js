@@ -48,9 +48,12 @@ export const Citation = (props) => {
     }
 
     const handleCitationSave = () => {
+        const { type, materialTitle, formatTitle } = citationType
         saveCitation({
             id: uuidv4(),
-            type: citationType.type,
+            type,
+            materialTitle,
+            formatTitle,
             data: citationState,
             validation: validateCitations(citationState, citationType)
         })
