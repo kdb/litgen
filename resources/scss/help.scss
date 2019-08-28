@@ -2,15 +2,23 @@
 .help {
   font-size: $xs;
   line-height: normal;
+  position: absolute;
+  top: 90px;
+  right: -100px;
 
   .text {
     display: none;
     border: solid 1px #979797;
     padding: 16px;
+    background-color: $list-background-color;
+    position: absolute;
+    top: -50%;
+    left: calc(100% + 20px);
   }
 
   &.shown .text {
     display: block;
+    position: absolute;
   }
 
   b {
@@ -21,4 +29,15 @@
     font-size: $xxs;
     display: block;
   }
+}
+
+.help-button {
+  border-radius: 100%;
+  background-color: $text-accent-color;
+  width: 22px;
+  height: 22px;
+  
+  font-size: $m;
+  font-weight: bold;
+  color: #ffffff;
 }

@@ -326,9 +326,10 @@
   > h3 {
     margin-bottom: $spacing--tiny;
   }
-  
+
   > div {
     grid-gap: $spacing--tiny;
+    position: relative;
   }
 }
 

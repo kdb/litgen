@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import useFetch  from 'fetch-suspense';
+import { ButtonIcon } from '../components/Button'
 
 export const HelpButton = (props) => {
     const {sectionType, citationType} = props
@@ -15,8 +16,14 @@ export const HelpButton = (props) => {
     return (
         text &&
             <div className={open ? 'help shown' : 'help hidden'}>
-                <button className="help-button" data-help-id={sectionType + '/' + citationType} onClick={toggleState}>?</button>
-                <div className="text" dangerouslySetInnerHTML={{ __html: text }}/>
+                <ButtonIcon
+                    className="help-button"
+                    data-help-id={sectionType + '/' + citationType}
+                    onClick={toggleState}
+                >
+                    ?
+                </ButtonIcon>
+                <div className="text" dangerouslySetInnerHTML={{ __html: text }} />
             </div>
     )
 }
