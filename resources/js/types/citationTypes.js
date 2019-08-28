@@ -14,6 +14,7 @@ const {
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
+    SECTION_TITLE__journal,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
@@ -25,10 +26,13 @@ const {
     SECTION_MATERIAL_ID__url_true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
+    SECTION_PAGE_NR__true,
+    SECTION_PAGE_NR__list__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
+    SECTION_RELEASE_DATE__year,
     SECTION_LOCALIZATION_DATE,
     SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
@@ -50,6 +54,7 @@ const {
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
     SECTION_THESIS_TYPES,
+    SECTION_YEAR_AND_NUMBER,
 } = SECTIONS_TYPES
 
 const {
@@ -71,6 +76,7 @@ const {
     MATERIAL_CARTOON_SERIE,
     MATERIAL_CHILDREN_BOOK,
     MATERIAL_ARTWORK,
+    MATERIAL_JOURNAL,
 } = MATERIAL_TYPES
 
 
@@ -309,6 +315,46 @@ const newspaperType = {
             (url ? '. ' + url : '')
     }
 }
+
+const journalType = {
+    id: '9',
+    formatTitle: 'Tidsskriftartikel',
+    type: 'journalType',
+    urlSlug: 'tidsskriftartikel',
+    materialTitle: 'Trykt',
+    materialType: MATERIAL_JOURNAL,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE__journal,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_YEAR_AND_NUMBER,
+        SECTION_RELEASE_DATE__year,
+        SECTION_PAGE_NR__list__true,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+    ]
+}
+
+const journalOnlineType = {
+    id: '10',
+    formatTitle: 'Tidsskriftartikel',
+    type: 'journalOnlineType',
+    urlSlug: 'tidsskriftartikel-online',
+    materialTitle: 'Online',
+    materialType: MATERIAL_JOURNAL,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE__journal,
+        SECTION_AUTHOR__unknown_anonymous,
+        SECTION_YEAR_AND_NUMBER,
+        SECTION_RELEASE_DATE__year,
+        SECTION_PAGE_NR__list,
+        SECTION_MATERIAL_ID,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+    ]
+}
+
 
 const websiteBlogPostType = {
     id: '11',
@@ -817,6 +863,8 @@ const citationTypes = [
     bookPartType,
     eBookPartType,
     thesisType,
+    journalType,
+    journalOnlineType,
     newspaperType,
     websiteBlogPostType,
     websiteBlogCommentType,

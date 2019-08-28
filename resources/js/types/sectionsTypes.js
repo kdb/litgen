@@ -22,6 +22,8 @@ const {
     FIELD_UNDER_TITLE,
     FIELD_PART_TITLE,
     FIELD_SERIE_TITLE,
+    FIELD_JOURNAL_TITLE,
+    FIELD_ARTICLE_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
@@ -62,6 +64,8 @@ const {
     FIELD_PRODUCTION_YEAR,
     FIELD_ART_VISITED,
     FIELD_THESIS_ITEMS,
+    FIELD_NUMBER,
+    FIELD_YEAR_PERIOD,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -244,13 +248,13 @@ const SECTION_AUTHOR__unknown_anonymous = {
     keyName: "SECTION_AUTHOR__unknown_anonymous",
     fields: [
         {
-            field: FIELD_AUTHOR_FIRST_NAME,
+            field: FIELD_AUTHOR_LAST_NAME,
             required: true
         },
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        }
+        },
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN,
@@ -538,6 +542,25 @@ const SECTION_PART_TITLE__bookPart = {
     }
 }
 
+const SECTION_TITLE__journal = {
+    ...SECTION_TITLE__base,
+    keyName: "SECTION_TITLE__journal",
+    fields: [
+        {
+            field: FIELD_ARTICLE_TITLE,
+            required: true
+        },
+        {
+            field: FIELD_JOURNAL_TITLE,
+            required: true
+        },
+        {
+            field: FIELD_UNDER_TITLE,
+            required: false
+        }
+    ]
+}
+
 const SECTION_TITLE_title = {
     ...SECTION_TITLE__base,
     keyName: "SECTION_TITLE_title",
@@ -558,7 +581,7 @@ const SECTION_TITLE_title = {
 const SECTION_PAGE_NR = {
     keyName: "SECTION_PAGE_NR",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-pagenr`,
+    className: `section-2-col`,
     title: "Sidetal",
     fields: [
         {
@@ -573,6 +596,23 @@ const SECTION_PAGE_NR = {
     render: function (data) {
         return '(s. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO + ')'
     }
+}
+
+const SECTION_PAGE_NR__true = {
+    keyName: "SECTION_PAGE_NR__true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-2-col`,
+    title: "Sidetal",
+    fields: [
+        {
+            field: FIELD_PAGENR_FROM,
+            required: true
+        },
+        {
+            field: FIELD_PAGENR_TO,
+            required: true
+        }
+    ]
 }
 
 const SECTION_PAGE_NR__list = {
@@ -604,6 +644,24 @@ const SECTION_PAGE_NR__list = {
             return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && 's. ' + val ) || last, null)
         }).filter(item => !!item).join(', ')
     }
+}
+
+const SECTION_PAGE_NR__list__true = {
+    keyName: "SECTION_PAGE_NR__list__true",
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: '',
+    title: "Sidetal",
+    fields: [
+        {
+            field: FIELD_PAGENR_FROM,
+            required: true
+        },
+        {
+            field: FIELD_PAGENR_TO,
+            required: true
+        }
+    ],
+    checkboxes: []
 }
 
 
@@ -747,7 +805,7 @@ const SECTION_NAME_OF_NEWSPAPER = {
 const SECTION_RELEASE_DATE = {
     keyName: "SECTION_RELEASE_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-release-date`,
+    className: `section-3-col`,
     title: "Udgivelsesår",
     fields: [
         {
@@ -766,6 +824,27 @@ const SECTION_RELEASE_DATE = {
     render: function (data) {
         return data.FIELD_YEAR + ', ' + data.FIELD_DAY + '.' + data.FIELD_MONTH
     }
+}
+
+const SECTION_RELEASE_DATE__year = {
+    keyName: "SECTION_RELEASE_DATE__year",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Udgivelsesår",
+    fields: [
+        {
+            field: FIELD_DAY,
+            required: false
+        },
+        {
+            field: FIELD_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_YEAR,
+            required: true
+        },
+    ]
 }
 
 const SECTION_LOCALIZATION_DATE= {
@@ -1153,6 +1232,25 @@ const SECTION_PRODUCTION_YEAR = {
     }
 }
 
+const SECTION_YEAR_AND_NUMBER = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_YEAR_AND_NUMBER",
+    fields: [
+        {
+            field: FIELD_YEAR_PERIOD,
+            required: false
+        },
+        {
+            field: FIELD_NUMBER,
+            required: true
+        },
+    ]
+}
+
+
+
 // ----------------------------------------------------------------
 
 
@@ -1169,6 +1267,7 @@ export const SECTIONS_TYPES = {
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
+    SECTION_TITLE__journal,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
@@ -1180,10 +1279,13 @@ export const SECTIONS_TYPES = {
     SECTION_MATERIAL_ID__url_true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
+    SECTION_PAGE_NR__true,
+    SECTION_PAGE_NR__list__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
+    SECTION_RELEASE_DATE__year,
     SECTION_LOCALIZATION_DATE,
     SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
@@ -1205,4 +1307,5 @@ export const SECTIONS_TYPES = {
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
     SECTION_THESIS_TYPES,
+    SECTION_YEAR_AND_NUMBER,
 }
