@@ -1,7 +1,8 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 
 import { COMPONENT_TYPES } from './inputTypes'
 import { INPUT_FIELD_TYPES } from './inputFieldTypes'
+import { HelpButton } from '../components/HelpButton'
 
 
 const {
@@ -84,6 +85,7 @@ export const Sections = (props) => {
                             onStateUpdate={onStateChange}
                             initialState={initialCitationState[section.keyName]}
                         />
+                    <HelpButton sectionType={section.keyName} citationType={citationType.type}/>
                     </div>
                 </div>
 

@@ -4,6 +4,7 @@
 @import 'typography';
 @import 'buttons';
 @import 'modal';
+@import 'help';
 
 /* HEADER -------------------------------------------- */
 
@@ -325,9 +326,10 @@
   > h3 {
     margin-bottom: $spacing--tiny;
   }
-  
+
   > div {
     grid-gap: $spacing--tiny;
+  position: relative;
   }
 }
 
