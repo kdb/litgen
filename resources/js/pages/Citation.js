@@ -69,9 +69,9 @@ export const Citation = (props) => {
     }
 
     const handleButtonSave = () => {
-        validateCitations(citationState, citationType) 
-        ? handleCitationSave()
-        : handleModalState(true)
+        validateCitations(citationState, citationType)
+            ? handleCitationSave()
+            : handleModalState(true)
     }
 
     useEffect(() => window.scrollTo(0,0) )
