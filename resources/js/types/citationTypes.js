@@ -49,7 +49,6 @@ const {
     SECTION_PHYSICAL_LOCATION,
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
-    SECTION_ART_VISITED,
     SECTION_THESIS_TYPES,
 } = SECTIONS_TYPES
 
@@ -738,7 +737,6 @@ const visualArtworkPhysical = {
         SECTION_TITLE_title,
         SECTION_PHYSICAL_LOCATION,
         SECTION_PRODUCTION_YEAR,
-        SECTION_ART_VISITED,
     ],
     render: function (data) {
         const location = sectionRender(SECTION_PHYSICAL_LOCATION, data)
@@ -764,7 +762,6 @@ const visualArtworkOnline = {
         SECTION_AUTHOR__all_true,
         SECTION_TITLE_title,
         SECTION_PRODUCTION_YEAR,
-        SECTION_ART_VISITED,
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {

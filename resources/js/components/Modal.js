@@ -1,9 +1,9 @@
 import React from 'react'
 
-import { ButtonIcon } from './Button'
+import { ButtonIcon, Button } from './Button'
 import { IconClose, IconCheckmark } from './Icons'
 
-export const Modal = ({ handleModalClose, active }) => {
+export const ModalCopy = ({ handleModalClose, active }) => {
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
@@ -19,5 +19,33 @@ export const Modal = ({ handleModalClose, active }) => {
             </div>
         </div>
     )
+}
 
+export const ModalConfirmation = ({ handleModalState, handleCitationSave, active }) => {
+    return (
+        <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
+            <div className="modal-inner-container">
+                <ButtonIcon className="modal-close-icon" onClick={() => {}}>
+                    <IconClose onClick={() => handleModalState(false)} />
+                </ButtonIcon>
+                <h2>Er du sikker?</h2>
+                <p>Du har ikke udfyldt alle påkrævet felter.</p>
+                <p>Når alle felter ikke er udfyldt, kan vi ikke konstruere referencen.</p>
+                {/* <ButtonIcon className="modal-accept-icon" onClick={handleModalClose}>
+                    <IconCheckmark width="60" height="60" />
+                </ButtonIcon> */}
+                <div className="buttons">
+                    <Button onClick={() => {
+                        handleCitationSave()
+                        handleModalState(false)
+                    }}>
+                        Gem alligevel
+                    </Button>
+                    <Button outline onClick={() => handleModalState(false)}>
+                        Bliv på siden
+                    </Button>
+                </div>
+            </div>
+        </div>
+    )
 }

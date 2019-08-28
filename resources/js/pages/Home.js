@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { withRouter } from 'react-router-dom'
+import { withRouter, Link } from 'react-router-dom'
 
 import { IconPencil, IconTrash } from '../components/Icons'
 
@@ -13,35 +13,39 @@ import citationTypes from '../types/citationTypes'
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
 import { copyToClipboard } from '../util/clipboard'
-import { Modal } from '../components/Modal'
+import { ModalCopy } from '../components/Modal'
 
 const BibliographyItem = ({ listItem, removeCitation, history }) => {
+    const { materialTitle, formatTitle, validation, data, id } = listItem
     const citationType = citationTypes.find(({type}) => type === listItem.type)
-
+    const citationReference = citationType.render && citationType.render(data)
+    if (!citationType || !citationReference) {
+        console.warn("Couldn't find citationType or create citationReference");
+        return null
+    }
+    
+    const title = formatTitle !== materialTitle ? `${formatTitle}: ${materialTitle}` : formatTitle
     return (
         <li className='main-list-item'>
             <div>
-                <h3>{listItem.title}</h3>
-                {/* <p>{listItem.reference}</p> */}
-                <p>
-                    {
-                        citationType.render && citationType.render(listItem.data)
-                    }
-                </p>
-                {/* {listItem.warnings && (
-                    <p>
-                        {listItem.warnings}
-                        <Link to='/'>
+                <h3>{title}</h3>
+                {
+                    validation && <p dangerouslySetInnerHTML={{__html: citationReference}} />
+                }
+                {!validation && (
+                    <p className="warning">
+                        <span>! Denne kilde mangler info for at være udfyldt korrekt.</span>
+                        <Link to={`/rediger/${id}`}>
                             {' Klik her eller på blyanten og ret kilde'}
                         </Link>
                     </p>
-                )} */}
+                )}
             </div>
             <div className='main-list-buttons'>
-                <ButtonIcon onClick={() => { history.push(`/rediger/${listItem.id}`) }}>
+                <ButtonIcon onClick={() => { history.push(`/rediger/${id}`) }}>
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon onClick={() => { removeCitation(listItem.id) }}>
+                <ButtonIcon onClick={() => { removeCitation(id) }}>
                     <IconTrash/>
                 </ButtonIcon>
             </div>
@@ -70,7 +74,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     }
     return (
         <div className='main-home'>
-            <Modal active={state.modalActive} handleModalClose={setModalClose} />
+            <ModalCopy active={state.modalActive} handleModalClose={setModalClose} />
             <div className='main-hero'>
                 <img src={HeroBackground} alt='' />
                 <h1>Start din litteraturliste her</h1>

@@ -35,6 +35,16 @@
 
     p {
         max-width: 80%;
+        text-align: center;
+    }
+
+    .buttons {
+        display: flex;
+        margin: 20px 0px;
+
+        > button {
+            margin: 0px 10px;
+        }
     }
 }
 

@@ -210,11 +210,14 @@
   p {
     font-size: $s;
     line-height: 1.87;
-    color: $text-dim-color;
-    padding-left: 3rem;
     word-break: break-word;
   }
+
+  span {
+    color: $text-accent-color;
+  }
 }
+
 
 .main-list-item:last-child {
   margin-bottom: 0;

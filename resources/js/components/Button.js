@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Button = ({ children, className = '', outline, ...props }) => {
+export const Button = ({ children, className = '', outline, ...props }) => {
     return (
         <button className={`btn ${outline ? 'btn-outline' : ''} ${className}`} {...props}>
             {children}
