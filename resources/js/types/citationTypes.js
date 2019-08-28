@@ -767,7 +767,8 @@ const visualChildrenBookType = {
     materialType: MATERIAL_CHILDREN_BOOK,
     navigationType: NAVIGATION_VISUAL,
     navigationVisible: true,
-    sections: visualCartoonSerieType.sections
+    sections: visualCartoonSerieType.sections,
+    render: visualCartoonSerieType.render
 }
 
 const citationTypes = [

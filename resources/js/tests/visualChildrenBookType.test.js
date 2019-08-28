@@ -1,0 +1,40 @@
+import {submitCitation, getCitationType } from './utils'
+
+describe('visualChildrenBookType', () => {
+    const citationType = getCitationType('børnebilledbog')
+
+    // Alle obligatoriske felter udfyldt
+    it('renders simple case', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                        FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}'
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn2}',
+                        FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer2}'
+                    }
+                ]
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_EDITION: '{udgave}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_ORIGINAL_YEAR: '{originalår}'
+            },
+            SECTION_PUBLISHER: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+                FIELD_PUBLISHER_CITY: '{by}',
+                FIELD_PUBLISHER_COUNTRY: '{land}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer} & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. ({originalår})')
+    })
+})
