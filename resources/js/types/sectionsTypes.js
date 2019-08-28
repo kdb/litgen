@@ -332,7 +332,7 @@ const SECTION_VERSION__edition_release = {
             edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)
         }
 
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', ')]
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', '), data.FIELD_ORIGINAL_YEAR]
     }
 }
 
@@ -641,9 +641,8 @@ const SECTION_MATERIAL_ID__url_false = {
             required: false
         }
     ],
-    render: function(data) {
-        return (data.FIELD_URL_OR_DB ?
-                'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+    render: function (data) {
+        return data.FIELD_URL_OR_DB ? 'Lokaliseret på ' + data.FIELD_URL_OR_DB : ''
     }
 }
 
