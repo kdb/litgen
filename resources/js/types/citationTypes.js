@@ -128,7 +128,7 @@ const bookType = {
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
         if (!author) {
             // Special case for neither author nor editor.
-            return sectionRender(SECTION_TITLE, citation) + '. ('
+            return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>. ('
                 + edition[0] + ')'
                 + (editionRender ? '.' + editionRender : '') + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
@@ -136,7 +136,7 @@ const bookType = {
         else {
             return author  + '. ('
                 + edition[0] + '). '
-                + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
+                + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
     }
@@ -168,8 +168,8 @@ const eBookType = {
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation)
         return author  + '. ('
-            + edition[0] + '). '
-            + sectionRender(SECTION_TITLE, citation) + editionRender + '. ' +
+            + edition[0] + '). <i>'
+            + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
             sectionRender(SECTION_MATERIAL_ID, citation)
     }
 }
@@ -199,15 +199,15 @@ const bookPartType = {
         if (author) {
             return author  + '. ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), ' +
-                sectionRender(SECTION_TITLE, citation) + ' ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
+                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), ' +
-                sectionRender(SECTION_TITLE, citation) + ' ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
+                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
     }
@@ -238,15 +238,15 @@ const eBookPartType = {
         if (author) {
             return author  + '. ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), ' +
-                sectionRender(SECTION_TITLE, citation) + ' ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
+                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 location + '.'
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), ' +
-                sectionRender(SECTION_TITLE, citation) + ' ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
+                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 location + '.'
         }
     }
@@ -297,7 +297,19 @@ const newspaperType = {
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
-    ]
+    ],
+    render: function (data) {
+        const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' +
+            sectionRender(SECTION_RELEASE_DATE, data) + '). ' +
+            sectionRender(SECTION_TITLE, data) + ' [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data) + ']. <i>' +
+            sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
+            sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
+            '</i>, ' +
+            sectionRender(SECTION_PAGE_NR__list, data) +
+            (url ? '. ' + url : '')
+    }
 }
 
 const websiteBlogPostType = {
