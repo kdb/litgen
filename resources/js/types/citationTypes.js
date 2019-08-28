@@ -267,8 +267,16 @@ const thesisType = {
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,
         SECTION_EDUCATION_AND_INSTITUTION,
-        SECTION_MATERIAL_ID__url_false
-    ]
+        SECTION_MATERIAL_ID
+    ],
+    render: function (data) {
+        return sectionRender(SECTION_AUTHOR__thesis, data) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, data) + '). ' +
+            sectionRender(SECTION_TITLE, data) + ' (' +
+            sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
+            sectionRender(SECTION_EDUCATION_AND_INSTITUTION, data) + '. ' +
+            sectionRender(SECTION_MATERIAL_ID, data)
+    }
 }
 
 const newspaperType = {
