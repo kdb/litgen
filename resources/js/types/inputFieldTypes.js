@@ -520,6 +520,25 @@ const FIELD_THESIS_ITEMS = {
     placeholder: "Vælg type af afhandling",
 }
 
+const FIELD_NODETYPE = {
+    id: uuidv4(),
+    keyName: "FIELD_NODETYPE",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Nodetype",
+}
+
+const FIELD_WORK_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_WORK_NUMBER",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Nummer på værk",
+}
+
+
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -578,4 +597,6 @@ export const INPUT_FIELD_TYPES = {
     FIELD_PRODUCTION_YEAR,
     FIELD_ART_VISITED,
     FIELD_THESIS_ITEMS,
+    FIELD_NODETYPE,
+    FIELD_WORK_NUMBER,
 }

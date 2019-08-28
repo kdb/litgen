@@ -62,6 +62,8 @@ const {
     FIELD_PRODUCTION_YEAR,
     FIELD_ART_VISITED,
     FIELD_THESIS_ITEMS,
+    FIELD_NODETYPE,
+    FIELD_WORK_NUMBER,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -378,6 +380,22 @@ const SECTION_VERSION__release_year = {
     }
 }
 
+const SECTION_VERSION__releaseyear_orginalyear = {
+    ...SECTION_VERSION__base,
+    className: `section-2-col`,
+    keyName: "SECTION_VERSION__release_year",
+    fields: [
+        {
+            field: FIELD_PUBLICATION_YEAR_RELEASE,
+            required: true
+        },
+        {
+            field: FIELD_ORIGINAL_YEAR,
+            required: false
+        },
+    ]
+}
+
 // ----------------------------------------------------------------
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -552,6 +570,21 @@ const SECTION_TITLE_title = {
     }
 }
 
+const SECTION_TITLE_ORIGINAL_LANGUAGE = {
+    ...SECTION_TITLE__base,
+    title: "Titel på andet sprog",
+    keyName: "SECTION_TITLE_ORIGINAL_LANGUAGE",
+    fields: [
+        {
+            field: FIELD_SOURCE_TITLE,
+            required: true
+        },
+        {
+            field: FIELD_UNDER_TITLE,
+            required: false
+        }
+    ]
+}
 
 // ----------------------------------------------------------------
 
@@ -1155,6 +1188,22 @@ const SECTION_PRODUCTION_YEAR = {
 
 // ----------------------------------------------------------------
 
+const SECTION_NODE_PIECE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_NODE_PIECE",
+    fields: [
+        {
+            field: FIELD_NODETYPE,
+            required: false
+        },
+        {
+            field: FIELD_WORK_NUMBER,
+            required: false
+        }
+    ]
+}
 
 export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
@@ -1165,10 +1214,12 @@ export const SECTIONS_TYPES = {
     SECTION_VERSION__edition_release,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
+    SECTION_VERSION__releaseyear_orginalyear,
     SECTION_EDITOR,
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
+    SECTION_TITLE_ORIGINAL_LANGUAGE,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
@@ -1205,4 +1256,5 @@ export const SECTIONS_TYPES = {
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
     SECTION_THESIS_TYPES,
+    SECTION_NODE_PIECE,
 }
