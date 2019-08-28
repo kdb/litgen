@@ -1153,19 +1153,6 @@ const SECTION_PRODUCTION_YEAR = {
     }
 }
 
-const SECTION_ART_VISITED = {
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: "",
-    title: "MANGLER",
-    keyName: "SECTION_ART_VISITED",
-    fields: [
-        {
-            field: FIELD_ART_VISITED,
-            required: true
-        }
-    ]
-}
-
 // ----------------------------------------------------------------
 
 
@@ -1217,6 +1204,5 @@ export const SECTIONS_TYPES = {
     SECTION_PHYSICAL_LOCATION,
     SECTION_TYPE_OF_ART,
     SECTION_PRODUCTION_YEAR,
-    SECTION_ART_VISITED,
     SECTION_THESIS_TYPES,
 }
