@@ -270,8 +270,8 @@ const thesisType = {
     ],
     render: function (data) {
         return sectionRender(SECTION_AUTHOR__thesis, data) + '. (' +
-            sectionRender(SECTION_VERSION__release_year, data) + '). ' +
-            sectionRender(SECTION_TITLE, data) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
             sectionRender(SECTION_EDUCATION_AND_INSTITUTION, data) + '. ' +
             sectionRender(SECTION_MATERIAL_ID, data)
