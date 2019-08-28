@@ -97,12 +97,12 @@ export const Citation = (props) => {
             </div>
             <div className="citation-cta">
                 <Button onClick={handleButtonSave}> Gem </Button>
-                <ModalConfirmation 
-                    active={modalActive}
-                    handleModalState={handleModalState}
-                    handleCitationSave={handleCitationSave}
-                />
             </div>
+            <ModalConfirmation
+                active={modalActive}
+                handleModalState={handleModalState}
+                handleCitationSave={handleCitationSave}
+            />
         </div>
     )
 }
