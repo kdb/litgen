@@ -62,6 +62,9 @@ export const submitCitation = (citationType, data) => {
     // Find the submit button and click it.
     const submitButton = wrapper.find('.citation-cta button')
     submitButton.simulate('click')
+    if (!citation) {
+        throw citationType + " didn't validate. Check the supplied data"
+    }
     return citation
 }
 
