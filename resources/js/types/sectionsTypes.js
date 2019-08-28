@@ -435,7 +435,7 @@ const SECTION_PUBLISHER__thesis = {
 
 const SECTION_PUBLISHER__all_true = {
     ...SECTION_PUBLISHER__base,
-    keyName: "SECTION_PUBLISHER",
+    keyName: "SECTION_PUBLISHER__all_true",
     fields: [
         {
             field: FIELD_PUBLISHER_NAME,
@@ -449,13 +449,14 @@ const SECTION_PUBLISHER__all_true = {
             field: FIELD_PUBLISHER_COUNTRY,
             required: true
         },
-    ]
+    ],
+    render: SECTION_PUBLISHER.render
 }
 
 
 const SECTION_PUBLISHER__all_false = {
     ...SECTION_PUBLISHER__base,
-    keyName: "SECTION_PUBLISHER",
+    keyName: "SECTION_PUBLISHER__all_false",
     fields: [
         {
             field: FIELD_PUBLISHER_NAME,
@@ -469,7 +470,8 @@ const SECTION_PUBLISHER__all_false = {
             field: FIELD_PUBLISHER_COUNTRY,
             required: false
         },
-    ]
+    ],
+    render: SECTION_PUBLISHER.render
 }
 
 
