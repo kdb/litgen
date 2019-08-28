@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 
-import Button from '../components/Button'
 import Page404 from './Page404'
+import Button from '../components/Button'
+import { ModalConfirmation } from '../components/Modal'
 
 import { saveCitation } from '../store/actions/actionsCitation'
 import { connect } from 'react-redux'
@@ -12,13 +13,14 @@ import uuidv4 from 'uuid/v4'
 import { Sections } from '../types/sectionsTypes'
 
 import Banner from '../layout/Banner'
-import { COMPONENT_TYPES } from '../types/inputTypes'
 
 import { validateCitations } from '../util/validation'
 
 export const Citation = (props) => {
     const { match, saveCitation, bibliography, history } = props
     const { type, id } = match.params
+
+    const [modalActive, handleModalState] = useState(false)
 
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
@@ -49,28 +51,30 @@ export const Citation = (props) => {
 
     const handleCitationSave = () => {
         const { type, materialTitle, formatTitle } = citationType
-        saveCitation({
+
+        const newCitationState = {
             id: uuidv4(),
             type,
             materialTitle,
             formatTitle,
             data: citationState,
             validation: validateCitations(citationState, citationType)
-        })
+        }
+
+        if (EDIT_MODE) {
+            newCitationState.id = bibliography[id].id
+        }
+        saveCitation(newCitationState)
         history.push('/')
     }
 
-    const handleCitationEdit = () => {
-        saveCitation({
-            ...bibliography[id],
-            data: citationState,
-            validation: validateCitations(citationState, citationType)
-        })
-        history.push('/')
+    const handleButtonSave = () => {
+        validateCitations(citationState, citationType) 
+        ? handleCitationSave()
+        : handleModalState(true)
     }
 
-    useEffect(() => { window.scrollTo(0,0) })
-
+    useEffect(() => window.scrollTo(0,0) )
     const materialType = citationTypes
           .filter(({materialType}) => materialType === citationType.materialType)
 
@@ -92,7 +96,12 @@ export const Citation = (props) => {
                 />
             </div>
             <div className="citation-cta">
-                {<Button onClick={CREATE_MODE ? handleCitationSave : handleCitationEdit}> Gem </Button>}
+                <Button onClick={handleButtonSave}> Gem </Button>
+                <ModalConfirmation 
+                    active={modalActive}
+                    handleModalState={handleModalState}
+                    handleCitationSave={handleCitationSave}
+                />
             </div>
         </div>
     )

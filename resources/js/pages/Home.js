@@ -13,7 +13,7 @@ import citationTypes from '../types/citationTypes'
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
 import { copyToClipboard } from '../util/clipboard'
-import { Modal } from '../components/Modal'
+import { ModalCopy } from '../components/Modal'
 
 const BibliographyItem = ({ listItem, removeCitation, history }) => {
     const { materialTitle, formatTitle, validation, data, id } = listItem
@@ -29,11 +29,13 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
         <li className='main-list-item'>
             <div>
                 <h3>{title}</h3>
-                <p dangerouslySetInnerHTML={{__html: citationReference}} />
+                {
+                    validation && <p dangerouslySetInnerHTML={{__html: citationReference}} />
+                }
                 {!validation && (
                     <p className="warning">
                         <span>! Denne kilde mangler info for at være udfyldt korrekt.</span>
-                        <Link to='/'>
+                        <Link to={`/rediger/${id}`}>
                             {' Klik her eller på blyanten og ret kilde'}
                         </Link>
                     </p>
@@ -72,7 +74,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     }
     return (
         <div className='main-home'>
-            <Modal active={state.modalActive} handleModalClose={setModalClose} />
+            <ModalCopy active={state.modalActive} handleModalClose={setModalClose} />
             <div className='main-hero'>
                 <img src={HeroBackground} alt='' />
                 <h1>Start din litteraturliste her</h1>

@@ -2,10 +2,6 @@ import { COMPONENT_TYPES } from '../types/inputTypes'
 
 export function validateCitations (citationState, citationType) {
     const citationValidation = citationType.sections.every(section => validateSection(section, citationState))
-
-    console.log("citationState ", citationState);
-    console.log("citationType ", citationType);
-    console.log("citationStateValidated ", citationValidation);
     return citationValidation
 }
 
@@ -14,7 +10,6 @@ export function validateCitations (citationState, citationType) {
 export function validateSection (section, citationState) {
     switch(section.componentType.name) {
         case COMPONENT_TYPES.INPUT_FIELD.name:
-                console.log(section, citationState);
                 if (section.fields
                     .filter(section => section.required)
                     .every(fieldItem => citationState[section.keyName] && citationState[section.keyName][fieldItem.field.keyName])) {
@@ -73,7 +68,7 @@ export function validateSection (section, citationState) {
                 }
                 return false
         default:
-            console.log(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
+            console.warn(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
             return false
     }
 }
