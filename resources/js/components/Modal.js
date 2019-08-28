@@ -26,7 +26,7 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
                 <ButtonIcon className="modal-close-icon" onClick={() => {}}>
-                    <IconClose />
+                    <IconClose onClick={() => handleModalState(false)} />
                 </ButtonIcon>
                 <h2>Er du sikker?</h2>
                 <p>Du har ikke udfyldt alle påkrævet felter.</p>
