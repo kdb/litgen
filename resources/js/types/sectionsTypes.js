@@ -707,22 +707,22 @@ const SECTION_MATERIAL_ID = {
     title: "MANGLER",
     fields: [
         {
-            field: FIELD_DOI,
+            field: FIELD_URL_OR_DB,
             required: true
         },
         {
-            field: FIELD_URL_OR_DB,
+            field: FIELD_DOI,
             required: true
         }
     ],
     render: function(data) {
         if (data.toggleIndex != 1) {
-            return 'doi:' + data.FIELD_DOI
+            return (data.FIELD_URL_OR_DB.match(/^http/) ?
+            'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
         }
         else
         {
-            return (data.FIELD_URL_OR_DB.match(/^http/) ?
-                    'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+            return 'doi:' + data.FIELD_DOI
         }
     }
 }

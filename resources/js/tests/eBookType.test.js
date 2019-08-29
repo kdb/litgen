@@ -27,6 +27,7 @@ describe('texteBookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
+                test_toggle: true,
                 FIELD_DOI: '{doi}'
             }
         }
@@ -58,7 +59,6 @@ describe('texteBookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -90,7 +90,6 @@ describe('texteBookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
