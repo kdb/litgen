@@ -388,6 +388,40 @@ const nodeType = {
         SECTION_VERSION__releaseyear_orginalyear,
         SECTION_PUBLISHER__all_false,
     ],
+    render: function (data) {
+        const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
+        const type = sectionRender(SECTION_NODE_PIECE, data)
+        const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+        const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
+
+        if (composer) {
+            return composer + ' (' + date[0] + '). <i>' +
+                sectionRender(SECTION_TITLE, data) + '</i>' +
+                (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
+                (type[1] ? ', K. ' + type[1] : '') +
+                (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
+                (publisher[0] ? ' ' + ((publisherDate ? publisherDate + ': ' : '') + publisher[0] + '.') : '') +
+                (date[1] ? ' (Originalår ' + date[1] + ')' : '')
+
+        }
+        else {
+            return '<i>' + sectionRender(SECTION_TITLE, data) +
+                '</i>.' +
+                (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
+                (type[1] ? ', K. ' + type[1] : '') +
+                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
+                (publisher[0] ? ' ' + ((publisherDate ? publisherDate + ': ' : '') + publisher[0] + '.') : '') +
+                (date[1] ? ' (Originalår ' + date[1] + ')' : '')
+        }
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, citation)
+        return sectionRender(SECTION_MUSIC_COMPOSER, citation) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
+    }
 }
 
 const nodeOnlineType = {
@@ -408,6 +442,13 @@ const nodeOnlineType = {
         SECTION_PUBLISHER__all_false,
         SECTION_MATERIAL_ID__url_true
     ],
+    render: function (data) {
+        const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
+        return nodeType.render(data) +
+            (url ? ' ' + url : '')
+
+    },
+    sortKey: nodeType.sortKey
 }
 
 const journalType = {

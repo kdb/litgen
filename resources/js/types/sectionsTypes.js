@@ -404,7 +404,7 @@ const SECTION_VERSION__release_year = {
 const SECTION_VERSION__releaseyear_orginalyear = {
     ...SECTION_VERSION__base,
     className: `section-2-col`,
-    keyName: "SECTION_VERSION__release_year",
+    keyName: "SECTION_VERSION__releaseyear_orginalyear",
     fields: [
         {
             field: FIELD_PUBLICATION_YEAR_RELEASE,
@@ -414,7 +414,10 @@ const SECTION_VERSION__releaseyear_orginalyear = {
             field: FIELD_ORIGINAL_YEAR,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, data.FIELD_ORIGINAL_YEAR]
+    }
 }
 
 // ----------------------------------------------------------------
@@ -617,13 +620,14 @@ const SECTION_TITLE_ORIGINAL_LANGUAGE = {
     fields: [
         {
             field: FIELD_SOURCE_TITLE,
-            required: true
+            required: false
         },
         {
             field: FIELD_UNDER_TITLE,
             required: false
         }
-    ]
+    ],
+    render: SECTION_TITLE.render
 }
 
 // ----------------------------------------------------------------
@@ -1491,7 +1495,10 @@ const SECTION_NODE_PIECE = {
             field: FIELD_WORK_NUMBER,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_NODETYPE, data.FIELD_WORK_NUMBER]
+    }
 }
 
 const SECTION_SERIE = {
