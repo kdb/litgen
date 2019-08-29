@@ -366,7 +366,7 @@ const SECTION_VERSION = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null]
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null, data.FIELD_ORIGINAL_YEAR]
     }
 }
 

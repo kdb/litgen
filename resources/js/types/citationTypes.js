@@ -145,13 +145,13 @@ const bookType = {
         if (!author) {
             // Special case for neither author nor editor.
             return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>. ('
-                + edition[0] + ')'
+                + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + ''
                 + (editionRender ? '.' + editionRender : '') + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
         else {
             return author  + '. ('
-                + edition[0] + '). '
+                + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. '
                 + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
@@ -188,7 +188,7 @@ const eBookType = {
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
         return author  + '. ('
-            + edition[0] + '). <i>'
+            + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
             sectionRender(SECTION_MATERIAL_ID, citation)
     },
