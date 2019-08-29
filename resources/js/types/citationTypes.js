@@ -337,10 +337,14 @@ const newspaperType = {
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
         const date = sectionRender(SECTION_RELEASE_DATE, data)
+        let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data)
+        if (annotation) {
+            annotation = ' [' + annotation + ']'
+        }
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' +
             date[0] + ', ' + date[1] + '.' + date[2] + '). ' +
-            sectionRender(SECTION_TITLE, data) + ' [' +
-            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data) + ']. <i>' +
+            sectionRender(SECTION_TITLE, data) +
+            annotation + '. <i>' +
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
             sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
             '</i>, ' +

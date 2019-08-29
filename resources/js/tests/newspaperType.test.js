@@ -139,6 +139,57 @@ describe('newspaperType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. Lokaliseret på {url}')
     })
 
+    // LIT-111
+    it('renders without additional annotations', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initialer}',
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
+                }]
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_DAY: '{dag}',
+                FIELD_MONTH: '{måned}',
+                FIELD_YEAR: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{artiklens titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_NAME_OF_NEWSPAPER: {
+                FIELD_NAME_NEWSPAPER: '{navn på avis}'
+            },
+            SECTION_PAGE_NR__list: {
+                fields: [
+                    {
+                        FIELD_PAGENR_FROM: '3',
+                        FIELD_PAGENR_TO: ''
+                    },
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: '5'
+                    },
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: ''
+                    },
+                    {
+                        FIELD_PAGENR_FROM: '10',
+                        FIELD_PAGENR_TO: '20'
+                    },
+                    {
+                        FIELD_PAGENR_FROM: '42',
+                        FIELD_PAGENR_TO: '42'
+                    }
+                ]
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel}. <i>{navn på avis}</i>, s. 3, s. 5, s. 10-20, s. 42')
+    })
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_AUTHOR__unknown_anonymous: {
