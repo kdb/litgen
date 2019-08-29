@@ -20,4 +20,5 @@ export const MATERIAL_TYPES = {
     MATERIAL_JOURNAL: 'materialJournal',
     MATERIAL_NODE: 'materialNode',
     MATERIAL_TV_PROGRAM: 'materialTvProgram',
+    MATERIAL_PODCAST: 'materialPodcast'
 }

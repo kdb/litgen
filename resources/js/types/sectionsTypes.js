@@ -72,6 +72,8 @@ const {
     FIELD_WORK_NUMBER,
     FIELD_EPISODE_NR,
     FIELD_SEASON_NR,
+    FIELD_NAME_PODCAST,
+    FIELD_PODCAST_PRODUCER_IS_HOST,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -1118,6 +1120,44 @@ const SECTION_PRODUCER__false = {
     checkboxes: []
 }
 
+const SECTION_PRODUCER_host_false = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Producer",
+    keyName: "SECTION_PRODUCER_host_false",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [
+        FIELD_PODCAST_PRODUCER_IS_HOST
+    ]
+}
+
+const SECTION_HOST__false = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Vært",
+    keyName: "SECTION_HOST__false",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: []
+}
+
 // ----------------------------------------------------------------
 
 const SECTION_MUSIC_COMPOSER = {
@@ -1459,6 +1499,19 @@ const SECTION_ORGANIZER = {
     checkboxes: []
 }
 
+const SECTION_NAME_OF_PODCAST = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_NAME_OF_PODCAST",
+    fields: [
+        {
+            field: FIELD_NAME_PODCAST,
+            required: true
+        }
+    ],
+    checkboxes: []
+}
 
 export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
@@ -1524,4 +1577,7 @@ export const SECTIONS_TYPES = {
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
     SECTION_ORGANIZER,
+    SECTION_NAME_OF_PODCAST,
+    SECTION_PRODUCER_host_false,
+    SECTION_HOST__false,
 }
