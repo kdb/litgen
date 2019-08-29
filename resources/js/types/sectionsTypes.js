@@ -199,13 +199,13 @@ const SECTION_AUTHOR__thesis = {
     keyName: "SECTION_AUTHOR__thesis",
     fields: [
         {
-            field: FIELD_AUTHOR_FIRST_NAME,
+            field: FIELD_AUTHOR_LAST_NAME,
             required: true
         },
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        }
+        },
     ],
     checkboxes: [],
     render: function(data) {
@@ -219,13 +219,13 @@ const SECTION_AUTHOR__bookPart_part = {
     keyName: "SECTION_AUTHOR__bookPart_part",
     fields: [
         {
-            field: FIELD_AUTHOR_FIRST_NAME,
+            field: FIELD_AUTHOR_LAST_NAME,
             required: true
         },
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        }
+        },
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
