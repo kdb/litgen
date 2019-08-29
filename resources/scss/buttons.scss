@@ -39,3 +39,13 @@ button {
 .btn-color-main {
     color: $main-color;
 }
+
+.btn-danger {
+    background-color: $btn-danger;
+    border-color: $btn-danger;
+
+    &:hover {
+        background-color: $btn-danger-dark;
+        border-color: $btn-danger-dark;
+    }
+}
