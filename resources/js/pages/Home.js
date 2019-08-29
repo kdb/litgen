@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { withRouter, Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet'
 
 import { IconPencil, IconTrash } from '../components/Icons'
 
@@ -78,6 +79,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
 
     return (
         <div className='main-home'>
+            <Helmet><title>Litteraturlisteautomaten</title></Helmet>
             <ModalCopy active={state.modalCopy} handleModalClose={() => setModalClose("modalCopy")} />
             <ModalDelete 
                 active={state.modalDelete} 
