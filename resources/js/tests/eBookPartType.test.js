@@ -230,7 +230,6 @@ describe('eBookPartType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }

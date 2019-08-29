@@ -1,7 +1,7 @@
 
 import {submitCitation, getCitationType } from './utils'
 
-describe('texteBookType', () => {
+describe('eBookType', () => {
     const citationType = getCitationType('ebog-eller-online')
 
     // E-bog/online med doi nr.
@@ -115,7 +115,6 @@ describe('texteBookType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
