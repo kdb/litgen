@@ -83,8 +83,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                 <img src={HeroBackground} alt='' />
                 <h1>Start din litteraturliste her</h1>
                 <h2>
-                    Find din kilde ude til venstre, så kommer du automatisk
-                    igang
+                    Vælg en kilde fra menuen og opret en reference
                 </h2>
                 <p>
                     (Alle kilder vil blive vist i APA-format og eksporteret i

@@ -18,25 +18,25 @@ const menuSections = {
     [NAVIGATION_IMAGERY]: {
         id: NAVIGATION_IMAGERY,
         title: 'levende billeder',
-        description: 'Eks.: Youtube, Online streaming, DVD, Anden video mm.',
+        description: 'F.eks.: film, serier, YouTube, nyheder & andre programmer.',
         bibliographies: []
     },
     [NAVIGATION_AUDIBLE]: {
         id: NAVIGATION_AUDIBLE,
         title: 'lyd',
-        description: 'Eks.: Youtube (kun led), Online Streaming, CP, LP, Anden lydoptagelse mm.',
+        description: 'F.eks.: musik, lydbog, podcast & radio.',
         bibliographies: []
     },
     [NAVIGATION_TEXT]: {
         id: NAVIGATION_TEXT,
         title: 'tekst og node',
-        description: 'Eks.: Trykt bog, e-bog, i-bog, Pdf, Tekst fra website, Blog mm.',
+        description: 'F.eks.: bog, node, blogpost & andre typer webtekst.',
         bibliographies: []
     },
     [NAVIGATION_VISUAL]: {
         id: NAVIGATION_VISUAL,
         title: 'visuelt',
-        description: 'Eks.: Foto, Online billede, Illustrationer, Malerier, Tegneserie osv.',
+        description: 'F.eks.: kunstværk (foto, maleri & skulptur), tegneserier & børnebilledbog.',
         bibliographies: []
     }
 }
@@ -102,7 +102,7 @@ const Navigation = ({ history, location }) => {
     return (
         <nav className='navigation'>
             <div className='menu-header'>
-                <h3>Vælg din kilde her</h3>
+                <h3>Vælg kilde</h3>
                 <ButtonIcon
                     className='btn-color-main'
                     onClick={() => setState(initialState)}
