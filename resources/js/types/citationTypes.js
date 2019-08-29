@@ -44,7 +44,6 @@ const {
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
-    SECTION_MUSIC_TITLE_album,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
@@ -58,6 +57,7 @@ const {
     SECTION_THESIS_TYPES,
     SECTION_YEAR_AND_NUMBER,
     SECTION_NODE_PIECE,
+    SECTION_ART_ARTIST,
 } = SECTIONS_TYPES
 
 const {
@@ -786,9 +786,10 @@ const musicOtherFormatsType = {
     navigationVisible: true,
     sections: [
         SECTION_DESCRIBE_FORMAT,
-        SECTION_MUSIC_TITLE_album,
+        SECTION_MUSIC_TITLE,
         SECTION_MUSIC_COMPOSER,
         SECTION_MUSIC_ARTIST,
+        SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD,
         SECTION_ADDTIONAL_ANNOTATIONS,
@@ -873,21 +874,21 @@ const visualArtworkPhysical = {
     navigationVisible: true,
     sections: [
         SECTION_TYPE_OF_ART,
-        SECTION_AUTHOR__all_true,
+        SECTION_ART_ARTIST,
         SECTION_TITLE_title,
         SECTION_PHYSICAL_LOCATION,
         SECTION_PRODUCTION_YEAR,
     ],
     render: function (data) {
         const location = sectionRender(SECTION_PHYSICAL_LOCATION, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
             location[1] + ', ' + location[2] +': ' + location[0] + '.'
     },
     sortKey: function (data) {
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + ') ' +
             sectionRender(SECTION_TITLE_title, data)
 
@@ -905,13 +906,13 @@ const visualArtworkOnline = {
     navigationVisible: false,
     sections: [
         SECTION_TYPE_OF_ART,
-        SECTION_AUTHOR__all_true,
+        SECTION_ART_ARTIST,
         SECTION_TITLE_title,
         SECTION_PRODUCTION_YEAR,
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +

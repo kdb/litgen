@@ -302,6 +302,15 @@ const FIELD_AUTHOR_UNKNOWN_PART = {
     placeholder: null
 }
 
+const FIELD_ARTIST_UNKNOWN = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_UNKNOWN",
+    fieldType: "checkbox",
+    name: null,
+    label: "Ukendt kunster",
+    placeholder: null
+}
+
 const FIELD_AUTHOR_ANONYMOUS = {
     id: uuidv4(),
     keyName: "FIELD_AUTHOR_ANONYMOUS",
@@ -607,6 +616,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_AUTHOR_ALIAS,
     FIELD_AUTHOR_UNKNOWN,
     FIELD_AUTHOR_UNKNOWN_PART,
+    FIELD_ARTIST_UNKNOWN,
     FIELD_AUTHOR_ANONYMOUS,
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,

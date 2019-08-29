@@ -35,6 +35,7 @@ const {
     FIELD_AUTHOR_ALIAS,
     FIELD_AUTHOR_UNKNOWN,
     FIELD_AUTHOR_UNKNOWN_PART,
+    FIELD_ARTIST_UNKNOWN,
     FIELD_AUTHOR_ANONYMOUS,
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
@@ -1117,19 +1118,6 @@ const SECTION_MUSIC_TITLE = {
     ]
 }
 
-const SECTION_MUSIC_TITLE_album = {
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: "",
-    title: "MANGLER",
-    keyName: "SECTION_MUSIC_TITLE_album",
-    fields: [
-        {
-            field: FIELD_MUSIC_TITLE_OF_ALBUM,
-            required: true
-        }
-    ]
-}
-
 const SECTION_MUSIC_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
@@ -1232,6 +1220,37 @@ const SECTION_PHYSICAL_LOCATION = {
         return [data.FIELD_LOCATION, data.FIELD_CITY, data.FIELD_COUNTRY]
     }
 }
+
+
+const SECTION_ART_ARTIST = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Kunstner",
+    keyName: "SECTION_ART_ARTIST",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+        FIELD_ARTIST_UNKNOWN,
+    ],
+    render: function (data) {
+        if (data.checkboxes.FIELD_ARTIST_UNKNOWN) {
+            return "Anonym"
+        }
+        else {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+        }
+    }
+}
+
 
 const SECTION_TYPE_OF_ART = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1346,7 +1365,6 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
-    SECTION_MUSIC_TITLE_album,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
@@ -1360,4 +1378,5 @@ export const SECTIONS_TYPES = {
     SECTION_THESIS_TYPES,
     SECTION_YEAR_AND_NUMBER,
     SECTION_NODE_PIECE,
+    SECTION_ART_ARTIST,
 }
