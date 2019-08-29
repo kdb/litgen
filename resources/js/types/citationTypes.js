@@ -44,6 +44,7 @@ const {
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
     SECTION_PRODUCER__false,
+    SECTION_PRODUCER_host_false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
@@ -65,6 +66,8 @@ const {
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
     SECTION_ORGANIZER,
+    SECTION_NAME_OF_PODCAST,
+    SECTION_HOST__false,
 } = SECTIONS_TYPES
 
 const {
@@ -89,6 +92,7 @@ const {
     MATERIAL_JOURNAL,
     MATERIAL_NODE,
     MATERIAL_TV_PROGRAM,
+    MATERIAL_PODCAST,
 } = MATERIAL_TYPES
 
 
@@ -787,6 +791,25 @@ const audiobookOtherFormatsType = {
     sortKey: audiobookCdType.sortKey
 }
 
+const audioPodcastType = {
+    id: '35',
+    formatTitle: 'Podcast',
+    type: 'audioPodcastType',
+    urlSlug: 'podcast',
+    materialTitle: 'Podcast',
+    materialType: MATERIAL_PODCAST,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: true,
+    sections: [
+        SECTION_NAME_OF_PODCAST,
+        SECTION_HOST__false,
+        SECTION_PRODUCER_host_false,
+        SECTION_RELEASE_DATE,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_true
+    ]
+}
+
 const musicOtherFormatsType = {
     id: '41',
     formatTitle: 'Musik',
@@ -1108,6 +1131,7 @@ const citationTypes = [
     audiobookCassetteType,
     audiobookStreamingType,
     audiobookOtherFormatsType,
+    audioPodcastType,
     musicOtherFormatsType,
     musicStreamingType,
     musicCDType,

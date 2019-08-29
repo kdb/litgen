@@ -236,6 +236,15 @@ const FIELD_NAME_NEWSPAPER = {
     placeholder: "MANGLER"
 }
 
+const FIELD_NAME_PODCAST = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_PODCAST",
+    fieldType: "input",
+    name: null,
+    label: "Navn på podcast",
+    placeholder: "MANGLER"
+}
+
 
 //--------------------------------------------------------------
 
@@ -449,6 +458,15 @@ const FIELD_MUSIC_YEAR_RECORDING = {
     name: null,
     label: "År for indspilning",
     placeholder: "MANGLER"
+}
+
+const FIELD_PODCAST_PRODUCER_IS_HOST = {
+    id: uuidv4(),
+    keyName: "FIELD_PODCAST_PRODUCER_IS_HOST",
+    fieldType: "checkbox",
+    name: null,
+    label: "Producer er også vært",
+    placeholder: null
 }
 
 //--------------------------------------------------------------
@@ -679,4 +697,6 @@ export const INPUT_FIELD_TYPES = {
     FIELD_WORK_NUMBER,
     FIELD_EPISODE_NR,
     FIELD_SEASON_NR,
+    FIELD_NAME_PODCAST,
+    FIELD_PODCAST_PRODUCER_IS_HOST,
 }
