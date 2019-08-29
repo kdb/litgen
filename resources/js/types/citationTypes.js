@@ -1,4 +1,4 @@
-import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
+    import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
 import { SECTIONS_TYPES } from './sectionsTypes'
 
 const {
@@ -136,7 +136,7 @@ const bookType = {
         if (!author) {
             let editor = sectionRender(SECTION_EDITOR, citation, true)
             if (editor) {
-                author =  editor + ' (Red.)'
+                author =  editor + ' (Red.).'
             }
         }
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
@@ -150,7 +150,7 @@ const bookType = {
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
         else {
-            return author  + '. ('
+            return author  + ' ('
                 + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. '
                 + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
@@ -183,11 +183,11 @@ const eBookType = {
     render: function(citation) {
         let author = sectionRender(SECTION_AUTHOR__eBook, citation)
         if (!author) {
-            author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.)'
+            author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.).'
         }
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
-        return author  + '. ('
+        return author  + ' ('
             + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
             sectionRender(SECTION_MATERIAL_ID, citation)
@@ -222,7 +222,7 @@ const bookPartType = {
         const edition = sectionRender(SECTION_VERSION, citation)
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
         if (author) {
-            return author  + '. ('
+            return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
@@ -266,7 +266,7 @@ const eBookPartType = {
         const edition = sectionRender(SECTION_VERSION, citation)
         const location = sectionRender(SECTION_MATERIAL_ID, citation)
         if (author) {
-            return author  + '. ('
+            return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
@@ -301,7 +301,7 @@ const thesisType = {
         SECTION_MATERIAL_ID
     ],
     render: function (data) {
-        return sectionRender(SECTION_AUTHOR__thesis, data) + '. (' +
+        return sectionRender(SECTION_AUTHOR__thesis, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
@@ -692,7 +692,7 @@ const audiobookCdType = {
     ],
     render: function (data) {
         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
@@ -716,7 +716,7 @@ const audiobookCassetteType = {
     sections: audiobookCdType.sections,
     render: function (data) {
         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Kassette]. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
@@ -742,7 +742,7 @@ const audiobookStreamingType = {
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {
-        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Streaming]. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
@@ -770,7 +770,7 @@ const audiobookOtherFormatsType = {
     ],
     render: function (data) {
         const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
+        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, data) + ']. ' +
@@ -943,7 +943,7 @@ const visualCartoonSerieType = {
     render: function(data) {
         const edition = sectionRender(SECTION_VERSION__edition_release, data)
         const publisher = sectionRender(SECTION_PUBLISHER, data)
-        return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + '. (' + edition[0] + '). <i>' +
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '. (' + edition[2] + ')'
     },

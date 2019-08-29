@@ -54,7 +54,7 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 3, s. 5, s. 10-20, s. 42')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 3, s. 5, s. 10-20, s. 42')
     })
 
     // Avisartikel i specialtillæg/særtillæg
@@ -95,7 +95,7 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}, {navn på section}</i>, s. 42')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}, {navn på section}</i>, s. 42')
     })
 
     // URL:
@@ -136,7 +136,7 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. Lokaliseret på {url}')
     })
 
     // LIT-111
@@ -187,7 +187,7 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel}. <i>{navn på avis}</i>, s. 3, s. 5, s. 10-20, s. 42')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}.{måned}). {artiklens titel}: {undertitel}. <i>{navn på avis}</i>, s. 3, s. 5, s. 10-20, s. 42')
     })
 
     it('supplies a sort key', () => {
@@ -210,6 +210,6 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) {titel}: {undertitel}')
     })
 })

@@ -40,7 +40,7 @@ describe('movieOtherFormatType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer} (Producer), & {instruktørs efternavn}, {instruktørs initialer} (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}, {land}: {filmselskab}.')
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), & {instruktørs efternavn}, {instruktørs initialer}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}, {land}: {filmselskab}.')
     })
 
     it('renders handles instructor and producer being the same', () => {
@@ -79,7 +79,7 @@ describe('movieOtherFormatType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer} (Producer, Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}, {land}: {filmselskab}.')
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer, Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}, {land}: {filmselskab}.')
     })
 
     it('supplies a sort key', () => {
@@ -113,6 +113,6 @@ describe('movieOtherFormatType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{producers efternavn}, {producers initialer} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{producers efternavn}, {producers initialer}. ({år}) {titel}: {undertitel}')
     })
 })

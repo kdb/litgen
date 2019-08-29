@@ -41,7 +41,7 @@ describe('bookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials} {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
     })
 
     // Ved flere forfattere og redaktører.
@@ -94,7 +94,7 @@ describe('bookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). {kapitel}. I: {redaktør initials} {redaktør efternavn} & {redaktør2 initials} {redaktør2 efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} & {redaktør2 initials}. {redaktør2 efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
     })
 
     // Ved ukendt forfatter til del
@@ -133,7 +133,7 @@ describe('bookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{kapitel}. ({år}). I: {redaktør initials} {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{kapitel}. ({år}). I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
     })
 
     // Ved anonyn forfatter til del
@@ -172,7 +172,7 @@ describe('bookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). {kapitel}. I: {redaktør initials} {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
     })
 
     it('supplies a sort key', () => {
@@ -206,6 +206,6 @@ describe('bookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {kapitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) {kapitel}')
     })
 })

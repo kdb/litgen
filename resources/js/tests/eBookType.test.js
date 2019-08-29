@@ -33,7 +33,7 @@ describe('eBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. doi:{doi}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. doi:{doi}')
     })
 
     // E-bog/online med URL
@@ -64,7 +64,7 @@ describe('eBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. Lokaliseret på http://{url}')
     })
 
     // E-bog/online fra en biblioteksdatabase med en forfatter.
@@ -95,7 +95,7 @@ describe('eBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {databasenavn}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {databasenavn}')
     })
 
     // LIT-102
@@ -146,6 +146,6 @@ describe('eBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) {titel}: {undertitel}')
     })
 })
