@@ -97,7 +97,7 @@ const FIELD_PAGENR_FROM = {
     fieldType: "input",
     name: null,
     label: "Fra side",
-    placeholder: null
+    placeholder: "MANGLER"
 }
 
 const FIELD_PAGENR_TO = {
@@ -106,7 +106,7 @@ const FIELD_PAGENR_TO = {
     fieldType: "input",
     name: null,
     label: "Til side",
-    placeholder: null
+    placeholder: "MANGLER"
 }
 
 const FIELD_SOURCE_TITLE = {
@@ -143,6 +143,25 @@ const FIELD_PART_TITLE = {
     name: null,
     label: "Titel på del",
     placeholder: "eks. Faglige forbindelser i dansk"
+}
+
+const FIELD_JOURNAL_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_JOURNAL_TITLE",
+    fieldType: "input",
+    name: null,
+    label: "Titel på tidsskrift",
+    placeholder: "MANGLER"
+}
+
+
+const FIELD_ARTICLE_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_ARTICLE_TITLE",
+    fieldType: "input",
+    name: null,
+    label: "Titel på artikel",
+    placeholder: "MANGLER"
 }
 
 const FIELD_DOI = {
@@ -520,6 +539,24 @@ const FIELD_THESIS_ITEMS = {
     placeholder: "Vælg type af afhandling",
 }
 
+const FIELD_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_NUMBER",
+    fieldType: "input",
+    name: null,
+    label: "Nummer",
+    placeholder: "MANGLER",
+}
+
+const FIELD_YEAR_PERIOD = {
+    id: uuidv4(),
+    keyName: "FIELD_YEAR_PERIOD",
+    fieldType: "input",
+    name: null,
+    label: "Årgang",
+    placeholder: "MANGLER",
+}
+
 const FIELD_NODETYPE = {
     id: uuidv4(),
     keyName: "FIELD_NODETYPE",
@@ -557,6 +594,8 @@ export const INPUT_FIELD_TYPES = {
     FIELD_UNDER_TITLE,
     FIELD_PART_TITLE,
     FIELD_SERIE_TITLE,
+    FIELD_JOURNAL_TITLE,
+    FIELD_ARTICLE_TITLE,
     FIELD_DOI,
     FIELD_URL_OR_DB,
     FIELD_EDUCATION_AND_INSTITUTION_CITY,
@@ -597,6 +636,8 @@ export const INPUT_FIELD_TYPES = {
     FIELD_PRODUCTION_YEAR,
     FIELD_ART_VISITED,
     FIELD_THESIS_ITEMS,
+    FIELD_NUMBER,
+    FIELD_YEAR_PERIOD,
     FIELD_NODETYPE,
     FIELD_WORK_NUMBER,
 }
