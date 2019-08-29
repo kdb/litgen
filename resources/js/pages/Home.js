@@ -8,7 +8,7 @@ import HeroBackground from '../../img/heroillustration.svg'
 import Button, { ButtonIcon } from '../components/Button'
 import { connect } from 'react-redux'
 
-import citationTypes from '../types/citationTypes'
+import citationTypes, { citationsSort } from '../types/citationTypes'
 
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
@@ -23,7 +23,7 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
         console.warn("Couldn't find citationType or create citationReference");
         return null
     }
-    
+
     const title = formatTitle !== materialTitle ? `${formatTitle}: ${materialTitle}` : formatTitle
     return (
         <li className='main-list-item'>
@@ -57,10 +57,14 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     const [state, setState] = useState({modalActive: false})
 
     const handleCopyToClipboard = () => {
-        const bibliographyFormatted = Object.values(bibliography)
-            .map(bib => bib.data)
+        const validCitations = Object.values(bibliography).filter(item => item.validation)
+        const bibliographyFormatted = citationsSort(validCitations)
+              .map(listItem => {
+                  const citationType = citationTypes.find(({type}) => type === listItem.type)
+                  return citationType.render && citationType.render(listItem.data)
+              })
 
-        copyToClipboard(JSON.stringify(bibliographyFormatted))
+        copyToClipboard(bibliographyFormatted.join("<br /><br />"))
     }
 
 

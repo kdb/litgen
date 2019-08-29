@@ -209,4 +209,36 @@ describe('eBookPartType', () => {
         expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). {kapitel}. I: {redaktør initials} {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). Lokaliseret på http://{url}.')
     })
 
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_PART_TITLE__bookPart: {
+                FIELD_PART_TITLE: '{kapitel}'
+            },
+            SECTION_AUTHOR__bookPart_part: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_PAGE_NR: {
+                FIELD_PAGENR_FROM: "{side fra}",
+                FIELD_PAGENR_TO: "{side til}"
+            },
+            SECTION_VERSION: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_MATERIAL_ID: {
+                test_toggle: true,
+                FIELD_URL_OR_DB: 'http://{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {kapitel}')
+    })
 })

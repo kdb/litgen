@@ -51,6 +51,7 @@ export const Citation = (props) => {
 
     const handleCitationSave = () => {
         const { type, materialTitle, formatTitle } = citationType
+        const valid = validateCitations(citationState, citationType)
 
         const newCitationState = {
             id: uuidv4(),
@@ -58,7 +59,8 @@ export const Citation = (props) => {
             materialTitle,
             formatTitle,
             data: citationState,
-            validation: validateCitations(citationState, citationType)
+            validation: valid,
+            sortKey: (valid && citationType.sortKey ? citationType.sortKey(citationState) : null)
         }
 
         if (EDIT_MODE) {

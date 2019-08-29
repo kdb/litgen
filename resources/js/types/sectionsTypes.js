@@ -101,7 +101,7 @@ const formatNames = (names, order, separator) => {
         return name[order[0]] + separator + name[order[1]];
     }
 
-    if (!names && names.length == 0) {
+    if (!names || names.length == 0) {
         return
     }
     else if (names.length == 1) {
@@ -538,7 +538,7 @@ const SECTION_TITLE__movie = {
         }
     ],
     render: function (data) {
-        return '<i>' + data.FIELD_SOURCE_TITLE + (data.FIELD_SERIE_TITLE ? ': ' + data.FIELD_SERIE_TITLE : '') + '</i>'
+        return data.FIELD_SOURCE_TITLE + (data.FIELD_SERIE_TITLE ? ': ' + data.FIELD_SERIE_TITLE : '')
     }
 }
 
@@ -797,7 +797,7 @@ const SECTION_RELEASE_DATE = {
         },
     ],
     render: function (data) {
-        return data.FIELD_YEAR + ', ' + data.FIELD_DAY + '.' + data.FIELD_MONTH
+        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH]
     }
 }
 
@@ -930,9 +930,9 @@ const SECTION_PRODUCER = {
         }
     ],
     checkboxes: [],
-    render: function (data, isInstructor = false) {
+    render: function (data, isInstructor = false, noSuffix = false) {
         const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')' : ''
+        return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
     }
 }
 

@@ -138,4 +138,27 @@ describe('newspaperType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer} ({år}, {dag}.{måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. Lokaliseret på {url}')
     })
+
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_DAY: '{dag}',
+                FIELD_MONTH: '{måned}',
+                FIELD_YEAR: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {titel}: {undertitel}')
+    })
 })
