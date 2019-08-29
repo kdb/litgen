@@ -700,12 +700,12 @@ const audiobookCdType = {
     }
 }
 
-const audiobookKasetteType = {
+const audiobookCassetteType = {
     id: '32',
     formatTitle: 'Lydbog',
-    type: 'audiobookKasette',
-    urlSlug: 'lydbog-kasette',
-    materialTitle: 'Kasette',
+    type: 'audiobookCassetteType',
+    urlSlug: 'lydbog-kassette',
+    materialTitle: 'Kassette',
     materialType: MATERIAL_SOUNDBOOK,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
@@ -714,7 +714,7 @@ const audiobookKasetteType = {
         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
         return sectionRender(SECTION_AUTHOR__all_true, data) + '. (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
-            sectionRender(SECTION_TITLE, data) + '</i> [Kasette]. ' +
+            sectionRender(SECTION_TITLE, data) + '</i> [Kassette]. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
     },
     sortKey: audiobookCdType.sortKey
@@ -991,7 +991,7 @@ const citationTypes = [
     movieStreamingType,
     movieOtherFormatType,
     audiobookCdType,
-    audiobookKasetteType,
+    audiobookCassetteType,
     audiobookStreamingType,
     audiobookOtherFormatsType,
     musicOtherFormatsType,
