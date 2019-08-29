@@ -1,7 +1,7 @@
 import {submitCitation, getCitationType } from './utils'
 
-describe('audiobookKasetteType', () => {
-    const citationType = getCitationType('lydbog-kasette')
+describe('audiobookCassetteType', () => {
+    const citationType = getCitationType('lydbog-kassette')
 
     // Alle obligatoriske felter udfyldt
     it('renders simple case', () => {
@@ -28,7 +28,7 @@ describe('audiobookKasetteType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Kasette]. {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Kassette]. {by}, {land}: {forlag}.')
     })
 
     it('supplies a sort key', () => {

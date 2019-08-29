@@ -34,7 +34,6 @@ describe('eBookPartType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -73,6 +72,7 @@ describe('eBookPartType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
+                test_toggle: true,
                 FIELD_DOI: '{doi}'
             }
         }
@@ -124,7 +124,6 @@ describe('eBookPartType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -162,7 +161,6 @@ describe('eBookPartType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -200,7 +198,6 @@ describe('eBookPartType', () => {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -233,7 +230,6 @@ describe('eBookPartType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }

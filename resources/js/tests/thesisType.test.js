@@ -25,7 +25,6 @@ describe('thesisType', () => {
                 FIELD_EDUCATION_AND_INSTITUTION_CITY: '{by}'
             },
             SECTION_MATERIAL_ID: {
-                test_toggle: true,
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -56,6 +55,7 @@ describe('thesisType', () => {
                 FIELD_EDUCATION_AND_INSTITUTION_CITY: '{by}'
             },
             SECTION_MATERIAL_ID: {
+                test_toggle: true,
                 FIELD_DOI: '{doi}'
             }
         }
@@ -80,6 +80,7 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             SECTION_MATERIAL_ID: {
+                test_toggle: true,
                 FIELD_DOI: '{doi}'
             }
         }

@@ -199,13 +199,13 @@ const SECTION_AUTHOR__thesis = {
     keyName: "SECTION_AUTHOR__thesis",
     fields: [
         {
-            field: FIELD_AUTHOR_FIRST_NAME,
+            field: FIELD_AUTHOR_LAST_NAME,
             required: true
         },
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        }
+        },
     ],
     checkboxes: [],
     render: function(data) {
@@ -219,13 +219,13 @@ const SECTION_AUTHOR__bookPart_part = {
     keyName: "SECTION_AUTHOR__bookPart_part",
     fields: [
         {
-            field: FIELD_AUTHOR_FIRST_NAME,
+            field: FIELD_AUTHOR_LAST_NAME,
             required: true
         },
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        }
+        },
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
@@ -707,22 +707,22 @@ const SECTION_MATERIAL_ID = {
     title: "MANGLER",
     fields: [
         {
-            field: FIELD_DOI,
+            field: FIELD_URL_OR_DB,
             required: true
         },
         {
-            field: FIELD_URL_OR_DB,
+            field: FIELD_DOI,
             required: true
         }
     ],
     render: function(data) {
         if (data.toggleIndex != 1) {
-            return 'doi:' + data.FIELD_DOI
+            return (data.FIELD_URL_OR_DB.match(/^http/) ?
+            'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
         }
         else
         {
-            return (data.FIELD_URL_OR_DB.match(/^http/) ?
-                    'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+            return 'doi:' + data.FIELD_DOI
         }
     }
 }
@@ -1216,17 +1216,17 @@ const SECTION_PHYSICAL_LOCATION = {
     keyName: "SECTION_PHYSICAL_LOCATION",
     fields: [
         {
-            field: FIELD_COUNTRY,
-            required: false
+            field: FIELD_LOCATION,
+            required: true
         },
         {
             field: FIELD_CITY,
             required: true
         },
         {
-            field: FIELD_LOCATION,
-            required: true
-        }
+            field: FIELD_COUNTRY,
+            required: false
+        },
     ],
     render: function (data) {
         return [data.FIELD_LOCATION, data.FIELD_CITY, data.FIELD_COUNTRY]

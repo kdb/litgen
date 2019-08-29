@@ -129,7 +129,7 @@ const InputListType = (props) => {
                                                     if (index !== 1) {
                                                         return
                                                     }
-                                                    label = "Navn"
+                                                    label = "Alias"
                                                 }
 
                                                 return (
