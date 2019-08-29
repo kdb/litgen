@@ -63,4 +63,28 @@ describe('thesisType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}, {by}. doi:{doi}')
     })
+
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_AUTHOR__thesis: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_DOI: '{doi}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {titel}: {undertitel}')
+    })
 })

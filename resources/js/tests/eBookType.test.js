@@ -98,4 +98,30 @@ describe('texteBookType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {databasenavn}')
     })
+
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_AUTHOR__eBook: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_VERSION: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_MATERIAL_ID: {
+                test_toggle: true,
+                FIELD_URL_OR_DB: '{databasenavn}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {titel}: {undertitel}')
+    })
 })

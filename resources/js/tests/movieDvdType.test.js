@@ -75,4 +75,35 @@ describe('movieDvdType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer} (Producer, Instruktør). ({år}). <i>{titel}: {undertitel}</i> [DVD]. {by}, {land}: {filmselskab}.')
     })
+
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_INSTRUCTOR: {
+                checkboxes: {
+                    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER: true
+                }
+            },
+            SECTION_PRODUCER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{producers efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{producers initialer}'
+                }]
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_TITLE__movie: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_SERIE_TITLE: '{undertitel}'
+            },
+            SECTION_MOVIE_PRODUCTION: {
+                FIELD_MOVIE_PRODUCTION_NAME: '{filmselskab}',
+                FIELD_MOVIE_PRODUCTION_CITY: '{by}',
+                FIELD_MOVIE_PRODUCTION_COUNTRY: '{land}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{producers efternavn}, {producers initialer} ({år}) {titel}: {undertitel}')
+    })
 })

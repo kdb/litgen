@@ -98,6 +98,13 @@ const sectionRender = (section, citation, ...rest) => {
     return section.render(data, ...rest)
 }
 
+export const citationsSort = bibliogrophy => {
+    return bibliogrophy.sort((a, b) => {
+        // Replace comma and dash with space so they sort above alpha-numerics.
+        return a.sortKey.replace(/[,-]/, ' ').localeCompare(b.sortKey.replace(/[,-]/, ' '))
+    })
+}
+
 const bookType = {
     id: '1',
     formatTitle: 'Bog',
@@ -138,6 +145,11 @@ const bookType = {
                 + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
+    },
+    sortKey: function (citation) {
+        const edition = sectionRender(SECTION_VERSION__edition_release, citation)
+        return sectionRender(SECTION_AUTHOR__all_true, citation) + ' (' + edition[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
     }
 }
 
@@ -169,6 +181,11 @@ const eBookType = {
             + edition[0] + '). <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
             sectionRender(SECTION_MATERIAL_ID, citation)
+    },
+    sortKey: function (citation) {
+        const edition = sectionRender(SECTION_VERSION, citation)
+        return sectionRender(SECTION_AUTHOR__eBook, citation) + ' (' + edition[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
     }
 }
 
@@ -208,6 +225,11 @@ const bookPartType = {
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
+    },
+    sortKey: function (citation) {
+        const edition = sectionRender(SECTION_VERSION, citation)
+        return sectionRender(SECTION_AUTHOR__bookPart_part, citation) + ' (' + edition[0] + ') ' +
+            sectionRender(SECTION_PART_TITLE__bookPart, citation)
     }
 }
 
@@ -247,7 +269,8 @@ const eBookPartType = {
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 location + '.'
         }
-    }
+    },
+    sortKey: bookPartType.sortKey
 }
 
 const thesisType = {
@@ -274,6 +297,11 @@ const thesisType = {
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
             sectionRender(SECTION_EDUCATION_AND_INSTITUTION, data) + '. ' +
             sectionRender(SECTION_MATERIAL_ID, data)
+    },
+    sortKey: function (citation) {
+        return sectionRender(SECTION_AUTHOR__thesis, citation) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
+            sectionRender(SECTION_TITLE, citation)
     }
 }
 
@@ -298,8 +326,9 @@ const newspaperType = {
     ],
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
+        const date = sectionRender(SECTION_RELEASE_DATE, data)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' +
-            sectionRender(SECTION_RELEASE_DATE, data) + '). ' +
+            date[0] + ', ' + date[1] + '.' + date[2] + '). ' +
             sectionRender(SECTION_TITLE, data) + ' [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data) + ']. <i>' +
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
@@ -307,6 +336,12 @@ const newspaperType = {
             '</i>, ' +
             sectionRender(SECTION_PAGE_NR__list, data) +
             (url ? '. ' + url : '')
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
     }
 }
 
@@ -454,10 +489,16 @@ const movieBlurayType = {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + ' [Blu-ray]. ' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
+            sectionRender(SECTION_TITLE__movie, citation) + '</i> [Blu-ray]. ' +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
+    },
+    sortKey: function (citation) {
+        return sectionRender(SECTION_PRODUCER, citation, false, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
+            sectionRender(SECTION_TITLE__movie, citation)
     }
+
 }
 
 const movieDvdType = {
@@ -474,10 +515,11 @@ const movieDvdType = {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + " [DVD]. " +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
+            sectionRender(SECTION_TITLE__movie, citation) + "</i> [DVD]. " +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
-    }
+    },
+    sortKey: movieBlurayType.sortKey
 }
 
 const movieStreamingType = {
@@ -502,10 +544,11 @@ const movieStreamingType = {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + ' [Streaming]. ' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
+            sectionRender(SECTION_TITLE__movie, citation) + '</i> [Streaming]. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation)
-    }
+    },
+    sortKey: movieBlurayType.sortKey
 }
 
 const movieOtherFormatType = {
@@ -531,11 +574,12 @@ const movieOtherFormatType = {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            sectionRender(SECTION_TITLE__movie, citation) + ' [' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
+            sectionRender(SECTION_TITLE__movie, citation) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, citation) + ']. ' +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
-    }
+    },
+    sortKey: movieBlurayType.sortKey
 }
 
 const audiobookCdType = {
@@ -560,6 +604,11 @@ const audiobookCdType = {
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+    },
+    sortKey: function (citation) {
+        return sectionRender(SECTION_AUTHOR__all_true, citation) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
+            sectionRender(SECTION_TITLE, citation)
     }
 }
 
@@ -579,7 +628,8 @@ const audiobookKasetteType = {
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Kasette]. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
-    }
+    },
+    sortKey: audiobookCdType.sortKey
 }
 
 const audiobookStreamingType = {
@@ -604,7 +654,8 @@ const audiobookStreamingType = {
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Streaming]. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
-    }
+    },
+    sortKey: audiobookCdType.sortKey
 }
 
 const audiobookOtherFormatsType = {
@@ -632,7 +683,8 @@ const audiobookOtherFormatsType = {
             sectionRender(SECTION_TITLE, data) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, data) + ']. ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
-    }
+    },
+    sortKey: audiobookCdType.sortKey
 }
 
 const musicOtherFormatsType = {
@@ -725,7 +777,7 @@ const musicLPType = {
 const visualArtworkPhysical = {
     id: '50',
     formatTitle: 'Kunstværk',
-    type: 'visualCartoonSerie',
+    type: 'visualArtworkPhysical',
     urlSlug: 'kunstværk-fysisk-sted',
     materialTitle: 'På fysisk sted',
     materialType: MATERIAL_ARTWORK,
@@ -745,6 +797,12 @@ const visualArtworkPhysical = {
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
             location[1] + ', ' + location[2] +': ' + location[0] + '.'
+    },
+    sortKey: function (data) {
+        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+            sectionRender(SECTION_PRODUCTION_YEAR, data) + ') ' +
+            sectionRender(SECTION_TITLE_title, data)
+
     }
 }
 
@@ -770,7 +828,8 @@ const visualArtworkOnline = {
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
-    }
+    },
+    sortKey: visualArtworkPhysical.sortKey
 }
 
 const visualCartoonSerieType = {
@@ -795,6 +854,12 @@ const visualCartoonSerieType = {
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + '. (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
             publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '. (' + edition[2] + ')'
+    },
+    sortKey: function (citation) {
+        const edition = sectionRender(SECTION_VERSION__edition_release, citation)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+            edition[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
     }
 }
 
@@ -808,7 +873,8 @@ const visualChildrenBookType = {
     navigationType: NAVIGATION_VISUAL,
     navigationVisible: true,
     sections: visualCartoonSerieType.sections,
-    render: visualCartoonSerieType.render
+    render: visualCartoonSerieType.render,
+    sortKey: visualCartoonSerieType.sortKey
 }
 
 const citationTypes = [
