@@ -12,7 +12,7 @@ import citationTypes, { citationsSort } from '../types/citationTypes'
 
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
-import { copyToClipboard } from '../util/clipboard'
+import CopyToClipboard from 'react-copy-html-to-clipboard';
 import { ModalCopy } from '../components/Modal'
 
 const BibliographyItem = ({ listItem, removeCitation, history }) => {
@@ -56,7 +56,7 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
 const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     const [state, setState] = useState({modalActive: false})
 
-    const handleCopyToClipboard = () => {
+    const renderCitations = () => {
         const validCitations = Object.values(bibliography).filter(item => item.validation)
         const bibliographyFormatted = citationsSort(validCitations)
               .map(listItem => {
@@ -64,12 +64,11 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                   return citationType.render && citationType.render(listItem.data)
               })
 
-        copyToClipboard(bibliographyFormatted.join("<br /><br />"))
+        return bibliographyFormatted.join("<br /><br />")
     }
 
 
     const setModalOpen = () => {
-        handleCopyToClipboard()
         setState({ modalActive: true})
     }
 
@@ -102,7 +101,11 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <Button outline>
                             Vis efter A - Å
                         </Button>
-                        <Button onClick={ setModalOpen }>Kopier liste</Button>
+                        <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={setModalOpen}>
+                            <Button>
+                                Kopier liste
+                            </Button>
+                        </CopyToClipboard>
                     </div>
                 </nav>
                 <ul className='main-list'>
@@ -116,9 +119,11 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <Button onClick={setModalOpen}>
-                        Kopier liste
-                    </Button>
+                    <CopyToClipboard  text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={setModalOpen}>
+                        <Button>
+                            Kopier liste
+                        </Button>
+                    </CopyToClipboard>
                 </div>
             </div>
         </div>

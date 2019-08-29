@@ -58,6 +58,7 @@
   },
   "dependencies": {
     "rc-checkbox": "^2.1.7",
+    "react-copy-html-to-clipboard": "^6.0.4",
     "react-dropdown": "^1.6.4",
     "react-redux": "^7.1.0",
     "react-router-dom": "^5.0.1",
