@@ -1117,19 +1117,6 @@ const SECTION_MUSIC_TITLE = {
     ]
 }
 
-const SECTION_MUSIC_TITLE_album = {
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: "",
-    title: "MANGLER",
-    keyName: "SECTION_MUSIC_TITLE_album",
-    fields: [
-        {
-            field: FIELD_MUSIC_TITLE_OF_ALBUM,
-            required: true
-        }
-    ]
-}
-
 const SECTION_MUSIC_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
@@ -1346,7 +1333,6 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
-    SECTION_MUSIC_TITLE_album,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,

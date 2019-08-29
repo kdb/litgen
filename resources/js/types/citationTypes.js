@@ -44,7 +44,6 @@ const {
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
-    SECTION_MUSIC_TITLE_album,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
@@ -786,7 +785,7 @@ const musicOtherFormatsType = {
     navigationVisible: true,
     sections: [
         SECTION_DESCRIBE_FORMAT,
-        SECTION_MUSIC_TITLE_album,
+        SECTION_MUSIC_TITLE,
         SECTION_MUSIC_COMPOSER,
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
