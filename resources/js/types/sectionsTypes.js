@@ -35,6 +35,7 @@ const {
     FIELD_AUTHOR_ALIAS,
     FIELD_AUTHOR_UNKNOWN,
     FIELD_AUTHOR_UNKNOWN_PART,
+    FIELD_ARTIST_UNKNOWN,
     FIELD_AUTHOR_ANONYMOUS,
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
@@ -1220,6 +1221,37 @@ const SECTION_PHYSICAL_LOCATION = {
     }
 }
 
+
+const SECTION_ART_ARTIST = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Kunstner",
+    keyName: "SECTION_ART_ARTIST",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+        FIELD_ARTIST_UNKNOWN,
+    ],
+    render: function (data) {
+        if (data.checkboxes.FIELD_ARTIST_UNKNOWN) {
+            return "Anonym"
+        }
+        else {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+        }
+    }
+}
+
+
 const SECTION_TYPE_OF_ART = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
@@ -1346,4 +1378,5 @@ export const SECTIONS_TYPES = {
     SECTION_THESIS_TYPES,
     SECTION_YEAR_AND_NUMBER,
     SECTION_NODE_PIECE,
+    SECTION_ART_ARTIST,
 }

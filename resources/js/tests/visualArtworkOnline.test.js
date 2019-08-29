@@ -6,7 +6,7 @@ describe('visualArtworkOnline', () => {
     // Alle obligatoriske felter udfyldt
     it('renders simple case', () => {
         const data = {
-            SECTION_AUTHOR__all_true: {
+            SECTION_ART_ARTIST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{kunstnerefternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}'
@@ -32,7 +32,7 @@ describe('visualArtworkOnline', () => {
 
     it('supplies a sort key', () => {
         const data = {
-            SECTION_AUTHOR__all_true: {
+            SECTION_ART_ARTIST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{kunstnerefternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}'
