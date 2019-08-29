@@ -945,7 +945,8 @@ const visualCartoonSerieType = {
         const publisher = sectionRender(SECTION_PUBLISHER, data)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '. (' + edition[2] + ')'
+            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.' +
+            (edition[2] ? ' (' + edition[2] + ')' : '')
     },
     sortKey: function (citation) {
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
