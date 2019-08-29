@@ -38,7 +38,7 @@ describe('movieStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer} (Producer), & {instruktørs efternavn}, {instruktørs initialer} (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [Streaming]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), & {instruktørs efternavn}, {instruktørs initialer}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [Streaming]. Lokaliseret på {url}')
     })
 
     it('renders handles instructor and producer being the same', () => {
@@ -75,7 +75,7 @@ describe('movieStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer} (Producer, Instruktør). ({år}). <i>{titel}: {undertitel}</i> [Streaming]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer, Instruktør). ({år}). <i>{titel}: {undertitel}</i> [Streaming]. Lokaliseret på {url}')
     })
 
     it('supplies a sort key', () => {
@@ -109,6 +109,6 @@ describe('movieStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{producers efternavn}, {producers initialer} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{producers efternavn}, {producers initialer}. ({år}) {titel}: {undertitel}')
     })
 })

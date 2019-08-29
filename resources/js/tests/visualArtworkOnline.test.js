@@ -27,7 +27,7 @@ describe('visualArtworkOnline', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer} ({produktionsår}). <i>{titel}</i> [{type af kunstværk}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer}. ({produktionsår}). <i>{titel}</i> [{type af kunstværk}]. Lokaliseret på {url}')
     })
 
     it('supplies a sort key', () => {
@@ -53,6 +53,6 @@ describe('visualArtworkOnline', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer} ({produktionsår}) {titel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer}. ({produktionsår}) {titel}')
     })
 })

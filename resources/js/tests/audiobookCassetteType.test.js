@@ -55,6 +55,6 @@ describe('audiobookCassetteType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}) {titel}: {undertitel}')
     })
 })

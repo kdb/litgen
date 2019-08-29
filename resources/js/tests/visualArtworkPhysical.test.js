@@ -29,7 +29,7 @@ describe('visualArtworkPhysical', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer} ({produktionsår}). <i>{titel}</i> [{type af kunstværk}]. {by}, {land}: {sted}.')
+        expect(citationType.render(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer}. ({produktionsår}). <i>{titel}</i> [{type af kunstværk}]. {by}, {land}: {sted}.')
     })
 
     it('supplies a sort key', () => {
@@ -57,6 +57,6 @@ describe('visualArtworkPhysical', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer} ({produktionsår}) {titel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer}. ({produktionsår}) {titel}')
     })
 })

@@ -86,6 +86,6 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) {titel}: {undertitel}')
     })
 })

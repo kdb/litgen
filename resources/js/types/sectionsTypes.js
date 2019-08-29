@@ -101,9 +101,9 @@ export const Sections = (props) => {
     )
 }
 
-const formatNames = (names, order, separator) => {
+const formatNames = (names, order, separator, initialPos) => {
     const formatName = (name) => {
-        return name[order[0]] + separator + name[order[1]];
+        return name[order[0]] + (initialPos == 0 ? '.' : '') + separator + name[order[1]] + (initialPos == 1 ? '.' : '');
     }
 
     if (!names || names.length == 0) {
@@ -159,7 +159,7 @@ const SECTION_AUTHOR__all_true = {
     ],
     render: function (data) {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
-            return "Anonym"
+            return "Anonym."
         }
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return
@@ -168,7 +168,7 @@ const SECTION_AUTHOR__all_true = {
             return
         }
         else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
         }
     }
 }
@@ -210,7 +210,7 @@ const SECTION_AUTHOR__thesis = {
     ],
     checkboxes: [],
     render: function(data) {
-        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
 
@@ -235,13 +235,13 @@ const SECTION_AUTHOR__bookPart_part = {
     ],
     render: function (data) {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS_PART) {
-            return "Anonym"
+            return "Anonym."
         }
         if (data.checkboxes.FIELD_AUTHOR_UNKNOWN_PART) {
             return
         }
         else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
         }
     }
 }
@@ -265,7 +265,7 @@ const SECTION_AUTHOR__unknown_anonymous = {
         FIELD_AUTHOR_ALIAS
     ],
     render: function (data) {
-        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ')
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
 
@@ -289,17 +289,19 @@ const SECTION_EDITOR = {
     ],
     checkboxes: [],
     render: function (data, first = false) {
-        let order, separator;
+        let order, separator, initialPos;
         if (first) {
             order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
             separator = ', '
+            initialPos = 1
         }
         else {
             order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
             separator = ' '
+            initialPos = 0
         }
 
-        return formatNames(data.inputrows, order, separator)
+        return formatNames(data.inputrows, order, separator, initialPos)
     }
 }
 
@@ -367,7 +369,7 @@ const SECTION_VERSION = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null]
+        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null, data.FIELD_ORIGINAL_YEAR]
     }
 }
 

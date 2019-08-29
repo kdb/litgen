@@ -35,7 +35,41 @@ describe('visualCartoonSerieType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer} & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. ({originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. ({originalår})')
+    })
+
+    // LIT-110
+    it('renders without original year', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                        FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}'
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn2}',
+                        FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer2}'
+                    }
+                ]
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_EDITION: '{udgave}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+            },
+            SECTION_PUBLISHER: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+                FIELD_PUBLISHER_CITY: '{by}',
+                FIELD_PUBLISHER_COUNTRY: '{land}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
     })
 
     it('supplies a sort key', () => {
@@ -62,6 +96,6 @@ describe('visualCartoonSerieType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer} ({år}) {titel}: {undertitel}')
+        expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}) {titel}: {undertitel}')
     })
 })
