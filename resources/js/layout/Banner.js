@@ -15,15 +15,19 @@ const Banner = ({ citationType, materialType, history, match }) => {
                 <h2>{ citationType.formatTitle }</h2>
             </div>
             <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
-            <h3>Format</h3>
-            <Dropdown
-                value={options[materialType.findIndex(materiale => materiale.urlSlug === match.params.type)]}
-                options={options}
-                onChange={(e) => {
-                    history.push(`/opret/${materialType[e.value].urlSlug}`)
-                }}
-                placeholder="Select an option"
-            />
+            {
+                options.length > 1 && <>
+                    <h3>Format</h3>
+                    <Dropdown
+                        value={options[materialType.findIndex(materiale => materiale.urlSlug === match.params.type)]}
+                        options={options}
+                        onChange={(e) => {
+                            history.push(`/opret/${materialType[e.value].urlSlug}`)
+                        }}
+                        placeholder="Select an option"
+                    />
+                </>
+            }
         </div>
     )
 }
