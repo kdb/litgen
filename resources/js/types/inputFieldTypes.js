@@ -232,7 +232,7 @@ const FIELD_NAME_NEWSPAPER = {
     keyName: "FIELD_NAME_NEWSPAPER",
     fieldType: "input",
     name: null,
-    label: "Navn på avisartikel",
+    label: "Navn på avis",
     placeholder: "MANGLER"
 }
 
