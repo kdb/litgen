@@ -43,6 +43,7 @@ const {
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
     FIELD_NAME_NEWSPAPER,
+    FIELD_NAME,
     FIELD_MOVIE_PRODUCTION_NAME,
     FIELD_MOVIE_PRODUCTION_CITY,
     FIELD_MOVIE_PRODUCTION_COUNTRY,
@@ -69,6 +70,8 @@ const {
     FIELD_YEAR_PERIOD,
     FIELD_NODETYPE,
     FIELD_WORK_NUMBER,
+    FIELD_EPISODE_NR,
+    FIELD_SEASON_NR,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -842,7 +845,7 @@ const SECTION_RELEASE_DATE = {
     keyName: "SECTION_RELEASE_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-3-col`,
-    title: "Udgivelsesår",
+    title: "Udgivelsesdato",
     fields: [
         {
             field: FIELD_DAY,
@@ -861,6 +864,29 @@ const SECTION_RELEASE_DATE = {
         return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH]
     }
 }
+
+
+const SECTION_RELEASE_DATE__true = {
+    keyName: "SECTION_RELEASE_DATE",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Udgivelsesdato",
+    fields: [
+        {
+            field: FIELD_DAY,
+            required: true
+        },
+        {
+            field: FIELD_MONTH,
+            required: true
+        },
+        {
+            field: FIELD_YEAR,
+            required: true
+        },
+    ]
+}
+
 
 const SECTION_RELEASE_DATE__year = {
     keyName: "SECTION_RELEASE_DATE__year",
@@ -951,6 +977,47 @@ const SECTION_MOVIE_PRODUCTION = {
     }
 }
 
+const SECTION_PROGRAM_PRODUCTION = {
+    keyName: "SECTION_PROGRAM_PRODUCTION",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-2-col`,
+    title: "Produktionsselskab",
+    fields: [
+        {
+            field: FIELD_NAME,
+            required: true
+        },
+        {
+            field: FIELD_CITY,
+            required: true
+        },
+        {
+            field: FIELD_COUNTRY,
+            required: false
+        },
+    ]
+}
+
+
+const SECTION_PROGRAM_SCRIPT_WRITER = {
+    keyName: "SECTION_PROGRAM_SCRIPT_WRITER",
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Manuskriftforfatter",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS
+    ]
+}
 
 // ----------------------------------------------------------------
 
@@ -968,6 +1035,20 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
     render: function (data) {
         return data.FIELD_ADDITIONAL_ANNOTATIONS
     }
+}
+
+
+const SECTION_ADDTIONAL_ANNOTATIONS__true = {
+    keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "MANGLER",
+    fields: [
+        {
+            field: FIELD_ADDITIONAL_ANNOTATIONS,
+            required: true
+        }
+    ]
 }
 
 // ----------------------------------------------------------------
@@ -1016,6 +1097,25 @@ const SECTION_PRODUCER = {
         const render = SECTION_AUTHOR__all_true.render(data)
         return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
     }
+}
+
+
+const SECTION_PRODUCER__false = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Producer",
+    keyName: "SECTION_PRODUCER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: []
 }
 
 // ----------------------------------------------------------------
@@ -1324,6 +1424,42 @@ const SECTION_NODE_PIECE = {
     ]
 }
 
+const SECTION_SERIE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "MANGLER",
+    keyName: "SECTION_SERIE",
+    fields: [
+        {
+            field: FIELD_SEASON_NR,
+            required: true
+        },
+        {
+            field: FIELD_EPISODE_NR,
+            required: true
+        },
+    ]
+}
+
+const SECTION_ORGANIZER = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "Tilrettelægger",
+    keyName: "SECTION_ORGANIZER",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: []
+}
+
+
 export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
@@ -1358,12 +1494,15 @@ export const SECTIONS_TYPES = {
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
     SECTION_RELEASE_DATE__year,
+    SECTION_RELEASE_DATE__true,
     SECTION_LOCALIZATION_DATE,
     SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
+    SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
+    SECTION_PRODUCER__false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
@@ -1381,4 +1520,8 @@ export const SECTIONS_TYPES = {
     SECTION_YEAR_AND_NUMBER,
     SECTION_NODE_PIECE,
     SECTION_ART_ARTIST,
+    SECTION_PROGRAM_PRODUCTION,
+    SECTION_PROGRAM_SCRIPT_WRITER,
+    SECTION_SERIE,
+    SECTION_ORGANIZER,
 }

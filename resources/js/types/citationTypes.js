@@ -35,12 +35,15 @@ const {
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
     SECTION_RELEASE_DATE__year,
+    SECTION_RELEASE_DATE__true,
     SECTION_LOCALIZATION_DATE,
     SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
+    SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
+    SECTION_PRODUCER__false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
@@ -58,6 +61,10 @@ const {
     SECTION_YEAR_AND_NUMBER,
     SECTION_NODE_PIECE,
     SECTION_ART_ARTIST,
+    SECTION_PROGRAM_PRODUCTION,
+    SECTION_PROGRAM_SCRIPT_WRITER,
+    SECTION_SERIE,
+    SECTION_ORGANIZER,
 } = SECTIONS_TYPES
 
 const {
@@ -81,6 +88,7 @@ const {
     MATERIAL_ARTWORK,
     MATERIAL_JOURNAL,
     MATERIAL_NODE,
+    MATERIAL_TV_PROGRAM,
 } = MATERIAL_TYPES
 
 
@@ -971,7 +979,107 @@ const visualChildrenBookType = {
     sortKey: visualCartoonSerieType.sortKey
 }
 
+const programTvFictionType = {
+    id: '60',
+    formatTitle: 'Program (TV / Online)',
+    type: 'programTvFictionType',
+    urlSlug: 'program-tv-fiction',
+    materialTitle: 'Tv-fiktion',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE_title,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER__false,
+        SECTION_PROGRAM_SCRIPT_WRITER,
+        SECTION_VERSION__release_year,
+        SECTION_PROGRAM_PRODUCTION,
+        SECTION_ADDTIONAL_ANNOTATIONS__true
+    ],
+}
 
+const programTvFictionSerierType = {
+    id: '61',
+    formatTitle: 'Program (TV / Online)',
+    type: 'programTvFictionSerierType',
+    urlSlug: 'program-tv-fiction-serier',
+    materialTitle: 'Tv-fiktion / serier',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE_title,
+        SECTION_INSTRUCTOR,
+        SECTION_PRODUCER__false,
+        SECTION_PROGRAM_SCRIPT_WRITER,
+        SECTION_VERSION__release_year,
+        SECTION_SERIE,
+        SECTION_PROGRAM_PRODUCTION,
+        SECTION_ADDTIONAL_ANNOTATIONS__true
+    ]
+}
+
+const programTvFactsType = {
+    id: '62',
+    formatTitle: 'Program (TV / Online)',
+    type: 'programTvFactsType',
+    urlSlug: 'program-tv-fakta',
+    materialTitle: 'Tv-fakta',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE_title,
+        SECTION_ORGANIZER,
+        SECTION_EDITOR,
+        SECTION_RELEASE_DATE__true,
+        SECTION_PROGRAM_PRODUCTION,
+        SECTION_ADDTIONAL_ANNOTATIONS__true
+    ]
+}
+
+const programTvOnlineFactType = {
+    id: '63',
+    formatTitle: 'Program (TV / Online)',
+    type: 'programTvOnlineFactType',
+    urlSlug: 'program-tv-online-fakta',
+    materialTitle: 'Online-fakta',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: programTvFactsType.sections
+        .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
+        .concat([SECTION_MATERIAL_ID__url_true])
+}
+
+const programTvOnlineFiktionType = {
+    id: '63',
+    formatTitle: 'Program (TV / Online)',
+    type: 'programTvOnlineFiktionType',
+    urlSlug: 'program-tv-online-fiktion',
+    materialTitle: 'Online-fiktion',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: programTvFictionType.sections
+        .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
+        .concat([SECTION_MATERIAL_ID__url_true])
+}
+
+const programTvOnlineFictionSerierType = {
+    id: '64',
+    formatTitle: 'Program (TV / Online)',
+    type: 'programTvOnlineFictionSerierType',
+    urlSlug: 'program-tv-online-fiction-serier',
+    materialTitle: 'Online-fiktion / serier',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: programTvFictionSerierType.sections
+        .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
+        .concat([SECTION_MATERIAL_ID__url_true])
+}
 
 const citationTypes = [
     bookType,
@@ -1009,6 +1117,12 @@ const citationTypes = [
     visualChildrenBookType,
     visualArtworkPhysical,
     visualArtworkOnline,
+    programTvFictionType,
+    programTvFictionSerierType,
+    programTvFactsType,
+    programTvOnlineFactType,
+    programTvOnlineFiktionType,
+    programTvOnlineFictionSerierType,
 ]
 
 export default citationTypes

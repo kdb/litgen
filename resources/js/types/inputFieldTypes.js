@@ -521,6 +521,15 @@ const FIELD_LOCATION = {
     placeholder: "MANGLER"
 }
 
+const FIELD_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "MANGLER"
+}
+
 const FIELD_PRODUCTION_YEAR = {
     id: uuidv4(),
     keyName: "FIELD_PRODUCTION_YEAR",
@@ -585,6 +594,23 @@ const FIELD_WORK_NUMBER = {
 }
 
 
+const FIELD_EPISODE_NR = {
+    id: uuidv4(),
+    keyName: "FIELD_EPISODE_NR",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Episode nummer",
+}
+
+const FIELD_SEASON_NR = {
+    id: uuidv4(),
+    keyName: "FIELD_SEASON_NR",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Sæson",
+}
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -624,6 +650,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
     FIELD_NAME_NEWSPAPER,
+    FIELD_NAME,
     FIELD_MOVIE_PRODUCTION_NAME,
     FIELD_MOVIE_PRODUCTION_CITY,
     FIELD_MOVIE_PRODUCTION_COUNTRY,
@@ -650,4 +677,6 @@ export const INPUT_FIELD_TYPES = {
     FIELD_YEAR_PERIOD,
     FIELD_NODETYPE,
     FIELD_WORK_NUMBER,
+    FIELD_EPISODE_NR,
+    FIELD_SEASON_NR,
 }
