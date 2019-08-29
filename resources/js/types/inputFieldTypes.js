@@ -557,6 +557,25 @@ const FIELD_YEAR_PERIOD = {
     placeholder: "MANGLER",
 }
 
+const FIELD_NODETYPE = {
+    id: uuidv4(),
+    keyName: "FIELD_NODETYPE",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Nodetype",
+}
+
+const FIELD_WORK_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_WORK_NUMBER",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Nummer på værk",
+}
+
+
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -619,4 +638,6 @@ export const INPUT_FIELD_TYPES = {
     FIELD_THESIS_ITEMS,
     FIELD_NUMBER,
     FIELD_YEAR_PERIOD,
+    FIELD_NODETYPE,
+    FIELD_WORK_NUMBER,
 }

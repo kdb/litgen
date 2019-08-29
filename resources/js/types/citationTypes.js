@@ -10,11 +10,13 @@ const {
     SECTION_VERSION__edition_release,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
+    SECTION_VERSION__releaseyear_orginalyear,
     SECTION_EDITOR,
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
     SECTION_TITLE__journal,
+    SECTION_TITLE_ORIGINAL_LANGUAGE,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
@@ -55,6 +57,7 @@ const {
     SECTION_PRODUCTION_YEAR,
     SECTION_THESIS_TYPES,
     SECTION_YEAR_AND_NUMBER,
+    SECTION_NODE_PIECE,
 } = SECTIONS_TYPES
 
 const {
@@ -77,6 +80,7 @@ const {
     MATERIAL_CHILDREN_BOOK,
     MATERIAL_ARTWORK,
     MATERIAL_JOURNAL,
+    MATERIAL_NODE,
 } = MATERIAL_TYPES
 
 
@@ -316,6 +320,45 @@ const newspaperType = {
     }
 }
 
+const nodeType = {
+    id: '7',
+    formatTitle: 'Node',
+    type: 'nodeType',
+    urlSlug: 'node',
+    materialTitle: 'Trykt',
+    materialType: MATERIAL_NODE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_NODE_PIECE,
+        SECTION_TITLE,
+        SECTION_TITLE_ORIGINAL_LANGUAGE,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_VERSION__releaseyear_orginalyear,
+        SECTION_PUBLISHER__all_false,
+    ],
+}
+
+const nodeOnlineType = {
+    id: '8',
+    formatTitle: 'Node',
+    type: 'nodeOnlineType',
+    urlSlug: 'node-online',
+    materialTitle: 'Online',
+    materialType: MATERIAL_NODE,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_NODE_PIECE,
+        SECTION_TITLE,
+        SECTION_TITLE_ORIGINAL_LANGUAGE,
+        SECTION_MUSIC_COMPOSER,
+        SECTION_VERSION__releaseyear_orginalyear,
+        SECTION_PUBLISHER__all_false,
+        SECTION_MATERIAL_ID__url_true
+    ],
+}
+
 const journalType = {
     id: '9',
     formatTitle: 'Tidsskriftartikel',
@@ -354,7 +397,6 @@ const journalOnlineType = {
         SECTION_ADDTIONAL_ANNOTATIONS,
     ]
 }
-
 
 const websiteBlogPostType = {
     id: '11',
@@ -857,6 +899,8 @@ const visualChildrenBookType = {
     render: visualCartoonSerieType.render
 }
 
+
+
 const citationTypes = [
     bookType,
     eBookType,
@@ -866,6 +910,8 @@ const citationTypes = [
     journalType,
     journalOnlineType,
     newspaperType,
+    nodeType,
+    nodeOnlineType,
     websiteBlogPostType,
     websiteBlogCommentType,
     websiteInformationType,

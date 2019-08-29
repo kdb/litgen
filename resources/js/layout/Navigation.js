@@ -29,7 +29,7 @@ const menuSections = {
     },
     [NAVIGATION_TEXT]: {
         id: NAVIGATION_TEXT,
-        title: 'tekst',
+        title: 'tekst og node',
         description: 'Eks.: Trykt bog, e-bog, i-bog, Pdf, Tekst fra website, Blog mm.',
         bibliographies: []
     },

@@ -18,4 +18,5 @@ export const MATERIAL_TYPES = {
     MATERIAL_CHILDREN_BOOK: 'materialChildrenBook',
     MATERIAL_ARTWORK: 'materialArtwork',
     MATERIAL_JOURNAL: 'materialJournal',
+    MATERIAL_NODE: 'materialNode',
 }
