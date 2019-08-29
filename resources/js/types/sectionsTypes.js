@@ -106,8 +106,12 @@ export const Sections = (props) => {
     )
 }
 
-const formatNames = (names, order, separator, initialPos) => {
+const formatNames = (names, order, separator, initialPos = 0) => {
     const formatName = (name) => {
+        if (order.length == 1) {
+            // Handle alias.
+            return name[order[0]]
+        }
         return name[order[0]] + (initialPos == 0 ? '.' : '') + separator + name[order[1]] + (initialPos == 1 ? '.' : '');
     }
 
@@ -162,18 +166,23 @@ const SECTION_AUTHOR__all_true = {
         FIELD_AUTHOR_EDITOR,
         FIELD_AUTHOR_ALIAS
     ],
-    render: function (data) {
+    render: function (data, firstNameFirst = false) {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym."
         }
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return
         }
+        else if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
+        }
         else if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
         }
         else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+            return firstNameFirst ?
+                formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0) :
+                formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
         }
     }
 }
@@ -1178,7 +1187,14 @@ const SECTION_MUSIC_COMPOSER = {
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
         FIELD_MUSIC_COMPOSER_UKNOWN,
-    ]
+    ],
+    render: function (data) {
+        if (data.checkboxes.FIELD_MUSIC_COMPOSER_UKNOWN) {
+            return
+        }
+        return SECTION_AUTHOR__all_true.render(data)
+    }
+
 }
 
 const SECTION_MUSIC_ARTIST = {
@@ -1198,7 +1214,10 @@ const SECTION_MUSIC_ARTIST = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
-    ]
+    ],
+    render: function (data) {
+        return SECTION_AUTHOR__all_true.render(data, true)
+    }
 }
 
 const SECTION_MUSIC_SONG_WRITER = {
@@ -1218,7 +1237,8 @@ const SECTION_MUSIC_SONG_WRITER = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
-    ]
+    ],
+    render: SECTION_AUTHOR__all_true.render
 }
 
 
@@ -1240,7 +1260,10 @@ const SECTION_MUSIC_RECORD = {
             field: FIELD_MUSIC_RECORD_COUNTRY,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_MUSIC_RECORD_NAME, data.FIELD_MUSIC_RECORD_CITY, data.FIELD_MUSIC_RECORD_COUNTRY]
+    }
 }
 
 const SECTION_MUSIC_TITLE = {
@@ -1251,13 +1274,16 @@ const SECTION_MUSIC_TITLE = {
     fields: [
         {
             field: FIELD_MUSIC_SONG_TITLE,
-            required: false
+            required: true
         },
         {
             field: FIELD_MUSIC_TITLE_OF_ALBUM,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_MUSIC_SONG_TITLE, data.FIELD_MUSIC_TITLE_OF_ALBUM]
+    }
 }
 
 const SECTION_MUSIC_YEAR = {
@@ -1274,7 +1300,10 @@ const SECTION_MUSIC_YEAR = {
             field: FIELD_MUSIC_YEAR_RECORDING,
             required: false
         }
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_MUSIC_YEAR_COPYRIGHT, data.FIELD_MUSIC_YEAR_RECORDING]
+    }
 }
 
 const SECTION_MUSIC_YEAR__copyright_true = {
@@ -1291,7 +1320,8 @@ const SECTION_MUSIC_YEAR__copyright_true = {
             field: FIELD_MUSIC_YEAR_RECORDING,
             required: false
         }
-    ]
+    ],
+    render: SECTION_MUSIC_YEAR.render
 }
 
 // ----------------------------------------------------------------
