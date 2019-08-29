@@ -1216,17 +1216,17 @@ const SECTION_PHYSICAL_LOCATION = {
     keyName: "SECTION_PHYSICAL_LOCATION",
     fields: [
         {
-            field: FIELD_COUNTRY,
-            required: false
+            field: FIELD_LOCATION,
+            required: true
         },
         {
             field: FIELD_CITY,
             required: true
         },
         {
-            field: FIELD_LOCATION,
-            required: true
-        }
+            field: FIELD_COUNTRY,
+            required: false
+        },
     ],
     render: function (data) {
         return [data.FIELD_LOCATION, data.FIELD_CITY, data.FIELD_COUNTRY]
