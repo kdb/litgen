@@ -4,6 +4,7 @@ import { Route, Switch } from "react-router-dom";
 import Header from './layout/Header'
 import Footer from './layout/Footer'
 import Navigation from './layout/Navigation'
+import Popout from './layout/Popout'
 
 import Home from './pages/Home'
 import Citation  from './pages/Citation'
@@ -23,6 +24,7 @@ const App = function() {
                         <Route component={Page404}/>
                     </Switch>
                 </main>
+                <Popout />
             </div>
             <Footer />
         </>

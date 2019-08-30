@@ -1,18 +1,15 @@
 import React from 'react'
-import { withRouter } from 'react-router-dom'
-
+import { popoutOpen } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
 
 import Logo from '../components/Logo'
 
-const Header = ({ history }) => {
+const Header = ({ popoutOpen }) => {
     return (
         <header className='header'>
             <Logo color='text-color-light' />
             <ButtonIcon
-                onClick={() => {
-                    console.log('Toggle FAQ')
-                }}
+                onClick={() => { popoutOpen("Hjælp") }}
             >
                 Hjælp
             </ButtonIcon>
@@ -20,4 +17,6 @@ const Header = ({ history }) => {
     )
 }
 
-export default withRouter(Header)
+import { connect } from 'react-redux'
+
+export default connect(null, { popoutOpen })(Header)
