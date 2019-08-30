@@ -11,7 +11,7 @@ const Input = ({ id, label, required, placeholder = '', ...props }) => {
         <>
             {<label htmlFor={id}>{ getLabel(label, required) }</label>}
             <input
-                placeholder={placeholder}
+                placeholder={placeholder ? `F.eks. ${placeholder}` : null}
                 type='text'
                 id={id}
                 name='name'
