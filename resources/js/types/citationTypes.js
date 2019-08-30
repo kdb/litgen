@@ -1,4 +1,4 @@
-    import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
+import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
 import { SECTIONS_TYPES } from './sectionsTypes'
 
 const {
@@ -29,7 +29,6 @@ const {
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
-    SECTION_PAGE_NR__list__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
@@ -388,6 +387,40 @@ const nodeType = {
         SECTION_VERSION__releaseyear_orginalyear,
         SECTION_PUBLISHER__all_false,
     ],
+    render: function (data) {
+        const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
+        const type = sectionRender(SECTION_NODE_PIECE, data)
+        const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+        const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
+
+        if (composer) {
+            return composer + ' (' + date[0] + '). <i>' +
+                sectionRender(SECTION_TITLE, data) + '</i>' +
+                (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
+                (type[1] ? ', K. ' + type[1] : '') +
+                (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
+                (publisher[0] ? ' ' + ((publisherDate ? publisherDate + ': ' : '') + publisher[0] + '.') : '') +
+                (date[1] ? ' (Originalår ' + date[1] + ')' : '')
+
+        }
+        else {
+            return '<i>' + sectionRender(SECTION_TITLE, data) +
+                '</i>.' +
+                (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
+                (type[1] ? ', K. ' + type[1] : '') +
+                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
+                (publisher[0] ? ' ' + ((publisherDate ? publisherDate + ': ' : '') + publisher[0] + '.') : '') +
+                (date[1] ? ' (Originalår ' + date[1] + ')' : '')
+        }
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, citation)
+        return sectionRender(SECTION_MUSIC_COMPOSER, citation) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
+    }
 }
 
 const nodeOnlineType = {
@@ -408,6 +441,13 @@ const nodeOnlineType = {
         SECTION_PUBLISHER__all_false,
         SECTION_MATERIAL_ID__url_true
     ],
+    render: function (data) {
+        const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
+        return nodeType.render(data) +
+            (url ? ' ' + url : '')
+
+    },
+    sortKey: nodeType.sortKey
 }
 
 const journalType = {
@@ -423,10 +463,33 @@ const journalType = {
         SECTION_TITLE__journal,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_YEAR_AND_NUMBER,
-        SECTION_RELEASE_DATE__year,
-        SECTION_PAGE_NR__list__true,
+        SECTION_RELEASE_DATE,
+        SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: function (citation) {
+        const title = sectionRender(SECTION_TITLE__journal, citation)
+        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const issueYear = sectionRender(SECTION_YEAR_AND_NUMBER, citation)
+        const author = sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)
+        if (author) {
+            return author +
+                ' (' + date[3] + '). ' + title[0] + '. <i>' + title[3] + ', ' + issueYear[0] + '</i>, ' +
+                sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1]) + '.'
+        }
+        else {
+            return title[0] + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] + '</i>, ' +
+                sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1]) + '.'
+        }
+
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const title = sectionRender(SECTION_TITLE__journal, citation)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 const journalOnlineType = {
@@ -442,11 +505,15 @@ const journalOnlineType = {
         SECTION_TITLE__journal,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_YEAR_AND_NUMBER,
-        SECTION_RELEASE_DATE__year,
+        SECTION_RELEASE_DATE,
         SECTION_PAGE_NR__list,
         SECTION_MATERIAL_ID,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: data => {
+        return journalType.render(data) + ' ' + sectionRender(SECTION_MATERIAL_ID, data)
+    },
+    sortKey: journalType.sortKey
 }
 
 const websiteBlogPostType = {
@@ -810,6 +877,34 @@ const audioPodcastType = {
     ]
 }
 
+const musicRender = (format, dateField, data) => {
+    const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+    const date = sectionRender(dateField, data)
+    const title = sectionRender(SECTION_MUSIC_TITLE, data)
+    const artists = sectionRender(SECTION_MUSIC_ARTIST, data)
+    const label = sectionRender(SECTION_MUSIC_RECORD, data)
+    const songWriter = sectionRender(SECTION_MUSIC_SONG_WRITER, data)
+    let labelDate = label[1] || label[2] ? [label[1], label[2]].join(', ') : ''
+    if (composer) {
+        return (songWriter ? songWriter + ' (Tekstforfatter) & ' : '') +
+            composer + (songWriter ? ' (Komponist). ' : ' ') +
+            (date[0] ? '(' + date[0] + '). ' : '') +
+            title[0] + (artists ? ' [Indspillet af ' + artists + ']' : '') +
+            '. På <i>' + title[1] + '</i> [' +
+            format + '].' +
+            (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '') +
+            (date[1] ? ' (' + date[1] + ')' : '')
+    }
+    else {
+        return title[0] + (artists ? ' [Indspillet af ' + artists + ']. ' : '. ') +
+            (date[0] ? '(' + date[0] + '). ' : '') +
+            'På <i>' + title[1] + '</i> [' +
+            format + '].' +
+            (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '')
+    }
+
+}
+
 const musicOtherFormatsType = {
     id: '41',
     formatTitle: 'Musik',
@@ -829,7 +924,19 @@ const musicOtherFormatsType = {
         SECTION_MUSIC_RECORD,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
-    ]
+    ],
+    render: function (data) {
+        const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
+        return musicRender(sectionRender(SECTION_DESCRIBE_FORMAT, data), SECTION_MUSIC_YEAR, data) +
+            (url ? ' ' + url : '')
+    },
+    sortKey: function (data) {
+        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const date = sectionRender(SECTION_MUSIC_YEAR, data)
+        return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 const musicStreamingType = {
@@ -850,7 +957,13 @@ const musicStreamingType = {
         SECTION_MUSIC_RECORD,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_true,
-    ]
+    ],
+    render: function (data) {
+        const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
+        return musicRender('Streaming', SECTION_MUSIC_YEAR, data) +
+            (url ? ' ' + url : '')
+    },
+    sortKey: musicOtherFormatsType.sortKey
 }
 
 const musicCDType = {
@@ -870,7 +983,17 @@ const musicCDType = {
         SECTION_MUSIC_YEAR__copyright_true,
         SECTION_MUSIC_RECORD,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: function (data) {
+        return musicRender('CD', SECTION_MUSIC_YEAR__copyright_true, data)
+    },
+    sortKey: function (data) {
+        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const date = sectionRender(SECTION_MUSIC_YEAR__copyright_true, data)
+        return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 const musicCassetteType = {
@@ -882,7 +1005,11 @@ const musicCassetteType = {
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
-    sections: musicCDType.sections
+    sections: musicCDType.sections,
+    render: function (data) {
+        return musicRender('Kassette', SECTION_MUSIC_YEAR__copyright_true, data)
+    },
+    sortKey: musicCDType.sortKey
 }
 
 const musicLPType = {
@@ -894,7 +1021,11 @@ const musicLPType = {
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
-    sections: musicCDType.sections
+    sections: musicCDType.sections,
+    render: function (data) {
+        return musicRender('LP', SECTION_MUSIC_YEAR__copyright_true, data)
+    },
+    sortKey: musicCDType.sortKey
 }
 
 
