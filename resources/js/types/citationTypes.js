@@ -12,6 +12,7 @@ const {
     SECTION_VERSION__release_year,
     SECTION_VERSION__releaseyear_orginalyear,
     SECTION_EDITOR,
+    SECTION_EDITOR__true,
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
@@ -224,7 +225,7 @@ const bookPartType = {
         SECTION_PART_TITLE__bookPart,
         SECTION_PAGE_NR,
         SECTION_AUTHOR__bookPart_part,
-        SECTION_EDITOR,
+        SECTION_EDITOR__true,
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_PUBLISHER
@@ -236,14 +237,14 @@ const bookPartType = {
         if (author) {
             return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
         }
@@ -268,7 +269,7 @@ const eBookPartType = {
         SECTION_PART_TITLE__bookPart,
         SECTION_PAGE_NR,
         SECTION_AUTHOR__bookPart_part,
-        SECTION_EDITOR,
+        SECTION_EDITOR__true,
         SECTION_TITLE,
         SECTION_VERSION,
         SECTION_MATERIAL_ID
@@ -280,14 +281,14 @@ const eBookPartType = {
         if (author) {
             return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 location + '.'
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
-                'I: ' + sectionRender(SECTION_EDITOR, citation) + ' (Red.), <i>' +
+                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
                 location + '.'
         }
