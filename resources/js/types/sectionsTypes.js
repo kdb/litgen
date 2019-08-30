@@ -335,7 +335,7 @@ const SECTION_EDITOR = {
 const SECTION_VERSION__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-version`,
-    title: "MANGLER",
+    title: "Detaljer om materialet",
 }
 
 const SECTION_VERSION__edition_release = {
@@ -538,7 +538,7 @@ const SECTION_PUBLISHER__all_false = {
 const SECTION_TITLE__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-title`,
-    title: "MANGLER"
+    title: null
 }
 
 const SECTION_TITLE = {
@@ -649,7 +649,7 @@ const SECTION_TITLE_ORIGINAL_LANGUAGE = {
 
 const SECTION_TITLE_serie = {
     ...SECTION_TITLE__base,
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_TITLE_serie",
     fields: [
         {
@@ -741,7 +741,7 @@ const SECTION_MATERIAL_ID = {
     keyName: "SECTION_MATERIAL_ID",
     componentType: COMPONENT_TYPES.INPUT_TOGGLE_FIELD,
     className: `section-material-id`,
-    title: "MANGLER",
+    title: "URL, databasenavn eller DOI",
     fields: [
         {
             field: FIELD_URL_OR_DB,
@@ -767,7 +767,7 @@ const SECTION_MATERIAL_ID__url_false = {
     keyName: "SECTION_MATERIAL_ID__url_false",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_URL_OR_DB,
@@ -783,7 +783,7 @@ const SECTION_MATERIAL_ID__url_true = {
     keyName: "SECTION_MATERIAL_ID__url_true",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_URL_OR_DB,
@@ -841,7 +841,7 @@ const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
     keyName: "SECTION_NAME_OF_SECTION_OR_APPENDIX",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-section-or-appendix`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_NAME_SECTION_OR_APPENDIX,
@@ -857,7 +857,7 @@ const SECTION_NAME_OF_NEWSPAPER = {
     keyName: "SECTION_NAME_OF_NEWSPAPER",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-newspaper`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_NAME_NEWSPAPER,
@@ -1042,7 +1042,7 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
     keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-1-col`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_ADDITIONAL_ANNOTATIONS,
@@ -1059,7 +1059,7 @@ const SECTION_ADDTIONAL_ANNOTATIONS__true = {
     keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-1-col`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_ADDITIONAL_ANNOTATIONS,
@@ -1278,7 +1278,7 @@ const SECTION_MUSIC_RECORD = {
 const SECTION_MUSIC_TITLE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_MUSIC_TITLE",
     fields: [
         {
@@ -1298,7 +1298,7 @@ const SECTION_MUSIC_TITLE = {
 const SECTION_MUSIC_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_MUSIC_YEAR",
     fields: [
         {
@@ -1318,7 +1318,7 @@ const SECTION_MUSIC_YEAR = {
 const SECTION_MUSIC_YEAR__copyright_true = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_MUSIC_YEAR__copyright_true",
     fields: [
         {
@@ -1339,7 +1339,7 @@ const SECTION_MUSIC_YEAR__copyright_true = {
 const SECTION_DESCRIBE_FORMAT = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_DESCRIBE_FORMAT",
     fields: [
         {
@@ -1355,7 +1355,7 @@ const SECTION_DESCRIBE_FORMAT = {
 const SECTION_ABOUT_REVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_ABOUT_REVIEW",
     fields: [
         {
@@ -1368,7 +1368,7 @@ const SECTION_ABOUT_REVIEW = {
 const SECTION_ABOUT_INTERVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_ABOUT_INTERVIEW",
     fields: [
         {
@@ -1436,7 +1436,7 @@ const SECTION_ART_ARTIST = {
 const SECTION_TYPE_OF_ART = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_TYPE_OF_ART",
     fields: [
         {
@@ -1452,7 +1452,7 @@ const SECTION_TYPE_OF_ART = {
 const SECTION_PRODUCTION_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_PRODUCTION_YEAR",
     fields: [
         {
@@ -1468,7 +1468,7 @@ const SECTION_PRODUCTION_YEAR = {
 const SECTION_YEAR_AND_NUMBER = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_YEAR_AND_NUMBER",
     fields: [
         {
@@ -1494,7 +1494,7 @@ const SECTION_YEAR_AND_NUMBER = {
 const SECTION_NODE_PIECE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_NODE_PIECE",
     fields: [
         {
@@ -1514,7 +1514,7 @@ const SECTION_NODE_PIECE = {
 const SECTION_SERIE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_SERIE",
     fields: [
         {
@@ -1549,7 +1549,7 @@ const SECTION_ORGANIZER = {
 const SECTION_NAME_OF_PODCAST = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_NAME_OF_PODCAST",
     fields: [
         {
