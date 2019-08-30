@@ -463,7 +463,7 @@ const journalType = {
         SECTION_TITLE__journal,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_YEAR_AND_NUMBER,
-        SECTION_RELEASE_DATE__year,
+        SECTION_RELEASE_DATE,
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ]

@@ -883,28 +883,6 @@ const SECTION_RELEASE_DATE__true = {
     ]
 }
 
-
-const SECTION_RELEASE_DATE__year = {
-    keyName: "SECTION_RELEASE_DATE__year",
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-3-col`,
-    title: "Udgivelsesår",
-    fields: [
-        {
-            field: FIELD_DAY,
-            required: false
-        },
-        {
-            field: FIELD_MONTH,
-            required: false
-        },
-        {
-            field: FIELD_YEAR,
-            required: true
-        },
-    ]
-}
-
 const SECTION_LOCALIZATION_DATE= {
     keyName: "SECTION_LOCALIZATION_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1563,7 +1541,6 @@ export const SECTIONS_TYPES = {
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
-    SECTION_RELEASE_DATE__year,
     SECTION_RELEASE_DATE__true,
     SECTION_LOCALIZATION_DATE,
     SECTION_PUBLICATION_DATE,
