@@ -74,6 +74,7 @@ const {
     FIELD_SEASON_NR,
     FIELD_NAME_PODCAST,
     FIELD_PODCAST_PRODUCER_IS_HOST,
+    FIELD_EPISODE_TITLE,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -616,6 +617,23 @@ const SECTION_TITLE_ORIGINAL_LANGUAGE = {
         }
     ]
 }
+
+const SECTION_TITLE_serie = {
+    ...SECTION_TITLE__base,
+    title: "MANGLER",
+    keyName: "SECTION_TITLE_serie",
+    fields: [
+        {
+            field: FIELD_SOURCE_TITLE,
+            required: true
+        },
+        {
+            field: FIELD_EPISODE_TITLE,
+            required: false
+        }
+    ]
+}
+
 
 // ----------------------------------------------------------------
 
@@ -1580,4 +1598,5 @@ export const SECTIONS_TYPES = {
     SECTION_NAME_OF_PODCAST,
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,
+    SECTION_TITLE_serie,
 }

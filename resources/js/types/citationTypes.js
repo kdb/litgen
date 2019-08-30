@@ -68,6 +68,7 @@ const {
     SECTION_ORGANIZER,
     SECTION_NAME_OF_PODCAST,
     SECTION_HOST__false,
+    SECTION_TITLE_serie,
 } = SECTIONS_TYPES
 
 const {
@@ -1032,7 +1033,7 @@ const programTvFictionSerierType = {
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: false,
     sections: [
-        SECTION_TITLE_title,
+        SECTION_TITLE_serie,
         SECTION_INSTRUCTOR,
         SECTION_PRODUCER__false,
         SECTION_PROGRAM_SCRIPT_WRITER,

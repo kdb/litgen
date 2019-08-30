@@ -164,6 +164,15 @@ const FIELD_ARTICLE_TITLE = {
     placeholder: "MANGLER"
 }
 
+const FIELD_EPISODE_TITLE = {
+    id: uuidv4(),
+    keyName: "FIELD_EPISODE_TITLE",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Titel på episode",
+}
+
 const FIELD_DOI = {
     id: uuidv4(),
     keyName: "FIELD_DOI",
@@ -611,7 +620,6 @@ const FIELD_WORK_NUMBER = {
     label: "Nummer på værk",
 }
 
-
 const FIELD_EPISODE_NR = {
     id: uuidv4(),
     keyName: "FIELD_EPISODE_NR",
@@ -679,6 +687,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_MUSIC_RECORD_COUNTRY,
     FIELD_MUSIC_SONG_TITLE,
     FIELD_MUSIC_TITLE_OF_ALBUM,
+    FIELD_EPISODE_TITLE,
     FIELD_MUSIC_YEAR_COPYRIGHT,
     FIELD_MUSIC_YEAR_RECORDING,
     FIELD_DESCRIBE_FORMAT,
