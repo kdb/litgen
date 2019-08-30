@@ -186,6 +186,12 @@ describe('bookPartType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
+            SECTION_EDITOR__true: {
+                fields: [{
+                    FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
+                    FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
+                }],
+            },
             SECTION_PAGE_NR: {
                 FIELD_PAGENR_FROM: "{side fra}",
                 FIELD_PAGENR_TO: "{side til}"
