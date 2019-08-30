@@ -340,14 +340,14 @@ const newspaperType = {
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_NAME_OF_SECTION_OR_APPENDIX,
         SECTION_NAME_OF_NEWSPAPER,
-        SECTION_RELEASE_DATE,
+        SECTION_RELEASE_DATE__true,
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
-        const date = sectionRender(SECTION_RELEASE_DATE, data)
+        const date = sectionRender(SECTION_RELEASE_DATE__true, data)
         let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data)
         if (annotation) {
             annotation = ' [' + annotation + ']'
@@ -363,7 +363,7 @@ const newspaperType = {
             (url ? '. ' + url : '')
     },
     sortKey: function (citation) {
-        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
             date[0] + ') ' +
             sectionRender(SECTION_TITLE, citation)
