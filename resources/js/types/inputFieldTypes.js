@@ -6,7 +6,7 @@ const FIELD_ORIGINAL_YEAR = {
     keyName: "FIELD_ORIGINAL_YEAR",
     fieldType: "input",
     name: null,
-    label: "Original år",
+    label: "Originalår",
     placeholder: "2006"
 }
 
