@@ -11,13 +11,13 @@ const Footer = ({ popoutOpen }) => <footer className="footer">
             <p>Bibliotekernes hjælp til din litteraturliste</p>
             <ul className="footer-list">
                 <li> <ButtonIcon onClick={() => popoutOpen("Kontakt")}>Kontakt</ButtonIcon></li>
-                <li> <ButtonIcon onClick={() => popoutOpen("FAQ")}>FAQ</ButtonIcon></li>
+                <li> <ButtonIcon onClick={() => popoutOpen("Hjælp")}>Hjælp</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Cookiepolitik")}>Cookiepolitik</ButtonIcon></li>
             </ul>
         </div>
     </div>
     <div className="footer-bottom">
-        <p>All rights Litteraturlistautomaten & Københavns Biblioteker 2019</p>
+        <p>Litteraturlistautomaten {new Date().getFullYear()}</p>
     </div>
 </footer>
 

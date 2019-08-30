@@ -11,7 +11,7 @@ const Header = ({ popoutOpen }) => {
             <ButtonIcon
                 onClick={() => { popoutOpen("Hjælp") }}
             >
-                FAQ
+                Hjælp
             </ButtonIcon>
         </header>
     )

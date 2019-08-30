@@ -16,7 +16,7 @@ const FIELD_DAY = {
     fieldType: "input",
     name: null,
     label: "Dag",
-    placeholder: "MANGLER"
+    placeholder: "2"
 }
 
 const FIELD_MONTH = {
@@ -25,7 +25,7 @@ const FIELD_MONTH = {
     fieldType: "input",
     name: null,
     label: "Måned",
-    placeholder: "MANGLER"
+    placeholder: "September"
 }
 
 const FIELD_YEAR = {
@@ -34,7 +34,7 @@ const FIELD_YEAR = {
     fieldType: "input",
     name: null,
     label: "År",
-    placeholder: "MANGLER"
+    placeholder: "1990"
 }
 
 const FIELD_PUBLICATION_YEAR_RELEASE = {
@@ -43,7 +43,7 @@ const FIELD_PUBLICATION_YEAR_RELEASE = {
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
-    placeholder: "eks. 2005"
+    placeholder: "1990"
 }
 
 const FIELD_PUBLICATION_EDITION = {
@@ -52,7 +52,7 @@ const FIELD_PUBLICATION_EDITION = {
     fieldType: "input",
     name: null,
     label: "Udgave",
-    placeholder: "eks. 1. udgave"
+    placeholder: "3"
 }
 
 const FIELD_PUBLICATION_SERIE = {
@@ -61,7 +61,7 @@ const FIELD_PUBLICATION_SERIE = {
     fieldType: "input",
     name: null,
     label: "Bind nr",
-    placeholder: "eks. 1"
+    placeholder: "1"
 }
 
 const FIELD_PUBLISHER_NAME = {
@@ -70,7 +70,7 @@ const FIELD_PUBLISHER_NAME = {
     fieldType: "input",
     name: "Forlag",
     label: "Navn",
-    placeholder: "eks. Dansklærerforenings Forlag"
+    placeholder: "Dansklærerforenings Forlag"
 }
 
 const FIELD_PUBLISHER_COUNTRY = {
@@ -79,7 +79,7 @@ const FIELD_PUBLISHER_COUNTRY = {
     fieldType: "input",
     name: null,
     label: "Land",
-    placeholder: "eks. Danmark"
+    placeholder: "Danmark"
 }
 
 const FIELD_PUBLISHER_CITY = {
@@ -88,7 +88,7 @@ const FIELD_PUBLISHER_CITY = {
     fieldType: "input",
     name: null,
     label: "By",
-    placeholder: "eks. Frederiksberg"
+    placeholder: "Frederiksberg"
 }
 
 const FIELD_PAGENR_FROM = {
@@ -97,7 +97,7 @@ const FIELD_PAGENR_FROM = {
     fieldType: "input",
     name: null,
     label: "Fra side",
-    placeholder: "MANGLER"
+    placeholder: "2"
 }
 
 const FIELD_PAGENR_TO = {
@@ -106,7 +106,7 @@ const FIELD_PAGENR_TO = {
     fieldType: "input",
     name: null,
     label: "Til side",
-    placeholder: "MANGLER"
+    placeholder: "8"
 }
 
 const FIELD_SOURCE_TITLE = {
@@ -115,7 +115,7 @@ const FIELD_SOURCE_TITLE = {
     fieldType: "input",
     name: null,
     label: "Titel",
-    placeholder: "eks. Faglige forbindelser i dansk"
+    placeholder: "Faglige forbindelser i dansk"
 }
 
 const FIELD_SERIE_TITLE = {
@@ -124,7 +124,7 @@ const FIELD_SERIE_TITLE = {
     fieldType: "input",
     name: null,
     label: "Serietitle",
-    placeholder: "MANGLER"
+    placeholder: "Venner"
 }
 
 const FIELD_UNDER_TITLE = {
@@ -133,7 +133,7 @@ const FIELD_UNDER_TITLE = {
     fieldType: "input",
     name: null,
     label: "Undertitel",
-    placeholder: "eks. Faglige forbindelser i dansk"
+    placeholder: "Fra den ny verden"
 }
 
 const FIELD_PART_TITLE = {
@@ -142,7 +142,7 @@ const FIELD_PART_TITLE = {
     fieldType: "input",
     name: null,
     label: "Titel på del",
-    placeholder: "eks. Faglige forbindelser i dansk"
+    placeholder: "Lungerne"
 }
 
 const FIELD_JOURNAL_TITLE = {
@@ -151,7 +151,7 @@ const FIELD_JOURNAL_TITLE = {
     fieldType: "input",
     name: null,
     label: "Titel på tidsskrift",
-    placeholder: "MANGLER"
+    placeholder: "Iform"
 }
 
 
@@ -161,7 +161,7 @@ const FIELD_ARTICLE_TITLE = {
     fieldType: "input",
     name: null,
     label: "Titel på artikel",
-    placeholder: "MANGLER"
+    placeholder: "Borgerne flytter ud af storbyerne"
 }
 
 const FIELD_EPISODE_TITLE = {
@@ -169,7 +169,7 @@ const FIELD_EPISODE_TITLE = {
     keyName: "FIELD_EPISODE_TITLE",
     fieldType: "input",
     name: null,
-    placeholder: "MANGLER",
+    placeholder: "The passenger",
     label: "Titel på episode",
 }
 
@@ -179,7 +179,7 @@ const FIELD_DOI = {
     fieldType: "input",
     name: null,
     label: "DOI-nummer",
-    placeholder: "MANGLER"
+    placeholder: "10.1038/nphys1170"
 }
 
 const FIELD_URL_OR_DB = {
@@ -188,7 +188,7 @@ const FIELD_URL_OR_DB = {
     fieldType: "input",
     name: null,
     label: "URL eller databasenavn",
-    placeholder: "MANGLER"
+    placeholder: "https://www.dr.dk"
 }
 
 const FIELD_EDUCATION_AND_INSTITUTION_CITY = {
@@ -197,7 +197,7 @@ const FIELD_EDUCATION_AND_INSTITUTION_CITY = {
     fieldType: "input",
     name: null,
     label: "By",
-    placeholder: "MANGLER"
+    placeholder: "Aarhus"
 }
 
 const FIELD_EDUCATION_AND_INSTITUTION_COUNTRY = {
@@ -206,7 +206,7 @@ const FIELD_EDUCATION_AND_INSTITUTION_COUNTRY = {
     fieldType: "input",
     name: null,
     label: "Land",
-    placeholder: "MANGLER"
+    placeholder: "Danmark"
 }
 
 const FIELD_EDUCATION_AND_INSTITUTION_NAME = {
@@ -215,7 +215,7 @@ const FIELD_EDUCATION_AND_INSTITUTION_NAME = {
     fieldType: "input",
     name: null,
     label: "Navn",
-    placeholder: "MANGLER"
+    placeholder: "Aarhus Universitet"
 }
 
 const FIELD_ADDITIONAL_ANNOTATIONS = {
@@ -224,7 +224,7 @@ const FIELD_ADDITIONAL_ANNOTATIONS = {
     fieldType: "input",
     name: null,
     label: "Uddybende oplysninger",
-    placeholder: "MANGLER"
+    placeholder: null
 }
 
 const FIELD_NAME_SECTION_OR_APPENDIX = {
@@ -233,7 +233,7 @@ const FIELD_NAME_SECTION_OR_APPENDIX = {
     fieldType: "input",
     name: null,
     label: "Navn på sektion / tillæg",
-    placeholder: "MANGLER"
+    placeholder: "Weekend"
 }
 
 const FIELD_NAME_NEWSPAPER = {
@@ -242,7 +242,7 @@ const FIELD_NAME_NEWSPAPER = {
     fieldType: "input",
     name: null,
     label: "Navn på avis",
-    placeholder: "MANGLER"
+    placeholder: "Politiken"
 }
 
 const FIELD_NAME_PODCAST = {
@@ -251,7 +251,7 @@ const FIELD_NAME_PODCAST = {
     fieldType: "input",
     name: null,
     label: "Navn på podcast",
-    placeholder: "MANGLER"
+    placeholder: "Fitness M/K"
 }
 
 
@@ -263,7 +263,7 @@ const FIELD_EDITOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "eks. Bennike"
+    placeholder: "B"
 }
 
 const FIELD_EDITOR_LAST_NAME = {
@@ -272,7 +272,7 @@ const FIELD_EDITOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "eks. Solveig"
+    placeholder: "Solveig"
 }
 
 const FIELD_AUTHOR_FIRST_NAME = {
@@ -281,7 +281,7 @@ const FIELD_AUTHOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "eks. Solveig"
+    placeholder: "B"
 }
 
 const FIELD_AUTHOR_LAST_NAME = {
@@ -290,7 +290,7 @@ const FIELD_AUTHOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "eks. Bennike"
+    placeholder: "Solveig"
 }
 
 const FIELD_AUTHOR_ALIAS = {
@@ -364,7 +364,7 @@ const FIELD_MOVIE_PRODUCTION_NAME = {
     fieldType: "input",
     name: null,
     label: "Navn",
-    placeholder: "MANGLER"
+    placeholder: "Warner Bros"
 }
 
 const FIELD_MOVIE_PRODUCTION_CITY = {
@@ -373,7 +373,7 @@ const FIELD_MOVIE_PRODUCTION_CITY = {
     fieldType: "input",
     name: null,
     label: "By",
-    placeholder: "MANGLER"
+    placeholder: "Los Angeles"
 }
 
 const FIELD_MOVIE_PRODUCTION_COUNTRY = {
@@ -382,7 +382,7 @@ const FIELD_MOVIE_PRODUCTION_COUNTRY = {
     fieldType: "input",
     name: null,
     label: "Land",
-    placeholder: "MANGLER"
+    placeholder: "United States"
 }
 
 const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
@@ -412,7 +412,7 @@ const FIELD_MUSIC_RECORD_NAME = {
     fieldType: "input",
     name: null,
     label: "Navn",
-    placeholder: "MANGLER"
+    placeholder: "Virgin"
 }
 
 const FIELD_MUSIC_RECORD_CITY = {
@@ -421,7 +421,7 @@ const FIELD_MUSIC_RECORD_CITY = {
     fieldType: "input",
     name: null,
     label: "By",
-    placeholder: "MANGLER"
+    placeholder: "Los Angeles"
 }
 
 const FIELD_MUSIC_RECORD_COUNTRY = {
@@ -430,7 +430,7 @@ const FIELD_MUSIC_RECORD_COUNTRY = {
     fieldType: "input",
     name: null,
     label: "Land",
-    placeholder: "MANGLER"
+    placeholder: "United States"
 }
 
 const FIELD_MUSIC_SONG_TITLE = {
@@ -439,7 +439,7 @@ const FIELD_MUSIC_SONG_TITLE = {
     fieldType: "input",
     name: null,
     label: "Sangtitel",
-    placeholder: "MANGLER"
+    placeholder: "Nothing compares to you"
 }
 
 const FIELD_MUSIC_TITLE_OF_ALBUM = {
@@ -448,7 +448,7 @@ const FIELD_MUSIC_TITLE_OF_ALBUM = {
     fieldType: "input",
     name: null,
     label: "Titel på album",
-    placeholder: "MANGLER"
+    placeholder: "I Do Not Want What I Haven't Got"
 }
 
 const FIELD_MUSIC_YEAR_COPYRIGHT = {
@@ -457,7 +457,7 @@ const FIELD_MUSIC_YEAR_COPYRIGHT = {
     fieldType: "input",
     name: null,
     label: "År for copyright",
-    placeholder: "MANGLER"
+    placeholder: "2002"
 }
 
 const FIELD_MUSIC_YEAR_RECORDING = {
@@ -466,7 +466,7 @@ const FIELD_MUSIC_YEAR_RECORDING = {
     fieldType: "input",
     name: null,
     label: "År for indspilning",
-    placeholder: "MANGLER"
+    placeholder: "2001"
 }
 
 const FIELD_PODCAST_PRODUCER_IS_HOST = {
@@ -487,7 +487,7 @@ const FIELD_DESCRIBE_FORMAT = {
     fieldType: "input",
     name: null,
     label: "Beskriv andet format",
-    placeholder: "MANGLER"
+    placeholder: "Mp3"
 }
 
 const FIELD_REVIEW = {
@@ -496,7 +496,7 @@ const FIELD_REVIEW = {
     fieldType: "input",
     name: null,
     label: "Om anmeldelse",
-    placeholder: "MANGLER"
+    placeholder: null
 }
 
 
@@ -506,7 +506,7 @@ const FIELD_INTERVIEW = {
     fieldType: "input",
     name: null,
     label: "Om interview",
-    placeholder: "MANGLER"
+    placeholder: null
 }
 
 //--------------------------------------------------------------
@@ -518,7 +518,16 @@ const FIELD_TYPE_OF_ART = {
     fieldType: "input",
     name: null,
     label: "Type af kunstværk",
-    placeholder: "MANGLER"
+    placeholder: "Skulptur"
+}
+
+const FIELD_TYPE_OF_RECORDINGS = {
+    id: uuidv4(),
+    keyName: "FIELD_TYPE_OF_RECORDINGS",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Type af online optagelse",
 }
 
 const FIELD_COUNTRY = {
@@ -527,7 +536,7 @@ const FIELD_COUNTRY = {
     fieldType: "input",
     name: null,
     label: "Land",
-    placeholder: "MANGLER"
+    placeholder: "Danmark"
 }
 
 const FIELD_CITY = {
@@ -536,7 +545,7 @@ const FIELD_CITY = {
     fieldType: "input",
     name: null,
     label: "By",
-    placeholder: "MANGLER"
+    placeholder: "Frederiksberg"
 }
 
 const FIELD_LOCATION = {
@@ -545,7 +554,7 @@ const FIELD_LOCATION = {
     fieldType: "input",
     name: null,
     label: "Sted",
-    placeholder: "MANGLER"
+    placeholder: "Superkilen"
 }
 
 const FIELD_NAME = {
@@ -553,8 +562,8 @@ const FIELD_NAME = {
     keyName: "FIELD_NAME",
     fieldType: "input",
     name: null,
-    label: "Navn",
-    placeholder: "MANGLER"
+    label: null,
+    placeholder: null
 }
 
 const FIELD_PRODUCTION_YEAR = {
@@ -563,7 +572,7 @@ const FIELD_PRODUCTION_YEAR = {
     fieldType: "input",
     name: null,
     label: "Produktionsår",
-    placeholder: "MANGLER"
+    placeholder: "2001"
 }
 
 const FIELD_ART_VISITED = {
@@ -590,7 +599,7 @@ const FIELD_NUMBER = {
     fieldType: "input",
     name: null,
     label: "Nummer",
-    placeholder: "MANGLER",
+    placeholder: "3",
 }
 
 const FIELD_YEAR_PERIOD = {
@@ -599,7 +608,7 @@ const FIELD_YEAR_PERIOD = {
     fieldType: "input",
     name: null,
     label: "Årgang",
-    placeholder: "MANGLER",
+    placeholder: "89",
 }
 
 const FIELD_NODETYPE = {
@@ -607,7 +616,7 @@ const FIELD_NODETYPE = {
     keyName: "FIELD_NODETYPE",
     fieldType: "input",
     name: null,
-    placeholder: "MANGLER",
+    placeholder: "Node for cello",
     label: "Nodetype",
 }
 
@@ -616,7 +625,7 @@ const FIELD_WORK_NUMBER = {
     keyName: "FIELD_WORK_NUMBER",
     fieldType: "input",
     name: null,
-    placeholder: "MANGLER",
+    placeholder: "12",
     label: "Nummer på værk",
 }
 
@@ -625,7 +634,7 @@ const FIELD_EPISODE_NR = {
     keyName: "FIELD_EPISODE_NR",
     fieldType: "input",
     name: null,
-    placeholder: "MANGLER",
+    placeholder: "4",
     label: "Episode nummer",
 }
 
@@ -634,9 +643,11 @@ const FIELD_SEASON_NR = {
     keyName: "FIELD_SEASON_NR",
     fieldType: "input",
     name: null,
-    placeholder: "MANGLER",
+    placeholder: "2",
     label: "Sæson",
 }
+
+
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -694,6 +705,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_REVIEW,
     FIELD_INTERVIEW,
     FIELD_TYPE_OF_ART,
+    FIELD_TYPE_OF_RECORDINGS,
     FIELD_COUNTRY,
     FIELD_CITY,
     FIELD_LOCATION,

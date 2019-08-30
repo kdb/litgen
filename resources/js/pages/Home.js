@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { withRouter, Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet'
 
 import { IconPencil, IconTrash } from '../components/Icons'
 
@@ -15,7 +16,7 @@ import { removeCitation, removeBibliography } from '../store/actions/actionsCita
 import CopyToClipboard from 'react-copy-html-to-clipboard';
 import { ModalCopy, ModalDelete } from '../components/Modal'
 
-const BibliographyItem = ({ listItem, removeCitation, history, handleDelete }) => {
+const BibliographyItem = ({ listItem,  history, handleDelete }) => {
     const { materialTitle, formatTitle, validation, data, id } = listItem
     const citationType = citationTypes.find(({type}) => type === listItem.type)
     const citationReference = citationType.render && citationType.render(data)
@@ -68,8 +69,8 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     }
 
 
-    const setModalOpen = (stateKey, modalMode = null) => {
-        setState({ ...state, modalMode, [stateKey]: true})
+    const setModalOpen = (stateKey, modalMode = null, citationId) => {
+        setState({ ...state, modalMode, citationId, [stateKey]: true})
     }
 
     const setModalClose = (stateKey) => {
@@ -78,12 +79,15 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
 
     return (
         <div className='main-home'>
+            <Helmet><title>Litteraturlisteautomaten</title></Helmet>
             <ModalCopy active={state.modalCopy} handleModalClose={() => setModalClose("modalCopy")} />
             <ModalDelete 
                 active={state.modalDelete} 
                 handleModalClose={() => setModalClose("modalDelete")} 
-                handleModalDelete={removeBibliography}
+                handleModalDeleteBibliography={removeBibliography}
+                handleModalDeleteCitation={removeCitation}
                 modalMode={state.modalMode}
+                citationId={state.citationId}
             />
             <div className='main-hero'>
                 <img src={HeroBackground} alt='' />
@@ -120,9 +124,8 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <BibliographyItem
                             key={listItem.id}
                             listItem={listItem}
-                            removeCitation={removeCitation}
                             history={history}
-                            handleDelete={() => setModalOpen("modalDelete", "citation")}
+                            handleDelete={() => setModalOpen("modalDelete", "citation", listItem.id)}
                         />
                     ))}
                 </ul>

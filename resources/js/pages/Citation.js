@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react'
+import { Helmet } from 'react-helmet'
 
 import Page404 from './Page404'
 import Button from '../components/Button'
@@ -82,6 +83,7 @@ export const Citation = (props) => {
 
     return (
         <div className="citation-container">
+            <Helmet><title>{CREATE_MODE ? "Litteraturlisteautomaten - Opret reference" : "Litteraturlisteautomaten - Rediger reference"}</title></Helmet>
             <div className="citation-banner">
                 <Banner
                     citationType={citationType}

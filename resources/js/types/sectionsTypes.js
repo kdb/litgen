@@ -75,6 +75,7 @@ const {
     FIELD_NAME_PODCAST,
     FIELD_PODCAST_PRODUCER_IS_HOST,
     FIELD_EPISODE_TITLE,
+    FIELD_TYPE_OF_RECORDINGS,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -330,12 +331,45 @@ const SECTION_EDITOR = {
     }
 }
 
+const SECTION_EDITOR__true = {
+    keyName: "SECTION_EDITOR__true",
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Redaktør",
+    fields: [
+        {
+            field: FIELD_EDITOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_EDITOR_FIRST_NAME,
+            required: true
+        },
+    ],
+    checkboxes: [],
+    render: function (data, first = false) {
+        let order, separator, initialPos;
+        if (first) {
+            order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
+            separator = ', '
+            initialPos = 1
+        }
+        else {
+            order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
+            separator = ' '
+            initialPos = 0
+        }
+
+        return formatNames(data.inputrows, order, separator, initialPos)
+    }
+}
+
 // ----------------------------------------------------------------
 
 const SECTION_VERSION__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-version`,
-    title: "MANGLER",
+    title: "Detaljer om materialet",
 }
 
 const SECTION_VERSION__edition_release = {
@@ -530,6 +564,25 @@ const SECTION_PUBLISHER__all_false = {
 }
 
 
+const SECTION_PUBLISHER_PERSONS = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Udgiver",
+    keyName: "SECTION_PUBLISHER_PERSONS",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
 
 
 
@@ -538,7 +591,7 @@ const SECTION_PUBLISHER__all_false = {
 const SECTION_TITLE__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-title`,
-    title: "MANGLER"
+    title: null
 }
 
 const SECTION_TITLE = {
@@ -649,7 +702,7 @@ const SECTION_TITLE_ORIGINAL_LANGUAGE = {
 
 const SECTION_TITLE_serie = {
     ...SECTION_TITLE__base,
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_TITLE_serie",
     fields: [
         {
@@ -660,7 +713,8 @@ const SECTION_TITLE_serie = {
             field: FIELD_EPISODE_TITLE,
             required: false
         }
-    ]
+    ],
+    render: data => [data.FIELD_SOURCE_TITLE, data.FIELD_EPISODE_TITLE]
 }
 
 
@@ -741,7 +795,7 @@ const SECTION_MATERIAL_ID = {
     keyName: "SECTION_MATERIAL_ID",
     componentType: COMPONENT_TYPES.INPUT_TOGGLE_FIELD,
     className: `section-material-id`,
-    title: "MANGLER",
+    title: "URL, databasenavn eller DOI",
     fields: [
         {
             field: FIELD_URL_OR_DB,
@@ -767,7 +821,7 @@ const SECTION_MATERIAL_ID__url_false = {
     keyName: "SECTION_MATERIAL_ID__url_false",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_URL_OR_DB,
@@ -783,7 +837,7 @@ const SECTION_MATERIAL_ID__url_true = {
     keyName: "SECTION_MATERIAL_ID__url_true",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-material-id`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_URL_OR_DB,
@@ -841,7 +895,7 @@ const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
     keyName: "SECTION_NAME_OF_SECTION_OR_APPENDIX",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-section-or-appendix`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_NAME_SECTION_OR_APPENDIX,
@@ -857,7 +911,7 @@ const SECTION_NAME_OF_NEWSPAPER = {
     keyName: "SECTION_NAME_OF_NEWSPAPER",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-newspaper`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_NAME_NEWSPAPER,
@@ -1012,7 +1066,11 @@ const SECTION_PROGRAM_PRODUCTION = {
             field: FIELD_COUNTRY,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
+    }
+
 }
 
 
@@ -1033,7 +1091,11 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: data => {
+        const render = SECTION_AUTHOR__all_true.render(data)
+        return render ? render + ' (Manuskriftforfatter)' : ''
+    }
 }
 
 // ----------------------------------------------------------------
@@ -1042,7 +1104,7 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
     keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-1-col`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_ADDITIONAL_ANNOTATIONS,
@@ -1056,16 +1118,17 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
 
 
 const SECTION_ADDTIONAL_ANNOTATIONS__true = {
-    keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
+    keyName: "SECTION_ADDTIONAL_ANNOTATIONS__true",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-1-col`,
-    title: "MANGLER",
+    title: null,
     fields: [
         {
             field: FIELD_ADDITIONAL_ANNOTATIONS,
             required: true
         }
-    ]
+    ],
+    render: data => data.FIELD_ADDITIONAL_ANNOTATIONS
 }
 
 // ----------------------------------------------------------------
@@ -1089,9 +1152,9 @@ const SECTION_INSTRUCTOR = {
         FIELD_AUTHOR_ALIAS,
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
-    render: function (data) {
+    render: function (data, plain = false) {
         const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Instruktør)' : ''
+        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
     }
 }
 
@@ -1122,7 +1185,7 @@ const SECTION_PRODUCER__false = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
     title: "Producer",
-    keyName: "SECTION_PRODUCER",
+    keyName: "SECTION_PRODUCER__false",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
@@ -1135,7 +1198,11 @@ const SECTION_PRODUCER__false = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: (data, noSuffix = false) => {
+        const render = SECTION_AUTHOR__all_true.render(data, true)
+        return render ? render + (noSuffix ? '' : ' (Producent)') : ''
+    }
 }
 
 const SECTION_PRODUCER_host_false = {
@@ -1278,7 +1345,7 @@ const SECTION_MUSIC_RECORD = {
 const SECTION_MUSIC_TITLE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_MUSIC_TITLE",
     fields: [
         {
@@ -1298,7 +1365,7 @@ const SECTION_MUSIC_TITLE = {
 const SECTION_MUSIC_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_MUSIC_YEAR",
     fields: [
         {
@@ -1318,7 +1385,7 @@ const SECTION_MUSIC_YEAR = {
 const SECTION_MUSIC_YEAR__copyright_true = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_MUSIC_YEAR__copyright_true",
     fields: [
         {
@@ -1339,7 +1406,7 @@ const SECTION_MUSIC_YEAR__copyright_true = {
 const SECTION_DESCRIBE_FORMAT = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_DESCRIBE_FORMAT",
     fields: [
         {
@@ -1355,7 +1422,7 @@ const SECTION_DESCRIBE_FORMAT = {
 const SECTION_ABOUT_REVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_ABOUT_REVIEW",
     fields: [
         {
@@ -1368,7 +1435,7 @@ const SECTION_ABOUT_REVIEW = {
 const SECTION_ABOUT_INTERVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_ABOUT_INTERVIEW",
     fields: [
         {
@@ -1436,7 +1503,7 @@ const SECTION_ART_ARTIST = {
 const SECTION_TYPE_OF_ART = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_TYPE_OF_ART",
     fields: [
         {
@@ -1452,7 +1519,7 @@ const SECTION_TYPE_OF_ART = {
 const SECTION_PRODUCTION_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_PRODUCTION_YEAR",
     fields: [
         {
@@ -1468,7 +1535,7 @@ const SECTION_PRODUCTION_YEAR = {
 const SECTION_YEAR_AND_NUMBER = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_YEAR_AND_NUMBER",
     fields: [
         {
@@ -1494,7 +1561,7 @@ const SECTION_YEAR_AND_NUMBER = {
 const SECTION_NODE_PIECE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_NODE_PIECE",
     fields: [
         {
@@ -1514,7 +1581,7 @@ const SECTION_NODE_PIECE = {
 const SECTION_SERIE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_SERIE",
     fields: [
         {
@@ -1525,7 +1592,8 @@ const SECTION_SERIE = {
             field: FIELD_EPISODE_NR,
             required: true
         },
-    ]
+    ],
+    render: data => [data.FIELD_SEASON_NR, data.FIELD_EPISODE_NR]
 }
 
 const SECTION_ORGANIZER = {
@@ -1543,17 +1611,34 @@ const SECTION_ORGANIZER = {
             required: true
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: data => {
+        return formatNames([data], ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+    }
 }
 
 const SECTION_NAME_OF_PODCAST = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: null,
     keyName: "SECTION_NAME_OF_PODCAST",
     fields: [
         {
             field: FIELD_NAME_PODCAST,
+            required: true
+        }
+    ],
+    checkboxes: []
+}
+
+const SECTION_TYPE_OF_RECORDINGS = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_TYPE_OF_RECORDINGS",
+    fields: [
+        {
+            field: FIELD_TYPE_OF_RECORDINGS,
             required: true
         }
     ],
@@ -1571,6 +1656,7 @@ export const SECTIONS_TYPES = {
     SECTION_VERSION__release_year,
     SECTION_VERSION__releaseyear_orginalyear,
     SECTION_EDITOR,
+    SECTION_EDITOR__true,
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
@@ -1582,6 +1668,7 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -1626,4 +1713,5 @@ export const SECTIONS_TYPES = {
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,
     SECTION_TITLE_serie,
+    SECTION_TYPE_OF_RECORDINGS,
 }

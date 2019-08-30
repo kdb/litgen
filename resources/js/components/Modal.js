@@ -25,8 +25,8 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
-                <ButtonIcon className="modal-close-icon" onClick={() => {}}>
-                    <IconClose onClick={() => handleModalState(false)} />
+                <ButtonIcon className="modal-close-icon" onClick={() => handleModalState(false)}>
+                    <IconClose />
                 </ButtonIcon>
                 <h2>Er du sikker?</h2>
                 <p>Du har ikke udfyldt alle påkrævet felter.</p>
@@ -47,25 +47,27 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
     )
 }
 
-export const ModalDelete = ({ handleModalState, handleModalDelete, handleModalClose, active, modalMode = 'citation' }) => {
+export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCitation, handleModalClose, active, modalMode = 'citation', citationId }) => {
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
-                <ButtonIcon className="modal-close-icon" onClick={() => {}}>
-                    <IconClose onClick={() => handleModalState(false)} />
+                <ButtonIcon className="modal-close-icon" onClick={handleModalClose} >
+                    <IconClose />
                 </ButtonIcon>
-                <h2>{`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}</h2>
-                <p>{`Følgende handling sletter din ${modalMode === 'citation' ? "reference" : 'referenceliste'}.`}</p>
-                <p>Du kan <strong>ikke</strong> fortryde følgende handling.</p>
+                <h2>{`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}</h2>
+                <p>{`Vil du virkelig slette ${modalMode === 'citation' ? "referencen" : 'litteraturlisten'}?`}</p>
+                <p>Du kan <strong>ikke</strong> fortryde handlingen.</p>
                <div className="buttons">
                     <Button outline onClick={handleModalClose}>
                         Fortryd
                     </Button>
                     <Button className="btn-danger" onClick={() => {
-                        handleModalDelete()
+                        modalMode === 'citation'
+                            ? handleModalDeleteCitation(citationId)
+                            : handleModalDeleteBibliography()
                         handleModalClose()
                     }}>
-                        {`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}
+                        {`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}
                     </Button>
                 </div>
             </div>
