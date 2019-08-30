@@ -75,6 +75,7 @@ const {
     FIELD_NAME_PODCAST,
     FIELD_PODCAST_PRODUCER_IS_HOST,
     FIELD_EPISODE_TITLE,
+    FIELD_TYPE_OF_RECORDINGS,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -530,6 +531,25 @@ const SECTION_PUBLISHER__all_false = {
 }
 
 
+const SECTION_PUBLISHER_PERSONS = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Udgiver",
+    keyName: "SECTION_PUBLISHER_PERSONS",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
 
 
 
@@ -1560,6 +1580,20 @@ const SECTION_NAME_OF_PODCAST = {
     checkboxes: []
 }
 
+const SECTION_TYPE_OF_RECORDINGS = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: "MANGLER",
+    keyName: "SECTION_TYPE_OF_RECORDINGS",
+    fields: [
+        {
+            field: FIELD_TYPE_OF_RECORDINGS,
+            required: true
+        }
+    ],
+    checkboxes: []
+}
+
 export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
@@ -1582,6 +1616,7 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -1626,4 +1661,5 @@ export const SECTIONS_TYPES = {
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,
     SECTION_TITLE_serie,
+    SECTION_TYPE_OF_RECORDINGS,
 }

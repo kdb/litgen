@@ -521,6 +521,15 @@ const FIELD_TYPE_OF_ART = {
     placeholder: "MANGLER"
 }
 
+const FIELD_TYPE_OF_RECORDINGS = {
+    id: uuidv4(),
+    keyName: "FIELD_TYPE_OF_RECORDINGS",
+    fieldType: "input",
+    name: null,
+    placeholder: "MANGLER",
+    label: "Type af online optagelse",
+}
+
 const FIELD_COUNTRY = {
     id: uuidv4(),
     keyName: "FIELD_COUNTRY",
@@ -638,6 +647,8 @@ const FIELD_SEASON_NR = {
     label: "Sæson",
 }
 
+
+
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
     FIELD_DAY,
@@ -694,6 +705,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_REVIEW,
     FIELD_INTERVIEW,
     FIELD_TYPE_OF_ART,
+    FIELD_TYPE_OF_RECORDINGS,
     FIELD_COUNTRY,
     FIELD_CITY,
     FIELD_LOCATION,

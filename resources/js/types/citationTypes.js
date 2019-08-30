@@ -23,6 +23,7 @@ const {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -68,6 +69,7 @@ const {
     SECTION_NAME_OF_PODCAST,
     SECTION_HOST__false,
     SECTION_TITLE_serie,
+    SECTION_TYPE_OF_RECORDINGS,
 } = SECTIONS_TYPES
 
 const {
@@ -93,6 +95,7 @@ const {
     MATERIAL_NODE,
     MATERIAL_TV_PROGRAM,
     MATERIAL_PODCAST,
+    MATERIAL_OTHER_RECORDINGS,
 } = MATERIAL_TYPES
 
 
@@ -754,6 +757,27 @@ const movieOtherFormatType = {
     sortKey: movieBlurayType.sortKey
 }
 
+
+const otherRecordingsType = {
+    id: '25',
+    formatTitle: 'Andre optagelser',
+    type: 'otherRecordingsType',
+    urlSlug: 'ander-optagelser',
+    materialTitle: 'Andre optagelser',
+    materialType: MATERIAL_OTHER_RECORDINGS,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE_title,
+        SECTION_TYPE_OF_RECORDINGS,
+        SECTION_PUBLISHER_PERSONS,
+        SECTION_RELEASE_DATE__true,
+        SECTION_MATERIAL_ID__url_true,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+    ]
+}
+
+
 const audiobookCdType = {
     id: '31',
     formatTitle: 'Lydbog',
@@ -1259,6 +1283,7 @@ const citationTypes = [
     movieDvdType,
     movieStreamingType,
     movieOtherFormatType,
+    otherRecordingsType,
     audiobookCdType,
     audiobookCassetteType,
     audiobookStreamingType,
