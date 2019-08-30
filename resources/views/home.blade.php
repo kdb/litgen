@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="da">
     <head>
         <title>{{ config('app.name') }}</title>
         <meta charset="utf-8">
