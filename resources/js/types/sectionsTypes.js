@@ -713,7 +713,8 @@ const SECTION_TITLE_serie = {
             field: FIELD_EPISODE_TITLE,
             required: false
         }
-    ]
+    ],
+    render: data => [data.FIELD_SOURCE_TITLE, data.FIELD_EPISODE_TITLE]
 }
 
 
@@ -1065,7 +1066,11 @@ const SECTION_PROGRAM_PRODUCTION = {
             field: FIELD_COUNTRY,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
+    }
+
 }
 
 
@@ -1086,7 +1091,11 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: data => {
+        const render = SECTION_AUTHOR__all_true.render(data)
+        return render ? render + ' (Manuskriftforfatter)' : ''
+    }
 }
 
 // ----------------------------------------------------------------
@@ -1109,7 +1118,7 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
 
 
 const SECTION_ADDTIONAL_ANNOTATIONS__true = {
-    keyName: "SECTION_ADDTIONAL_ANNOTATIONS",
+    keyName: "SECTION_ADDTIONAL_ANNOTATIONS__true",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-1-col`,
     title: null,
@@ -1118,7 +1127,8 @@ const SECTION_ADDTIONAL_ANNOTATIONS__true = {
             field: FIELD_ADDITIONAL_ANNOTATIONS,
             required: true
         }
-    ]
+    ],
+    render: data => data.FIELD_ADDITIONAL_ANNOTATIONS
 }
 
 // ----------------------------------------------------------------
@@ -1142,9 +1152,9 @@ const SECTION_INSTRUCTOR = {
         FIELD_AUTHOR_ALIAS,
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
-    render: function (data) {
+    render: function (data, plain = false) {
         const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Instruktør)' : ''
+        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
     }
 }
 
@@ -1175,7 +1185,7 @@ const SECTION_PRODUCER__false = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
     title: "Producer",
-    keyName: "SECTION_PRODUCER",
+    keyName: "SECTION_PRODUCER__false",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
@@ -1188,7 +1198,11 @@ const SECTION_PRODUCER__false = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS
-    ]
+    ],
+    render: (data, noSuffix = false) => {
+        const render = SECTION_AUTHOR__all_true.render(data, true)
+        return render ? render + (noSuffix ? '' : ' (Producent)') : ''
+    }
 }
 
 const SECTION_PRODUCER_host_false = {
@@ -1578,7 +1592,8 @@ const SECTION_SERIE = {
             field: FIELD_EPISODE_NR,
             required: true
         },
-    ]
+    ],
+    render: data => [data.FIELD_SEASON_NR, data.FIELD_EPISODE_NR]
 }
 
 const SECTION_ORGANIZER = {
@@ -1596,7 +1611,10 @@ const SECTION_ORGANIZER = {
             required: true
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: data => {
+        return formatNames([data], ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+    }
 }
 
 const SECTION_NAME_OF_PODCAST = {

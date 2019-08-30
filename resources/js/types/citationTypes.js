@@ -1177,6 +1177,23 @@ const programTvFictionType = {
         SECTION_PROGRAM_PRODUCTION,
         SECTION_ADDTIONAL_ANNOTATIONS__true
     ],
+    render: citation => {
+        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
+        const producer = sectionRender(SECTION_PRODUCER__false, citation)
+        return (script ? script + ' & ': '') +
+            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
+            (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
+            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
+
+    },
+    sortKey: citation => {
+        return sectionRender(SECTION_INSTRUCTOR, citation, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            sectionRender(SECTION_TITLE_title, citation)
+    }
 }
 
 const programTvFictionSerierType = {
@@ -1197,7 +1214,28 @@ const programTvFictionSerierType = {
         SECTION_SERIE,
         SECTION_PROGRAM_PRODUCTION,
         SECTION_ADDTIONAL_ANNOTATIONS__true
-    ]
+    ],
+    render: citation => {
+        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
+        const producer = sectionRender(SECTION_PRODUCER__false, citation)
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        const episode = sectionRender(SECTION_SERIE, citation)
+        return (script ? script + ' & ': '') +
+            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
+            (title[1] ? title[1] + ' s' : 'S') +
+            'æson ' + episode[0] + ', episode ' + episode[1] +
+            ' [' +sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
+            (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
+            title[0] + '</i>. ' +
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
+    },
+    sortKey: citation => {
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        return sectionRender(SECTION_INSTRUCTOR, citation, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            title[0]
+    }
 }
 
 const programTvFactsType = {
@@ -1216,7 +1254,24 @@ const programTvFactsType = {
         SECTION_RELEASE_DATE__true,
         SECTION_PROGRAM_PRODUCTION,
         SECTION_ADDTIONAL_ANNOTATIONS__true
-    ]
+    ],
+    render: citation => {
+        const editor = sectionRender(SECTION_EDITOR, citation, true)
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
+        return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
+            (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
+            date[0] + ', ' + date[1] + '.' + date[2] + '). ' + '<i>' +
+            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
+
+    },
+    sortKey: citation => {
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
+        return sectionRender(SECTION_ORGANIZER, citation, true) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE_title, citation)
+    }
 }
 
 const programTvOnlineFactType = {
@@ -1230,7 +1285,19 @@ const programTvOnlineFactType = {
     navigationVisible: false,
     sections: programTvFactsType.sections
         .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
-        .concat([SECTION_MATERIAL_ID__url_true])
+        .concat([SECTION_MATERIAL_ID__url_true]),
+    render: citation => {
+        const editor = sectionRender(SECTION_EDITOR, citation, true)
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
+        return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
+            (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
+            date[0] + ', ' + date[1] + '.' + date[2] + '). ' + '<i>' +
+            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+
+    },
+    sortKey: programTvFactsType.sortKey
 }
 
 const programTvOnlineFiktionType = {
@@ -1244,7 +1311,19 @@ const programTvOnlineFiktionType = {
     navigationVisible: false,
     sections: programTvFictionType.sections
         .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
-        .concat([SECTION_MATERIAL_ID__url_true])
+        .concat([SECTION_MATERIAL_ID__url_true]),
+    render: citation => {
+        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
+        const producer = sectionRender(SECTION_PRODUCER__false, citation)
+        return (script ? script + ' & ': '') +
+            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
+            (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
+            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+    },
+    sortKey: programTvFictionType.sortKey
 }
 
 const programTvOnlineFictionSerierType = {
@@ -1258,7 +1337,23 @@ const programTvOnlineFictionSerierType = {
     navigationVisible: false,
     sections: programTvFictionSerierType.sections
         .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
-        .concat([SECTION_MATERIAL_ID__url_true])
+        .concat([SECTION_MATERIAL_ID__url_true]),
+    render: citation => {
+        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
+        const producer = sectionRender(SECTION_PRODUCER__false, citation)
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        const episode = sectionRender(SECTION_SERIE, citation)
+        return (script ? script + ' & ': '') +
+            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
+            (title[1] ? title[1] + ' s' : 'S') +
+            'æson ' + episode[0] + ', episode ' + episode[1] +
+            ' [' +sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
+            (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
+            title[0] + '</i>. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+    },
+    sortKey: programTvFictionSerierType.sortKey
 }
 
 const citationTypes = [
