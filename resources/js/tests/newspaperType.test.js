@@ -12,7 +12,7 @@ describe('newspaperType', () => {
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
                 }]
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__true: {
                 FIELD_DAY: '{dag}',
                 FIELD_MONTH: '{måned}',
                 FIELD_YEAR: '{år}',
@@ -66,7 +66,7 @@ describe('newspaperType', () => {
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
                 }]
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__true: {
                 FIELD_DAY: '{dag}',
                 FIELD_MONTH: '{måned}',
                 FIELD_YEAR: '{år}',
@@ -107,7 +107,7 @@ describe('newspaperType', () => {
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
                 }]
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__true: {
                 FIELD_DAY: '{dag}',
                 FIELD_MONTH: '{måned}',
                 FIELD_YEAR: '{år}',
@@ -148,7 +148,7 @@ describe('newspaperType', () => {
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
                 }]
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__true: {
                 FIELD_DAY: '{dag}',
                 FIELD_MONTH: '{måned}',
                 FIELD_YEAR: '{år}',
@@ -198,7 +198,7 @@ describe('newspaperType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
                 }],
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__true: {
                 FIELD_DAY: '{dag}',
                 FIELD_MONTH: '{måned}',
                 FIELD_YEAR: '{år}',

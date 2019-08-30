@@ -833,7 +833,7 @@ const SECTION_NAME_OF_NEWSPAPER = {
     fields: [
         {
             field: FIELD_NAME_NEWSPAPER,
-            required: false
+            required: true
         },
     ],
     render: function(data) {
@@ -869,7 +869,7 @@ const SECTION_RELEASE_DATE = {
 
 
 const SECTION_RELEASE_DATE__true = {
-    keyName: "SECTION_RELEASE_DATE",
+    keyName: "SECTION_RELEASE_DATE__true",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-3-col`,
     title: "Udgivelsesdato",
@@ -886,7 +886,10 @@ const SECTION_RELEASE_DATE__true = {
             field: FIELD_YEAR,
             required: true
         },
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH]
+    }
 }
 
 
