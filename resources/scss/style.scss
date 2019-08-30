@@ -5,6 +5,7 @@
 @import 'buttons';
 @import 'modal';
 @import 'help';
+@import 'popout';
 
 
 #AppRoot {
@@ -516,5 +517,11 @@
     font-size: $s;
     font-weight: 700;
     margin-left: $spacing--tiny;
+  }
+
+  button {
+    color: $text-sky-color;
+    font-size: 14px;
+    font-weight: 600;
   }
 }

@@ -1,16 +1,18 @@
 import React from 'react'
+import { popoutOpen } from '../store/actions/actionsPopout'
+import { ButtonIcon } from '../components/Button'
 import Logo from '../components/Logo'
-import { Link } from 'react-router-dom'
+import { connect } from 'react-redux'
 
-const Footer = () => <footer className="footer">
+const Footer = ({ popoutOpen }) => <footer className="footer">
     <div className="footer-top">
         <Logo color="text-color-dark" />
         <div>
             <p>Bibliotekernes hjælp til din litteraturliste</p>
             <ul className="footer-list">
-                <li><Link to="/">Kontakt</Link></li>
-                <li><Link to="/">FAQ</Link></li>
-                <li><Link to="/">Cookiepolitik</Link></li>
+                <li> <ButtonIcon onClick={() => popoutOpen("Kontakt")}>Kontakt</ButtonIcon></li>
+                <li> <ButtonIcon onClick={() => popoutOpen("FAQ")}>FAQ</ButtonIcon></li>
+                <li> <ButtonIcon onClick={() => popoutOpen("Cookiepolitik")}>Cookiepolitik</ButtonIcon></li>
             </ul>
         </div>
     </div>
@@ -19,4 +21,5 @@ const Footer = () => <footer className="footer">
     </div>
 </footer>
 
-export default Footer
+
+export default connect(null, { popoutOpen })(Footer)
