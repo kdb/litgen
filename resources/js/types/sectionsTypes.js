@@ -1071,6 +1071,7 @@ const SECTION_INSTRUCTOR = {
         }
     ],
     checkboxes: [
+        FIELD_AUTHOR_ALIAS,
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
     render: function (data) {
@@ -1117,7 +1118,9 @@ const SECTION_PRODUCER__false = {
             required: false
         }
     ],
-    checkboxes: []
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS
+    ]
 }
 
 const SECTION_PRODUCER_host_false = {
