@@ -207,6 +207,9 @@ describe('newspaperType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
+            SECTION_NAME_OF_NEWSPAPER: {
+                FIELD_NAME_NEWSPAPER: '{navn på avis}'
+            },
         }
 
         const citation = submitCitation(citationType, data)
