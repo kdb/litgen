@@ -25,8 +25,8 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
-                <ButtonIcon className="modal-close-icon" onClick={() => {}}>
-                    <IconClose onClick={() => handleModalState(false)} />
+                <ButtonIcon className="modal-close-icon" onClick={() => handleModalState(false)}>
+                    <IconClose />
                 </ButtonIcon>
                 <h2>Er du sikker?</h2>
                 <p>Du har ikke udfyldt alle påkrævet felter.</p>
@@ -47,12 +47,12 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
     )
 }
 
-export const ModalDelete = ({ handleModalState, handleModalDelete, handleModalClose, active, modalMode = 'citation' }) => {
+export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCitation, handleModalClose, active, modalMode = 'citation', citationId }) => {
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
-                <ButtonIcon className="modal-close-icon" onClick={() => {}}>
-                    <IconClose onClick={() => handleModalState(false)} />
+                <ButtonIcon className="modal-close-icon" onClick={handleModalClose} >
+                    <IconClose />
                 </ButtonIcon>
                 <h2>{`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}</h2>
                 <p>{`Følgende handling sletter din ${modalMode === 'citation' ? "reference" : 'referenceliste'}.`}</p>
@@ -62,7 +62,9 @@ export const ModalDelete = ({ handleModalState, handleModalDelete, handleModalCl
                         Fortryd
                     </Button>
                     <Button className="btn-danger" onClick={() => {
-                        handleModalDelete()
+                        modalMode === 'citation'
+                            ? handleModalDeleteCitation(citationId)
+                            : handleModalDeleteBibliography()
                         handleModalClose()
                     }}>
                         {`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}

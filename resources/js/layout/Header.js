@@ -14,7 +14,7 @@ const Header = ({ history }) => {
                     console.log('Toggle FAQ')
                 }}
             >
-                FAQ
+                Hjælp
             </ButtonIcon>
         </header>
     )

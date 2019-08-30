@@ -9,13 +9,13 @@ const Footer = () => <footer className="footer">
             <p>Bibliotekernes hjælp til din litteraturliste</p>
             <ul className="footer-list">
                 <li><Link to="/">Kontakt</Link></li>
-                <li><Link to="/">FAQ</Link></li>
+                <li><Link to="/">Hjælp</Link></li>
                 <li><Link to="/">Cookiepolitik</Link></li>
             </ul>
         </div>
     </div>
     <div className="footer-bottom">
-        <p>All rights Litteraturlistautomaten & Københavns Biblioteker 2019</p>
+        <p>Litteraturlistautomaten {new Date().getFullYear()}</p>
     </div>
 </footer>
 
