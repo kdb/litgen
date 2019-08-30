@@ -20,7 +20,7 @@ describe('bookPartType', () => {
                 FIELD_PAGENR_FROM: "{side fra}",
                 FIELD_PAGENR_TO: "{side til}"
             },
-            SECTION_EDITOR: {
+            SECTION_EDITOR__true: {
                 fields: [{
                     FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
                     FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
@@ -67,7 +67,7 @@ describe('bookPartType', () => {
                 FIELD_PAGENR_FROM: "{side fra}",
                 FIELD_PAGENR_TO: "{side til}"
             },
-            SECTION_EDITOR: {
+            SECTION_EDITOR__true: {
                 fields: [
                     {
                         FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
@@ -112,7 +112,7 @@ describe('bookPartType', () => {
                 FIELD_PAGENR_FROM: "{side fra}",
                 FIELD_PAGENR_TO: "{side til}"
             },
-            SECTION_EDITOR: {
+            SECTION_EDITOR__true: {
                 fields: [{
                     FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
                     FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
@@ -151,7 +151,7 @@ describe('bookPartType', () => {
                 FIELD_PAGENR_FROM: "{side fra}",
                 FIELD_PAGENR_TO: "{side til}"
             },
-            SECTION_EDITOR: {
+            SECTION_EDITOR__true: {
                 fields: [{
                     FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
                     FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
@@ -184,6 +184,12 @@ describe('bookPartType', () => {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_EDITOR__true: {
+                fields: [{
+                    FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
+                    FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
                 }],
             },
             SECTION_PAGE_NR: {

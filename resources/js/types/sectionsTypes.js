@@ -330,6 +330,39 @@ const SECTION_EDITOR = {
     }
 }
 
+const SECTION_EDITOR__true = {
+    keyName: "SECTION_EDITOR__true",
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Redaktør",
+    fields: [
+        {
+            field: FIELD_EDITOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_EDITOR_FIRST_NAME,
+            required: true
+        },
+    ],
+    checkboxes: [],
+    render: function (data, first = false) {
+        let order, separator, initialPos;
+        if (first) {
+            order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
+            separator = ', '
+            initialPos = 1
+        }
+        else {
+            order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
+            separator = ' '
+            initialPos = 0
+        }
+
+        return formatNames(data.inputrows, order, separator, initialPos)
+    }
+}
+
 // ----------------------------------------------------------------
 
 const SECTION_VERSION__base = {
@@ -1571,6 +1604,7 @@ export const SECTIONS_TYPES = {
     SECTION_VERSION__release_year,
     SECTION_VERSION__releaseyear_orginalyear,
     SECTION_EDITOR,
+    SECTION_EDITOR__true,
     SECTION_TITLE,
     SECTION_TITLE__movie,
     SECTION_TITLE_title,
