@@ -13,9 +13,9 @@ import citationTypes, { citationsSort } from '../types/citationTypes'
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 
 import CopyToClipboard from 'react-copy-html-to-clipboard';
-import { ModalCopy } from '../components/Modal'
+import { ModalCopy, ModalDelete } from '../components/Modal'
 
-const BibliographyItem = ({ listItem, removeCitation, history }) => {
+const BibliographyItem = ({ listItem, removeCitation, history, handleDelete }) => {
     const { materialTitle, formatTitle, validation, data, id } = listItem
     const citationType = citationTypes.find(({type}) => type === listItem.type)
     const citationReference = citationType.render && citationType.render(data)
@@ -45,7 +45,7 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
                 <ButtonIcon onClick={() => { history.push(`/rediger/${id}`) }}>
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon onClick={() => { removeCitation(id) }}>
+                <ButtonIcon onClick={handleDelete}>
                     <IconTrash/>
                 </ButtonIcon>
             </div>
@@ -54,7 +54,7 @@ const BibliographyItem = ({ listItem, removeCitation, history }) => {
 }
 
 const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
-    const [state, setState] = useState({modalActive: false})
+    const [state, setState] = useState({modalCopy: false, modalDelete: false, modalMode: null})
 
     const renderCitations = () => {
         const validCitations = Object.values(bibliography).filter(item => item.validation)
@@ -68,16 +68,23 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
     }
 
 
-    const setModalOpen = () => {
-        setState({ modalActive: true})
+    const setModalOpen = (stateKey, modalMode = null) => {
+        setState({ ...state, modalMode, [stateKey]: true})
     }
 
-    const setModalClose = () => {
-        setState({ modalActive: false})
+    const setModalClose = (stateKey) => {
+        setState({ ...state, [stateKey]: false})
     }
+
     return (
         <div className='main-home'>
-            <ModalCopy active={state.modalActive} handleModalClose={setModalClose} />
+            <ModalCopy active={state.modalCopy} handleModalClose={() => setModalClose("modalCopy")} />
+            <ModalDelete 
+                active={state.modalDelete} 
+                handleModalClose={() => setModalClose("modalDelete")} 
+                handleModalDelete={removeBibliography}
+                modalMode={state.modalMode}
+            />
             <div className='main-hero'>
                 <img src={HeroBackground} alt='' />
                 <h1>Start din litteraturliste her</h1>
@@ -92,8 +99,8 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
             <div>
                 <nav className='main-nav'>
                     <div className='nav-header'>
-                        <ButtonIcon onClick={removeBibliography}>
-                            <IconTrash />
+                        <ButtonIcon onClick={ () => setModalOpen("modalDelete", "list") } >
+                            <IconTrash/>
                         </ButtonIcon>
                         <h3>Din liste</h3>
                     </div>
@@ -101,7 +108,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <Button outline>
                             Vis efter A - Å
                         </Button>
-                        <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={setModalOpen}>
+                        <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={() => setModalOpen("modalCopy")}>
                             <Button>
                                 Kopier liste
                             </Button>
@@ -115,11 +122,12 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                             listItem={listItem}
                             removeCitation={removeCitation}
                             history={history}
+                            handleDelete={() => setModalOpen("modalDelete", "citation")}
                         />
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <CopyToClipboard  text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={setModalOpen}>
+                    <CopyToClipboard  text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={() => setModalOpen("modalCopy")}>
                         <Button>
                             Kopier liste
                         </Button>
