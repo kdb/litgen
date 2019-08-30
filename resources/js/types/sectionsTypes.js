@@ -700,25 +700,6 @@ const SECTION_PAGE_NR__list = {
     }
 }
 
-const SECTION_PAGE_NR__list__true = {
-    keyName: "SECTION_PAGE_NR__list__true",
-    componentType: COMPONENT_TYPES.INPUT_LIST,
-    className: '',
-    title: "Sidetal",
-    fields: [
-        {
-            field: FIELD_PAGENR_FROM,
-            required: true
-        },
-        {
-            field: FIELD_PAGENR_TO,
-            required: true
-        }
-    ],
-    checkboxes: []
-}
-
-
 // ----------------------------------------------------------------
 
 const SECTION_MATERIAL_ID = {
@@ -1578,7 +1559,6 @@ export const SECTIONS_TYPES = {
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
-    SECTION_PAGE_NR__list__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,

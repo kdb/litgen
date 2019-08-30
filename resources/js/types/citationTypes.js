@@ -29,7 +29,6 @@ const {
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
-    SECTION_PAGE_NR__list__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
@@ -465,7 +464,7 @@ const journalType = {
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_YEAR_AND_NUMBER,
         SECTION_RELEASE_DATE__year,
-        SECTION_PAGE_NR__list__true,
+        SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ]
 }
