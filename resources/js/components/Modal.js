@@ -47,7 +47,7 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
     )
 }
 
-export const ModalDelete = ({ handleModalState, handleModalDelete, handleModalClose, active, modalMode = 'citation' }) => {
+export const ModalDelete = ({ handleModalState, handleModalDeleteBibliography, handleModalDeleteCitation, handleModalClose, active, modalMode = 'citation', citationId }) => {
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
@@ -62,7 +62,9 @@ export const ModalDelete = ({ handleModalState, handleModalDelete, handleModalCl
                         Fortryd
                     </Button>
                     <Button className="btn-danger" onClick={() => {
-                        handleModalDelete()
+                        modalMode === 'citation'
+                            ? handleModalDeleteCitation(citationId)
+                            : handleModalDeleteBibliography()
                         handleModalClose()
                     }}>
                         {`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}
