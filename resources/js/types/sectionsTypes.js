@@ -173,17 +173,16 @@ const SECTION_AUTHOR__all_true = {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return
         }
-        else if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
             return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
         }
-        else if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
+        if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
         }
-        else {
-            return firstNameFirst ?
-                formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0) :
-                formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
-        }
+
+        return firstNameFirst ?
+            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0) :
+            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
 
@@ -254,9 +253,11 @@ const SECTION_AUTHOR__bookPart_part = {
         if (data.checkboxes.FIELD_AUTHOR_UNKNOWN_PART) {
             return
         }
-        else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
         }
+
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
 
@@ -279,6 +280,15 @@ const SECTION_AUTHOR__unknown_anonymous = {
         FIELD_AUTHOR_ALIAS
     ],
     render: function (data) {
+        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+            return "Anonym."
+        }
+        if (data.checkboxes.FIELD_AUTHOR_UNKNOWN) {
+            return
+        }
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
+        }
         return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
@@ -596,6 +606,12 @@ const SECTION_TITLE__journal = {
             field: FIELD_UNDER_TITLE,
             required: false
         }
+    ],
+    render: data => [
+        data.FIELD_ARTICLE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : ''),
+        data.FIELD_ARTICLE_TITLE,
+        data.FIELD_UNDER_TITLE,
+        data.FIELD_JOURNAL_TITLE
     ]
 }
 
@@ -685,17 +701,18 @@ const SECTION_PAGE_NR__list = {
         }
     ],
     checkboxes: [],
-    render: function(data) {
+    render: function(data, esses = true) {
+        const es = esses ? 's. ' : ''
         return data.inputrows.map(item => {
             if (item.FIELD_PAGENR_FROM && item.FIELD_PAGENR_TO) {
                 if (item.FIELD_PAGENR_FROM == item.FIELD_PAGENR_TO) {
-                    return 's. ' + item.FIELD_PAGENR_FROM
+                    return es + item.FIELD_PAGENR_FROM
                 }
                 else {
-                    return 's. ' + item.FIELD_PAGENR_FROM + '-' + item.FIELD_PAGENR_TO
+                    return es + item.FIELD_PAGENR_FROM + '-' + item.FIELD_PAGENR_TO
                 }
             }
-            return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && 's. ' + val ) || last, null)
+            return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && es + val ) || last, null)
         }).filter(item => !!item).join(', ')
     }
 }
@@ -719,8 +736,7 @@ const SECTION_MATERIAL_ID = {
     ],
     render: function(data) {
         if (data.toggleIndex != 1) {
-            return (data.FIELD_URL_OR_DB.match(/^http/) ?
-            'Lokaliseret på ' : '') + data.FIELD_URL_OR_DB
+            return 'Lokaliseret på ' + data.FIELD_URL_OR_DB
         }
         else
         {
@@ -856,11 +872,17 @@ const SECTION_RELEASE_DATE = {
             required: false
         },
     ],
-    render: function (data) {
-        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH]
-    }
+    render: data => [
+        data.FIELD_YEAR,
+        data.FIELD_DAY,
+        data.FIELD_MONTH,
+        data.FIELD_YEAR ?
+            data.FIELD_YEAR + (data.FIELD_MONTH ?
+                               ', ' + (data.FIELD_DAY ? data.FIELD_DAY + '. ' : '') + data.FIELD_MONTH
+                               : '')
+            : 's.d.'
+    ]
 }
-
 
 const SECTION_RELEASE_DATE__true = {
     keyName: "SECTION_RELEASE_DATE",
@@ -1433,6 +1455,11 @@ const SECTION_YEAR_AND_NUMBER = {
             field: FIELD_NUMBER,
             required: true
         },
+    ],
+    render: data => [
+        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '(' + data.FIELD_NUMBER + ')',
+        data.FIELD_YEAR_PERIOD,
+        data.FIELD_NUMBER,
     ]
 }
 

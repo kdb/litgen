@@ -466,7 +466,30 @@ const journalType = {
         SECTION_RELEASE_DATE,
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: function (citation) {
+        const title = sectionRender(SECTION_TITLE__journal, citation)
+        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const issueYear = sectionRender(SECTION_YEAR_AND_NUMBER, citation)
+        const author = sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)
+        if (author) {
+            return author +
+                ' (' + date[3] + '). ' + title[0] + '. <i>' + title[3] + ', ' + issueYear[0] + '</i>, ' +
+                sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1]) + '.'
+        }
+        else {
+            return title[0] + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] + '</i>, ' +
+                sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1]) + '.'
+        }
+
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const title = sectionRender(SECTION_TITLE__journal, citation)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 const journalOnlineType = {
@@ -482,11 +505,15 @@ const journalOnlineType = {
         SECTION_TITLE__journal,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_YEAR_AND_NUMBER,
-        SECTION_RELEASE_DATE__year,
+        SECTION_RELEASE_DATE,
         SECTION_PAGE_NR__list,
         SECTION_MATERIAL_ID,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: data => {
+        return journalType.render(data) + ' ' + sectionRender(SECTION_MATERIAL_ID, data)
+    },
+    sortKey: journalType.sortKey
 }
 
 const websiteBlogPostType = {
