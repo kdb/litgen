@@ -54,9 +54,9 @@ export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCi
                 <ButtonIcon className="modal-close-icon" onClick={handleModalClose} >
                     <IconClose />
                 </ButtonIcon>
-                <h2>{`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}</h2>
-                <p>{`Følgende handling sletter din ${modalMode === 'citation' ? "reference" : 'referenceliste'}.`}</p>
-                <p>Du kan <strong>ikke</strong> fortryde følgende handling.</p>
+                <h2>{`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}</h2>
+                <p>{`Vil du virkelig slette ${modalMode === 'citation' ? "referencen" : 'litteraturlisten'}?`}</p>
+                <p>Du kan <strong>ikke</strong> fortryde handlingen.</p>
                <div className="buttons">
                     <Button outline onClick={handleModalClose}>
                         Fortryd
@@ -67,7 +67,7 @@ export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCi
                             : handleModalDeleteBibliography()
                         handleModalClose()
                     }}>
-                        {`Slet ${modalMode === 'citation' ? "reference" : 'referenceliste'}`}
+                        {`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}
                     </Button>
                 </div>
             </div>
