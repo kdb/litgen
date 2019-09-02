@@ -5,6 +5,7 @@ import Header from './layout/Header'
 import Footer from './layout/Footer'
 import Navigation from './layout/Navigation'
 import Popout from './layout/Popout'
+import CookieConsent from './layout/CookieConsent'
 
 import Home from './pages/Home'
 import Citation  from './pages/Citation'
@@ -25,6 +26,7 @@ const App = function() {
                     </Switch>
                 </main>
                 <Popout />
+                <CookieConsent />
             </div>
             <Footer />
         </>

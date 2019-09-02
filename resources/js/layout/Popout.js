@@ -1,7 +1,6 @@
 import React from 'react'
-import { withRouter } from 'react-router-dom'
 import { connect } from 'react-redux'
-import { popoutOpen, popoutClose } from '../store/actions/actionsPopout'
+import { popoutClose } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
 
@@ -16,17 +15,16 @@ const DummyContent = ({title}) => {
     )
 }
 
-const Popout = ({ history, popoutOpen, popoutClose, popoutPage }) => {
+const Popout = ({ popoutClose, sidebarPopout }) => {
     return (
-        <div className={`popout-container ${popoutPage ? "popout-open" : ""}`} onClick={popoutClose}>
+        <div className={`popout-container ${sidebarPopout ? "popout-open" : ""}`} onClick={popoutClose}>
             <div className="popout" onClick={(e) => { e.stopPropagation() }}>
-            {/* popoutOpen(true) */}
                 <nav>
                     <ButtonIcon onClick={popoutClose} > <IconClose width="40" height="40"/> </ButtonIcon>
                 </nav>
                <div className="popout-content">
                 {
-                    [true,true,true,true,true,true,true,true,true, true,true,true].map((i, index) => <DummyContent title={popoutPage} key={index} />)
+                    [true,true,true,true,true,true,true,true,true, true,true,true].map((i, index) => <DummyContent title={sidebarPopout} key={index} />)
                 }
                </div>
             </div>
@@ -34,4 +32,4 @@ const Popout = ({ history, popoutOpen, popoutClose, popoutPage }) => {
     )
 }
 
-export default connect((store) => ({ popoutPage: store.reducerPopout.popoutPage }), { popoutOpen, popoutClose })(Popout)
+export default connect((store) => ({ sidebarPopout: store.reducerPopout.sidebarPopout }), { popoutClose })(Popout)
