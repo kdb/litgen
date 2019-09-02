@@ -72,7 +72,7 @@ describe('programTvFictionType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriftforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). I: {producer initialer}. {producer efternavn} (Producent) <i>{titel}</i> [{uddybende oplysninger}]. {by}, {land}: {produktionsselskab}.')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). I: {producer initialer}. {producer efternavn} (Producent) <i>{titel}</i> [{uddybende oplysninger}]. {by}, {land}: {produktionsselskab}.')
     })
 
     it('supplies a sort key', () => {

@@ -78,7 +78,7 @@ describe('programTvOnlineFictionSerierType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriftforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). {titel på episode} sæson {sæson nummer}, episode {episode nummer} [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producent) <i>{titel}</i>. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). {titel på episode} sæson {sæson nummer}, episode {episode nummer} [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producent) <i>{titel}</i>. Lokaliseret på {url}')
     })
 
     it('supplies a sort key', () => {

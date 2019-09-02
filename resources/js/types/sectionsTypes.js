@@ -1078,7 +1078,7 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     keyName: "SECTION_PROGRAM_SCRIPT_WRITER",
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
-    title: "Manuskriftforfatter",
+    title: "Manuskriptforfatter",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
@@ -1094,7 +1094,7 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     ],
     render: data => {
         const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Manuskriftforfatter)' : ''
+        return render ? render + ' (Manuskriptforfatter)' : ''
     }
 }
 
