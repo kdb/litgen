@@ -109,9 +109,6 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <h3>Din liste</h3>
                     </div>
                     <div className='nav-buttons'>
-                        <Button outline>
-                            Vis efter A - Å
-                        </Button>
                         <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={() => setModalOpen("modalCopy")}>
                             <Button>
                                 Kopier liste
