@@ -829,8 +829,8 @@ const SECTION_MATERIAL_ID__url_false = {
             required: false
         }
     ],
-    render: function (data) {
-        return data.FIELD_URL_OR_DB ? 'Lokaliseret på ' + data.FIELD_URL_OR_DB : ''
+    render: function (data, accessDate) {
+        return data.FIELD_URL_OR_DB ? 'Lokaliseret' + (accessDate ? ' den ' + accessDate : '') + ' på ' + data.FIELD_URL_OR_DB : ''
     }
 }
 
@@ -1000,7 +1000,13 @@ const SECTION_LOCALIZATION_DATE= {
             field: FIELD_YEAR,
             required: false
         },
-    ]
+    ],
+    render: function (data) {
+        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH,
+                (data.FIELD_DAY ? data.FIELD_DAY + '.' : '') +
+                (data.FIELD_MONTH ? data.FIELD_MONTH + ' ' : '') +
+                (data.FIELD_YEAR ? data.FIELD_YEAR : '')]
+    }
 }
 
 const SECTION_PUBLICATION_DATE= {
@@ -1021,7 +1027,8 @@ const SECTION_PUBLICATION_DATE= {
             field: FIELD_YEAR,
             required: false
         },
-    ]
+    ],
+    render: SECTION_RELEASE_DATE.render
 }
 
 // ----------------------------------------------------------------
@@ -1438,7 +1445,8 @@ const SECTION_ABOUT_REVIEW = {
             field: FIELD_REVIEW,
             required: true
         }
-    ]
+    ],
+    render: data => data.FIELD_REVIEW
 }
 
 const SECTION_ABOUT_INTERVIEW = {
@@ -1451,7 +1459,8 @@ const SECTION_ABOUT_INTERVIEW = {
             field: FIELD_INTERVIEW,
             required: true
         }
-    ]
+    ],
+    render: data => data.FIELD_INTERVIEW
 }
 
 const SECTION_PHYSICAL_LOCATION = {

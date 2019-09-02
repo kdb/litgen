@@ -521,6 +521,23 @@ const journalOnlineType = {
     sortKey: journalType.sortKey
 }
 
+const websiteRender = (citation, type) => {
+    const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
+    const author = sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)
+    const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
+    if (author) {
+        return author + ' (' +
+            date[3] + '). <i>' +
+            sectionRender(SECTION_TITLE, citation) + '</i> [' + type + ']. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
+    }
+    else {
+        return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i> [' + type + ']. (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
+    }
+}
+
 const websiteBlogPostType = {
     id: '11',
     formatTitle: 'Webside / Internetkilde',
@@ -536,7 +553,14 @@ const websiteBlogPostType = {
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
-    ]
+    ],
+    render: citation => websiteRender(citation, 'Blog post'),
+    sortKey: citation => {
+        const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
+    }
 }
 
 // Multiple webside citations is identical, so a base is helpful
@@ -546,7 +570,8 @@ const website_BASE = {
     materialType: MATERIAL_WEBSITE,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
-    sections: websiteBlogPostType.sections
+    sections: websiteBlogPostType.sections,
+    sortKey: websiteBlogPostType.sortKey
 }
 
 const websiteBlogCommentType = {
@@ -554,7 +579,8 @@ const websiteBlogCommentType = {
     type: 'websiteBlogComment',
     urlSlug: 'webside-blog-kommentar',
     materialTitle: 'Blog kommentar',
-    ...website_BASE
+    ...website_BASE,
+    render: citation => websiteRender(citation, 'Blog kommentar'),
 }
 
 const websiteInformationType = {
@@ -562,7 +588,8 @@ const websiteInformationType = {
     type: 'websiteInformation',
     urlSlug: 'webside-med-information',
     materialTitle: 'Information på en webside',
-    ...website_BASE
+    ...website_BASE,
+    render: citation => websiteRender(citation, 'Information på en webside'),
 }
 
 const websitePressReleaseType = {
@@ -570,7 +597,8 @@ const websitePressReleaseType = {
     type: 'websitePressRelease',
     urlSlug: 'webside-pressemeddelse',
     materialTitle: 'Pressemeddelse',
-    ...website_BASE
+    ...website_BASE,
+    render: citation => websiteRender(citation, 'Pressemeddelelse'),
 }
 
 const websiteWikipediaArticleType = {
@@ -578,7 +606,8 @@ const websiteWikipediaArticleType = {
     type: 'websiteWikipediaArticle',
     urlSlug: 'webside-wikipedia-artikel',
     materialTitle: 'Wikipedia artikel',
-    ...website_BASE
+    ...website_BASE,
+    render: citation => websiteRender(citation, 'Wikipedia artikel'),
 }
 
 const websiteOtherformatType = {
@@ -598,7 +627,11 @@ const websiteOtherformatType = {
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
-    ]
+    ],
+    render: citation => {
+        return websiteRender(citation, sectionRender(SECTION_DESCRIBE_FORMAT, citation))
+    },
+    sortKey: websiteBlogPostType.sortKey
 }
 
 const websiteReviewType = {
@@ -612,14 +645,18 @@ const websiteReviewType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
     sections: [
-        SECTION_DESCRIBE_FORMAT,
         SECTION_TITLE,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_ABOUT_REVIEW,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
-    ]
+    ],
+    render: citation => {
+        return websiteRender(citation, sectionRender(SECTION_ABOUT_REVIEW, citation))
+    },
+    sortKey: websiteBlogPostType.sortKey
+
 }
 
 const websiteInterviewType = {
@@ -633,14 +670,17 @@ const websiteInterviewType = {
     navigationType: NAVIGATION_TEXT,
     navigationVisible: false,
     sections: [
-        SECTION_DESCRIBE_FORMAT,
         SECTION_TITLE,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_ABOUT_INTERVIEW,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
-    ]
+    ],
+    render: citation => {
+        return websiteRender(citation, sectionRender(SECTION_ABOUT_INTERVIEW, citation))
+    },
+    sortKey: websiteBlogPostType.sortKey
 }
 
 const movieBlurayType = {
