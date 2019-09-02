@@ -787,7 +787,7 @@ const audiobookCdType = {
     materialTitle: 'CD',
     materialType: MATERIAL_SOUNDBOOK,
     navigationType: NAVIGATION_AUDIBLE,
-    navigationVisible: true,
+    navigationVisible: false,
     sections: [
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
@@ -837,7 +837,7 @@ const audiobookStreamingType = {
     materialTitle: 'Streaming',
     materialType: MATERIAL_SOUNDBOOK,
     navigationType: NAVIGATION_AUDIBLE,
-    navigationVisible: false,
+    navigationVisible: true,
     sections: [
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
@@ -939,7 +939,7 @@ const musicOtherFormatsType = {
     materialTitle: 'Andre formater',
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
-    navigationVisible: true,
+    navigationVisible: false,
     sections: [
         SECTION_DESCRIBE_FORMAT,
         SECTION_MUSIC_TITLE,
@@ -973,7 +973,7 @@ const musicStreamingType = {
     materialTitle: 'Streaming',
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
-    navigationVisible: false,
+    navigationVisible: true,
     sections: [
         SECTION_MUSIC_TITLE,
         SECTION_MUSIC_COMPOSER,
