@@ -529,3 +529,46 @@
     font-weight: 600;
   }
 }
+
+/* COOKIE POPOUT -------------------------------------------- */
+
+$COOKIE_CONTAINER_HEIGHT: 160px;
+
+.cookie-container {
+  width: 100vw;
+  height: $COOKIE_CONTAINER_HEIGHT;
+  background-color: $text-light-color;
+  position: fixed;
+  bottom: 0px;
+  display: flex;
+  box-shadow: 0 8px 10px -5px rgba(0,0,0,.2), 0 16px 24px 2px rgba(0,0,0,.14), 0 6px 30px 5px rgba(0,0,0,.12);
+  transition: transform 0.2s;
+
+  .close {
+    width: $COOKIE_CONTAINER_HEIGHT;
+    border-right: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .description {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0px $spacing;
+    
+    button {
+      margin-right: $spacing--tiny;
+    }
+  }
+
+  .description-text {
+    margin-bottom: $spacing--tiny;
+  }
+}
+
+.cookie-container.accepted {
+  transform: translateY(100%)
+}

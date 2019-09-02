@@ -1,14 +1,20 @@
 export function popoutOpen (page) {
     return {
-        type: "POPOUT_OPEN",
+        type: "SIDEBAR_POPOUT_OPEN",
         payload: page
     }
 }
 
-
 export function popoutClose () {
     return {
-        type: "POPOUT_OPEN",
+        type: "SIDEBAR_POPOUT_CLOSE",
+        payload: null
+    }
+}
+
+export function acceptCookies () {
+    return {
+        type: "COOKIE_ACCEPTED",
         payload: null
     }
 }
