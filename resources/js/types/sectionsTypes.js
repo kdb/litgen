@@ -176,7 +176,7 @@ const SECTION_AUTHOR__all_true = {
             return
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ') + '.'
         }
         if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
@@ -581,7 +581,8 @@ const SECTION_PUBLISHER_PERSONS = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
-    ]
+    ],
+    render: SECTION_AUTHOR__all_true.render
 }
 
 
@@ -1651,7 +1652,8 @@ const SECTION_TYPE_OF_RECORDINGS = {
             required: true
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: data => data.FIELD_TYPE_OF_RECORDINGS
 }
 
 export const SECTIONS_TYPES = {

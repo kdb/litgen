@@ -32,6 +32,11 @@ export const submitCitation = (citationType, data) => {
                     let addMore =  wrapper.find('.test-' + sectionName + ' .section-add-inputrow button')
                     addMore.simulate('click')
                 }
+                // Handle InputToggleType toggle for alias.
+                if (section.test_toggle) {
+                    const toggler = wrapper.find('.test-' + sectionName + ' Toggle input')
+                    toggler.simulate('change', { target: { value: true }})
+                }
                 Object.keys(section.fields).forEach(index => {
                     Object.keys(section.fields[index]).forEach(fieldName => {
                         populateInput(wrapper, sectionName, fieldName + '-' + index, section.fields[index][fieldName]);

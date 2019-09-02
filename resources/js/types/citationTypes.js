@@ -774,7 +774,23 @@ const otherRecordingsType = {
         SECTION_RELEASE_DATE__true,
         SECTION_MATERIAL_ID__url_true,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: function(citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
+        const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
+        return sectionRender(SECTION_PUBLISHER_PERSONS, citation) + ' ' +
+            (additional ? '[' + additional + ']. ' : '')+ '(' +
+            date[3] + '). <i>' +
+            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
+            sectionRender(SECTION_TYPE_OF_RECORDINGS, citation) + ']. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation);
+        return sectionRender(SECTION_PUBLISHER_PERSONS, citation) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE_title, citation)
+    }
 }
 
 
