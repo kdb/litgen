@@ -763,7 +763,7 @@ const otherRecordingsType = {
     id: '25',
     formatTitle: 'Andre optagelser',
     type: 'otherRecordingsType',
-    urlSlug: 'ander-optagelser',
+    urlSlug: 'andre-optagelser',
     materialTitle: 'Andre optagelser',
     materialType: MATERIAL_OTHER_RECORDINGS,
     navigationType: NAVIGATION_IMAGERY,
