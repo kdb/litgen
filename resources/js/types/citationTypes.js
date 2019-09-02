@@ -900,7 +900,25 @@ const audioPodcastType = {
         SECTION_RELEASE_DATE,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_true
-    ]
+    ],
+    render: data => {
+        const date = sectionRender(SECTION_RELEASE_DATE, data);
+        const dateFormatted = (date[3] ? '(' + date[3] + '). ': '')
+        const host = sectionRender(SECTION_HOST__false, data);
+        const producer = sectionRender(SECTION_PRODUCER_host_false, data, !host);
+        return (producer ? producer + (host ? ' & ' : '') : '') +
+            (host ? host + ' (Vært)': '') +
+            (host || producer ? '. ' + dateFormatted : '') +
+            sectionRender(SECTION_NAME_OF_PODCAST
+                          , data) + ' [Audio podcast]. ' +
+            (host || producer ? '' : dateFormatted) +
+            sectionRender(SECTION_MATERIAL_ID__url_true, data)
+    },
+    sortKey: data => {
+        return sectionRender(SECTION_HOST__false, data) + ' (' +
+            sectionRender(SECTION_RELEASE_DATE, data)[0] + ') ' +
+            sectionRender(SECTION_NAME_OF_PODCAST, data)
+    }
 }
 
 const musicRender = (format, dateField, data) => {

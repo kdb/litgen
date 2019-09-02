@@ -1222,7 +1222,11 @@ const SECTION_PRODUCER_host_false = {
     ],
     checkboxes: [
         FIELD_PODCAST_PRODUCER_IS_HOST
-    ]
+    ],
+    render: function (data, isHost = false, noSuffix = false) {
+        const render = SECTION_AUTHOR__all_true.render(data)
+        return render ? render + (noSuffix ? '' : ' (Producer' + (isHost ? ', Vært' : '') + ')') : ''
+    }
 }
 
 const SECTION_HOST__false = {
@@ -1240,7 +1244,10 @@ const SECTION_HOST__false = {
             required: false
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: data => {
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+    }
 }
 
 // ----------------------------------------------------------------
@@ -1628,7 +1635,8 @@ const SECTION_NAME_OF_PODCAST = {
             required: true
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: data => data.FIELD_NAME_PODCAST
 }
 
 const SECTION_TYPE_OF_RECORDINGS = {
