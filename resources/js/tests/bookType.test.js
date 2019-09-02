@@ -31,6 +31,45 @@ describe('bookType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
     })
 
+    // LIT-134
+    it('renders without with optional city/country', () => {
+        const data = {
+            SECTION_AUTHOR__all_true: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_PUBLISHER: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            }
+        }
+
+        let citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}.udgave). {forlag}.')
+
+        data.SECTION_PUBLISHER = {
+            FIELD_PUBLISHER_NAME: '{forlag}',
+            FIELD_PUBLISHER_COUNTRY: '{land}'
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}.udgave). {land}: {forlag}.')
+
+        data.SECTION_PUBLISHER = {
+            FIELD_PUBLISHER_NAME: '{forlag}',
+            FIELD_PUBLISHER_CITY: '{by}',
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}.udgave). {by}: {forlag}.')
+    })
+
     it('handles 1st edition', () => {
         const data = {
             SECTION_AUTHOR__all_true: {

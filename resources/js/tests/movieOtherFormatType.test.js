@@ -43,6 +43,54 @@ describe('movieOtherFormatType', () => {
         expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), & {instruktørs efternavn}, {instruktørs initialer}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}, {land}: {filmselskab}.')
     })
 
+    // LIT-134
+    it('renders with optional city/country', () => {
+        const data = {
+            SECTION_DESCRIBE_FORMAT: {
+                FIELD_DESCRIBE_FORMAT: '{format}'
+            },
+            SECTION_TITLE__movie: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_SERIE_TITLE: '{undertitel}',
+            },
+            SECTION_INSTRUCTOR: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{instruktørs efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{instruktørs initialer}'
+                }]
+            },
+            SECTION_PRODUCER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{producers efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{producers initialer}'
+                }]
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+        }
+
+        data.SECTION_MOVIE_PRODUCTION = {
+            FIELD_MOVIE_PRODUCTION_NAME: '{filmselskab}',
+        }
+        let citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), & {instruktørs efternavn}, {instruktørs initialer}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {filmselskab}.')
+
+        data.SECTION_MOVIE_PRODUCTION = {
+            FIELD_MOVIE_PRODUCTION_NAME: '{filmselskab}',
+            FIELD_MOVIE_PRODUCTION_COUNTRY: '{land}'
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), & {instruktørs efternavn}, {instruktørs initialer}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {land}: {filmselskab}.')
+
+        data.SECTION_MOVIE_PRODUCTION = {
+            FIELD_MOVIE_PRODUCTION_NAME: '{filmselskab}',
+            FIELD_MOVIE_PRODUCTION_CITY: '{by}',
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), & {instruktørs efternavn}, {instruktørs initialer}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}: {filmselskab}.')
+    })
+
     it('renders handles instructor and producer being the same', () => {
         const data = {
             SECTION_DESCRIBE_FORMAT: {

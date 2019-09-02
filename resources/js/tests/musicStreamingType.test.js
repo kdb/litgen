@@ -62,6 +62,48 @@ describe('musicStreamingType', () => {
         expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
     })
 
+    // LIT-134
+    it('renders with optional city/country', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_COMPOSER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
+                }]
+            },
+            SECTION_MUSIC_YEAR: {
+                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        data.SECTION_MUSIC_RECORD = {
+            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+        }
+        let citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {pladeselskabets navn}. Lokaliseret på {url}')
+
+        data.SECTION_MUSIC_RECORD = {
+            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            FIELD_MUSIC_RECORD_CITY: '{by}',
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}: {pladeselskabets navn}. Lokaliseret på {url}')
+
+        data.SECTION_MUSIC_RECORD = {
+            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            FIELD_MUSIC_RECORD_COUNTRY: '{land}'
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+    })
+
     // Alle obligatoriske felter udfyldt + flere kunstnere.
     it('renders with multiple artists', () => {
         const data = {

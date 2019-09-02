@@ -491,7 +491,8 @@ const SECTION_PUBLISHER = {
         },
     ],
     render: function (data) {
-        return [data.FIELD_PUBLISHER_NAME, data.FIELD_PUBLISHER_CITY, data.FIELD_PUBLISHER_COUNTRY]
+        const loc = [data.FIELD_PUBLISHER_CITY, data.FIELD_PUBLISHER_COUNTRY].filter(item => item).join(', ')
+        return (loc ? loc + ': ' : '') + data.FIELD_PUBLISHER_NAME
     }
 }
 
@@ -871,8 +872,9 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
         },
     ],
     render: function(data) {
-        return data.FIELD_EDUCATION_AND_INSTITUTION_NAME + ', ' +
-            data.FIELD_EDUCATION_AND_INSTITUTION_CITY
+        return data.FIELD_EDUCATION_AND_INSTITUTION_NAME +
+            (data.FIELD_EDUCATION_AND_INSTITUTION_CITY ? ', ' +
+             data.FIELD_EDUCATION_AND_INSTITUTION_CITY : '')
     }
 }
 
@@ -1053,7 +1055,8 @@ const SECTION_MOVIE_PRODUCTION = {
         },
     ],
     render: function (data) {
-        return data.FIELD_MOVIE_PRODUCTION_CITY + ', ' + data.FIELD_MOVIE_PRODUCTION_COUNTRY + ': ' + data.FIELD_MOVIE_PRODUCTION_NAME
+        const loc = [data.FIELD_MOVIE_PRODUCTION_CITY, data.FIELD_MOVIE_PRODUCTION_COUNTRY].filter(item => item).join(', ')
+        return (loc ? loc + ': ' : '') + data.FIELD_MOVIE_PRODUCTION_NAME
     }
 }
 
