@@ -358,7 +358,7 @@ const newspaperType = {
             annotation = ' [' + annotation + ']'
         }
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' +
-            date[0] + ', ' + date[1] + '.' + date[2] + '). ' +
+            date[3] + '). ' +
             sectionRender(SECTION_TITLE, data) +
             annotation + '. <i>' +
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
@@ -674,7 +674,6 @@ const movieBlurayType = {
             sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             sectionRender(SECTION_TITLE__movie, citation)
     }
-
 }
 
 const movieDvdType = {
@@ -759,12 +758,12 @@ const movieOtherFormatType = {
 }
 
 
-const otherRecordingsType = {
+const onlineRecordingsType = {
     id: '25',
-    formatTitle: 'Andre optagelser',
-    type: 'otherRecordingsType',
-    urlSlug: 'ander-optagelser',
-    materialTitle: 'Andre optagelser',
+    formatTitle: 'Online optagelser',
+    type: 'onlineRecordingsType',
+    urlSlug: 'online-optagelser',
+    materialTitle: 'Online optagelser',
     materialType: MATERIAL_OTHER_RECORDINGS,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: true,
@@ -775,7 +774,23 @@ const otherRecordingsType = {
         SECTION_RELEASE_DATE__true,
         SECTION_MATERIAL_ID__url_true,
         SECTION_ADDTIONAL_ANNOTATIONS,
-    ]
+    ],
+    render: function(citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
+        const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
+        return sectionRender(SECTION_PUBLISHER_PERSONS, citation) + ' ' +
+            (additional ? '[' + additional + ']. ' : '')+ '(' +
+            date[3] + '). <i>' +
+            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
+            sectionRender(SECTION_TYPE_OF_RECORDINGS, citation) + ']. ' +
+            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE__true, citation);
+        return sectionRender(SECTION_PUBLISHER_PERSONS, citation) + ' (' +
+            date[0] + ') ' +
+            sectionRender(SECTION_TITLE_title, citation)
+    }
 }
 
 
@@ -900,7 +915,25 @@ const audioPodcastType = {
         SECTION_RELEASE_DATE,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_true
-    ]
+    ],
+    render: data => {
+        const date = sectionRender(SECTION_RELEASE_DATE, data);
+        const dateFormatted = (date[3] ? '(' + date[3] + '). ': '')
+        const host = sectionRender(SECTION_HOST__false, data);
+        const producer = sectionRender(SECTION_PRODUCER_host_false, data, !host);
+        return (producer ? producer + (host ? ' & ' : '') : '') +
+            (host ? host + ' (Vært)': '') +
+            (host || producer ? '. ' + dateFormatted : '') +
+            sectionRender(SECTION_NAME_OF_PODCAST
+                          , data) + ' [Audio podcast]. ' +
+            (host || producer ? '' : dateFormatted) +
+            sectionRender(SECTION_MATERIAL_ID__url_true, data)
+    },
+    sortKey: data => {
+        return sectionRender(SECTION_HOST__false, data) + ' (' +
+            sectionRender(SECTION_RELEASE_DATE, data)[0] + ') ' +
+            sectionRender(SECTION_NAME_OF_PODCAST, data)
+    }
 }
 
 const musicRender = (format, dateField, data) => {
@@ -1260,7 +1293,7 @@ const programTvFactsType = {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
             (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
-            date[0] + ', ' + date[1] + '.' + date[2] + '). ' + '<i>' +
+            date[3] + '). ' + '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
             sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
@@ -1291,7 +1324,7 @@ const programTvOnlineFactType = {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
             (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
-            date[0] + ', ' + date[1] + '.' + date[2] + '). ' + '<i>' +
+            date[3] + '). ' + '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation)
@@ -1379,7 +1412,7 @@ const citationTypes = [
     movieDvdType,
     movieStreamingType,
     movieOtherFormatType,
-    otherRecordingsType,
+    onlineRecordingsType,
     audiobookCdType,
     audiobookCassetteType,
     audiobookStreamingType,

@@ -1,0 +1,127 @@
+import {submitCitation, getCitationType } from './utils'
+
+describe('otherRecordingsType', () => {
+    const citationType = getCitationType('online-optagelser')
+
+    // Alle obligatoriske felter:
+    it('renders simple case', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_TYPE_OF_RECORDINGS: {
+                FIELD_TYPE_OF_RECORDINGS: '{type af online optagelse}'
+            },
+            SECTION_PUBLISHER_PERSONS: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_YEAR: '{år}',
+                FIELD_MONTH: '{måned}',
+                FIELD_DAY: '{dag}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. Lokaliseret på {url}')
+    })
+
+    it('renders with additional information', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_TYPE_OF_RECORDINGS: {
+                FIELD_TYPE_OF_RECORDINGS: '{type af online optagelse}'
+            },
+            SECTION_PUBLISHER_PERSONS: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_YEAR: '{år}',
+                FIELD_MONTH: '{måned}',
+                FIELD_DAY: '{dag}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. Lokaliseret på {url}')
+    })
+
+    it('renders with author alias', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_TYPE_OF_RECORDINGS: {
+                FIELD_TYPE_OF_RECORDINGS: '{type af online optagelse}'
+            },
+            SECTION_PUBLISHER_PERSONS: {
+                test_toggle: true,
+                fields: [{
+                    FIELD_AUTHOR_FIRST_NAME: '{alias}',
+                    FIELD_AUTHOR_LAST_NAME: ''
+                }],
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_YEAR: '{år}',
+                FIELD_MONTH: '{måned}',
+                FIELD_DAY: '{dag}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{alias}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. Lokaliseret på {url}')
+    })
+
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_TYPE_OF_RECORDINGS: {
+                FIELD_TYPE_OF_RECORDINGS: '{uddybende oplysninger}'
+            },
+            SECTION_PUBLISHER_PERSONS: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_YEAR: '{år}',
+                FIELD_MONTH: '{måned}',
+                FIELD_DAY: '{dag}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}) {titel}')
+    })
+})
