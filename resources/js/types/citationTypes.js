@@ -358,7 +358,7 @@ const newspaperType = {
             annotation = ' [' + annotation + ']'
         }
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' +
-            date[0] + ', ' + date[1] + '.' + date[2] + '). ' +
+            date[3] + '). ' +
             sectionRender(SECTION_TITLE, data) +
             annotation + '. <i>' +
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
@@ -674,7 +674,6 @@ const movieBlurayType = {
             sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             sectionRender(SECTION_TITLE__movie, citation)
     }
-
 }
 
 const movieDvdType = {
@@ -1278,7 +1277,7 @@ const programTvFactsType = {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
             (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
-            date[0] + ', ' + date[1] + '.' + date[2] + '). ' + '<i>' +
+            date[3] + '). ' + '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
             sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
@@ -1309,7 +1308,7 @@ const programTvOnlineFactType = {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
             (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
-            date[0] + ', ' + date[1] + '.' + date[2] + '). ' + '<i>' +
+            date[3] + '). ' + '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation)

@@ -976,7 +976,8 @@ const SECTION_RELEASE_DATE__true = {
         },
     ],
     render: function (data) {
-        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH]
+        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH,
+                data.FIELD_YEAR + ', ' + data.FIELD_DAY + '. ' + data.FIELD_MONTH]
     }
 }
 
