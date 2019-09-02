@@ -1,0 +1,157 @@
+import {submitCitation, getCitationType } from './utils'
+
+describe('websiteInterviewType', () => {
+    const citationType = getCitationType('webside-interview')
+
+    // Alle obligatoriske felter:
+    it('renders simple case', () => {
+        const data = {
+            SECTION_ABOUT_INTERVIEW: {
+                FIELD_INTERVIEW: '{beskrivelse}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}',
+                }]
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{pub år}',
+                FIELD_MONTH: '{pub måned}',
+                FIELD_DAY: '{pub dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [{beskrivelse}]. Lokaliseret på {url}')
+    })
+
+    // Uden dato, men derudover alle andre felter.
+    it('renders without date', () => {
+        const data = {
+            SECTION_ABOUT_INTERVIEW: {
+                FIELD_INTERVIEW: '{beskrivelse}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}',
+                }]
+            },
+            SECTION_PUBLICATION_DATE: {},
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i> [{beskrivelse}]. Lokaliseret på {url}')
+    })
+
+    // Uden forfatter, men derudover alle andre felter.
+    it('renders without author', () => {
+        const data = {
+            SECTION_ABOUT_INTERVIEW: {
+                FIELD_INTERVIEW: '{beskrivelse}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{}',
+                    FIELD_AUTHOR_FIRST_NAME: '{}',
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true
+                }
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{pub år}',
+                FIELD_MONTH: '{pub måned}',
+                FIELD_DAY: '{pub dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i> [{beskrivelse}]. ({pub år}, {pub dag}. {pub måned}). Lokaliseret på {url}')
+    })
+
+    // Med angivelse af “Lokaliseringsdato”
+    it('renders with access date', () => {
+        const data = {
+            SECTION_ABOUT_INTERVIEW: {
+                FIELD_INTERVIEW: '{beskrivelse}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}',
+                }]
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{pub år}',
+                FIELD_MONTH: '{pub måned}',
+                FIELD_DAY: '{pub dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {
+                FIELD_YEAR: '{access år}',
+                FIELD_MONTH: '{access måned}',
+                FIELD_DAY: '{access dag}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [{beskrivelse}]. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
+    })
+
+    it('supplies a sort key', () => {
+        const data = {
+            SECTION_ABOUT_INTERVIEW: {
+                FIELD_INTERVIEW: '{beskrivelse}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }]
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{år}',
+                FIELD_MONTH: '{måned}',
+                FIELD_DAY: '{dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}) {titel}')
+    })
+})
