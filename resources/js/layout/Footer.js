@@ -10,6 +10,7 @@ const Footer = ({ popoutOpen }) => <footer className="footer">
         <div>
             <p>Bibliotekernes hjælp til din litteraturliste</p>
             <ul className="footer-list">
+                <li> <ButtonIcon onClick={() => popoutOpen("Om-litteraturlisteautomaten")}>Om litteraturlisteautomaten</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Kontakt")}>Kontakt</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Hjælp")}>Hjælp</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Cookiepolitik")}>Cookiepolitik</ButtonIcon></li>
@@ -17,7 +18,7 @@ const Footer = ({ popoutOpen }) => <footer className="footer">
         </div>
     </div>
     <div className="footer-bottom">
-        <p>Litteraturlistautomaten {new Date().getFullYear()}</p>
+        <p>litteraturlisteautomaten {new Date().getFullYear()}</p>
     </div>
 </footer>
 

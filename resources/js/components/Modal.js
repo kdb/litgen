@@ -28,9 +28,9 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
                 <ButtonIcon className="modal-close-icon" onClick={() => handleModalState(false)}>
                     <IconClose />
                 </ButtonIcon>
-                <h2>Er du sikker?</h2>
-                <p>Du har ikke udfyldt alle påkrævet felter.</p>
-                <p>Når alle felter ikke er udfyldt, kan vi ikke konstruere referencen.</p>
+                <h2>Vil du virkelig gemme?</h2>
+                <p>Du har ikke udfyldt de felter, Litteraturlisteautomaten som minimum kræver for at lave referencen.</p>
+                <p>Hvis du gemmer, kan du altid tilføje de manglende oplysninger senere.</p>
                 <div className="buttons">
                     <Button onClick={() => {
                         handleCitationSave()

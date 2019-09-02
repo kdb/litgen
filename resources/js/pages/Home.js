@@ -35,9 +35,9 @@ const BibliographyItem = ({ listItem,  history, handleDelete }) => {
                 }
                 {!validation && (
                     <p className="warning">
-                        <span>! Denne kilde mangler info for at være udfyldt korrekt.</span>
+                        <span>! Referencen mangler oplysinger for at være udfyldt korrekt. </span>
                         <Link to={`/rediger/${id}`}>
-                            {' Klik her eller på blyanten og ret kilde'}
+                            {'Tilføj de manglende oplysninger.'}
                         </Link>
                     </p>
                 )}
@@ -109,9 +109,6 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <h3>Din liste</h3>
                     </div>
                     <div className='nav-buttons'>
-                        <Button outline>
-                            Vis efter A - Å
-                        </Button>
                         <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={() => setModalOpen("modalCopy")}>
                             <Button>
                                 Kopier liste

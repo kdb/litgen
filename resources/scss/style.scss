@@ -195,7 +195,8 @@
   }
 
   > button {
-    margin-right: $spacing--mini;
+    margin-right: $spacing--tiny;
+    margin-top: 5px;
   }
 
 }
@@ -491,7 +492,9 @@
     font-weight: 600;
     color: $secondary-color;
     margin-bottom: $spacing--tiny;
+    text-align: right;
   }
+
 }
 
 .footer-bottom {

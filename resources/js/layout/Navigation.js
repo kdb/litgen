@@ -7,6 +7,16 @@ import { ButtonIcon } from '../components/Button'
 import citationTypes from '../types/citationTypes'
 import { NAVIGATION_MENU_TYPES } from '../types/navigationTypes'
 
+function sortByTitle( a, b ) {
+    if ( a.formatTitle < b.formatTitle ){
+        return -1;
+    }
+    if ( a.formatTitle > b.formatTitle ){
+        return 1;
+    }
+    return 0;
+}
+
 const {
     NAVIGATION_IMAGERY,
     NAVIGATION_AUDIBLE,
@@ -14,7 +24,7 @@ const {
     NAVIGATION_VISUAL
 } = NAVIGATION_MENU_TYPES
 
-const menuSections = {
+let menuSections = {
     [NAVIGATION_IMAGERY]: {
         id: NAVIGATION_IMAGERY,
         title: 'levende billeder',
@@ -45,6 +55,11 @@ const menuSections = {
 citationTypes.map((bibType) => {
     if (bibType.navigationVisible === false) { return }
     menuSections[bibType.navigationType].bibliographies.push(bibType)
+})
+
+// Sorting each bibliography by formatTitle
+Object.keys(menuSections).forEach(menuKey => {
+    menuSections[menuKey].bibliographies = menuSections[menuKey].bibliographies.sort(sortByTitle)
 })
 
 const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavigation }) => {
