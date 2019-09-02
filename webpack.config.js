@@ -4,6 +4,7 @@ const webpack = require('webpack')
 
 // Plugins
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const CopyPlugin = require('copy-webpack-plugin');
 
 /* ------------------------------------------------------ */
 // COMMON
@@ -40,7 +41,7 @@ const config = {
                 use: 'html-loader'
             },
             {
-                test: /\.(png|jpg|svg|gif)$/,
+                test: /\.(png|jpg|svg|gif|ico)$/,
                 use: [
                     {
                         loader: 'file-loader',
@@ -60,7 +61,10 @@ const config = {
             // both options are optional
             filename: 'css/[name].css',
             chunkFilename: 'css/[id].css'
-        })
+        }),
+        new CopyPlugin([
+            { from: 'resources/img/favicons', to: 'img/favicons' }
+          ]),
     ]
 }
 
