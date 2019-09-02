@@ -758,12 +758,12 @@ const movieOtherFormatType = {
 }
 
 
-const otherRecordingsType = {
+const onlineRecordingsType = {
     id: '25',
-    formatTitle: 'Andre optagelser',
-    type: 'otherRecordingsType',
-    urlSlug: 'andre-optagelser',
-    materialTitle: 'Andre optagelser',
+    formatTitle: 'Online optagelser',
+    type: 'onlineRecordingsType',
+    urlSlug: 'online-optagelser',
+    materialTitle: 'Online optagelser',
     materialType: MATERIAL_OTHER_RECORDINGS,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: true,
@@ -1412,7 +1412,7 @@ const citationTypes = [
     movieDvdType,
     movieStreamingType,
     movieOtherFormatType,
-    otherRecordingsType,
+    onlineRecordingsType,
     audiobookCdType,
     audiobookCassetteType,
     audiobookStreamingType,

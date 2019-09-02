@@ -1,7 +1,7 @@
 import {submitCitation, getCitationType } from './utils'
 
 describe('otherRecordingsType', () => {
-    const citationType = getCitationType('andre-optagelser')
+    const citationType = getCitationType('online-optagelser')
 
     // Alle obligatoriske felter:
     it('renders simple case', () => {
