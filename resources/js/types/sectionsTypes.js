@@ -653,13 +653,13 @@ const SECTION_TITLE__journal = {
             required: true
         },
         {
+            field: FIELD_UNDER_TITLE,
+            required: false
+        },
+        {
             field: FIELD_JOURNAL_TITLE,
             required: true
         },
-        {
-            field: FIELD_UNDER_TITLE,
-            required: false
-        }
     ],
     render: data => [
         data.FIELD_ARTICLE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : ''),
