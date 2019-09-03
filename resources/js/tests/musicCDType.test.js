@@ -26,6 +26,45 @@ describe('musicCDType', () => {
         expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [CD].')
     })
 
+    // LIT-134
+    it('renders with optional city/country', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_COMPOSER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
+                }]
+            },
+            SECTION_MUSIC_YEAR__copyright_true: {
+                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+            }
+        }
+
+        data.SECTION_MUSIC_RECORD = {
+            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+        }
+        let citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [CD]. {pladeselskabets navn}.')
+
+        data.SECTION_MUSIC_RECORD = {
+            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            FIELD_MUSIC_RECORD_CITY: '{by}',
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [CD]. {by}: {pladeselskabets navn}.')
+
+        data.SECTION_MUSIC_RECORD = {
+            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            FIELD_MUSIC_RECORD_COUNTRY: '{land}'
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [CD]. {land}: {pladeselskabets navn}.')
+    })
+
     // Alle obligatoriske felter udfyldt + kunstner:
     it('renders with artist', () => {
         const data = {

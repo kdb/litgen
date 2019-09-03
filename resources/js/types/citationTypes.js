@@ -163,13 +163,13 @@ const bookType = {
             return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>. ('
                 + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + ''
                 + (editionRender ? '.' + editionRender : '') + '. ' +
-                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+                publisher + '.'
         }
         else {
             return author  + ' ('
                 + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. '
                 + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
-                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+                publisher + '.'
         }
     },
     sortKey: function (citation) {
@@ -242,14 +242,14 @@ const bookPartType = {
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+                publisher + '.'
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+                publisher + '.'
         }
     },
     sortKey: function (citation) {
@@ -406,7 +406,7 @@ const nodeType = {
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
                 (type[1] ? ', K. ' + type[1] : '') +
                 (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
-                (publisher[0] ? ' ' + ((publisherDate ? publisherDate + ': ' : '') + publisher[0] + '.') : '') +
+                (publisher ? ' ' + publisher + '.' : '') +
                 (date[1] ? ' (Originalår ' + date[1] + ')' : '')
 
         }
@@ -416,7 +416,7 @@ const nodeType = {
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
                 (type[1] ? ', K. ' + type[1] : '') +
                 ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
-                (publisher[0] ? ' ' + ((publisherDate ? publisherDate + ': ' : '') + publisher[0] + '.') : '') +
+                (publisher ? ' ' + publisher + '.' : '') +
                 (date[1] ? ' (Originalår ' + date[1] + ')' : '')
         }
     },
@@ -757,10 +757,12 @@ const movieStreamingType = {
     ],
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        const production = sectionRender(SECTION_MOVIE_PRODUCTION, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ', & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Streaming]. ' +
+            (production ? production + '. ' : '') +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation)
     },
     sortKey: movieBlurayType.sortKey
@@ -855,7 +857,7 @@ const audiobookCdType = {
         return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+            publisher + '.'
     },
     sortKey: function (citation) {
         return sectionRender(SECTION_AUTHOR__all_true, citation) + ' (' +
@@ -879,7 +881,7 @@ const audiobookCassetteType = {
         return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Kassette]. ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+            publisher + '.'
     },
     sortKey: audiobookCdType.sortKey
 }
@@ -934,7 +936,7 @@ const audiobookOtherFormatsType = {
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, data) + ']. ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.'
+            publisher + '.'
     },
     sortKey: audiobookCdType.sortKey
 }
@@ -983,7 +985,7 @@ const musicRender = (format, dateField, data) => {
     const artists = sectionRender(SECTION_MUSIC_ARTIST, data)
     const label = sectionRender(SECTION_MUSIC_RECORD, data)
     const songWriter = sectionRender(SECTION_MUSIC_SONG_WRITER, data)
-    let labelDate = label[1] || label[2] ? [label[1], label[2]].join(', ') : ''
+    let labelDate = label[1] || label[2] ? [label[1], label[2]].filter(item => item).join(', ') : ''
     if (composer) {
         return (songWriter ? songWriter + ' (Tekstforfatter) & ' : '') +
             composer + (songWriter ? ' (Komponist). ' : ' ') +
@@ -1150,7 +1152,7 @@ const visualArtworkPhysical = {
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
-            location[1] + ', ' + location[2] +': ' + location[0] + '.'
+            location[1] + (location[2] ? ', ' + location[2] : '') +': ' + location[0] + '.'
     },
     sortKey: function (data) {
         return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
@@ -1207,7 +1209,7 @@ const visualCartoonSerieType = {
         const publisher = sectionRender(SECTION_PUBLISHER, data)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
-            publisher[1] + ', ' + publisher[2] +': ' + publisher[0] + '.' +
+            publisher + '.' +
             (edition[2] ? ' (' + edition[2] + ')' : '')
     },
     sortKey: function (citation) {

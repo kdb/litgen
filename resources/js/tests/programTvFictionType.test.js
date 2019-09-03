@@ -34,6 +34,37 @@ describe('programTvFictionType', () => {
         expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {by}: {produktionsselskab}.')
     })
 
+    // LIT-134
+    it('renders with optional city', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_INSTRUCTOR: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
+            SECTION_PRODUCER__false: {},
+            SECTION_PROGRAM_SCRIPT_WRITER: {},
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS__true: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            }
+        }
+
+        data.SECTION_PROGRAM_PRODUCTION = {
+            FIELD_NAME: '{produktionsselskab}',
+            FIELD_CITY: '{by}',
+        }
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {by}: {produktionsselskab}.')
+
+    })
+
     // TV-fiktion serie: Alle obligatoriske felter + Titel på episode
     it('renders with all data', () => {
         const data = {

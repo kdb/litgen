@@ -3,7 +3,6 @@ import {submitCitation, getCitationType } from './utils'
 describe('programTvFactsType', () => {
     const citationType = getCitationType('program-tv-fakta')
 
-
     // TV-Fakta Program. Alle obligatoriske felter
     it('renders simple case', () => {
         const data = {

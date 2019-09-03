@@ -44,6 +44,58 @@ describe('bookPartType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}, {land}: {forlag}.')
     })
 
+    // LIT-134
+    it('renders with optional city and country', () => {
+        const data = {
+            SECTION_PART_TITLE__bookPart: {
+                FIELD_PART_TITLE: '{kapitel}'
+            },
+            SECTION_AUTHOR__bookPart_part: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_PAGE_NR: {
+                FIELD_PAGENR_FROM: "{side fra}",
+                FIELD_PAGENR_TO: "{side til}"
+            },
+            SECTION_EDITOR__true: {
+                fields: [{
+                    FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
+                    FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
+                }],
+            },
+            SECTION_VERSION: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_PUBLISHER: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            }
+        }
+
+        let citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {forlag}.')
+
+        data.SECTION_PUBLISHER = {
+            FIELD_PUBLISHER_NAME: '{forlag}',
+            FIELD_PUBLISHER_COUNTRY: '{land}'
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {land}: {forlag}.')
+
+        data.SECTION_PUBLISHER = {
+            FIELD_PUBLISHER_NAME: '{forlag}',
+            FIELD_PUBLISHER_CITY: '{by}',
+        }
+        citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {by}: {forlag}.')
+    })
+
     // Ved flere forfattere og redaktører.
     it('renders handles multiple authors and editors', () => {
         const data = {

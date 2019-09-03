@@ -39,6 +39,39 @@ describe('programTvFictionSerierType', () => {
         expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). Sæson {sæson nummer}, episode {episode nummer} [{uddybende oplysninger}]. <i>{titel}</i>. {by}: {produktionsselskab}.')
     })
 
+    // LIT-134
+    it('renders with optional country', () => {
+        const data = {
+            SECTION_TITLE_serie: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_EPISODE_TITLE: ''
+            },
+            SECTION_INSTRUCTOR: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_SERIE: {
+                FIELD_SEASON_NR: '{sæson nummer}',
+                FIELD_EPISODE_NR: '{episode nummer}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS__true: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            }
+        }
+
+        data.SECTION_PROGRAM_PRODUCTION = {
+            FIELD_NAME: '{produktionsselskab}',
+            FIELD_CITY: '{by}',
+        }
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). Sæson {sæson nummer}, episode {episode nummer} [{uddybende oplysninger}]. <i>{titel}</i>. {by}: {produktionsselskab}.')
+    })
+
     it('renders with all data', () => {
         const data = {
             SECTION_TITLE_serie: {
