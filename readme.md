@@ -10,3 +10,8 @@ Codebase for http://litteraturlisteautomaten.dk/
 4. Serve the site with `php -S 0.0.0.0:8000 -t public/`.
 5. Run `npm run watch`.
 6. Browse at http://localhost:8000/
+
+## Deployment
+
+`./vendor/bin/dep deploy staging`
+`./vendor/bin/dep deploy production`
