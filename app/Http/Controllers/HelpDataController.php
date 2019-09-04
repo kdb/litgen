@@ -9,10 +9,12 @@ class HelpDataController extends Controller
     public function get(Application $app, $section, $citation)
     {
         $basePath = $app->basePath() . '/resources/help/';
+        $overridePath = $app->basePath() . '/resources/shared/help/';
+
         $paths = [
-            $basePath . $section . '/' . $citation . '.override.html',
+            $overridePath . $section . '/' . $citation . '.html',
             $basePath . $section . '/' . $citation . '.html',
-            $basePath . $section . '/default.override.html',
+            $overridePath . $section . '/default.html',
             $basePath . $section . '/default.html',
         ];
         foreach ($paths as $path) {
