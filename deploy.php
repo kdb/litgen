@@ -26,7 +26,7 @@ set('rsync_src', '{{build_path}}/current');
 set('rsync_dest', '{{release_path}}');
 
 // Project config.
-set('build_path', __DIR__ . '/.build');
+set('build_path', __DIR__ . '/build');
 
 // Hosts
 host('staging')
@@ -81,7 +81,7 @@ task('deploy', [
 ])->desc('Deploy your project');
 
 task('clean', function () {
-    run('rm -rf .build');
+    run('rm -rf build');
 })->local()->desc("Remove local build artifacts");
 
 after('deploy', 'success');

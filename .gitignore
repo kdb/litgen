@@ -9,3 +9,4 @@ public/css
 public/img
 # Ignore overridden help texts.
 resources/help/**.overridden.html
+build
