@@ -422,7 +422,7 @@ const nodeType = {
             return composer + ' (' + date[0] + '). <i>' +
                 sectionRender(SECTION_TITLE, data) + '</i>' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
-                (type[1] ? ', K. ' + type[1] : '') +
+                (type[1] ? ', ' + type[1] : '') +
                 (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
                 (publisher ? ' ' + publisher + '.' : '') +
                 date[1]
@@ -432,7 +432,7 @@ const nodeType = {
             return '<i>' + sectionRender(SECTION_TITLE, data) +
                 '</i>.' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
-                (type[1] ? ', K. ' + type[1] : '') +
+                (type[1] ? ', ' + type[1] : '') +
                 ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
                 (publisher ? ' ' + publisher + '.' : '') +
                 date[1]
@@ -477,7 +477,7 @@ const nodeOnlineType = {
             return composer + ' (' + date[0] + '). <i>' +
                 sectionRender(SECTION_TITLE, data) + '</i>' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
-                (type[1] ? ', K. ' + type[1] : '') +
+                (type[1] ? ', ' + type[1] : '') +
                 (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
                 (publisher ? ' ' + publisher + '.' : '') +
                 (url ? ' ' + url : '') +
@@ -488,7 +488,7 @@ const nodeOnlineType = {
             return '<i>' + sectionRender(SECTION_TITLE, data) +
                 '</i>.' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
-                (type[1] ? ', K. ' + type[1] : '') +
+                (type[1] ? ', ' + type[1] : '') +
                 ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
                 (publisher ? ' ' + publisher + '.' : '') +
                 (url ? ' ' + url : '') +

@@ -140,7 +140,7 @@ describe('nodeType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], K. {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
