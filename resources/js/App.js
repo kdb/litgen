@@ -14,6 +14,7 @@ import Page404 from './pages/Page404'
 const App = function() {
     return (
         <>
+            <a class="offscreen skip-to-content" href="#content">Gå til hovedindhold</a>
             <Header />
             <div className="main">
                 <Navigation />

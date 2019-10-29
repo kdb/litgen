@@ -100,7 +100,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                     alfabetisk rækkefølge)
                 </p>
             </div>
-            <div>
+            <div id="content">
                 <nav className='main-nav'>
                     <div className='nav-header'>
                         <ButtonIcon onClick={ () => setModalOpen("modalDelete", "list") } >
