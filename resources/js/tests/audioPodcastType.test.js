@@ -91,8 +91,14 @@ describe('audioPodcastType', () => {
     })
 
     // Alle obligatoriske felter + producer + producer er også vært
-    it('renders with host and producer', () => {
+    it('renders with host and host/producer', () => {
         const data = {
+            SECTION_HOST__false: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
             SECTION_PRODUCER_host_false: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{producer efternavn}',
@@ -111,7 +117,27 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer, Vært). (s.d.). {titel} [Audio podcast]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer, Vært) & {efternavn}, {fornavnsinitialer}. (Vært). (s.d.). {titel} [Audio podcast]. Lokaliseret på {url}')
+    })
+
+    it('renders with producer and no host', () => {
+        const data = {
+            SECTION_PRODUCER_host_false: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{producer efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{producer fornavnsinitialer}'
+                }],
+            },
+            SECTION_NAME_OF_PODCAST: {
+                FIELD_NAME_PODCAST: '{titel}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer). (s.d.). {titel} [Audio podcast]. Lokaliseret på {url}')
     })
 
 

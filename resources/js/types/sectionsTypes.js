@@ -1240,9 +1240,9 @@ const SECTION_PRODUCER_host_false = {
     checkboxes: [
         FIELD_PODCAST_PRODUCER_IS_HOST
     ],
-    render: function (data, isHost = false, noSuffix = false) {
+    render: function (data, ignored = false, noSuffix = false) {
         const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + (noSuffix ? '' : ' (Producer' + (isHost ? ', Vært' : '') + ')') : ''
+        return render ? render + (noSuffix ? '' : ' (Producer' + (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ', Vært' : '') + ')') : ''
     }
 }
 
