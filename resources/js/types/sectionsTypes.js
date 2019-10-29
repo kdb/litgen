@@ -431,13 +431,7 @@ const SECTION_VERSION = {
             required: false
         }
     ],
-    render: function (data) {
-        return [
-            data.FIELD_PUBLICATION_YEAR_RELEASE,
-            null,
-            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
-        ]
-    }
+    render: SECTION_VERSION__edition_release.render
 }
 
 const SECTION_VERSION__release_year = {
@@ -749,7 +743,7 @@ const SECTION_PAGE_NR = {
         }
     ],
     render: function (data) {
-        return '(s. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO + ')'
+        return 's. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO
     }
 }
 

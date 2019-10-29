@@ -21,7 +21,6 @@ describe('eBookType', () => {
             },
             SECTION_VERSION: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
-                FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
@@ -53,7 +52,6 @@ describe('eBookType', () => {
             },
             SECTION_VERSION: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
-                FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
@@ -84,7 +82,6 @@ describe('eBookType', () => {
             },
             SECTION_VERSION: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
-                FIELD_PUBLICATION_EDITION: '{udgave}'
             },
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
@@ -121,7 +118,7 @@ describe('eBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i>. Lokaliseret på {databasenavn} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). Lokaliseret på {databasenavn} (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
