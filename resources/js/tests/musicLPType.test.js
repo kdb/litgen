@@ -248,6 +248,7 @@ describe('musicCDType', () => {
             },
             SECTION_MUSIC_YEAR__copyright_true: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+                FIELD_MUSIC_YEAR_RECORDING: '{år for indspilning}',
             },
             SECTION_MUSIC_RECORD: {
                 FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
@@ -257,7 +258,7 @@ describe('musicCDType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [LP]. {by}, {land}: {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [LP]. {by}, {land}: {pladeselskabets navn}. ({år for indspilning})')
     })
 
     it('supplies a sort key', () => {

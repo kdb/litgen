@@ -1002,7 +1002,7 @@ const audioPodcastType = {
     }
 }
 
-const musicRender = (format, dateField, data) => {
+const musicRender = (format, dateField, data, extra) => {
     const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
     const date = sectionRender(dateField, data)
     const title = sectionRender(SECTION_MUSIC_TITLE, data)
@@ -1018,6 +1018,7 @@ const musicRender = (format, dateField, data) => {
             '. På <i>' + title[1] + '</i> [' +
             format + '].' +
             (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '') +
+            (extra ? extra : '') +
             (date[1] ? ' (' + date[1] + ')' : '')
     }
     else {
@@ -1025,7 +1026,9 @@ const musicRender = (format, dateField, data) => {
             (date[0] ? '(' + date[0] + '). ' : '') +
             'På <i>' + title[1] + '</i> [' +
             format + '].' +
-            (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '')
+            (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '') +
+            (extra ? extra : '') +
+            (date[1] ? ' (' + date[1] + ')' : '')
     }
 
 }
@@ -1085,8 +1088,7 @@ const musicStreamingType = {
     ],
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
-        return musicRender('Streaming', SECTION_MUSIC_YEAR, data) +
-            (url ? ' ' + url : '')
+        return musicRender('Streaming', SECTION_MUSIC_YEAR, data, (url ? ' ' + url : ''))
     },
     sortKey: musicOtherFormatsType.sortKey
 }
