@@ -227,6 +227,11 @@ describe('bookType', () => {
     it('renders with unknown author', () => {
         const data = {
             SECTION_AUTHOR__all_true: {
+                // These shouldn't be rendered.
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
                 checkboxes: {
                     FIELD_AUTHOR_UNKNOWN: true
                 }

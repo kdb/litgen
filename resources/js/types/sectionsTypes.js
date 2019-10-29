@@ -172,7 +172,7 @@ const SECTION_AUTHOR__all_true = {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym."
         }
-        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+        if (data.checkboxes.FIELD_AUTHOR_UNKNOWN) {
             return
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
