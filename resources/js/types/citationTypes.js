@@ -752,7 +752,7 @@ const movieBlurayType = {
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-            (instructor ? ', & ' + instructor : '') + '. (' +
+            (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Blu-ray]. ' +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
@@ -777,7 +777,7 @@ const movieDvdType = {
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-            (instructor ? ', & ' + instructor : '') + '. (' +
+            (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + "</i> [DVD]. " +
             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
@@ -807,7 +807,7 @@ const movieStreamingType = {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         const production = sectionRender(SECTION_MOVIE_PRODUCTION, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-            (instructor ? ', & ' + instructor : '') + '. (' +
+            (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Streaming]. ' +
             (production ? production + '. ' : '') +
@@ -838,7 +838,7 @@ const movieOtherFormatType = {
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-            (instructor ? ', & ' + instructor : '') + '. (' +
+            (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, citation) + ']. ' +
