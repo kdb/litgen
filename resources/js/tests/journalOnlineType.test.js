@@ -46,7 +46,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
     })
 
     it('renders publish date properly', () => {
@@ -90,19 +90,19 @@ describe('journalOnlineType', () => {
         }
 
         let citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. (s.d.). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. (s.d.). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
 
         data.SECTION_RELEASE_DATE.FIELD_YEAR = '{udgivelsesår}'
         citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
 
         data.SECTION_RELEASE_DATE.FIELD_MONTH = '{udgivelsesmåned}'
         citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}, {udgivelsesmåned}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}, {udgivelsesmåned}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
 
         data.SECTION_RELEASE_DATE.FIELD_DAY = '{udgivelsesdag}'
         citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}, {udgivelsesdag}. {udgivelsesmåned}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}, {udgivelsesdag}. {udgivelsesmåned}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
 
         // Skipping month should not render day.
         data.SECTION_RELEASE_DATE = {
@@ -111,7 +111,7 @@ describe('journalOnlineType', () => {
 
         }
         citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
     })
 
     it('renders pages differently if no year', () => {
@@ -154,7 +154,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, ({nummer})</i>, s. 3, s. 10-12, s. 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, </i>({nummer}), s. 3, s. 10-12, s. 42. Lokaliseret på {url}')
     })
 
     // Alle obligatoriske felter + anonym forfatter.
@@ -202,7 +202,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('Anonym. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('Anonym. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
     })
 
     // Alle obligatoriske felter + ukendt forfatter
@@ -250,7 +250,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{titel på artikel}. ({udgivelsesår}). <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{titel på artikel}. ({udgivelsesår}). <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
     })
 
     // Alle obligatoriske felter + Online med url
@@ -296,7 +296,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42. doi:{doi}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. doi:{doi}')
     })
 
     it('renders without page numbers', () => {
@@ -332,7 +332,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}). Lokaliseret på {url}')
     })
 
     it('supplies a sort key', () => {

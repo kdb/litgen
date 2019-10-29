@@ -1574,7 +1574,7 @@ const SECTION_YEAR_AND_NUMBER = {
         },
     ],
     render: data => [
-        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '(' + data.FIELD_NUMBER + ')',
+        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '</i>(' + data.FIELD_NUMBER + ')',
         data.FIELD_YEAR_PERIOD,
         data.FIELD_NUMBER,
     ]

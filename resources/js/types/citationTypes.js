@@ -523,11 +523,11 @@ const journalType = {
         const pageNr = sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1])
         if (author) {
             return author +
-                ' (' + date[3] + '). ' + title[0] + '. <i>' + title[3] + ', ' + issueYear[0] + '</i>' +
+                ' (' + date[3] + '). ' + title[0] + '. <i>' + title[3] + ', ' + issueYear[0] +
                 (pageNr ? ', ' + pageNr : '') + '.'
         }
         else {
-            return title[0] + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] + '</i>' +
+            return title[0] + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] +
                 (pageNr ? ', ' + pageNr : '') + '.'
         }
 
