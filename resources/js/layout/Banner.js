@@ -1,7 +1,5 @@
 import React from 'react'
-import Dropdown from 'react-dropdown'
-import { connect } from 'react-redux';
-import 'react-dropdown/style.css'
+import Select from 'react-select'
 
 function createOptionItem (item, index) {
     return {
@@ -44,14 +42,13 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
             {
                 options.length > 1 && <>
                     <h3>Format</h3>
-                    <Dropdown
-                        value={options[options.findIndex(startValue)]}
-                        options={options}
-                        onChange={(e) => {
-                            history.push(`/opret/${materialType[e.value].urlSlug}`)
-                        }}
-                        placeholder="Select an option"
-                    />
+                    <Select 
+                        isSearchable={false}
+                        options={options} 
+                        defaultValue={options[options.findIndex(startValue)]}
+                        onChange={(e) => { history.push(`/opret/${e.urlSlug}`) }}
+                        className="react-select-container"
+                        />
                 </>
             }
         </div>

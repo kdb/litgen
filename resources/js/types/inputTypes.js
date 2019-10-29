@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import Input from '../components/Input'
 import Checkbox from 'rc-checkbox';
 import Toggle from 'react-toggle'
-import Dropdown from 'react-dropdown'
+import Select from 'react-select'
 
 import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
@@ -253,22 +253,23 @@ const InputToggleType = (props) => {
 
 const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
-    const { items, placeholder } = section.fields
-
+    const items = section.fields.items.map(i => ({value: i, label: i}))
     const defaultValue = items[0]
-    const [state, setState] = useState(initialState || {itemSelected: defaultValue})
+    
+    const [selectedItem, setItem] = useState(initialState || defaultValue)
 
     useEffect(() => {
-        onStateUpdate(state)
+        onStateUpdate(selectedItem)
     })
 
     return (
             <div className="section-inputdropdown" key={"a"}>
-                <Dropdown
-                    options={items}
-                    onChange={e => { setState({itemSelected: e.value}) }}
-                    placeholder={placeholder}
-                    value={state.itemSelected}
+                <Select 
+                    options={items} 
+                    onChange={(e) => { setItem(e) }}
+                    isSearchable={false}
+                    defaultValue={selectedItem}
+                    className="react-select-container"
                 />
             </div>
     )

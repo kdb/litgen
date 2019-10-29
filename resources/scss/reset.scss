@@ -127,6 +127,42 @@ background-color: $text-subtle-color;
 
 // ---------------------------------
 $dropdown-width: 350px;
+$dropdown-height: 50px;
+
+
+.react-select-container {
+	width: $dropdown-width;
+	height: $dropdown-height;
+	border: solid 1px #026d80;
+	border-radius: 25px;
+	background-color: #ffffff;
+	cursor: pointer;
+
+	> div[class$="-control"] {
+		background-color: transparent !important;
+		border: none !important;
+		height: $dropdown-height;
+		border: 2px solid red;
+		padding: 0px 5px;
+
+		> * {
+			height: $dropdown-height;
+		}
+	  }
+
+	div[class$="-MenuList"] {
+		> * {
+			height: 40px;
+			display: flex;
+			align-items: center;
+		}
+	}
+
+	div[class$="-singleValue"] {
+		overflow: initial;
+	}
+}
+
 
 .Dropdown-root {
 	margin-top: $spacing--tiny;
@@ -141,7 +177,13 @@ $dropdown-width: 350px;
 	display: flex;
 	align-items: center;
 	cursor: pointer;
+	padding: 0px 10px;
+
+	> * {
+		width: 100%;
+	}
 }
+
 
 .Dropdown-arrow {
 	top: inherit;
