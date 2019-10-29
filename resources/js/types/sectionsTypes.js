@@ -399,7 +399,7 @@ const SECTION_VERSION__edition_release = {
             edition.push(data.FIELD_PUBLICATION_EDITION + '. udg.')
         }
         if (data.FIELD_PUBLICATION_SERIE) {
-            edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)
+            edition.push('Bd. ' + data.FIELD_PUBLICATION_SERIE)
         }
 
         return [

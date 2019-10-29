@@ -376,7 +376,7 @@ describe('bookType', () => {
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bind. 1-3). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bd. 1-3). {by}, {land}: {forlag}.')
     })
 
     // Kun det ene bind opgives
@@ -404,7 +404,7 @@ describe('bookType', () => {
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bind 3). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bd. 3). {by}, {land}: {forlag}.')
     })
 
     // LIT-102
