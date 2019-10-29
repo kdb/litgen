@@ -21,6 +21,11 @@
 
 /* HEADER -------------------------------------------- */
 
+.logo {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .header {
   display: flex;
   background-color: $main-color;
@@ -147,6 +152,11 @@
   align-items: center;
   justify-content: flex-end;
   position: relative;
+  text-align: center;
+
+  > div {
+    padding: $spacing
+  }
 
   img {
     position: absolute;
@@ -572,3 +582,33 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
 .cookie-container.accepted {
   transform: translateY(100%)
 }
+
+/* MOBILE  ----------------------------------------- */
+
+.mobile-fallback {
+  display: none;
+  justify-content: center;
+  align-items: center;;
+  flex: 1;
+  padding: $spacing;
+  > p {
+    line-height: $xxxl;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .main, .footer, .header>button {
+    display: none
+  }
+
+  .mobile-fallback {
+    display: flex;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .main-hero h1 {
+    font-size: $xxxxl;
+  }
+}
+
