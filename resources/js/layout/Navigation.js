@@ -115,7 +115,7 @@ const Navigation = ({ history, location }) => {
     const showCloseAllButton = Object.values(state).some(i => i)
     const currentRoute = location.pathname
     return (
-        <nav className='navigation'>
+        <nav className='navigation' aria-label="Kildemenu">
             <div className='menu-header'>
                 <h3>Vælg kilde</h3>
                 <ButtonIcon

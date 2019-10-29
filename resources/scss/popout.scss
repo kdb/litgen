@@ -30,7 +30,7 @@
     transform: translateX(100%);
     transition: transform ease .2s;
 
-    > nav {
+    > .popout-close {
         border-bottom: 1px solid $border-color;
         padding: $spacing;
 

@@ -214,6 +214,10 @@
   margin: 0px $spacing--large;
   border-bottom: 1px solid $border-color;
 
+  em {
+    font-style: italic;
+  }
+
   h3 {
     font-size: $m;
     color: $secondary-color;

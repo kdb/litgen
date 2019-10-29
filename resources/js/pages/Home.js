@@ -31,12 +31,12 @@ const BibliographyItem = ({ listItem,  history, handleDelete }) => {
             <div>
                 <h3>{title}</h3>
                 {
-                    validation && <p dangerouslySetInnerHTML={{__html: citationReference}} />
+                    validation && <p dangerouslySetInnerHTML={{__html: citationReference.replace(/i>/g, 'em>')}} />
                 }
                 {!validation && (
                     <p className="warning">
                         <span>! Referencen mangler oplysinger for at være udfyldt korrekt. </span>
-                        <Link to={`/rediger/${id}`}>
+                        <Link to={`/rediger/${id}`} aria-label="Rediger kilde">
                             {'Tilføj de manglende oplysninger.'}
                         </Link>
                     </p>
@@ -90,7 +90,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                 citationId={state.citationId}
             />
             <div className='main-hero'>
-                <img src={HeroBackground} alt='' />
+                <img src={HeroBackground} role="presentation" alt="Visuel illustration af kildetyper" />
                 <h1>Start din litteraturliste her</h1>
                 <h2>
                     Vælg en kilde fra menuen og opret en reference
@@ -101,7 +101,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                 </p>
             </div>
             <div id="content">
-                <nav className='main-nav'>
+                <div className='main-nav'>
                     <div className='nav-header'>
                         <ButtonIcon onClick={ () => setModalOpen("modalDelete", "list") } >
                             <IconTrash/>
@@ -115,7 +115,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                             </Button>
                         </CopyToClipboard>
                     </div>
-                </nav>
+                </div>
                 <ul className='main-list'>
                     {Object.values(bibliography).map(listItem => (
                         <BibliographyItem
