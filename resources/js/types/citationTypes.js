@@ -1322,7 +1322,7 @@ const programTvFictionSerierType = {
         return (script ? script + ' & ': '') +
             sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
-            (title[1] ? title[1] + ' s' : 'S') +
+            (title[1] ? title[1] + ', s' : 'S') +
             'æson ' + episode[0] + ', episode ' + episode[1] +
             ' [' +sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
             (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
@@ -1445,7 +1445,7 @@ const programTvOnlineFictionSerierType = {
         return (script ? script + ' & ': '') +
             sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
-            (title[1] ? title[1] + ' s' : 'S') +
+            (title[1] ? title[1] + ', s' : 'S') +
             'æson ' + episode[0] + ', episode ' + episode[1] +
             ' [' +sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
             (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
