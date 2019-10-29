@@ -521,9 +521,11 @@
     font-size: $s;
     font-weight: 700;
     margin-left: $spacing--tiny;
+    display: flex;
+    align-items: center;
   }
 
-  button {
+  button, a {
     color: $text-sky-color;
     font-size: 14px;
     font-weight: 600;
