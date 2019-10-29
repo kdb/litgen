@@ -36,7 +36,7 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
         <div>
             <div className="title">
                 <h2>Du har valgt: </h2>
-                <h2>{ citationType.formatTitle }</h2>
+                <h1>{ citationType.formatTitle }</h1>
             </div>
             <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
             {

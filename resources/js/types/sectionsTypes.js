@@ -92,7 +92,7 @@ export const Sections = (props) => {
 
             return (
                 <div className="section-container" key={section.keyName}>
-                    <h3>{section.title}</h3>
+                    { section.title && <h3>{section.title}</h3> }
                     <div key={section.keyName} className={`${className} test-${section.keyName}`}>
                         <SectionComponent
                             section={section}

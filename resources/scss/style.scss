@@ -292,7 +292,9 @@
         font-weight: 700;
       }
 
-      > h2:last-child {
+      > h1 {
+        font-size: $xxl;
+        font-weight: 700;
         margin-left: $spacing--tiny;
         color: $main-color;
       }
