@@ -237,6 +237,39 @@ describe('journalType', () => {
         expect(citationType.render(citation.data)).toEqual('{titel på artikel}. ({udgivelsesår}). <i>{titel på tidsskrift}, {årgang}({nummer})</i>, 3, 10-12, 42.')
     })
 
+    it('renders without page numbers', () => {
+        const data = {
+            SECTION_TITLE__journal: {
+                FIELD_ARTICLE_TITLE: '{titel på artikel}',
+                FIELD_JOURNAL_TITLE: '{titel på tidsskrift}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }]
+            },
+            SECTION_YEAR_AND_NUMBER: {
+                FIELD_YEAR_PERIOD: '{årgang}',
+                FIELD_NUMBER: '{nummer}',
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_YEAR: '{udgivelsesår}'
+            },
+            SECTION_PAGE_NR__list: {
+                fields: [
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: '',
+                    },
+                ]
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}({nummer})</i>.')
+    })
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_TITLE__journal: {
