@@ -1,55 +1,60 @@
 body {
-    background-color: white;
-    font-family: 'Open Sans', sans-serif;
+  background-color: white;
+  font-family: 'Open Sans', sans-serif;
 }
 
-h1, h2, h3, h4, h5, h6 {
-    font-weight: 700;
-    line-height: normal;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  line-height: normal;
 }
 
 a {
-    color: $main-color;
+  color: $main-color;
 }
 
 i {
-    font-style: italic;
+  font-style: italic;
 }
 
 input {
-    height: 50px;
-    display: flex;
-    align-items: center;
-    background-color: #ffffff;
-    border: solid 1px $main-color;
-    padding-left: $spacing--tiny;
-    width: 100%;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: solid 1px $main-color;
+  padding-left: $spacing--tiny;
+  width: 100%;
 }
 
 input[disabled] {
-    // background-color: $border-color;
-    border-color: $menu-header-background;
+  // background-color: $border-color;
+  border-color: $menu-header-background;
 
-    &::placeholder {
-        color: $menu-header-background;
-    }
+  &::placeholder {
+    color: $menu-header-background;
+  }
 }
 
 label {
-    font-size: $xs;
-    font-weight: 600;
-    color: $secondary-color;
-    margin-bottom: $spacing--tiny;
-    display: block;
-  }
+  font-size: $xs;
+  font-weight: 600;
+  color: $secondary-color;
+  margin-bottom: $spacing--tiny;
+  display: block;
+}
 
-  .input-required {
-    &::after {
-        content: "*";
-        color: $text-accent-color;
-    }
+.input-required {
+  &::after {
+    content: '*';
+    color: $btn-danger-dark;
   }
+}
 
 .lock-bodyscroll {
-    overflow: hidden;
+  overflow: hidden;
 }

@@ -1,38 +1,37 @@
 /* VARIABLES ------------------------------------------ */
 
-$main-color: #026E80;
-$secondary-color: #03282F;
+$main-color: #026e80;
+$secondary-color: #03282f;
 
-$background-color: #F8F8F8;
-$menu-header-background: #DBDBDB;
-$footer-background: #EFEFEF;
-$list-background-color: #FFFFFF;
+$background-color: #f8f8f8;
+$menu-header-background: #dbdbdb;
+$footer-background: #efefef;
+$list-background-color: #ffffff;
 $border-color: #edeaea;
 $hero-background-color: $secondary-color;
 $modal-backbackground-color: rgba(3, 40, 47, 0.7);
 
 $link-color: $main-color;
-$accent-color: #50E3C2;
+$accent-color: #50e3c2;
 
 $text-dim-color: #333333;
-$text-accent-color: #FF6501;
+$text-accent-color: #ff6501;
 $text-subtle-color: #c8c6c6;
 $text-light-color: #ffffff;
 $text-dark-color: #4a4a4a;
 $text-sky-color: #0192ac;
-$text-main-color-dark : #01404a;
+$text-main-color-dark: #01404a;
 
-$btn-color: #0191AC;
-$btn-disabled-color: #9B9B9B;
+$btn-color: #0191ac;
+$btn-disabled-color: #9b9b9b;
 $btn-danger: #ff4444;
-$btn-danger-dark: #CC0000;
+$btn-danger-dark: #cc0000;
 
 $spacing: 30px;
 $spacing--large: $spacing * 2;
 $spacing--small: 20px;
 $spacing--tiny: 10px;
 $spacing--mini: 5px;
-
 
 $xxs: 0.6875rem; // 11px
 $xs: 0.8125rem; // 13px
@@ -47,12 +46,11 @@ $xxxxxl: 2.5625rem; // 41px
 
 $container-width: 700px;
 
-
 %visually-hidden {
-    position: absolute !important;
-    overflow: hidden;
-    clip: rect(1px, 1px, 1px, 1px);
-    width: 1px;
-    height: 1px;
-    word-wrap: normal;
-  }
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  width: 1px;
+  height: 1px;
+  word-wrap: normal;
+}
