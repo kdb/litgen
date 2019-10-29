@@ -285,14 +285,14 @@ const eBookPartType = {
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                location + '.' + edition[2]
+                location + edition[2]
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                location + '.' + edition[2]
+                location + edition[2]
         }
     },
     sortKey: bookPartType.sortKey
