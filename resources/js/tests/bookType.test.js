@@ -427,7 +427,7 @@ describe('bookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) [{originalår}]. <i>{titel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {

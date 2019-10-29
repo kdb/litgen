@@ -35,7 +35,7 @@ describe('visualChildrenBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. ({originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
     })
 
     // LIT-112

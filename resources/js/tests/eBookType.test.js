@@ -121,7 +121,7 @@ describe('eBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) [{originalår}]. <i>{titel}</i>. Lokaliseret på {databasenavn}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i>. Lokaliseret på {databasenavn} (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {

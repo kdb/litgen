@@ -402,7 +402,11 @@ const SECTION_VERSION__edition_release = {
             edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)
         }
 
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', '), data.FIELD_ORIGINAL_YEAR]
+        return [
+            data.FIELD_PUBLICATION_YEAR_RELEASE,
+            edition.join(', '),
+            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
+        ]
     }
 }
 
@@ -428,7 +432,11 @@ const SECTION_VERSION = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null, data.FIELD_ORIGINAL_YEAR]
+        return [
+            data.FIELD_PUBLICATION_YEAR_RELEASE,
+            null,
+            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
+        ]
     }
 }
 
@@ -461,7 +469,10 @@ const SECTION_VERSION__releaseyear_orginalyear = {
         },
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, data.FIELD_ORIGINAL_YEAR]
+        return [
+            data.FIELD_PUBLICATION_YEAR_RELEASE,
+            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
+        ]
     }
 }
 

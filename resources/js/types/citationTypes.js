@@ -161,15 +161,15 @@ const bookType = {
         if (!author) {
             // Special case for neither author nor editor.
             return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>. ('
-                + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + ''
+                + edition[0] + ')' +
                 + (editionRender ? '.' + editionRender : '') + '. ' +
-                publisher + '.'
+                publisher + '.' + edition[2]
         }
         else {
             return author  + ' ('
-                + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. '
+                + edition[0] + '). '
                 + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
-                publisher + '.'
+                publisher + '.'  + edition[2]
         }
     },
     sortKey: function (citation) {
@@ -204,9 +204,9 @@ const eBookType = {
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
         return author  + ' ('
-            + edition[0] + ')' + (edition[2] ? ' [' + edition[2] + ']' : '') + '. <i>'
+            + edition[0] + '). <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
-            sectionRender(SECTION_MATERIAL_ID, citation)
+            sectionRender(SECTION_MATERIAL_ID, citation)  + edition[2]
     },
     sortKey: function (citation) {
         const edition = sectionRender(SECTION_VERSION, citation)
@@ -407,7 +407,7 @@ const nodeType = {
                 (type[1] ? ', K. ' + type[1] : '') +
                 (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
                 (publisher ? ' ' + publisher + '.' : '') +
-                (date[1] ? ' (Originalår ' + date[1] + ')' : '')
+                date[1]
 
         }
         else {
@@ -417,7 +417,7 @@ const nodeType = {
                 (type[1] ? ', K. ' + type[1] : '') +
                 ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
                 (publisher ? ' ' + publisher + '.' : '') +
-                (date[1] ? ' (Originalår ' + date[1] + ')' : '')
+                date[1]
         }
     },
     sortKey: function (citation) {
@@ -447,10 +447,35 @@ const nodeOnlineType = {
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {
+        const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
+        const type = sectionRender(SECTION_NODE_PIECE, data)
+        const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+        const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
         const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
-        return nodeType.render(data) +
-            (url ? ' ' + url : '')
 
+        if (composer) {
+            return composer + ' (' + date[0] + '). <i>' +
+                sectionRender(SECTION_TITLE, data) + '</i>' +
+                (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
+                (type[1] ? ', K. ' + type[1] : '') +
+                (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
+                (publisher ? ' ' + publisher + '.' : '') +
+                (url ? ' ' + url : '') +
+                date[1]
+
+        }
+        else {
+            return '<i>' + sectionRender(SECTION_TITLE, data) +
+                '</i>.' +
+                (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
+                (type[1] ? ', K. ' + type[1] : '') +
+                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
+                (publisher ? ' ' + publisher + '.' : '') +
+                (url ? ' ' + url : '') +
+                date[1]
+        }
     },
     sortKey: nodeType.sortKey
 }
@@ -1210,7 +1235,7 @@ const visualCartoonSerieType = {
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
             publisher + '.' +
-            (edition[2] ? ' (' + edition[2] + ')' : '')
+            edition[2]
     },
     sortKey: function (citation) {
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
@@ -1257,7 +1282,7 @@ const programTvFictionType = {
         const producer = sectionRender(SECTION_PRODUCER__false, citation)
         return (script ? script + ' & ': '') +
             sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
             (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
