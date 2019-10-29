@@ -156,13 +156,12 @@ const bookType = {
             }
         }
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
-        const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
+        const editionRender = edition[1] ? ' (' + edition[1] + ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
         if (!author) {
             // Special case for neither author nor editor.
             return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>. ('
-                + edition[0] + ')' +
-                + (editionRender ? '.' + editionRender : '') + '. ' +
+                + edition[0] + ')' + (editionRender ? '.' + editionRender : '') + '. ' +
                 publisher + '.' + edition[2]
         }
         else {
@@ -242,14 +241,14 @@ const bookPartType = {
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                publisher + '.'
+                publisher + '.' + edition[2]
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                publisher + '.'
+                publisher + '.' + edition[2]
         }
     },
     sortKey: function (citation) {
@@ -286,14 +285,14 @@ const eBookPartType = {
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                location + '.'
+                location + '.' + edition[2]
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i> ' + sectionRender(SECTION_PAGE_NR, citation) + '. ' +
-                location + '.'
+                location + '.' + edition[2]
         }
     },
     sortKey: bookPartType.sortKey
