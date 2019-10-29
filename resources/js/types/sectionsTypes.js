@@ -396,7 +396,7 @@ const SECTION_VERSION__edition_release = {
     render: function (data) {
         let edition = []
         if (data.FIELD_PUBLICATION_EDITION && data.FIELD_PUBLICATION_EDITION != '1') {
-            edition.push(data.FIELD_PUBLICATION_EDITION + '.udgave')
+            edition.push(data.FIELD_PUBLICATION_EDITION + '. udg.')
         }
         if (data.FIELD_PUBLICATION_SERIE) {
             edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)

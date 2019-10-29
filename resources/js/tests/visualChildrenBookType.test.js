@@ -35,7 +35,7 @@ describe('visualChildrenBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
     })
 
     // LIT-112
@@ -69,7 +69,7 @@ describe('visualChildrenBookType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}.udgave). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
     })
 
     it('supplies a sort key', () => {
