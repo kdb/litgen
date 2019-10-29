@@ -335,6 +335,53 @@ describe('journalOnlineType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}). Lokaliseret på {url}')
     })
 
+    it('renders simple case', () => {
+        const data = {
+            SECTION_TITLE__journal: {
+                FIELD_ARTICLE_TITLE: '{titel på artikel}',
+                FIELD_JOURNAL_TITLE: '{titel på tidsskrift}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }]
+            },
+            SECTION_YEAR_AND_NUMBER: {
+                FIELD_YEAR_PERIOD: '{årgang}',
+                FIELD_NUMBER: '{nummer}',
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_YEAR: '{udgivelsesår}'
+            },
+            SECTION_PAGE_NR__list: {
+                fields: [
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: '3',
+                    },
+                    {
+                        FIELD_PAGENR_FROM: '10',
+                        FIELD_PAGENR_TO: '12',
+                    },
+                    {
+                        FIELD_PAGENR_FROM: '42',
+                        FIELD_PAGENR_TO: '42',
+                    }
+                ]
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: '{url}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel} [{uddybende oplysninger}]. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. Lokaliseret på {url}')
+    })
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_TITLE__journal: {

@@ -521,13 +521,17 @@ const journalType = {
         const issueYear = sectionRender(SECTION_YEAR_AND_NUMBER, citation)
         const author = sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)
         const pageNr = sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1])
+        let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
+        if (annotation) {
+            annotation = ' [' + annotation + ']'
+        }
         if (author) {
             return author +
-                ' (' + date[3] + '). ' + title[0] + '. <i>' + title[3] + ', ' + issueYear[0] +
+                ' (' + date[3] + '). ' + title[0] + annotation + '. <i>' + title[3] + ', ' + issueYear[0] +
                 (pageNr ? ', ' + pageNr : '') + '.'
         }
         else {
-            return title[0] + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] +
+            return title[0] + annotation + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] +
                 (pageNr ? ', ' + pageNr : '') + '.'
         }
 
