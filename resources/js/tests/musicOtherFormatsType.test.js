@@ -299,6 +299,7 @@ describe('musicOtherFormatsType', () => {
             },
             SECTION_MUSIC_YEAR: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+                FIELD_MUSIC_YEAR_RECORDING: '{år for indspilning}',
             },
             SECTION_MUSIC_RECORD: {
                 FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
@@ -308,7 +309,7 @@ describe('musicOtherFormatsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [{format}]. {by}, {land}: {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [{format}]. {by}, {land}: {pladeselskabets navn}. ({år for indspilning})')
     })
 
     it('supplies a sort key', () => {

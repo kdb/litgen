@@ -172,7 +172,7 @@ const SECTION_AUTHOR__all_true = {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym."
         }
-        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+        if (data.checkboxes.FIELD_AUTHOR_UNKNOWN) {
             return
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
@@ -396,13 +396,17 @@ const SECTION_VERSION__edition_release = {
     render: function (data) {
         let edition = []
         if (data.FIELD_PUBLICATION_EDITION && data.FIELD_PUBLICATION_EDITION != '1') {
-            edition.push(data.FIELD_PUBLICATION_EDITION + '.udgave')
+            edition.push(data.FIELD_PUBLICATION_EDITION + '. udg.')
         }
         if (data.FIELD_PUBLICATION_SERIE) {
-            edition.push('Bind' + (data.FIELD_PUBLICATION_SERIE.includes('-') ? '.' : '') + ' ' + data.FIELD_PUBLICATION_SERIE)
+            edition.push('Bd. ' + data.FIELD_PUBLICATION_SERIE)
         }
 
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, edition.join(', '), data.FIELD_ORIGINAL_YEAR]
+        return [
+            data.FIELD_PUBLICATION_YEAR_RELEASE,
+            edition.join(', '),
+            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
+        ]
     }
 }
 
@@ -427,9 +431,7 @@ const SECTION_VERSION = {
             required: false
         }
     ],
-    render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, null, data.FIELD_ORIGINAL_YEAR]
-    }
+    render: SECTION_VERSION__edition_release.render
 }
 
 const SECTION_VERSION__release_year = {
@@ -461,7 +463,10 @@ const SECTION_VERSION__releaseyear_orginalyear = {
         },
     ],
     render: function (data) {
-        return [data.FIELD_PUBLICATION_YEAR_RELEASE, data.FIELD_ORIGINAL_YEAR]
+        return [
+            data.FIELD_PUBLICATION_YEAR_RELEASE,
+            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
+        ]
     }
 }
 
@@ -738,7 +743,7 @@ const SECTION_PAGE_NR = {
         }
     ],
     render: function (data) {
-        return '(s. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO + ')'
+        return 's. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO
     }
 }
 
@@ -1235,9 +1240,9 @@ const SECTION_PRODUCER_host_false = {
     checkboxes: [
         FIELD_PODCAST_PRODUCER_IS_HOST
     ],
-    render: function (data, isHost = false, noSuffix = false) {
+    render: function (data, ignored = false, noSuffix = false) {
         const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + (noSuffix ? '' : ' (Producer' + (isHost ? ', Vært' : '') + ')') : ''
+        return render ? render + (noSuffix ? '' : ' (Producer' + (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ', Vært' : '') + ')') : ''
     }
 }
 
@@ -1569,7 +1574,7 @@ const SECTION_YEAR_AND_NUMBER = {
         },
     ],
     render: data => [
-        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '(' + data.FIELD_NUMBER + ')',
+        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '</i>(' + data.FIELD_NUMBER + ')',
         data.FIELD_YEAR_PERIOD,
         data.FIELD_NUMBER,
     ]
