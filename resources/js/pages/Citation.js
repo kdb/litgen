@@ -84,7 +84,7 @@ export const Citation = (props) => {
     return (
         <div className="citation-container">
             <Helmet><title>{CREATE_MODE ? "Litteraturlisteautomaten - Opret reference" : "Litteraturlisteautomaten - Rediger reference"}</title></Helmet>
-            <div className="citation-banner">
+            <div className="citation-banner" id="content">
                 <Banner
                     citationType={citationType}
                     materialType={materialType}

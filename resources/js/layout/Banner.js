@@ -1,7 +1,5 @@
 import React from 'react'
-import Dropdown from 'react-dropdown'
-import { connect } from 'react-redux';
-import 'react-dropdown/style.css'
+import Select from 'react-select'
 
 function createOptionItem (item, index) {
     return {
@@ -38,20 +36,19 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
         <div>
             <div className="title">
                 <h2>Du har valgt: </h2>
-                <h2>{ citationType.formatTitle }</h2>
+                <h1>{ citationType.formatTitle }</h1>
             </div>
             <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
             {
                 options.length > 1 && <>
                     <h3>Format</h3>
-                    <Dropdown
-                        value={options[options.findIndex(startValue)]}
-                        options={options}
-                        onChange={(e) => {
-                            history.push(`/opret/${materialType[e.value].urlSlug}`)
-                        }}
-                        placeholder="Select an option"
-                    />
+                    <Select 
+                        isSearchable={false}
+                        options={options} 
+                        defaultValue={options[options.findIndex(startValue)]}
+                        onChange={(e) => { history.push(`/opret/${e.urlSlug}`) }}
+                        className="react-select-container"
+                        />
                 </>
             }
         </div>

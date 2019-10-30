@@ -61,8 +61,8 @@ export function validateSection (section, citationState) {
                 return false;
 
         case COMPONENT_TYPES.INPUT_DROPDOWN.name:
-                // console.log("INPUT_DROPDOWN", section);
-                if (citationState[section.keyName] && section.fields.items.includes(citationState[section.keyName].itemSelected)) {
+                const selectedDropdownItem = citationState[section.keyName]
+                if (selectedDropdownItem && section.fields.items.includes(selectedDropdownItem.value)) {
                     section.validated = true
                     return true
                 }

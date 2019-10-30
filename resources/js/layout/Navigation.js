@@ -65,10 +65,10 @@ Object.keys(menuSections).forEach(menuKey => {
 const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavigation }) => {
     return (
         <li className='menu-list-item'>
-            <div className='menu-item-header' onClick={toggleMenu}>
+            <ButtonIcon className='menu-item-header' onClick={toggleMenu}>
                 <h3>{section.title}</h3>
                 <IconFoldout show={show} />
-            </div>
+            </ButtonIcon>
             <p>{section.description}</p>
             <ul
                 className='navigation-list'
@@ -115,7 +115,7 @@ const Navigation = ({ history, location }) => {
     const showCloseAllButton = Object.values(state).some(i => i)
     const currentRoute = location.pathname
     return (
-        <nav className='navigation'>
+        <nav className='navigation' aria-label="Kildemenu">
             <div className='menu-header'>
                 <h3>Vælg kilde</h3>
                 <ButtonIcon
@@ -126,7 +126,7 @@ const Navigation = ({ history, location }) => {
                     Luk alle
                 </ButtonIcon>
             </div>
-            <ul className='menu-list'>
+            <ul className='menu-list'> 
                 {Object.values(menuSections).map(section => (
                     <NavigationSection
                         key={section.id}

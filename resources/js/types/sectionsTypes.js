@@ -92,7 +92,7 @@ export const Sections = (props) => {
 
             return (
                 <div className="section-container" key={section.keyName}>
-                    <h3>{section.title}</h3>
+                    { section.title && <h3>{section.title}</h3> }
                     <div key={section.keyName} className={`${className} test-${section.keyName}`}>
                         <SectionComponent
                             section={section}
@@ -893,7 +893,7 @@ const SECTION_THESIS_TYPES = {
     title: "Type",
     fields: FIELD_THESIS_ITEMS,
     render: function(data) {
-        return data.itemSelected
+        return data.value
     }
 }
 

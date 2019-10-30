@@ -27,6 +27,7 @@ const App = function(props) {
     }
     return (
         <>
+            <a class="offscreen skip-to-content" href="#content">Gå til hovedindhold</a>
             <Header />
             <div className="main">
                 <Navigation />
