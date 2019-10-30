@@ -20,6 +20,11 @@
 
 /* HEADER -------------------------------------------- */
 
+.logo {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .header {
   display: flex;
   background-color: $main-color;
@@ -146,6 +151,11 @@
   align-items: center;
   justify-content: flex-end;
   position: relative;
+  text-align: center;
+
+  > div {
+    padding: $spacing
+  }
 
   img {
     position: absolute;
@@ -515,9 +525,11 @@
     font-size: $s;
     font-weight: 700;
     margin-left: $spacing--tiny;
+    display: flex;
+    align-items: center;
   }
 
-  button {
+  button, a {
     color: $main-color;
     font-size: 14px;
     font-weight: 600;
@@ -591,3 +603,33 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
 	clip-path: none;
 	text-decoration: none;
 }
+
+/* MOBILE  ----------------------------------------- */
+
+.mobile-fallback {
+  display: none;
+  justify-content: center;
+  align-items: center;;
+  flex: 1;
+  padding: $spacing;
+  > p {
+    line-height: $xxxl;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .main, .footer, .header>button {
+    display: none
+  }
+
+  .mobile-fallback {
+    display: flex;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .main-hero h1 {
+    font-size: $xxxxl;
+  }
+}
+

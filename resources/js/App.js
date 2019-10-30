@@ -1,5 +1,5 @@
 import React from 'react'
-import { Route, Switch } from "react-router-dom";
+import { Route, Switch, withRouter } from "react-router-dom";
 
 import Header from './layout/Header'
 import Footer from './layout/Footer'
@@ -11,7 +11,20 @@ import Home from './pages/Home'
 import Citation  from './pages/Citation'
 import Page404 from './pages/Page404'
 
-const App = function() {
+let previoutUrlPath = null
+
+const App = function(props) {
+    // Tracking page change for WebTrekk
+    const urlPath = props.location.pathname
+    if (previoutUrlPath !== urlPath) {
+        previoutUrlPath = urlPath
+        wts.push(['send', 'click',
+            {
+                linkId:'SPA sidevisning',
+                customClickParameter:{ 10: `SPA URL : ${window.location.origin + urlPath}` }
+            }
+        ])
+    }
     return (
         <>
             <a class="offscreen skip-to-content" href="#content">Gå til hovedindhold</a>
@@ -29,9 +42,16 @@ const App = function() {
                 <Popout />
                 <CookieConsent />
             </div>
+            <div className="mobile-fallback">
+                <p >
+                    Læg mobiltelefonen og besøg litteraturlisteautomaten.dk via din tablet eller bærbare/stationære computer.
+                    <br/><br/>
+                    Herfra kan du komme igang med at lave din litteraturliste. 
+                </p>
+            </div>
             <Footer />
         </>
     )
 }
 
-export default App
+export default withRouter(App)

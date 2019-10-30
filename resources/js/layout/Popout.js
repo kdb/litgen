@@ -16,6 +16,12 @@ const DummyContent = ({title}) => {
 }
 
 const Popout = ({ popoutClose, sidebarPopout }) => {
+    if (sidebarPopout === null) {
+        const scrollableContainer = document.querySelector('.popout-content')
+        if (scrollableContainer) {
+            scrollableContainer.scrollTop = 0
+        }
+    }
     return (
         <div className={`popout-container ${sidebarPopout ? "popout-open" : ""}`} onClick={popoutClose}>
             <div className="popout" onClick={(e) => { e.stopPropagation() }}>

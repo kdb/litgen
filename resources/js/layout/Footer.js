@@ -10,10 +10,11 @@ const Footer = ({ popoutOpen }) => <footer className="footer">
         <div>
             <p>Bibliotekernes hjælp til din litteraturliste</p>
             <ul className="footer-list">
-                <li> <ButtonIcon onClick={() => popoutOpen("Om-litteraturlisteautomaten")}>Om litteraturlisteautomaten</ButtonIcon></li>
-                <li> <ButtonIcon onClick={() => popoutOpen("Kontakt")}>Kontakt</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Hjælp")}>Hjælp</ButtonIcon></li>
+                <li> <ButtonIcon onClick={() => popoutOpen("Om-litteraturlisteautomaten")}>Om litteraturlisteautomaten</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Cookiepolitik")}>Cookiepolitik</ButtonIcon></li>
+                <li> <a target="_blank" href="https://digst.dk/litteraturlisteautomaten-dk">Tilgængelighedserklæring</a></li>
+                <li> <ButtonIcon onClick={() => popoutOpen("Kontakt")}>Kontakt</ButtonIcon></li>
             </ul>
         </div>
     </div>
