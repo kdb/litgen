@@ -747,7 +747,6 @@ const movieBlurayType = {
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION,
         SECTION_MATERIAL_ID__url_false,
-        SECTION_ADDTIONAL_ANNOTATIONS
     ],
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
@@ -801,7 +800,6 @@ const movieStreamingType = {
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION,
         SECTION_MATERIAL_ID__url_true,
-        SECTION_ADDTIONAL_ANNOTATIONS
     ],
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
@@ -833,7 +831,6 @@ const movieOtherFormatType = {
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION,
         SECTION_MATERIAL_ID__url_false,
-        SECTION_ADDTIONAL_ANNOTATIONS
     ],
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
