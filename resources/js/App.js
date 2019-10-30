@@ -1,5 +1,5 @@
 import React from 'react'
-import { Route, Switch } from "react-router-dom";
+import { Route, Switch, withRouter } from "react-router-dom";
 
 import Header from './layout/Header'
 import Footer from './layout/Footer'
@@ -11,7 +11,20 @@ import Home from './pages/Home'
 import Citation  from './pages/Citation'
 import Page404 from './pages/Page404'
 
-const App = function() {
+let previoutUrlPath = null
+
+const App = function(props) {
+    // Tracking page change for WebTrekk
+    const urlPath = props.location.pathname
+    if (previoutUrlPath !== urlPath) {
+        previoutUrlPath = urlPath
+        wts.push(['send', 'click',
+            {
+                linkId:'SPA sidevisning',
+                customClickParameter:{ 10: `SPA URL : ${window.location.origin + urlPath}` }
+            }
+        ])
+    }
     return (
         <>
             <Header />
@@ -40,4 +53,4 @@ const App = function() {
     )
 }
 
-export default App
+export default withRouter(App)
