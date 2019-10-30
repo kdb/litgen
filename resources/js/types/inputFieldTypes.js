@@ -123,7 +123,7 @@ const FIELD_SERIE_TITLE = {
     keyName: "FIELD_SERIE_TITLE",
     fieldType: "input",
     name: null,
-    label: "Serietitle",
+    label: "Serietitel",
     placeholder: "Venner"
 }
 
@@ -562,7 +562,7 @@ const FIELD_NAME = {
     keyName: "FIELD_NAME",
     fieldType: "input",
     name: null,
-    label: null,
+    label: "Navn",
     placeholder: null
 }
 
