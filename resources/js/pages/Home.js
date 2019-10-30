@@ -91,14 +91,16 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
             />
             <div className='main-hero'>
                 <img src={HeroBackground} alt='' />
-                <h1>Start din litteraturliste her</h1>
-                <h2>
-                    Vælg en kilde fra menuen og opret en reference
-                </h2>
-                <p>
-                    (Alle kilder vil blive vist i APA-format og eksporteret i
-                    alfabetisk rækkefølge)
-                </p>
+                <div>
+                    <h1>Start din litteraturliste her</h1>
+                    <h2>
+                        Vælg en kilde fra menuen og opret en reference
+                    </h2>
+                    <p>
+                        (Alle kilder vil blive vist i APA-format og eksporteret i
+                        alfabetisk rækkefølge)
+                    </p>
+                </div>
             </div>
             <div>
                 <nav className='main-nav'>

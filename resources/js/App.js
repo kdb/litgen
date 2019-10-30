@@ -28,6 +28,13 @@ const App = function() {
                 <Popout />
                 <CookieConsent />
             </div>
+            <div className="mobile-fallback">
+                <p >
+                    Læg mobiltelefonen og besøg litteraturlisteautomaten.dk via din tablet eller bærbare/stationære computer.
+                    <br/><br/>
+                    Herfra kan du komme igang med at lave din litteraturliste. 
+                </p>
+            </div>
             <Footer />
         </>
     )
