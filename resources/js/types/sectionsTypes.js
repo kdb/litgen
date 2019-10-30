@@ -888,7 +888,7 @@ const SECTION_THESIS_TYPES = {
     title: "Type",
     fields: FIELD_THESIS_ITEMS,
     render: function(data) {
-        return data.itemSelected
+        return data.value
     }
 }
 
