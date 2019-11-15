@@ -30,7 +30,7 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}, {by}. Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}, {by}. http://{url}')
     })
 
     // LIT-134
@@ -59,7 +59,7 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. http://{url}')
     })
 
     // Alle felter udfyldt. DOI

@@ -136,7 +136,7 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. {url}')
     })
 
     // LIT-111

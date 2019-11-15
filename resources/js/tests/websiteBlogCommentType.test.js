@@ -27,7 +27,7 @@ describe('websiteBlogCommentType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [Blog kommentar]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [Blog kommentar]. {url}')
     })
 
     // Uden dato, men derudover alle andre felter.
@@ -50,7 +50,7 @@ describe('websiteBlogCommentType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i> [Blog kommentar]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i> [Blog kommentar]. {url}')
     })
 
     // Uden forfatter, men derudover alle andre felter.
@@ -80,7 +80,7 @@ describe('websiteBlogCommentType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i> [Blog kommentar]. ({pub år}, {pub dag}. {pub måned}). Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i> [Blog kommentar]. ({pub år}, {pub dag}. {pub måned}). {url}')
     })
 
     // Med angivelse af “Lokaliseringsdato”

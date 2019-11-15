@@ -28,7 +28,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}</i> [{nodetype}]. Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}</i> [{nodetype}]. http://{url}')
     })
 
     // Alle obligatoriske felter udfyldt + undertitel
@@ -56,7 +56,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{nodetype}]. Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{nodetype}]. http://{url}')
     })
 
     // Alle obligatoriske felter udfyld + ukendt komponist
@@ -85,7 +85,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}: {undertitel}</i>. ({år}). {by}, {land}: {forlag}. Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}: {undertitel}</i>. ({år}). {by}, {land}: {forlag}. http://{url}')
     })
 
     // Alle obligatoriske felter udfyldt + originalår
@@ -115,7 +115,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}</i>. {by}, {land}: {forlag}. Lokaliseret på http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}</i>. {by}, {land}: {forlag}. http://{url} (Originalværk udgivet {originalår})')
     })
 
     // Alle obligatoriske felter udfyldt + Titel på andet sprog + nummer på værk + nodetype + originalår.
@@ -155,7 +155,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. Lokaliseret på http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. http://{url} (Originalværk udgivet {originalår})')
     })
 
     // Alle obligatoriske felter udfyldt + Titel på andet sprog + nummer på værk + nodetype + originalår + URL eller databasenavn.
@@ -195,7 +195,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. Lokaliseret på http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. http://{url} (Originalværk udgivet {originalår})')
     })
 
 

@@ -248,7 +248,7 @@ describe('musicOtherFormatsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [{format}]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [{format}]. {by}, {land}: {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + år for indspilning

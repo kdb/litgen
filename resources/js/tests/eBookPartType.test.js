@@ -38,7 +38,7 @@ describe('eBookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). http://{url}')
     })
 
     // E-bog/online, DOI
@@ -126,7 +126,7 @@ describe('eBookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} & {redaktør2 initials}. {redaktør2 efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} & {redaktør2 initials}. {redaktør2 efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). http://{url}')
     })
 
     // Ved ukendt forfatter til del
@@ -162,7 +162,7 @@ describe('eBookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{kapitel}. ({år}). I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{kapitel}. ({år}). I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). http://{url}')
     })
 
     // Ved anonyn forfatter til del
@@ -198,7 +198,7 @@ describe('eBookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). Lokaliseret på http://{url}')
+        expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). http://{url}')
     })
 
     it('renders with original year', () => {
@@ -236,7 +236,7 @@ describe('eBookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> ({udgave}. udg., s. {side fra}-{side til}). Lokaliseret på http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> ({udgave}. udg., s. {side fra}-{side til}). http://{url} (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
