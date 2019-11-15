@@ -371,6 +371,7 @@ const newspaperType = {
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
         const date = sectionRender(SECTION_RELEASE_DATE__true, data)
+        const pageNr = sectionRender(SECTION_PAGE_NR__list, data)
         let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data)
         if (annotation) {
             annotation = ' [' + annotation + ']'
@@ -381,8 +382,8 @@ const newspaperType = {
             annotation + '. <i>' +
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
             sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
-            '</i>, ' +
-            sectionRender(SECTION_PAGE_NR__list, data) +
+            '</i>' +
+            (pageNr ? ', ' + pageNr : '') +
             (url ? '. ' + url : '')
     },
     sortKey: function (citation) {
