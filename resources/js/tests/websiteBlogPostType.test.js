@@ -27,7 +27,7 @@ describe('websiteBlogPostType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [Blog post]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {url}')
     })
 
     // Uden dato, men derudover alle andre felter.
@@ -50,7 +50,7 @@ describe('websiteBlogPostType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i> [Blog post]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i>. {url}')
     })
 
     // Uden forfatter, men derudover alle andre felter.
@@ -80,7 +80,7 @@ describe('websiteBlogPostType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i> [Blog post]. ({pub år}, {pub dag}. {pub måned}). {url}')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i>. ({pub år}, {pub dag}. {pub måned}). {url}')
     })
 
     // Med angivelse af “Lokaliseringsdato”
@@ -111,7 +111,7 @@ describe('websiteBlogPostType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [Blog post]. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
     })
 
     it('supplies a sort key', () => {

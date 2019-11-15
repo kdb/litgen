@@ -576,11 +576,11 @@ const websiteRender = (citation, type) => {
     if (author) {
         return author + ' (' +
             date[3] + '). <i>' +
-            sectionRender(SECTION_TITLE, citation) + '</i> [' + type + ']. ' +
+            sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
     }
     else {
-        return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i> [' + type + ']. (' +
+        return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. (' +
             date[3] + '). ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
     }
@@ -602,7 +602,7 @@ const websiteBlogPostType = {
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
     ],
-    render: citation => websiteRender(citation, 'Blog post'),
+    render: citation => websiteRender(citation, null),
     sortKey: citation => {
         const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
@@ -628,7 +628,7 @@ const websiteBlogCommentType = {
     urlSlug: 'webside-blog-kommentar',
     materialTitle: 'Blog kommentar',
     ...website_BASE,
-    render: citation => websiteRender(citation, 'Blog kommentar'),
+    render: citation => websiteRender(citation, null),
 }
 
 const websiteInformationType = {
@@ -637,7 +637,7 @@ const websiteInformationType = {
     urlSlug: 'webside-med-information',
     materialTitle: 'Information på en webside',
     ...website_BASE,
-    render: citation => websiteRender(citation, 'Information på en webside'),
+    render: citation => websiteRender(citation, null),
 }
 
 const websitePressReleaseType = {
@@ -655,7 +655,7 @@ const websiteWikipediaArticleType = {
     urlSlug: 'webside-wikipedia-artikel',
     materialTitle: 'Wikipedia artikel',
     ...website_BASE,
-    render: citation => websiteRender(citation, 'Wikipedia artikel'),
+    render: citation => websiteRender(citation, null),
 }
 
 const websiteOtherformatType = {
