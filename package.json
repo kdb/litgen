@@ -18,6 +18,7 @@
     "url": "git+https://github.com/reload/litgen.git"
   },
   "jest": {
+    "testMatch": ["<rootDir>/resources/js/**/?(*.)+(spec|test).[jt]s?(x)"],
     "setupFilesAfterEnv": [
       "<rootDir>/resources/js/util/setupTest.js"
     ],

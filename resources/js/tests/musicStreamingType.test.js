@@ -23,7 +23,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Streaming]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Streaming]. {url}')
     })
 
     // Alle obligatoriske felter udfyldt + kunstner:
@@ -59,7 +59,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url}')
     })
 
     // LIT-134
@@ -87,21 +87,21 @@ describe('musicStreamingType', () => {
             FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
         }
         let citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {pladeselskabets navn}. {url}')
 
         data.SECTION_MUSIC_RECORD = {
             FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
             FIELD_MUSIC_RECORD_CITY: '{by}',
         }
         citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}: {pladeselskabets navn}. {url}')
 
         data.SECTION_MUSIC_RECORD = {
             FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
             FIELD_MUSIC_RECORD_COUNTRY: '{land}'
         }
         citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {land}: {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter udfyldt + flere kunstnere.
@@ -147,7 +147,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}, {kunstnerfornavnsinitialer2}. {kunsterefternavn2} & {kunstnerfornavnsinitialer3}. {kunsterefternavn3}]. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}, {kunstnerfornavnsinitialer2}. {kunsterefternavn2} & {kunstnerfornavnsinitialer3}. {kunsterefternavn3}]. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter inklusiv tekstforfatter:
@@ -183,7 +183,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{tekstforfatterefternavn}, {tekstforfatterfornavnsinitialer}. (Tekstforfatter) & {komponistefternavn}, {komponistfornavnsinitialer}. (Komponist). ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{tekstforfatterefternavn}, {tekstforfatterfornavnsinitialer}. (Tekstforfatter) & {komponistefternavn}, {komponistfornavnsinitialer}. (Komponist). ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + “Ukendt komponist”:
@@ -218,7 +218,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + URL
@@ -245,7 +245,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + år for indspilning
@@ -276,7 +276,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url} ({år for indspilning})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url} ({år for indspilning})')
     })
 
     it('renders with all possible fields', () => {
@@ -306,7 +306,7 @@ describe('musicStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. Lokaliseret på {url} ({år for indspilning})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Streaming]. {by}, {land}: {pladeselskabets navn}. {url} ({år for indspilning})')
     })
 
     it('supplies a sort key', () => {

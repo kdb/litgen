@@ -30,7 +30,7 @@ describe('websiteOtherformat', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [{format}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i> [{format}]. {url}')
     })
 
     // Uden dato, men derudover alle andre felter.
@@ -56,7 +56,7 @@ describe('websiteOtherformat', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i> [{format}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i> [{format}]. {url}')
     })
 
     // Uden forfatter, men derudover alle andre felter.
@@ -89,7 +89,7 @@ describe('websiteOtherformat', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i> [{format}]. ({pub år}, {pub dag}. {pub måned}). Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i> [{format}]. ({pub år}, {pub dag}. {pub måned}). {url}')
     })
 
     // Med angivelse af “Lokaliseringsdato”

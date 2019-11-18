@@ -26,7 +26,7 @@ describe('audiobookStreamingType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Streaming]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Streaming]. {url}')
     })
 
     it('supplies a sort key', () => {

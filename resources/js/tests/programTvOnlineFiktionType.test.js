@@ -30,7 +30,7 @@ describe('programTvOnlineFiktionType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {url}')
     })
 
     // TV-fiktion serie: Alle obligatoriske felter + Titel på episode
@@ -69,7 +69,7 @@ describe('programTvOnlineFiktionType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). I: {producer initialer}. {producer efternavn} (Producent), <i>{titel}</i> [{uddybende oplysninger}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). I: {producer initialer}. {producer efternavn} (Producent), <i>{titel}</i> [{uddybende oplysninger}]. {url}')
     })
 
     it('supplies a sort key', () => {

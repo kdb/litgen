@@ -815,7 +815,7 @@ const SECTION_MATERIAL_ID = {
     ],
     render: function(data) {
         if (data.toggleIndex != 1) {
-            return 'Lokaliseret på ' + data.FIELD_URL_OR_DB
+            return data.FIELD_URL_OR_DB
         }
         else
         {
@@ -836,7 +836,7 @@ const SECTION_MATERIAL_ID__url_false = {
         }
     ],
     render: function (data, accessDate) {
-        return data.FIELD_URL_OR_DB ? 'Lokaliseret' + (accessDate ? ' den ' + accessDate : '') + ' på ' + data.FIELD_URL_OR_DB : ''
+        return data.FIELD_URL_OR_DB ? (accessDate ? 'Lokaliseret den ' + accessDate + ' på ' : '') + data.FIELD_URL_OR_DB : ''
     }
 }
 

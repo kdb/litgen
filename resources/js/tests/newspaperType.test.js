@@ -136,7 +136,7 @@ describe('newspaperType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>, s. 42. {url}')
     })
 
     // LIT-111
@@ -188,6 +188,38 @@ describe('newspaperType', () => {
 
         const citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel}. <i>{navn på avis}</i>, s. 3, s. 5, s. 10-20, s. 42')
+    })
+
+    it('renders without page numbers', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initialer}',
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
+                }]
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_DAY: '{dag}',
+                FIELD_MONTH: '{måned}',
+                FIELD_YEAR: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{artiklens titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            },
+            SECTION_NAME_OF_NEWSPAPER: {
+                FIELD_NAME_NEWSPAPER: '{navn på avis}'
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>. {url}')
     })
 
     it('supplies a sort key', () => {

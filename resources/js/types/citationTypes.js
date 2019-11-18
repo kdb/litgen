@@ -371,6 +371,7 @@ const newspaperType = {
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
         const date = sectionRender(SECTION_RELEASE_DATE__true, data)
+        const pageNr = sectionRender(SECTION_PAGE_NR__list, data)
         let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, data)
         if (annotation) {
             annotation = ' [' + annotation + ']'
@@ -381,8 +382,8 @@ const newspaperType = {
             annotation + '. <i>' +
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
             sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
-            '</i>, ' +
-            sectionRender(SECTION_PAGE_NR__list, data) +
+            '</i>' +
+            (pageNr ? ', ' + pageNr : '') +
             (url ? '. ' + url : '')
     },
     sortKey: function (citation) {
@@ -576,11 +577,11 @@ const websiteRender = (citation, type) => {
     if (author) {
         return author + ' (' +
             date[3] + '). <i>' +
-            sectionRender(SECTION_TITLE, citation) + '</i> [' + type + ']. ' +
+            sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
     }
     else {
-        return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i> [' + type + ']. (' +
+        return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. (' +
             date[3] + '). ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
     }
@@ -602,7 +603,7 @@ const websiteBlogPostType = {
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__url_true,
     ],
-    render: citation => websiteRender(citation, 'Blog post'),
+    render: citation => websiteRender(citation, null),
     sortKey: citation => {
         const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
@@ -628,7 +629,7 @@ const websiteBlogCommentType = {
     urlSlug: 'webside-blog-kommentar',
     materialTitle: 'Blog kommentar',
     ...website_BASE,
-    render: citation => websiteRender(citation, 'Blog kommentar'),
+    render: citation => websiteRender(citation, null),
 }
 
 const websiteInformationType = {
@@ -637,7 +638,7 @@ const websiteInformationType = {
     urlSlug: 'webside-med-information',
     materialTitle: 'Information på en webside',
     ...website_BASE,
-    render: citation => websiteRender(citation, 'Information på en webside'),
+    render: citation => websiteRender(citation, null),
 }
 
 const websitePressReleaseType = {
@@ -655,7 +656,7 @@ const websiteWikipediaArticleType = {
     urlSlug: 'webside-wikipedia-artikel',
     materialTitle: 'Wikipedia artikel',
     ...website_BASE,
-    render: citation => websiteRender(citation, 'Wikipedia artikel'),
+    render: citation => websiteRender(citation, null),
 }
 
 const websiteOtherformatType = {

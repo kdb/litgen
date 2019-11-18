@@ -29,7 +29,7 @@ describe('programTvOnlineFactType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Tilrettelægger). ({år}, {dag}. {måned}). <i>{titel}</i> [{uddybende oplysninger}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Tilrettelægger). ({år}, {dag}. {måned}). <i>{titel}</i> [{uddybende oplysninger}]. {url}')
     })
 
     it('renders with all data', () => {
@@ -61,7 +61,7 @@ describe('programTvOnlineFactType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Tilrettelægger) & {editor efternavn}, {editor fornavnsinitialer}. (Redaktør). ({år}, {dag}. {måned}). <i>{titel}</i> [{uddybende oplysninger}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Tilrettelægger) & {editor efternavn}, {editor fornavnsinitialer}. (Redaktør). ({år}, {dag}. {måned}). <i>{titel}</i> [{uddybende oplysninger}]. {url}')
     })
 
     it('supplies a sort key', () => {

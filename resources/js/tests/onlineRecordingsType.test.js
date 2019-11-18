@@ -31,7 +31,7 @@ describe('otherRecordingsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {url}')
     })
 
     it('renders with additional information', () => {
@@ -62,7 +62,7 @@ describe('otherRecordingsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {url}')
     })
 
     it('renders with author alias', () => {
@@ -94,7 +94,7 @@ describe('otherRecordingsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{alias}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. Lokaliseret på {url}')
+        expect(citationType.render(citation.data)).toEqual('{alias}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {url}')
     })
 
     it('supplies a sort key', () => {
