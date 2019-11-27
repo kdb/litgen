@@ -882,7 +882,12 @@ const SECTION_MATERIAL_ID__all_true = {
             field: FIELD_URL_OR_DB,
             required: true
         }
-    ]
+    ],
+    render: function (data, accessDate, italize = false) {
+        return (italize ? '<i>' : '') + data.FIELD_NAME_OF_SITE +
+            (italize ? '</i>' : '') +
+            '. ' + (accessDate ? 'Lokaliseret den ' + accessDate + ' på ' : '') + data.FIELD_URL_OR_DB
+    }
 }
 
 const SECTION_MATERIAL_ID_AND_DOI__all_true = {
@@ -899,7 +904,8 @@ const SECTION_MATERIAL_ID_AND_DOI__all_true = {
             field: FIELD_URL_OR_DB,
             required: true
         }
-    ]
+    ],
+    render: SECTION_MATERIAL_ID__all_true.render
 }
 
 

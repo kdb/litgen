@@ -342,7 +342,7 @@ const thesisType = {
             sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
             sectionRender(SECTION_EDUCATION_AND_INSTITUTION, data) + '. ' +
-            sectionRender(SECTION_MATERIAL_ID, data)
+            sectionRender(SECTION_MATERIAL_ID_AND_DOI__all_true, data)
     },
     sortKey: function (citation) {
         return sectionRender(SECTION_AUTHOR__thesis, citation) + ' (' +
@@ -580,12 +580,29 @@ const websiteRender = (citation, type) => {
         return author + ' (' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3])
     }
     else {
         return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. (' +
             date[3] + '). ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3])
+    }
+}
+
+const websiteBlogRender = (citation, type) => {
+    const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
+    const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
+    const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
+    if (author) {
+        return author + ' (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
+    }
+    else {
+        return sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
     }
 }
 
@@ -605,7 +622,7 @@ const websiteBlogPostType = {
         SECTION_LOCALIZATION_DATE,
         SECTION_MATERIAL_ID__all_true,
     ],
-    render: citation => websiteRender(citation, null),
+    render: citation => websiteBlogRender(citation, null),
     sortKey: citation => {
         const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
         return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)) + ' (' +
@@ -631,7 +648,7 @@ const websiteBlogCommentType = {
     urlSlug: 'webside-blog-kommentar',
     materialTitle: 'Blog kommentar',
     ...website_BASE,
-    render: citation => websiteRender(citation, null),
+    render: citation => websiteBlogRender(citation, null),
 }
 
 const websiteInformationType = {
@@ -873,7 +890,7 @@ const onlineRecordingsType = {
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_RECORDINGS, citation) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation)
     },
     sortKey: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation);
@@ -1243,7 +1260,7 @@ const visualArtworkOnline = {
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, data)
+            sectionRender(SECTION_MATERIAL_ID__all_true, data)
     },
     sortKey: visualArtworkPhysical.sortKey
 }
