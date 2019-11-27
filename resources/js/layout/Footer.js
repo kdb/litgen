@@ -13,7 +13,7 @@ const Footer = ({ popoutOpen }) => <footer className="footer">
                 <li> <ButtonIcon onClick={() => popoutOpen("Hjælp")}>Hjælp</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Om-litteraturlisteautomaten")}>Om litteraturlisteautomaten</ButtonIcon></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Cookiepolitik")}>Cookiepolitik</ButtonIcon></li>
-                <li> <a target="_blank" href="https://digst.dk/litteraturlisteautomaten-dk">Tilgængelighedserklæring</a></li>
+                <li> <a target="_blank" href="https://was.digst.dk/litteraturlisteautomaten-dk">Tilgængelighedserklæring</a></li>
                 <li> <ButtonIcon onClick={() => popoutOpen("Kontakt")}>Kontakt</ButtonIcon></li>
             </ul>
         </div>
