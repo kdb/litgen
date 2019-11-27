@@ -42,7 +42,7 @@ const App = function(props) {
                 <Popout />
                 <CookieConsent />
             </div>
-            <div className="mobile-fallback">
+            <div className="mobile-fallback" aria-hidden="true">
                 <p >
                     Læg mobiltelefonen og besøg litteraturlisteautomaten.dk via din tablet eller bærbare/stationære computer.
                     <br/><br/>
