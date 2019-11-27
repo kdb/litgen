@@ -45,7 +45,7 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
                     <Select 
                         isSearchable={false}
                         options={options} 
-                        defaultValue={options[options.findIndex(startValue)]}
+                        value={options[options.findIndex(startValue)]}
                         onChange={(e) => { history.push(`/opret/${e.urlSlug}`) }}
                         className="react-select-container"
                         />
