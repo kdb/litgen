@@ -1122,26 +1122,17 @@ const SECTION_MOVIE_PRODUCTION = {
 const SECTION_PROGRAM_PRODUCTION = {
     keyName: "SECTION_PROGRAM_PRODUCTION",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-2-col`,
+    className: `section-1-col`,
     title: "Produktionsselskab",
     fields: [
         {
             field: FIELD_NAME,
             required: true
-        },
-        {
-            field: FIELD_CITY,
-            required: true
-        },
-        {
-            field: FIELD_COUNTRY,
-            required: false
-        },
+        }
     ],
-    render: function (data) {
-        return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
-    }
-
+    // render: function (data) {
+    //     return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
+    // }
 }
 
 
@@ -1209,6 +1200,30 @@ const SECTION_INSTRUCTOR = {
     className: "section-author",
     title: "Instruktør",
     keyName: "SECTION_INSTRUCTOR",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ],
+    render: function (data, plain = false) {
+        const render = SECTION_AUTHOR__all_true.render(data)
+        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
+    }
+}
+
+const SECTION_INSTRUCTOR__with_checkbox = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Instruktør",
+    keyName: "SECTION_INSTRUCTOR__with_checkbox",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
@@ -1777,6 +1792,7 @@ export const SECTIONS_TYPES = {
     SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
     SECTION_INSTRUCTOR,
+    SECTION_INSTRUCTOR__with_checkbox,
     SECTION_PRODUCER,
     SECTION_PRODUCER__false,
     SECTION_MUSIC_COMPOSER,
