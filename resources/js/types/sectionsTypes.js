@@ -108,13 +108,14 @@ export const Sections = (props) => {
     )
 }
 
-const formatNames = (names, order, separator, initialPos = 0) => {
+const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') => {
     const formatName = (name) => {
         if (order.length == 1) {
             // Handle alias.
             return name[order[0]]
         }
-        return name[order[0]] + (initialPos == 0 ? '.' : '') + separator + name[order[1]] + (initialPos == 1 ? '.' : '');
+        return name[order[0]] + (firstNameFirst == 0 ? '.' : '') + separator + name[order[1]] +
+            (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '');
     }
 
     if (!names || names.length == 0) {
@@ -128,17 +129,27 @@ const formatNames = (names, order, separator, initialPos = 0) => {
         return formatName(names[0])
     }
     else {
-        const formattedNames = names.map(name => {
+        return names.map(name => {
             return formatName(name)
         })
-        const last = formattedNames.pop()
+    }
+}
+
+export const joinNames = (formattedNames) => {
+    if (formattedNames && Array.isArray(formattedNames)) {
+        if (formattedNames.length < 2) {
+            return formattedNames.join('');
+        }
         if (formattedNames.length < 7) {
-            return formattedNames.join(', ') + ' & ' + last
+            return formattedNames.slice(0, formattedNames.length - 1).join(', ') + ' & ' +
+                formattedNames[formattedNames.length - 1]
         }
         else {
-            return formattedNames.slice(0, 6).join(', ') + ', . . . ' + last
+            return formattedNames.slice(0, 6).join(', ') + ', . . . ' +
+                formattedNames[formattedNames.length - 1]
         }
     }
+    return formattedNames;
 }
 
 // ----------------------------------------------------------------
@@ -168,7 +179,7 @@ const SECTION_AUTHOR__all_true = {
         FIELD_AUTHOR_EDITOR,
         FIELD_AUTHOR_ALIAS
     ],
-    render: function (data, firstNameFirst = false) {
+    render: function (data, firstNameFirst = false, suffix = '') {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym."
         }
@@ -176,15 +187,15 @@ const SECTION_AUTHOR__all_true = {
             return
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ') + '.'
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ', 0, suffix) + '.'
         }
         if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
         }
 
         return firstNameFirst ?
-            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0) :
-            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
+            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)
     }
 }
 
@@ -1241,8 +1252,9 @@ const SECTION_PRODUCER_host_false = {
         FIELD_PODCAST_PRODUCER_IS_HOST
     ],
     render: function (data, ignored = false, noSuffix = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + (noSuffix ? '' : ' (Producer' + (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ', Vært' : '') + ')') : ''
+        const suffix = (noSuffix ? '' : '(Producer' + (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ', Vært' : '') + ')');
+        const render = SECTION_AUTHOR__all_true.render(data, false, suffix)
+        return render ? render : ''
     }
 }
 
@@ -1262,8 +1274,14 @@ const SECTION_HOST__false = {
         }
     ],
     checkboxes: [],
-    render: data => {
-        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+    render: (data, withSuffix = false) => {
+        return formatNames(
+            data.inputrows,
+            ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'],
+            ', ',
+            1,
+            (withSuffix ? '(Vært)' : '')
+        )
     }
 }
 
