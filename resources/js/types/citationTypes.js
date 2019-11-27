@@ -1,5 +1,5 @@
 import { NAVIGATION_MENU_TYPES, MATERIAL_TYPES } from './navigationTypes'
-import { SECTIONS_TYPES } from './sectionsTypes'
+import { SECTIONS_TYPES, joinNames } from './sectionsTypes'
 
 const {
     SECTION_AUTHOR__all_true,
@@ -148,9 +148,9 @@ const bookType = {
         SECTION_PUBLISHER
     ],
     render: function(citation) {
-        let author = sectionRender(SECTION_AUTHOR__all_true, citation)
+        let author = joinNames(sectionRender(SECTION_AUTHOR__all_true, citation))
         if (!author) {
-            let editor = sectionRender(SECTION_EDITOR, citation, true)
+            let editor = joinNames(sectionRender(SECTION_EDITOR, citation, true))
             if (editor) {
                 author =  editor + ' (Red.).'
             }
@@ -196,9 +196,9 @@ const eBookType = {
         SECTION_MATERIAL_ID
     ],
     render: function(citation) {
-        let author = sectionRender(SECTION_AUTHOR__eBook, citation)
+        let author = joinNames(sectionRender(SECTION_AUTHOR__eBook, citation))
         if (!author) {
-            author = sectionRender(SECTION_EDITOR, citation, true) + ' (Red.).'
+            author = joinNames(sectionRender(SECTION_EDITOR, citation, true)) + ' (Red.).'
         }
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
@@ -249,7 +249,7 @@ const bookPartType = {
         SECTION_PUBLISHER
     ],
     render: function(citation) {
-        let author = sectionRender(SECTION_AUTHOR__bookPart_part, citation)
+        let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
         const edition = sectionRender(SECTION_VERSION, citation)
         const publisher = sectionRender(SECTION_PUBLISHER, citation)
         const detail = renderDetail(edition, sectionRender(SECTION_PAGE_NR, citation))
@@ -257,14 +257,14 @@ const bookPartType = {
         if (author) {
             return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
+                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
                 publisher + '.' + edition[2]
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
-                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
+                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
                 publisher + '.' + edition[2]
         }
@@ -295,14 +295,14 @@ const eBookPartType = {
         SECTION_MATERIAL_ID
     ],
     render: function(citation) {
-        let author = sectionRender(SECTION_AUTHOR__bookPart_part, citation)
+        let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
         const edition = sectionRender(SECTION_VERSION, citation)
         const location = sectionRender(SECTION_MATERIAL_ID, citation)
         const detail = renderDetail(edition, sectionRender(SECTION_PAGE_NR, citation))
         if (author) {
             return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
+                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
                 location + edition[2]
         }
@@ -335,7 +335,7 @@ const thesisType = {
         SECTION_MATERIAL_ID
     ],
     render: function (data) {
-        return sectionRender(SECTION_AUTHOR__thesis, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__thesis, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
@@ -376,7 +376,7 @@ const newspaperType = {
         if (annotation) {
             annotation = ' [' + annotation + ']'
         }
-        return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' +
             date[3] + '). ' +
             sectionRender(SECTION_TITLE, data) +
             annotation + '. <i>' +
@@ -414,7 +414,7 @@ const nodeType = {
     render: function (data) {
         const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
         const type = sectionRender(SECTION_NODE_PIECE, data)
-        const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+        const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
         const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
         const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
         let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
@@ -468,7 +468,7 @@ const nodeOnlineType = {
     render: function (data) {
         const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
         const type = sectionRender(SECTION_NODE_PIECE, data)
-        const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+        const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
         const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
         const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
         let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
@@ -520,7 +520,7 @@ const journalType = {
         const title = sectionRender(SECTION_TITLE__journal, citation)
         const date = sectionRender(SECTION_RELEASE_DATE, citation)
         const issueYear = sectionRender(SECTION_YEAR_AND_NUMBER, citation)
-        const author = sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)
+        const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
         const pageNr = sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1])
         let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
         if (annotation) {
@@ -572,7 +572,7 @@ const journalOnlineType = {
 
 const websiteRender = (citation, type) => {
     const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
-    const author = sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)
+    const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
     const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
     if (author) {
         return author + ' (' +
@@ -606,7 +606,7 @@ const websiteBlogPostType = {
     render: citation => websiteRender(citation, null),
     sortKey: citation => {
         const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
-        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)) + ' (' +
             date[0] + ') ' +
             sectionRender(SECTION_TITLE, citation)
     }
@@ -900,7 +900,7 @@ const audiobookCdType = {
     ],
     render: function (data) {
         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
             publisher + '.'
@@ -924,7 +924,7 @@ const audiobookCassetteType = {
     sections: audiobookCdType.sections,
     render: function (data) {
         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Kassette]. ' +
             publisher + '.'
@@ -950,7 +950,7 @@ const audiobookStreamingType = {
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Streaming]. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
@@ -978,7 +978,7 @@ const audiobookOtherFormatsType = {
     ],
     render: function (data) {
         const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
-        return sectionRender(SECTION_AUTHOR__all_true, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, data) + ']. ' +
@@ -1007,10 +1007,20 @@ const audioPodcastType = {
     render: data => {
         const date = sectionRender(SECTION_RELEASE_DATE, data);
         const dateFormatted = (date[3] ? '(' + date[3] + '). ': '')
-        const host = sectionRender(SECTION_HOST__false, data);
+        const host = sectionRender(SECTION_HOST__false, data, true);
         const producer = sectionRender(SECTION_PRODUCER_host_false, data, !host);
-        return (producer ? producer + (host ? ' & ' : '') : '') +
-            (host ? host + ' (Vært)': '') +
+
+        let names = []
+        if (producer) {
+            // Concat ensures that the passed arguments are arrays, so
+            // it doesn't matter if producer is a string.
+            names = names.concat(producer)
+        }
+        if (host) {
+            names = names.concat(host)
+        }
+
+        return joinNames(names) +
             (host || producer ? '. ' + dateFormatted : '') +
             sectionRender(SECTION_NAME_OF_PODCAST
                           , data) + ' [Audio podcast]. ' +
@@ -1025,10 +1035,10 @@ const audioPodcastType = {
 }
 
 const musicRender = (format, dateField, data, extra) => {
-    const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
+    const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
     const date = sectionRender(dateField, data)
     const title = sectionRender(SECTION_MUSIC_TITLE, data)
-    const artists = sectionRender(SECTION_MUSIC_ARTIST, data)
+    const artists = joinNames(sectionRender(SECTION_MUSIC_ARTIST, data))
     const label = sectionRender(SECTION_MUSIC_RECORD, data)
     const songWriter = sectionRender(SECTION_MUSIC_SONG_WRITER, data)
     let labelDate = label[1] || label[2] ? [label[1], label[2]].filter(item => item).join(', ') : ''
@@ -1255,7 +1265,7 @@ const visualCartoonSerieType = {
     render: function(data) {
         const edition = sectionRender(SECTION_VERSION__edition_release, data)
         const publisher = sectionRender(SECTION_PUBLISHER, data)
-        return sectionRender(SECTION_AUTHOR__unknown_anonymous, data) + ' (' + edition[0] + '). <i>' +
+        return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
             publisher + '.' +
             edition[2]
@@ -1379,7 +1389,7 @@ const programTvFactsType = {
         SECTION_ADDTIONAL_ANNOTATIONS__true
     ],
     render: citation => {
-        const editor = sectionRender(SECTION_EDITOR, citation, true)
+        const editor = joinNames(sectionRender(SECTION_EDITOR, citation, true))
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
             (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
@@ -1410,7 +1420,7 @@ const programTvOnlineFactType = {
         .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
         .concat([SECTION_MATERIAL_ID__url_true]),
     render: citation => {
-        const editor = sectionRender(SECTION_EDITOR, citation, true)
+        const editor = joinNames(sectionRender(SECTION_EDITOR, citation, true))
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
             (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
