@@ -346,6 +346,12 @@
   grid-template-columns: repeat(2, 1fr);
 }
 
+.section-1-col {
+  > div {
+    margin-bottom: $spacing;
+  }
+}
+
 .section-container {
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;

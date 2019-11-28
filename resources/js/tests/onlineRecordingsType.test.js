@@ -23,15 +23,16 @@ describe('otherRecordingsType', () => {
                 FIELD_MONTH: '{måned}',
                 FIELD_DAY: '{dag}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             },
             SECTION_ADDTIONAL_ANNOTATIONS: {
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {site navn}. {url}')
     })
 
     it('renders with additional information', () => {
@@ -53,8 +54,9 @@ describe('otherRecordingsType', () => {
                 FIELD_MONTH: '{måned}',
                 FIELD_DAY: '{dag}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             },
             SECTION_ADDTIONAL_ANNOTATIONS: {
                 FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
@@ -62,7 +64,7 @@ describe('otherRecordingsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {site navn}. {url}')
     })
 
     it('renders with author alias', () => {
@@ -85,8 +87,9 @@ describe('otherRecordingsType', () => {
                 FIELD_MONTH: '{måned}',
                 FIELD_DAY: '{dag}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             },
             SECTION_ADDTIONAL_ANNOTATIONS: {
                 FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
@@ -94,7 +97,7 @@ describe('otherRecordingsType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{alias}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{alias}. [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{titel}</i> [{type af online optagelse}]. {site navn}. {url}')
     })
 
     it('supplies a sort key', () => {
@@ -116,8 +119,9 @@ describe('otherRecordingsType', () => {
                 FIELD_MONTH: '{måned}',
                 FIELD_DAY: '{dag}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             },
         }
 
