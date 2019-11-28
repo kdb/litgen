@@ -15,6 +15,7 @@ const Input = ({ id, label, required, placeholder = '', ...props }) => {
                 type='text'
                 id={id}
                 name='name'
+                aria-label={label || null}
                 {...props}
             />
         </>

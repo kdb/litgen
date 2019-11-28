@@ -6,7 +6,10 @@ import { IconClose } from '../components/Icons'
 
 const CookieConsent = ({ acceptCookies, popoutOpen , cookieAccepted }) => {
     return (
-        <div className={`cookie-container ${cookieAccepted ? "accepted" : ""}`}style={{display: cookieAccepted ? "none": "inherit"}}>
+        <div
+            aria-hidden={cookieAccepted ? "true" : null}
+            className={`cookie-container ${cookieAccepted ? "accepted" : ""}`}
+            style={{display: cookieAccepted ? "none": "inherit"}}>
             <ButtonIcon className="close" onClick={acceptCookies} >
                 <IconClose width="40" height="40"/>
             </ButtonIcon>

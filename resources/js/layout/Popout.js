@@ -23,7 +23,7 @@ const Popout = ({ popoutClose, sidebarPopout }) => {
         }
     }
     return (
-        <div className={`popout-container ${sidebarPopout ? "popout-open" : ""}`} onClick={popoutClose}>
+        <aside className={`popout-container ${sidebarPopout ? "popout-open" : ""}`} onClick={popoutClose}>
             <div className="popout" onClick={(e) => { e.stopPropagation() }}>
                 <div className="popout-close">
                     <ButtonIcon onClick={popoutClose} > <IconClose width="40" height="40"/> </ButtonIcon>
@@ -34,7 +34,7 @@ const Popout = ({ popoutClose, sidebarPopout }) => {
                 }
                </div>
             </div>
-        </div>
+        </aside>
     )
 }
 
