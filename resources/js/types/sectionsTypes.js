@@ -1362,7 +1362,10 @@ const SECTION_INSTRUCTOR__unknown = {
     ],
     checkboxes: [
         FIELD_MOVIE_INSTRUCTOR_UNKNOWN
-    ]
+    ],
+    render: data => {
+        return data.FIELD_MOVIE_INSTRUCTOR_UNKNOWN ? null : SECTION_INSTRUCTOR__with_checkbox.render(data)
+    }
 }
 
 const SECTION_PRODUCER = {
@@ -1402,7 +1405,8 @@ const SECTION_PRODUCER__false = {
             required: false
         }
     ],
-    checkboxes: []
+    checkboxes: [],
+    render: SECTION_PRODUCER.render
 }
 
 const SECTION_PRODUCER_host_false = {

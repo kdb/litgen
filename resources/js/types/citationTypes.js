@@ -770,119 +770,6 @@ const websiteInterviewType = {
     sortKey: websiteBlogPostType.sortKey
 }
 
-// const movieBlurayType = {
-//     id: '21',
-//     formatTitle: 'Film',
-//     type: 'movieBluray',
-//     urlSlug: 'film-bluray',
-//     materialTitle: 'Bluray',
-//     materialType: MATERIAL_MOVIE,
-//     navigationType: NAVIGATION_IMAGERY,
-//     navigationVisible: true,
-//     sections: [
-//         SECTION_TITLE__movie,
-//         SECTION_INSTRUCTOR__with_checkbox,
-//         SECTION_PRODUCER,
-//         SECTION_VERSION__release_year,
-//         SECTION_MOVIE_PRODUCTION,
-//         SECTION_MATERIAL_ID__url_false,
-//     ],
-//     render: function(citation) {
-//         const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
-//         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-//             (instructor ? ' & ' + instructor : '') + '. (' +
-//             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
-//             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Blu-ray]. ' +
-//             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
-//     },
-//     sortKey: function (citation) {
-//         return sectionRender(SECTION_PRODUCER, citation, false, true) + ' (' +
-//             sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
-//             sectionRender(SECTION_TITLE__movie, citation)
-//     }
-// }
-
-// const movieDvdType = {
-//     id: '22',
-//     formatTitle: 'Film',
-//     type: 'movieDvd',
-//     urlSlug: 'film-dvd',
-//     materialTitle: 'Dvd',
-//     materialType: MATERIAL_MOVIE,
-//     navigationType: NAVIGATION_IMAGERY,
-//     navigationVisible: false,
-//     sections: movieBlurayType.sections,
-//     render: function(citation) {
-//         const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
-//         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-//             (instructor ? ' & ' + instructor : '') + '. (' +
-//             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
-//             sectionRender(SECTION_TITLE__movie, citation) + "</i> [DVD]. " +
-//             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
-//     },
-//     sortKey: movieBlurayType.sortKey
-// }
-
-// const movieStreamingType = {
-//     id: '23',
-//     formatTitle: 'Film',
-//     type: 'movieStreaming',
-//     urlSlug: 'film-streaming',
-//     materialTitle: 'Streaming',
-//     materialType: MATERIAL_MOVIE,
-//     navigationType: NAVIGATION_IMAGERY,
-//     navigationVisible: false,
-//     sections: [
-//         SECTION_TITLE__movie,
-//         SECTION_INSTRUCTOR__with_checkbox,
-//         SECTION_PRODUCER,
-//         SECTION_VERSION__release_year,
-//         SECTION_MOVIE_PRODUCTION,
-//         SECTION_MATERIAL_ID__url_true,
-//     ],
-//     render: function(citation) {
-//         const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
-//         const production = sectionRender(SECTION_MOVIE_PRODUCTION, citation)
-//         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-//             (instructor ? ' & ' + instructor : '') + '. (' +
-//             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
-//             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Streaming]. ' +
-//             (production ? production + '. ' : '') +
-//             sectionRender(SECTION_MATERIAL_ID__url_true, citation)
-//     },
-//     sortKey: movieBlurayType.sortKey
-// }
-
-// const movieOtherFormatType = {
-//     id: '24',
-//     formatTitle: 'Film',
-//     type: 'movieOtherFormat',
-//     urlSlug: 'film-andet-format',
-//     materialTitle: 'Andet format',
-//     materialType: MATERIAL_MOVIE,
-//     navigationType: NAVIGATION_IMAGERY,
-//     navigationVisible: false,
-//     sections: [
-//         SECTION_DESCRIBE_FORMAT,
-//         SECTION_TITLE__movie,
-//         SECTION_INSTRUCTOR__with_checkbox,
-//         SECTION_PRODUCER,
-//         SECTION_VERSION__release_year,
-//         SECTION_MOVIE_PRODUCTION,
-//         SECTION_MATERIAL_ID__url_false,
-//     ],
-//     render: function(citation) {
-//         const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
-//         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
-//             (instructor ? ' & ' + instructor : '') + '. (' +
-//             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
-//             sectionRender(SECTION_TITLE__movie, citation) + '</i> [' +
-//             sectionRender(SECTION_DESCRIBE_FORMAT, citation) + ']. ' +
-//             sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
-//     },
-//     sortKey: movieBlurayType.sortKey
-// }
-
 const movieType = {
     id: '24',
     formatTitle: 'Film',
@@ -899,7 +786,22 @@ const movieType = {
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
-    ]
+    ],
+    render: function(citation) {
+        const instructor = sectionRender(SECTION_INSTRUCTOR__unknown, citation)
+        const production = sectionRender(SECTION_MOVIE_PRODUCTION__name__false, citation)
+        return sectionRender(SECTION_PRODUCER__false, citation, !instructor) +
+            (instructor ? ' & ' + instructor : '') + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
+            sectionRender(SECTION_TITLE__movie, citation) + '</i> [Film]. ' +
+            (production ? production + '. ' : '') +
+            sectionRender(SECTION_MATERIAL_ID__url_false, citation)
+    },
+    sortKey: function (citation) {
+        return sectionRender(SECTION_PRODUCER__false, citation, false, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
+            sectionRender(SECTION_TITLE__movie, citation)
+    }
 }
 
 const onlineRecordingsType = {
@@ -936,7 +838,6 @@ const onlineRecordingsType = {
             sectionRender(SECTION_TITLE_title, citation)
     }
 }
-
 
 const audiobookCdType = {
     id: '31',
@@ -1483,10 +1384,6 @@ const citationTypes = [
     websiteOtherformatType,
     websiteReviewType,
     websiteInterviewType,
-    // movieBlurayType,
-    // movieDvdType,
-    // movieStreamingType,
-    // movieOtherFormatType,
     movieType,
     onlineRecordingsType,
     audiobookCdType,
@@ -1503,12 +1400,6 @@ const citationTypes = [
     visualChildrenBookType,
     visualArtworkPhysical,
     visualArtworkOnline,
-    // programTvFictionType,
-    // programTvFictionSerierType,
-    // programTvFactsType,
-    // programTvOnlineFactType,
-    // programTvOnlineFiktionType,
-    // programTvOnlineFictionSerierType,
     programOnly,
     programSerie,
     programEpisode,
