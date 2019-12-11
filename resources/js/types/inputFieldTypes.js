@@ -70,7 +70,7 @@ const FIELD_PUBLISHER_NAME = {
     fieldType: "input",
     name: "Forlag",
     label: "Navn",
-    placeholder: "Dansklærerforenings Forlag"
+    placeholder: "Dansklærerforeningens Forlag"
 }
 
 const FIELD_PUBLISHER_COUNTRY = {
@@ -263,7 +263,7 @@ const FIELD_EDITOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B"
+    placeholder: "B, B.P eller H.-C"
 }
 
 const FIELD_EDITOR_LAST_NAME = {
@@ -272,7 +272,7 @@ const FIELD_EDITOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Solveig"
+    placeholder: "Christensen eller Larsen-Ledet"
 }
 
 const FIELD_AUTHOR_FIRST_NAME = {
@@ -281,7 +281,7 @@ const FIELD_AUTHOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B"
+    placeholder: "B, B.P eller H.-C"
 }
 
 const FIELD_AUTHOR_LAST_NAME = {
@@ -290,7 +290,7 @@ const FIELD_AUTHOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Solveig"
+    placeholder: "Christensen eller Larsen-Ledet"
 }
 
 const FIELD_AUTHOR_ALIAS = {
@@ -352,7 +352,7 @@ const FIELD_AUTHOR_EDITOR = {
     keyName: "FIELD_AUTHOR_EDITOR",
     fieldType: "checkbox",
     name: null,
-    label: "Kun redaktør",
+    label: "Ingen forfatter, kun redaktør",
     placeholder: null
 }
 
@@ -598,7 +598,7 @@ const FIELD_THESIS_ITEMS = {
     keyName: "FIELD_ART_VISITED",
     fieldType: "dropdown",
     name: null,
-    items: ["Bachelorprojekt", "Kandidatspeciale", "Master", "PhD-afhandling"],
+    items: ["Bachelorprojekt", "Kandidatspeciale", "Master", "Ph.d.-afhandling"],
     placeholder: "Vælg type af afhandling",
 }
 

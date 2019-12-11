@@ -34,7 +34,7 @@ let menuSections = {
     [NAVIGATION_AUDIBLE]: {
         id: NAVIGATION_AUDIBLE,
         title: 'lyd',
-        description: 'F.eks.: musik, lydbog, podcast & radio.',
+        description: 'F.eks.: musik, lydbog & podcast.',
         bibliographies: []
     },
     [NAVIGATION_TEXT]: {

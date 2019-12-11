@@ -628,8 +628,8 @@ const websiteBlogPostType = {
     id: '11',
     formatTitle: 'Webside / Internetkilde',
     type: 'websiteBlogPost',
-    urlSlug: 'webside-blog-post',
-    materialTitle: 'Blog post',
+    urlSlug: 'webside-blogindlæg',
+    materialTitle: 'Blogindlæg',
     materialType: MATERIAL_WEBSITE,
     navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
@@ -663,8 +663,8 @@ const website_BASE = {
 const websiteBlogCommentType = {
     id: '12',
     type: 'websiteBlogComment',
-    urlSlug: 'webside-blog-kommentar',
-    materialTitle: 'Blog kommentar',
+    urlSlug: 'webside-blogkommentar',
+    materialTitle: 'Blogkommentar',
     ...website_BASE,
     render: citation => websiteBlogRender(citation, null),
 }
@@ -690,8 +690,8 @@ const websitePressReleaseType = {
 const websiteWikipediaArticleType = {
     id: '16',
     type: 'websiteWikipediaArticle',
-    urlSlug: 'webside-wikipedia-artikel',
-    materialTitle: 'Wikipedia artikel',
+    urlSlug: 'webside-artikel-på-wikipedia',
+    materialTitle: 'Artikel på Wikipedia',
     ...website_BASE,
     render: citation => websiteRender(citation, null),
 }
