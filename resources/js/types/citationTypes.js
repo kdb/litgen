@@ -24,6 +24,8 @@ const {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER__name,
+    SECTION_PUBLISHER__name__false,
     SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
@@ -32,6 +34,7 @@ const {
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_EDUCATION_AND_INSTITUTION__name__false,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
@@ -42,12 +45,14 @@ const {
     SECTION_ADDTIONAL_ANNOTATIONS,
     SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
+    SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
     SECTION_PRODUCER__false,
     SECTION_PRODUCER_host_false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_RECORD__name__false,
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
@@ -145,7 +150,7 @@ const bookType = {
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
         SECTION_VERSION__edition_release,
-        SECTION_PUBLISHER
+        SECTION_PUBLISHER__name
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__all_true, citation))
@@ -246,7 +251,7 @@ const bookPartType = {
         SECTION_EDITOR__true,
         SECTION_TITLE,
         SECTION_VERSION,
-        SECTION_PUBLISHER
+        SECTION_PUBLISHER__name
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
@@ -331,7 +336,7 @@ const thesisType = {
         SECTION_TITLE,
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,
-        SECTION_EDUCATION_AND_INSTITUTION,
+        SECTION_EDUCATION_AND_INSTITUTION__name__false,
         SECTION_MATERIAL_ID
     ],
     render: function (data) {
@@ -409,7 +414,7 @@ const nodeType = {
         SECTION_TITLE_ORIGINAL_LANGUAGE,
         SECTION_MUSIC_COMPOSER,
         SECTION_VERSION__releaseyear_orginalyear,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
     ],
     render: function (data) {
         const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
@@ -746,7 +751,7 @@ const movieBlurayType = {
         SECTION_INSTRUCTOR,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
-        SECTION_MOVIE_PRODUCTION,
+        SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
@@ -799,7 +804,7 @@ const movieStreamingType = {
         SECTION_INSTRUCTOR,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
-        SECTION_MOVIE_PRODUCTION,
+        SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_true,
     ],
     render: function(citation) {
@@ -830,7 +835,7 @@ const movieOtherFormatType = {
         SECTION_INSTRUCTOR,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
-        SECTION_MOVIE_PRODUCTION,
+        SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
@@ -895,7 +900,7 @@ const audiobookCdType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_true,
+        SECTION_PUBLISHER__name,
         SECTION_VERSION__release_year
     ],
     render: function (data) {
@@ -945,7 +950,7 @@ const audiobookStreamingType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_VERSION__release_year,
         SECTION_MATERIAL_ID__url_true
     ],
@@ -972,7 +977,7 @@ const audiobookOtherFormatsType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_VERSION__release_year,
         SECTION_MATERIAL_ID__url_false
     ],
@@ -1081,7 +1086,7 @@ const musicOtherFormatsType = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR,
-        SECTION_MUSIC_RECORD,
+        SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
@@ -1114,7 +1119,7 @@ const musicStreamingType = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR,
-        SECTION_MUSIC_RECORD,
+        SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_true,
     ],
@@ -1140,7 +1145,7 @@ const musicCDType = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR__copyright_true,
-        SECTION_MUSIC_RECORD,
+        SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ],
     render: function (data) {
@@ -1259,7 +1264,7 @@ const visualCartoonSerieType = {
         SECTION_TITLE,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_VERSION__edition_release,
-        SECTION_PUBLISHER,
+        SECTION_PUBLISHER__name,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(data) {
