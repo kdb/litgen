@@ -1144,19 +1144,19 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
-            required: false
+            required: true
         },
         {
             field: FIELD_AUTHOR_FIRST_NAME,
-            required: false
+            required: true
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS
     ],
-    render: data => {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Manuskriptforfatter)' : ''
+    render: (data, noSuffix) => {
+        const suffix = noSuffix ? '' : '(Manuskriptforfatter)'
+        return SECTION_AUTHOR__all_true.render(data, false, suffix)
     }
 }
 
@@ -1263,8 +1263,8 @@ const SECTION_PRODUCER = {
         }
     ],
     checkboxes: [],
-    render: function (data, isInstructor = false, noSuffix = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
+    render: function (data, isInstructor = false, noSuffix = false, firstNameFirst = false) {
+        const render = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
         return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
     }
 }
@@ -1698,7 +1698,7 @@ const SECTION_SERIE = {
             required: true
         },
     ],
-    render: data => [data.FIELD_SEASON_NR, data.FIELD_EPISODE_NR]
+    render: data => '(Sæson ' + data.FIELD_SEASON_NR + ', Episode ' + data.FIELD_EPISODE_NR + ')'
 }
 
 const SECTION_ORGANIZER = {

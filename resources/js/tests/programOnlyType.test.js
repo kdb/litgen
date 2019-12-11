@@ -110,8 +110,6 @@ describe('programOnly', () => {
             },
             SECTION_PROGRAM_PRODUCTION: {
                 FIELD_NAME: '{produktionsselskab}',
-                FIELD_CITY: '{by}',
-                FIELD_COUNTRY: '{city}'
             },
             SECTION_ADDTIONAL_ANNOTATIONS__true: {
                 FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'

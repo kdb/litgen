@@ -1595,7 +1595,7 @@ const programEpisode = {
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: false,
     sections: [
-        SECTION_TITLE_title,
+        SECTION_TITLE_serie,
         SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PROGRAM_SCRIPT_WRITER,
         SECTION_PRODUCER,
@@ -1604,7 +1604,28 @@ const programEpisode = {
         SECTION_PROGRAM_PRODUCTION,
         SECTION_ADDTIONAL_ANNOTATIONS__true,
         SECTION_MATERIAL_ID__url_false
-    ]
+    ],
+    render: citation => {
+        let names = [sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)]
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        names = names.concat(sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation))
+        const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
+        return joinNames(names) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            title[1] + ' ' + sectionRender(SECTION_SERIE, citation) + ' [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. I: ' +
+            sectionRender(SECTION_PRODUCER, citation, false, false, true) +
+            '. <i>' + title[0] + '</i>. ' +
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.' +
+            (url ? ' ' + url : '')
+
+    },
+    sortKey: citation => {
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        return sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            title[0]
+    }
 }
 
 // -----------------------------------
