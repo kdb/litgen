@@ -77,6 +77,7 @@ const {
     FIELD_EPISODE_TITLE,
     FIELD_TYPE_OF_RECORDINGS,
     FIELD_NAME_OF_SITE,
+    FIELD_NAME_OF_PUBLISHER,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -908,6 +909,23 @@ const SECTION_MATERIAL_ID_AND_DOI__all_true = {
     render: SECTION_MATERIAL_ID__all_true.render
 }
 
+const SECTION_MATERIAL_ID_AND_DOI__publisher__true = {
+    keyName: "SECTION_MATERIAL_ID_AND_DOI__publisher__true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "URL, databasenavn eller DOI",
+    fields: [
+        {
+            field: FIELD_NAME_OF_PUBLISHER,
+            required: true
+        },
+        {
+            field: FIELD_URL_OR_DB,
+            required: true
+        }
+    ]
+}
+
 
 // ----------------------------------------------------------------
 
@@ -1735,6 +1753,7 @@ export const SECTIONS_TYPES = {
     SECTION_MATERIAL_ID__url_true,
     SECTION_MATERIAL_ID__all_true,
     SECTION_MATERIAL_ID_AND_DOI__all_true,
+    SECTION_MATERIAL_ID_AND_DOI__publisher__true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
