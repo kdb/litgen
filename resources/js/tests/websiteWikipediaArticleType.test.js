@@ -1,7 +1,7 @@
 import {submitCitation, getCitationType } from './utils'
 
 describe('websiteWikipediaArticleType', () => {
-    const citationType = getCitationType('webside-wikipedia-artikel')
+    const citationType = getCitationType('webside-artikel-på-wikipedia')
 
     // Alle obligatoriske felter:
     it('renders simple case', () => {

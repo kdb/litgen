@@ -1,7 +1,7 @@
 import {submitCitation, getCitationType } from './utils'
 
 describe('websiteBlogCommentType', () => {
-    const citationType = getCitationType('webside-blog-kommentar')
+    const citationType = getCitationType('webside-blogkommentar')
 
     // Alle obligatoriske felter:
     it('renders simple case', () => {
