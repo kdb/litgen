@@ -1600,6 +1600,7 @@ const programEpisode = {
         SECTION_PROGRAM_SCRIPT_WRITER,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
+        SECTION_SERIE,
         SECTION_PROGRAM_PRODUCTION,
         SECTION_ADDTIONAL_ANNOTATIONS__true,
         SECTION_MATERIAL_ID__url_false
