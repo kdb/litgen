@@ -486,7 +486,7 @@ const SECTION_VERSION__releaseyear_orginalyear = {
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-publisher`,
-    title: "Forlag"
+    title: "Forlag",
 }
 
 
@@ -512,6 +512,30 @@ const SECTION_PUBLISHER = {
         return (loc ? loc + ': ' : '') + data.FIELD_PUBLISHER_NAME
     }
 }
+
+const SECTION_PUBLISHER__name = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER__name",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: true
+        }
+    ],
+    render: data => data.FIELD_PUBLISHER_NAME
+};
+
+const SECTION_PUBLISHER__name__false = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER__name__false",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: false
+        }
+    ],
+    render: data => data.FIELD_PUBLISHER_NAME
+};
 
 const SECTION_PUBLISHER__eBook = {
     ...SECTION_PUBLISHER__base,
@@ -937,6 +961,21 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
     }
 }
 
+const SECTION_EDUCATION_AND_INSTITUTION__name__false = {
+    keyName: "SECTION_EDUCATION_AND_INSTITUTION__name__false",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-education-and-institution`,
+    title: "Uddannelse & Institution",
+    fields: [
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
+            required: false
+        }
+    ],
+    render: data => data.FIELD_EDUCATION_AND_INSTITUTION_NAME
+};
+
+
 // ----------------------------------------------------------------
 
 // MISSING
@@ -1118,6 +1157,20 @@ const SECTION_MOVIE_PRODUCTION = {
         return (loc ? loc + ': ' : '') + data.FIELD_MOVIE_PRODUCTION_NAME
     }
 }
+
+const SECTION_MOVIE_PRODUCTION__name__false = {
+    keyName: "SECTION_MOVIE_PRODUCTION__name__false",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "Filmselskab",
+    fields: [
+        {
+            field: FIELD_MOVIE_PRODUCTION_NAME,
+            required: false
+        }
+    ],
+    render: data => data.FIELD_MOVIE_PRODUCTION_NAME
+};
 
 const SECTION_PROGRAM_PRODUCTION = {
     keyName: "SECTION_PROGRAM_PRODUCTION",
@@ -1419,6 +1472,21 @@ const SECTION_MUSIC_RECORD = {
         return [data.FIELD_MUSIC_RECORD_NAME, data.FIELD_MUSIC_RECORD_CITY, data.FIELD_MUSIC_RECORD_COUNTRY]
     }
 }
+
+const SECTION_MUSIC_RECORD__name__false = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-1-col",
+    title: "Pladeselskab",
+    keyName: "SECTION_MUSIC_RECORD__name__false",
+    fields: [
+        {
+            field: FIELD_MUSIC_RECORD_NAME,
+            required: false
+        }
+    ],
+    render: data => data.FIELD_MUSIC_RECORD_NAME
+};
+
 
 const SECTION_MUSIC_TITLE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1729,6 +1797,8 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER__name,
+    SECTION_PUBLISHER__name__false,
     SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
@@ -1739,6 +1809,7 @@ export const SECTIONS_TYPES = {
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_EDUCATION_AND_INSTITUTION__name__false,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
@@ -1748,11 +1819,13 @@ export const SECTIONS_TYPES = {
     SECTION_ADDTIONAL_ANNOTATIONS,
     SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
+    SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
     SECTION_INSTRUCTOR__with_checkbox,
     SECTION_PRODUCER,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_RECORD__name__false,
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,

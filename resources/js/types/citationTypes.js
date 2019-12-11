@@ -24,6 +24,8 @@ const {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER__name,
+    SECTION_PUBLISHER__name__false,
     SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
@@ -34,6 +36,7 @@ const {
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_EDUCATION_AND_INSTITUTION__name__false,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
@@ -44,12 +47,14 @@ const {
     SECTION_ADDTIONAL_ANNOTATIONS,
     SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
+    SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
     SECTION_INSTRUCTOR__with_checkbox,
     SECTION_PRODUCER,
     SECTION_PRODUCER_host_false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_RECORD__name__false,
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
@@ -146,7 +151,7 @@ const bookType = {
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
         SECTION_VERSION__edition_release,
-        SECTION_PUBLISHER
+        SECTION_PUBLISHER__name
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__all_true, citation))
@@ -158,7 +163,7 @@ const bookType = {
         }
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
         const editionRender = edition[1] ? ' (' + edition[1] + ')' : ''
-        const publisher = sectionRender(SECTION_PUBLISHER, citation)
+        const publisher = sectionRender(SECTION_PUBLISHER__name, citation)
         if (!author) {
             // Special case for neither author nor editor.
             return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>. ('
@@ -247,12 +252,12 @@ const bookPartType = {
         SECTION_EDITOR__true,
         SECTION_TITLE,
         SECTION_VERSION,
-        SECTION_PUBLISHER
+        SECTION_PUBLISHER__name
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
         const edition = sectionRender(SECTION_VERSION, citation)
-        const publisher = sectionRender(SECTION_PUBLISHER, citation)
+        const publisher = sectionRender(SECTION_PUBLISHER__name, citation)
         const detail = renderDetail(edition, sectionRender(SECTION_PAGE_NR, citation))
 
         if (author) {
@@ -332,7 +337,7 @@ const thesisType = {
         SECTION_TITLE,
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,
-        SECTION_EDUCATION_AND_INSTITUTION,
+        SECTION_EDUCATION_AND_INSTITUTION__name__false,
         SECTION_MATERIAL_ID_AND_DOI__all_true,
     ],
     render: function (data) {
@@ -340,7 +345,7 @@ const thesisType = {
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
-            sectionRender(SECTION_EDUCATION_AND_INSTITUTION, data) + '. ' +
+            sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__false, data) + '. ' +
             sectionRender(SECTION_MATERIAL_ID_AND_DOI__all_true, data)
     },
     sortKey: function (citation) {
@@ -410,14 +415,14 @@ const nodeType = {
         SECTION_TITLE_ORIGINAL_LANGUAGE,
         SECTION_MUSIC_COMPOSER,
         SECTION_VERSION__releaseyear_orginalyear,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
     ],
     render: function (data) {
         const date = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
         const type = sectionRender(SECTION_NODE_PIECE, data)
         const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
         const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
-        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__name__false, data)
         let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
 
         if (composer) {
@@ -764,7 +769,7 @@ const movieBlurayType = {
         SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
-        SECTION_MOVIE_PRODUCTION,
+        SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
@@ -817,7 +822,7 @@ const movieStreamingType = {
         SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
-        SECTION_MOVIE_PRODUCTION,
+        SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_true,
     ],
     render: function(citation) {
@@ -848,7 +853,7 @@ const movieOtherFormatType = {
         SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
-        SECTION_MOVIE_PRODUCTION,
+        SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
@@ -858,7 +863,7 @@ const movieOtherFormatType = {
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [' +
             sectionRender(SECTION_DESCRIBE_FORMAT, citation) + ']. ' +
-            sectionRender(SECTION_MOVIE_PRODUCTION, citation) + '.'
+            sectionRender(SECTION_MOVIE_PRODUCTION__name__false, citation) + '.'
     },
     sortKey: movieBlurayType.sortKey
 }
@@ -913,11 +918,11 @@ const audiobookCdType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_true,
+        SECTION_PUBLISHER__name,
         SECTION_VERSION__release_year
     ],
     render: function (data) {
-        const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__name, data)
         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
@@ -941,7 +946,7 @@ const audiobookCassetteType = {
     navigationVisible: false,
     sections: audiobookCdType.sections,
     render: function (data) {
-        const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__name, data)
         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [Kassette]. ' +
@@ -963,7 +968,7 @@ const audiobookStreamingType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_VERSION__release_year,
         SECTION_MATERIAL_ID__url_true
     ],
@@ -990,12 +995,12 @@ const audiobookOtherFormatsType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_VERSION__release_year,
         SECTION_MATERIAL_ID__url_false
     ],
     render: function (data) {
-        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__name__false, data)
         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [' +
@@ -1057,17 +1062,15 @@ const musicRender = (format, dateField, data, extra) => {
     const date = sectionRender(dateField, data)
     const title = sectionRender(SECTION_MUSIC_TITLE, data)
     const artists = joinNames(sectionRender(SECTION_MUSIC_ARTIST, data))
-    const label = sectionRender(SECTION_MUSIC_RECORD, data)
+    const label = sectionRender(SECTION_MUSIC_RECORD__name__false, data)
     const songWriter = sectionRender(SECTION_MUSIC_SONG_WRITER, data)
-    let labelDate = label[1] || label[2] ? [label[1], label[2]].filter(item => item).join(', ') : ''
     if (composer) {
         return (songWriter ? songWriter + ' (Tekstforfatter) & ' : '') +
             composer + (songWriter ? ' (Komponist). ' : ' ') +
             (date[0] ? '(' + date[0] + '). ' : '') +
             title[0] + (artists ? ' [Indspillet af ' + artists + ']' : '') +
             '. På <i>' + title[1] + '</i> [' +
-            format + '].' +
-            (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '') +
+            format + '].' + (label ? ' ' + label + '.' : '') +
             (extra ? extra : '') +
             (date[1] ? ' (' + date[1] + ')' : '')
     }
@@ -1075,9 +1078,7 @@ const musicRender = (format, dateField, data, extra) => {
         return title[0] + (artists ? ' [Indspillet af ' + artists + ']. ' : '. ') +
             (date[0] ? '(' + date[0] + '). ' : '') +
             'På <i>' + title[1] + '</i> [' +
-            format + '].' +
-            (label[0] ? ' ' + ((labelDate ? labelDate + ': ' : '') + label[0] + '.') : '') +
-            (extra ? extra : '') +
+            format + '].' + (label ? ' ' + label + '.' : '') + (extra ? extra : '') +
             (date[1] ? ' (' + date[1] + ')' : '')
     }
 
@@ -1099,7 +1100,7 @@ const musicOtherFormatsType = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR,
-        SECTION_MUSIC_RECORD,
+        SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
@@ -1132,7 +1133,7 @@ const musicStreamingType = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR,
-        SECTION_MUSIC_RECORD,
+        SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_true,
     ],
@@ -1158,7 +1159,7 @@ const musicCDType = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR__copyright_true,
-        SECTION_MUSIC_RECORD,
+        SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ],
     render: function (data) {
@@ -1277,12 +1278,12 @@ const visualCartoonSerieType = {
         SECTION_TITLE,
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_VERSION__edition_release,
-        SECTION_PUBLISHER,
+        SECTION_PUBLISHER__name,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(data) {
         const edition = sectionRender(SECTION_VERSION__edition_release, data)
-        const publisher = sectionRender(SECTION_PUBLISHER, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__name, data)
         return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' + edition[0] + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' + edition[1] + '). ' +
             publisher + '.' +

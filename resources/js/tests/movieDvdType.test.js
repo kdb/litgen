@@ -1,6 +1,6 @@
 import {submitCitation, getCitationType } from './utils'
 
-describe('movieDvdType', () => {
+describe.skip('movieDvdType', () => {
     const citationType = getCitationType('film-dvd')
 
     it('renders simple case', () => {
