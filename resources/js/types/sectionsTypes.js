@@ -48,6 +48,7 @@ const {
     FIELD_MOVIE_PRODUCTION_CITY,
     FIELD_MOVIE_PRODUCTION_COUNTRY,
     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MOVIE_INSTRUCTOR_UNKNOWN,
     FIELD_MUSIC_COMPOSER_UKNOWN,
     FIELD_MUSIC_RECORD_NAME,
     FIELD_MUSIC_RECORD_CITY,
@@ -1344,6 +1345,29 @@ const SECTION_INSTRUCTOR__with_checkbox = {
     }
 }
 
+const SECTION_INSTRUCTOR__unknown = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Instruktør",
+    keyName: "SECTION_INSTRUCTOR__unknown",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_MOVIE_INSTRUCTOR_UNKNOWN
+    ],
+    render: data => {
+        return data.checkboxes.FIELD_MOVIE_INSTRUCTOR_UNKNOWN ? null : SECTION_INSTRUCTOR__with_checkbox.render(data)
+    }
+}
+
 const SECTION_PRODUCER = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
@@ -1364,6 +1388,25 @@ const SECTION_PRODUCER = {
         const render = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
         return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
     }
+}
+
+const SECTION_PRODUCER__false = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Producer",
+    keyName: "SECTION_PRODUCER__false",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: false
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: false
+        }
+    ],
+    checkboxes: [],
+    render: SECTION_PRODUCER.render
 }
 
 const SECTION_PRODUCER_host_false = {
@@ -1887,6 +1930,7 @@ export const SECTIONS_TYPES = {
     SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
     SECTION_INSTRUCTOR__with_checkbox,
+    SECTION_INSTRUCTOR__unknown,
     SECTION_PRODUCER,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
@@ -1911,6 +1955,7 @@ export const SECTIONS_TYPES = {
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
     SECTION_NAME_OF_PODCAST,
+    SECTION_PRODUCER__false,
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,
     SECTION_TITLE_serie,
