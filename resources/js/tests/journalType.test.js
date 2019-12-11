@@ -21,7 +21,7 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesår}'
             },
             SECTION_PAGE_NR__list: {
@@ -62,7 +62,8 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
+                FIELD_YEAR: '{udgivelsesår}',
             },
             SECTION_PAGE_NR__list: {
                 fields: [
@@ -83,22 +84,18 @@ describe('journalType', () => {
         }
 
         let citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. (s.d.). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42.')
-
-        data.SECTION_RELEASE_DATE.FIELD_YEAR = '{udgivelsesår}'
-        citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42.')
 
-        data.SECTION_RELEASE_DATE.FIELD_MONTH = '{udgivelsesmåned}'
+        data.SECTION_RELEASE_DATE__year__true.FIELD_MONTH = '{udgivelsesmåned}'
         citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}, {udgivelsesmåned}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42.')
 
-        data.SECTION_RELEASE_DATE.FIELD_DAY = '{udgivelsesdag}'
+        data.SECTION_RELEASE_DATE__year__true.FIELD_DAY = '{udgivelsesdag}'
         citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}, {udgivelsesdag}. {udgivelsesmåned}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42.')
 
         // Skipping month should not render day.
-        data.SECTION_RELEASE_DATE = {
+        data.SECTION_RELEASE_DATE__year__true = {
             FIELD_DAY: '{udgivelsesdag}',
             FIELD_YEAR: '{udgivelsesår}'
 
@@ -122,7 +119,7 @@ describe('journalType', () => {
             SECTION_YEAR_AND_NUMBER: {
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesår}'
             },
             SECTION_PAGE_NR__list: {
@@ -167,7 +164,7 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesår}'
             },
             SECTION_PAGE_NR__list: {
@@ -212,7 +209,7 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesår}'
             },
             SECTION_PAGE_NR__list: {
@@ -253,7 +250,7 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesår}'
             },
             SECTION_PAGE_NR__list: {
@@ -286,7 +283,7 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesår}'
             },
             SECTION_PAGE_NR__list: {
@@ -330,7 +327,7 @@ describe('journalType', () => {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
-            SECTION_RELEASE_DATE: {
+            SECTION_RELEASE_DATE__year__true: {
                 FIELD_YEAR: '{udgivelsesdato}'
             },
         }

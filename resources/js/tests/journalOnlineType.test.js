@@ -17,7 +17,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -61,7 +61,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -126,7 +126,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_NUMBER: '{nummer}',
             },
             SECTION_RELEASE_DATE: {
@@ -173,7 +173,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_ANONYMOUS: true
                 }
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -221,7 +221,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_UNKNOWN: true
                 }
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -266,7 +266,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -311,7 +311,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -347,7 +347,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },
@@ -394,7 +394,7 @@ describe('journalOnlineType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
                 }]
             },
-            SECTION_YEAR_AND_NUMBER: {
+            SECTION_YEAR_AND_NUMBER__false: {
                 FIELD_YEAR_PERIOD: '{årgang}',
                 FIELD_NUMBER: '{nummer}',
             },

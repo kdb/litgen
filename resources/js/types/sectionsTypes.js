@@ -1061,7 +1061,8 @@ const SECTION_RELEASE_DATE__year__true = {
             field: FIELD_YEAR,
             required: true
         },
-    ]
+    ],
+    render: SECTION_RELEASE_DATE.render
 }
 
 const SECTION_LOCALIZATION_DATE= {
@@ -1649,7 +1650,8 @@ const SECTION_YEAR_AND_NUMBER = {
         },
     ],
     render: data => [
-        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '</i>(' + data.FIELD_NUMBER + ')',
+        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '</i>' +
+            (data.FIELD_NUMBER ? '(' + data.FIELD_NUMBER + ')' : ''),
         data.FIELD_YEAR_PERIOD,
         data.FIELD_NUMBER,
     ]
@@ -1669,7 +1671,8 @@ const SECTION_YEAR_AND_NUMBER__false = {
             field: FIELD_NUMBER,
             required: false
         },
-    ]
+    ],
+    render: SECTION_YEAR_AND_NUMBER.render
 }
 
 

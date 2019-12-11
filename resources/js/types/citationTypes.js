@@ -519,10 +519,14 @@ const journalType = {
         SECTION_PAGE_NR__list,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ],
-    render: function (citation) {
+    render: function (citation, altNum) {
         const title = sectionRender(SECTION_TITLE__journal, citation)
-        const date = sectionRender(SECTION_RELEASE_DATE, citation)
-        const issueYear = sectionRender(SECTION_YEAR_AND_NUMBER, citation)
+        const date = altNum ?
+              sectionRender(SECTION_RELEASE_DATE, citation) :
+              sectionRender(SECTION_RELEASE_DATE__year__true, citation)
+        const issueYear = altNum ?
+              sectionRender(SECTION_YEAR_AND_NUMBER__false, citation) :
+              sectionRender(SECTION_YEAR_AND_NUMBER, citation)
         const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
         const pageNr = sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1])
         let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
@@ -541,7 +545,7 @@ const journalType = {
 
     },
     sortKey: function (citation) {
-        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const date = sectionRender(SECTION_RELEASE_DATE__year__true, citation)
         const title = sectionRender(SECTION_TITLE__journal, citation)
         return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
             date[0] + ') ' +
@@ -568,9 +572,15 @@ const journalOnlineType = {
         SECTION_ADDTIONAL_ANNOTATIONS,
     ],
     render: data => {
-        return journalType.render(data) + ' ' + sectionRender(SECTION_MATERIAL_ID, data)
+        return journalType.render(data, true) + ' ' + sectionRender(SECTION_MATERIAL_ID, data)
     },
-    sortKey: journalType.sortKey
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE, citation)
+        const title = sectionRender(SECTION_TITLE__journal, citation)
+        return sectionRender(SECTION_AUTHOR__unknown_anonymous, citation) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 const websiteRender = (citation, type) => {
