@@ -22,7 +22,6 @@ const {
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
-    SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
     SECTION_PUBLISHER__name,
     SECTION_PUBLISHER__name__false,
@@ -839,112 +838,6 @@ const onlineRecordingsType = {
     }
 }
 
-
-// const audiobookCdType = {
-//     id: '31',
-//     formatTitle: 'Lydbog',
-//     type: 'audiobookCd',
-//     urlSlug: 'lydbog-cd',
-//     materialTitle: 'CD',
-//     materialType: MATERIAL_SOUNDBOOK,
-//     navigationType: NAVIGATION_AUDIBLE,
-//     navigationVisible: false,
-//     sections: [
-//         SECTION_TITLE,
-//         SECTION_AUTHOR__all_true,
-//         SECTION_EDITOR,
-//         SECTION_PUBLISHER__all_true,
-//         SECTION_VERSION__release_year
-//     ],
-//     render: function (data) {
-//         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
-//         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
-//             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
-//             sectionRender(SECTION_TITLE, data) + '</i> [CD]. ' +
-//             publisher + '.'
-//     },
-//     sortKey: function (citation) {
-//         return sectionRender(SECTION_AUTHOR__all_true, citation) + ' (' +
-//             sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
-//             sectionRender(SECTION_TITLE, citation)
-//     }
-// }
-
-// const audiobookCassetteType = {
-//     id: '32',
-//     formatTitle: 'Lydbog',
-//     type: 'audiobookCassetteType',
-//     urlSlug: 'lydbog-kassette',
-//     materialTitle: 'Kassette',
-//     materialType: MATERIAL_SOUNDBOOK,
-//     navigationType: NAVIGATION_AUDIBLE,
-//     navigationVisible: false,
-//     sections: audiobookCdType.sections,
-//     render: function (data) {
-//         const publisher = sectionRender(SECTION_PUBLISHER__all_true, data)
-//         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
-//             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
-//             sectionRender(SECTION_TITLE, data) + '</i> [Kassette]. ' +
-//             publisher + '.'
-//     },
-//     sortKey: audiobookCdType.sortKey
-// }
-
-// const audiobookStreamingType = {
-//     id: '33',
-//     formatTitle: 'Lydbog',
-//     type: 'audiobookStreaming',
-//     urlSlug: 'lydbog-streaming',
-//     materialTitle: 'Streaming',
-//     materialType: MATERIAL_SOUNDBOOK,
-//     navigationType: NAVIGATION_AUDIBLE,
-//     navigationVisible: true,
-//     sections: [
-//         SECTION_TITLE,
-//         SECTION_AUTHOR__all_true,
-//         SECTION_EDITOR,
-//         SECTION_PUBLISHER__all_false,
-//         SECTION_VERSION__release_year,
-//         SECTION_MATERIAL_ID__url_true
-//     ],
-//     render: function (data) {
-//         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
-//             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
-//             sectionRender(SECTION_TITLE, data) + '</i> [Streaming]. ' +
-//             sectionRender(SECTION_MATERIAL_ID__url_true, data)
-//     },
-//     sortKey: audiobookCdType.sortKey
-// }
-
-// const audiobookOtherFormatsType = {
-//     id: '34',
-//     formatTitle: 'Lydbog',
-//     type: 'audiobookOtherFormats',
-//     urlSlug: 'lydbog-andre-formater',
-//     materialTitle: 'Andre formater',
-//     materialType: MATERIAL_SOUNDBOOK,
-//     navigationType: NAVIGATION_AUDIBLE,
-//     navigationVisible: false,
-//     sections: [
-//         SECTION_DESCRIBE_FORMAT,
-//         SECTION_TITLE,
-//         SECTION_AUTHOR__all_true,
-//         SECTION_EDITOR,
-//         SECTION_PUBLISHER__all_false,
-//         SECTION_VERSION__release_year,
-//         SECTION_MATERIAL_ID__url_false
-//     ],
-//     render: function (data) {
-//         const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
-//         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
-//             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
-//             sectionRender(SECTION_TITLE, data) + '</i> [' +
-//             sectionRender(SECTION_DESCRIBE_FORMAT, data) + ']. ' +
-//             publisher + '.'
-//     },
-//     sortKey: audiobookCdType.sortKey
-// }
-
 const audiobookType = {
     id: '36',
     formatTitle: 'Lydbog',
@@ -1421,10 +1314,6 @@ const citationTypes = [
     websiteInterviewType,
     movieType,
     onlineRecordingsType,
-    // audiobookCdType,
-    // audiobookCassetteType,
-    // audiobookStreamingType,
-    // audiobookOtherFormatsType,
     audiobookType,
     audioPodcastType,
     musicOtherFormatsType,

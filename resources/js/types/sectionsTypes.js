@@ -566,27 +566,6 @@ const SECTION_PUBLISHER__thesis = {
     ]
 }
 
-const SECTION_PUBLISHER__all_true = {
-    ...SECTION_PUBLISHER__base,
-    keyName: "SECTION_PUBLISHER__all_true",
-    fields: [
-        {
-            field: FIELD_PUBLISHER_NAME,
-            required: true
-        },
-        {
-            field: FIELD_PUBLISHER_CITY,
-            required: true
-        },
-        {
-            field: FIELD_PUBLISHER_COUNTRY,
-            required: true
-        },
-    ],
-    render: SECTION_PUBLISHER.render
-}
-
-
 const SECTION_PUBLISHER__all_false = {
     ...SECTION_PUBLISHER__base,
     keyName: "SECTION_PUBLISHER__all_false",
@@ -606,7 +585,6 @@ const SECTION_PUBLISHER__all_false = {
     ],
     render: SECTION_PUBLISHER.render
 }
-
 
 const SECTION_PUBLISHER_PERSONS = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -628,8 +606,6 @@ const SECTION_PUBLISHER_PERSONS = {
     ],
     render: SECTION_AUTHOR__all_true.render
 }
-
-
 
 // ----------------------------------------------------------------
 
@@ -1901,7 +1877,6 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
-    SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
     SECTION_PUBLISHER__name,
     SECTION_PUBLISHER__name__false,
