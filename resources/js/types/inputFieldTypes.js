@@ -656,6 +656,15 @@ const FIELD_NAME_OF_SITE = {
     label: "Navn på site",
 }
 
+const FIELD_NAME_OF_PUBLISHER = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_OF_PUBLISHER",
+    fieldType: "input",
+    name: null,
+    placeholder: "Gads forlag",
+    label: "Navn på forlag",
+}
+
 
 
 export const INPUT_FIELD_TYPES = {
@@ -729,5 +738,6 @@ export const INPUT_FIELD_TYPES = {
     FIELD_SEASON_NR,
     FIELD_NAME_PODCAST,
     FIELD_PODCAST_PRODUCER_IS_HOST,
-    FIELD_NAME_OF_SITE
+    FIELD_NAME_OF_SITE,
+    FIELD_NAME_OF_PUBLISHER,
 }

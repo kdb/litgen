@@ -25,14 +25,14 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_MATERIAL_ID: {
-                test_toggle: true,
-                FIELD_DOI: '{doi}'
+            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
+                FIELD_NAME_OF_PUBLISHER: '{forlag}',
+                FIELD_URL_OR_DB: '{doi}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. doi:{doi}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {forlag}. {doi}')
     })
 
     // E-bog/online med URL
@@ -56,13 +56,14 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_MATERIAL_ID: {
+            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
+                FIELD_NAME_OF_PUBLISHER: '{forlag}',
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {forlag}. http://{url}')
     })
 
     // E-bog/online fra en biblioteksdatabase med en forfatter.
@@ -86,13 +87,14 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_MATERIAL_ID: {
+            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
+                FIELD_NAME_OF_PUBLISHER: '{forlag}',
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {databasenavn}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. & {forfatter2 efternavn}, {forfatter2 initials}. ({år}). <i>{titel}</i>. {forlag}. {databasenavn}')
     })
 
     // LIT-102
@@ -112,13 +114,14 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_MATERIAL_ID: {
+            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
+                FIELD_NAME_OF_PUBLISHER: '{forlag}',
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {databasenavn} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {forlag}. {databasenavn} (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
@@ -137,7 +140,8 @@ describe('eBookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_MATERIAL_ID: {
+            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
+                FIELD_NAME_OF_PUBLISHER: '{forlag}',
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }

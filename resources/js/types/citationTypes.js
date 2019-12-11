@@ -32,6 +32,7 @@ const {
     SECTION_MATERIAL_ID__url_true,
     SECTION_MATERIAL_ID__all_true,
     SECTION_MATERIAL_ID_AND_DOI__all_true,
+    SECTION_MATERIAL_ID_AND_DOI__publisher__true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
@@ -201,7 +202,7 @@ const eBookType = {
         SECTION_EDITOR,
         SECTION_VERSION,
         SECTION_PUBLISHER__eBook,
-        SECTION_MATERIAL_ID
+        SECTION_MATERIAL_ID_AND_DOI__publisher__true
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__eBook, citation))
@@ -213,7 +214,7 @@ const eBookType = {
         return author  + ' ('
             + edition[0] + '). <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
-            sectionRender(SECTION_MATERIAL_ID, citation)  + edition[2]
+            sectionRender(SECTION_MATERIAL_ID_AND_DOI__publisher__true, citation)  + edition[2]
     },
     sortKey: function (citation) {
         const edition = sectionRender(SECTION_VERSION, citation)
