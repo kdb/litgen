@@ -74,7 +74,7 @@ const {
     FIELD_EPISODE_NR,
     FIELD_SEASON_NR,
     FIELD_NAME_PODCAST,
-    FIELD_PODCAST_PRODUCER_IS_HOST,
+    FIELD_PODCAST_ONLY_PRODUCER,
     FIELD_EPISODE_TITLE,
     FIELD_TYPE_OF_RECORDINGS,
     FIELD_NAME_OF_SITE,
@@ -606,6 +606,22 @@ const SECTION_PUBLISHER_PERSONS = {
     ],
     render: SECTION_AUTHOR__all_true.render
 }
+
+
+const SECTION_PUBLISHER_PERSONS__name = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "Udgiver",
+    keyName: "SECTION_PUBLISHER_PERSONS__name",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+    ],
+}
+
+
 
 // ----------------------------------------------------------------
 
@@ -1413,28 +1429,28 @@ const SECTION_PRODUCER_host_false = {
         }
     ],
     checkboxes: [
-        FIELD_PODCAST_PRODUCER_IS_HOST
+        FIELD_PODCAST_ONLY_PRODUCER
     ],
     render: function (data, ignored = false, noSuffix = false) {
-        const suffix = (noSuffix ? '' : '(Producer' + (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ', Vært' : '') + ')');
+        const suffix = (noSuffix ? '' : '(Producer' + (data.checkboxes.FIELD_PODCAST_ONLY_PRODUCER ? ', Vært' : '') + ')');
         const render = SECTION_AUTHOR__all_true.render(data, false, suffix)
         return render ? render : ''
     }
 }
 
-const SECTION_HOST__false = {
+const SECTION_HOST = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
     title: "Vært",
-    keyName: "SECTION_HOST__false",
+    keyName: "SECTION_HOST",
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
-            required: false
+            required: true
         },
         {
             field: FIELD_AUTHOR_FIRST_NAME,
-            required: false
+            required: true
         }
     ],
     checkboxes: [],
@@ -1893,6 +1909,7 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__name,
     SECTION_PUBLISHER__name__false,
     SECTION_PUBLISHER_PERSONS,
+    SECTION_PUBLISHER_PERSONS__name,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -1944,7 +1961,7 @@ export const SECTIONS_TYPES = {
     SECTION_NAME_OF_PODCAST,
     SECTION_PRODUCER__false,
     SECTION_PRODUCER_host_false,
-    SECTION_HOST__false,
+    SECTION_HOST,
     SECTION_TITLE_serie,
     SECTION_TYPE_OF_RECORDINGS,
 }

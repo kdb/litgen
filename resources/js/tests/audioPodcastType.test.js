@@ -40,7 +40,7 @@ describe('audioPodcastType', () => {
     // Alle obligatoriske felter + vært
     it('renders with host and date', () => {
         const data = {
-            SECTION_HOST__false: {
+            SECTION_HOST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
@@ -66,7 +66,7 @@ describe('audioPodcastType', () => {
     // Alle obligatoriske felter + producer og vært
     it('renders with host and producer', () => {
         const data = {
-            SECTION_HOST__false: {
+            SECTION_HOST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
@@ -93,7 +93,7 @@ describe('audioPodcastType', () => {
     // Alle obligatoriske felter + producer + producer er også vært
     it('renders with host and host/producer', () => {
         const data = {
-            SECTION_HOST__false: {
+            SECTION_HOST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
@@ -105,7 +105,7 @@ describe('audioPodcastType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{producer fornavnsinitialer}'
                 }],
                 checkboxes: {
-                    FIELD_PODCAST_PRODUCER_IS_HOST: true
+                    FIELD_PODCAST_ONLY_PRODUCER: true
                 }
             },
             SECTION_NAME_OF_PODCAST: {
@@ -142,7 +142,7 @@ describe('audioPodcastType', () => {
 
     it('renders with multiple hosts', () => {
         const data = {
-            SECTION_HOST__false: {
+            SECTION_HOST: {
                 fields: [
                     {
                         FIELD_AUTHOR_LAST_NAME: '{efternavn}',
@@ -168,7 +168,7 @@ describe('audioPodcastType', () => {
 
     it('renders with host and multiple producers', () => {
         const data = {
-            SECTION_HOST__false: {
+            SECTION_HOST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
@@ -239,7 +239,7 @@ describe('audioPodcastType', () => {
 
     it('supplies a sort key', () => {
         const data = {
-            SECTION_HOST__false: {
+            SECTION_HOST: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
