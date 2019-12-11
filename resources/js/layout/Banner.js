@@ -38,7 +38,7 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
                 <h2>Du har valgt: </h2>
                 <h1>{ citationType.formatTitle }</h1>
             </div>
-            <h4>Alle felter med * SKAL udfyldes for at referencen vises korrekt! </h4>
+            <h4>Alle felter med * skal som minimum udfyldes.</h4>
             {
                 options.length > 1 && <>
                     <h3>Format</h3>
