@@ -9,7 +9,7 @@ describe.skip('movieBlurayType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_SERIE_TITLE: '{undertitel}',
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{instruktørs efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{instruktørs initialer}'
@@ -47,7 +47,7 @@ describe.skip('movieBlurayType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_SERIE_TITLE: '{undertitel}',
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{instruktørs efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{instruktørs initialer}'
@@ -91,7 +91,7 @@ describe.skip('movieBlurayType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_SERIE_TITLE: '{undertitel}',
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 checkboxes: {
                     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER: true
                 }
@@ -123,7 +123,7 @@ describe.skip('movieBlurayType', () => {
 
     it('supplies a sort key', () => {
         const data = {
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 checkboxes: {
                     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER: true
                 }

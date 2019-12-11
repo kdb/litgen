@@ -143,6 +143,7 @@ const InputListType = (props) => {
                                                             value={inputrow[keyName]}
                                                             onChange={(e) => handleInputChange(inputRowIndex, keyName, e.target.value)}
                                                             className={'test-' + keyName + '-' + inputRowIndex}
+                                                            aria-label={label}
                                                         />
                                                     </div>
                                                 )

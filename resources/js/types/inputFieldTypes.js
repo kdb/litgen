@@ -390,7 +390,7 @@ const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
     keyName: "FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER",
     fieldType: "checkbox",
     name: null,
-    label: "Instruktør er også producer",
+    label: "Instruktør er også manuskriptforfatter",
     placeholder: null
 }
 
@@ -647,6 +647,15 @@ const FIELD_SEASON_NR = {
     label: "Sæson",
 }
 
+const FIELD_NAME_OF_SITE = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_OF_SITE",
+    fieldType: "input",
+    name: null,
+    placeholder: "DR | TV, radio, nyheder og meget mere",
+    label: "Navn på site",
+}
+
 
 
 export const INPUT_FIELD_TYPES = {
@@ -720,4 +729,5 @@ export const INPUT_FIELD_TYPES = {
     FIELD_SEASON_NR,
     FIELD_NAME_PODCAST,
     FIELD_PODCAST_PRODUCER_IS_HOST,
+    FIELD_NAME_OF_SITE
 }

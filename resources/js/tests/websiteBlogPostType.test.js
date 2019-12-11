@@ -21,13 +21,14 @@ describe('websiteBlogPostType', () => {
                 FIELD_DAY: '{pub dag}'
             },
             SECTION_LOCALIZATION_DATE: {},
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). {titel}. <i>{site navn}</i>. {url}')
     })
 
     // Uden dato, men derudover alle andre felter.
@@ -44,13 +45,14 @@ describe('websiteBlogPostType', () => {
             },
             SECTION_PUBLICATION_DATE: {},
             SECTION_LOCALIZATION_DATE: {},
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i>. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). {titel}. <i>{site navn}</i>. {url}')
     })
 
     // Uden forfatter, men derudover alle andre felter.
@@ -74,13 +76,14 @@ describe('websiteBlogPostType', () => {
                 FIELD_DAY: '{pub dag}'
             },
             SECTION_LOCALIZATION_DATE: {},
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i>. ({pub år}, {pub dag}. {pub måned}). {url}')
+        expect(citationType.render(citation.data)).toEqual('{titel}. ({pub år}, {pub dag}. {pub måned}). <i>{site navn}</i>. {url}')
     })
 
     // Med angivelse af “Lokaliseringsdato”
@@ -105,13 +108,14 @@ describe('websiteBlogPostType', () => {
                 FIELD_MONTH: '{access måned}',
                 FIELD_DAY: '{access dag}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). {titel}. <i>{site navn}</i>. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
     })
 
     it('supplies a sort key', () => {
@@ -131,8 +135,9 @@ describe('websiteBlogPostType', () => {
                 FIELD_DAY: '{dag}'
             },
             SECTION_LOCALIZATION_DATE: {},
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 

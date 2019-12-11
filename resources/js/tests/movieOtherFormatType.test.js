@@ -12,7 +12,7 @@ describe.skip('movieOtherFormatType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_SERIE_TITLE: '{undertitel}',
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{instruktørs efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{instruktørs initialer}'
@@ -51,7 +51,7 @@ describe.skip('movieOtherFormatType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_SERIE_TITLE: '{undertitel}',
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{instruktørs efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{instruktørs initialer}'
@@ -96,7 +96,7 @@ describe.skip('movieOtherFormatType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_SERIE_TITLE: '{undertitel}',
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 checkboxes: {
                     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER: true
                 }
@@ -129,7 +129,7 @@ describe.skip('movieOtherFormatType', () => {
             SECTION_DESCRIBE_FORMAT: {
                 FIELD_DESCRIBE_FORMAT: '{format}'
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_INSTRUCTOR__with_checkbox: {
                 checkboxes: {
                     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER: true
                 }

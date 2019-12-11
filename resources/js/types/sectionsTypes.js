@@ -76,6 +76,7 @@ const {
     FIELD_PODCAST_PRODUCER_IS_HOST,
     FIELD_EPISODE_TITLE,
     FIELD_TYPE_OF_RECORDINGS,
+    FIELD_NAME_OF_SITE,
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -833,6 +834,7 @@ const SECTION_PAGE_NR__list = {
 
 // ----------------------------------------------------------------
 
+
 const SECTION_MATERIAL_ID = {
     keyName: "SECTION_MATERIAL_ID",
     componentType: COMPONENT_TYPES.INPUT_TOGGLE_FIELD,
@@ -858,6 +860,7 @@ const SECTION_MATERIAL_ID = {
         }
     }
 }
+
 
 const SECTION_MATERIAL_ID__url_false = {
     keyName: "SECTION_MATERIAL_ID__url_false",
@@ -887,6 +890,46 @@ const SECTION_MATERIAL_ID__url_true = {
         }
     ],
     render: SECTION_MATERIAL_ID__url_false.render
+}
+
+const SECTION_MATERIAL_ID__all_true = {
+    keyName: "SECTION_MATERIAL_ID__all_true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: null,
+    fields: [
+        {
+            field: FIELD_NAME_OF_SITE,
+            required: true
+        },
+        {
+            field: FIELD_URL_OR_DB,
+            required: true
+        }
+    ],
+    render: function (data, accessDate, italize = false) {
+        return (italize ? '<i>' : '') + data.FIELD_NAME_OF_SITE +
+            (italize ? '</i>' : '') +
+            '. ' + (accessDate ? 'Lokaliseret den ' + accessDate + ' på ' : '') + data.FIELD_URL_OR_DB
+    }
+}
+
+const SECTION_MATERIAL_ID_AND_DOI__all_true = {
+    keyName: "SECTION_MATERIAL_ID_AND_DOI__all_true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "URL, databasenavn eller DOI",
+    fields: [
+        {
+            field: FIELD_NAME_OF_SITE,
+            required: true
+        },
+        {
+            field: FIELD_URL_OR_DB,
+            required: true
+        }
+    ],
+    render: SECTION_MATERIAL_ID__all_true.render
 }
 
 
@@ -1132,26 +1175,17 @@ const SECTION_MOVIE_PRODUCTION__name__false = {
 const SECTION_PROGRAM_PRODUCTION = {
     keyName: "SECTION_PROGRAM_PRODUCTION",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-2-col`,
+    className: `section-1-col`,
     title: "Produktionsselskab",
     fields: [
         {
             field: FIELD_NAME,
             required: true
-        },
-        {
-            field: FIELD_CITY,
-            required: true
-        },
-        {
-            field: FIELD_COUNTRY,
-            required: false
-        },
+        }
     ],
     render: function (data) {
-        return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
+        return data.FIELD_NAME
     }
-
 }
 
 
@@ -1163,19 +1197,19 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     fields: [
         {
             field: FIELD_AUTHOR_LAST_NAME,
-            required: false
+            required: true
         },
         {
             field: FIELD_AUTHOR_FIRST_NAME,
-            required: false
+            required: true
         }
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS
     ],
-    render: data => {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Manuskriptforfatter)' : ''
+    render: (data, noSuffix) => {
+        const suffix = noSuffix ? '' : '(Manuskriptforfatter)'
+        return SECTION_AUTHOR__all_true.render(data, false, suffix)
     }
 }
 
@@ -1231,6 +1265,33 @@ const SECTION_INSTRUCTOR = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
+    ],
+    render: function (data, plain = false, firstNameFirst = false) {
+        const suffix = plain ? null : '(Instruktør)'
+
+        return firstNameFirst ?
+            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
+            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)
+    }
+}
+
+const SECTION_INSTRUCTOR__with_checkbox = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Instruktør",
+    keyName: "SECTION_INSTRUCTOR__with_checkbox",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
     render: function (data, plain = false) {
@@ -1255,34 +1316,9 @@ const SECTION_PRODUCER = {
         }
     ],
     checkboxes: [],
-    render: function (data, isInstructor = false, noSuffix = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
+    render: function (data, isInstructor = false, noSuffix = false, firstNameFirst = false) {
+        const render = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
         return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
-    }
-}
-
-
-const SECTION_PRODUCER__false = {
-    componentType: COMPONENT_TYPES.INPUT_LIST,
-    className: "section-author",
-    title: "Producer",
-    keyName: "SECTION_PRODUCER__false",
-    fields: [
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: false
-        },
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: false
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS
-    ],
-    render: (data, noSuffix = false) => {
-        const render = SECTION_AUTHOR__all_true.render(data, true)
-        return render ? render + (noSuffix ? '' : ' (Producent)') : ''
     }
 }
 
@@ -1705,28 +1741,7 @@ const SECTION_SERIE = {
             required: true
         },
     ],
-    render: data => [data.FIELD_SEASON_NR, data.FIELD_EPISODE_NR]
-}
-
-const SECTION_ORGANIZER = {
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: "section-2-col",
-    title: "Tilrettelægger",
-    keyName: "SECTION_ORGANIZER",
-    fields: [
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [],
-    render: data => {
-        return formatNames([data], ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
-    }
+    render: data => '(Sæson ' + data.FIELD_SEASON_NR + ', Episode ' + data.FIELD_EPISODE_NR + ')'
 }
 
 const SECTION_NAME_OF_PODCAST = {
@@ -1788,6 +1803,8 @@ export const SECTIONS_TYPES = {
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
+    SECTION_MATERIAL_ID__all_true,
+    SECTION_MATERIAL_ID_AND_DOI__all_true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
@@ -1804,8 +1821,8 @@ export const SECTIONS_TYPES = {
     SECTION_MOVIE_PRODUCTION,
     SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
+    SECTION_INSTRUCTOR__with_checkbox,
     SECTION_PRODUCER,
-    SECTION_PRODUCER__false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_RECORD__name__false,
@@ -1827,7 +1844,6 @@ export const SECTIONS_TYPES = {
     SECTION_PROGRAM_PRODUCTION,
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
-    SECTION_ORGANIZER,
     SECTION_NAME_OF_PODCAST,
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,

@@ -30,6 +30,8 @@ const {
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
+    SECTION_MATERIAL_ID__all_true,
+    SECTION_MATERIAL_ID_AND_DOI__all_true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
@@ -47,8 +49,8 @@ const {
     SECTION_MOVIE_PRODUCTION,
     SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
+    SECTION_INSTRUCTOR__with_checkbox,
     SECTION_PRODUCER,
-    SECTION_PRODUCER__false,
     SECTION_PRODUCER_host_false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
@@ -71,11 +73,10 @@ const {
     SECTION_PROGRAM_PRODUCTION,
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
-    SECTION_ORGANIZER,
     SECTION_NAME_OF_PODCAST,
     SECTION_HOST__false,
     SECTION_TITLE_serie,
-    SECTION_TYPE_OF_RECORDINGS,
+    SECTION_TYPE_OF_RECORDINGS
 } = SECTIONS_TYPES
 
 const {
@@ -337,15 +338,15 @@ const thesisType = {
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,
         SECTION_EDUCATION_AND_INSTITUTION__name__false,
-        SECTION_MATERIAL_ID
+        SECTION_MATERIAL_ID_AND_DOI__all_true,
     ],
     render: function (data) {
-        return joinNames(sectionRender(SECTION_AUTHOR__thesis, data)) + ' (' +
+        return sectionRender(SECTION_AUTHOR__thesis, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
             sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__false, data) + '. ' +
-            sectionRender(SECTION_MATERIAL_ID, data)
+            sectionRender(SECTION_MATERIAL_ID_AND_DOI__all_true, data)
     },
     sortKey: function (citation) {
         return sectionRender(SECTION_AUTHOR__thesis, citation) + ' (' +
@@ -583,12 +584,29 @@ const websiteRender = (citation, type) => {
         return author + ' (' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3])
     }
     else {
         return '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. (' +
             date[3] + '). ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation, accessDate[3])
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3])
+    }
+}
+
+const websiteBlogRender = (citation, type) => {
+    const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
+    const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
+    const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
+    if (author) {
+        return author + ' (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
+    }
+    else {
+        return sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
     }
 }
 
@@ -606,9 +624,9 @@ const websiteBlogPostType = {
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
-        SECTION_MATERIAL_ID__url_true,
+        SECTION_MATERIAL_ID__all_true,
     ],
-    render: citation => websiteRender(citation, null),
+    render: citation => websiteBlogRender(citation, null),
     sortKey: citation => {
         const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
         return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation)) + ' (' +
@@ -634,7 +652,7 @@ const websiteBlogCommentType = {
     urlSlug: 'webside-blog-kommentar',
     materialTitle: 'Blog kommentar',
     ...website_BASE,
-    render: citation => websiteRender(citation, null),
+    render: citation => websiteBlogRender(citation, null),
 }
 
 const websiteInformationType = {
@@ -680,7 +698,7 @@ const websiteOtherformatType = {
         SECTION_AUTHOR__unknown_anonymous,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
-        SECTION_MATERIAL_ID__url_true,
+        SECTION_MATERIAL_ID__all_true,
     ],
     render: citation => {
         return websiteRender(citation, sectionRender(SECTION_DESCRIBE_FORMAT, citation))
@@ -689,7 +707,7 @@ const websiteOtherformatType = {
 }
 
 const websiteReviewType = {
-    id: '17',
+    id: '18',
     type: 'websiteReview',
     urlSlug: 'webside-anmeldelse',
     materialTitle: 'Anmeldelse',
@@ -704,7 +722,7 @@ const websiteReviewType = {
         SECTION_ABOUT_REVIEW,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
-        SECTION_MATERIAL_ID__url_true,
+        SECTION_MATERIAL_ID__all_true,
     ],
     render: citation => {
         return websiteRender(citation, sectionRender(SECTION_ABOUT_REVIEW, citation))
@@ -714,7 +732,7 @@ const websiteReviewType = {
 }
 
 const websiteInterviewType = {
-    id: '17',
+    id: '19',
     type: 'websiteInterview',
     urlSlug: 'webside-interview',
     materialTitle: 'Interview',
@@ -729,7 +747,7 @@ const websiteInterviewType = {
         SECTION_ABOUT_INTERVIEW,
         SECTION_PUBLICATION_DATE,
         SECTION_LOCALIZATION_DATE,
-        SECTION_MATERIAL_ID__url_true,
+        SECTION_MATERIAL_ID__all_true,
     ],
     render: citation => {
         return websiteRender(citation, sectionRender(SECTION_ABOUT_INTERVIEW, citation))
@@ -748,14 +766,14 @@ const movieBlurayType = {
     navigationVisible: true,
     sections: [
         SECTION_TITLE__movie,
-        SECTION_INSTRUCTOR,
+        SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
-        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
@@ -780,7 +798,7 @@ const movieDvdType = {
     navigationVisible: false,
     sections: movieBlurayType.sections,
     render: function(citation) {
-        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
@@ -801,14 +819,14 @@ const movieStreamingType = {
     navigationVisible: false,
     sections: [
         SECTION_TITLE__movie,
-        SECTION_INSTRUCTOR,
+        SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_true,
     ],
     render: function(citation) {
-        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
         const production = sectionRender(SECTION_MOVIE_PRODUCTION, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ' & ' + instructor : '') + '. (' +
@@ -832,14 +850,14 @@ const movieOtherFormatType = {
     sections: [
         SECTION_DESCRIBE_FORMAT,
         SECTION_TITLE__movie,
-        SECTION_INSTRUCTOR,
+        SECTION_INSTRUCTOR__with_checkbox,
         SECTION_PRODUCER,
         SECTION_VERSION__release_year,
         SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
-        const instructor = sectionRender(SECTION_INSTRUCTOR, citation)
+        const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
         return sectionRender(SECTION_PRODUCER, citation, !instructor) +
             (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
@@ -865,7 +883,7 @@ const onlineRecordingsType = {
         SECTION_TYPE_OF_RECORDINGS,
         SECTION_PUBLISHER_PERSONS,
         SECTION_RELEASE_DATE__true,
-        SECTION_MATERIAL_ID__url_true,
+        SECTION_MATERIAL_ID__all_true,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ],
     render: function(citation) {
@@ -876,7 +894,7 @@ const onlineRecordingsType = {
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_RECORDINGS, citation) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation)
     },
     sortKey: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation);
@@ -1235,14 +1253,14 @@ const visualArtworkOnline = {
         SECTION_ART_ARTIST,
         SECTION_TITLE_title,
         SECTION_PRODUCTION_YEAR,
-        SECTION_MATERIAL_ID__url_true
+        SECTION_MATERIAL_ID__all_true,
     ],
     render: function (data) {
         return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, data)
+            sectionRender(SECTION_MATERIAL_ID__all_true, data)
     },
     sortKey: visualArtworkPhysical.sortKey
 }
@@ -1293,34 +1311,35 @@ const visualChildrenBookType = {
     sortKey: visualCartoonSerieType.sortKey
 }
 
-const programTvFictionType = {
+
+// -----------------------------------
+
+const programOnly = {
     id: '60',
-    formatTitle: 'Program (TV / Online)',
-    type: 'programTvFictionType',
-    urlSlug: 'program-tv-fiction',
-    materialTitle: 'Tv-fiktion',
+    formatTitle: 'Program',
+    type: 'programOnly',
+    urlSlug: 'program',
+    materialTitle: 'Program (ikke del af serie) ',
     materialType: MATERIAL_TV_PROGRAM,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: true,
     sections: [
         SECTION_TITLE_title,
         SECTION_INSTRUCTOR,
-        SECTION_PRODUCER__false,
-        SECTION_PROGRAM_SCRIPT_WRITER,
         SECTION_VERSION__release_year,
         SECTION_PROGRAM_PRODUCTION,
-        SECTION_ADDTIONAL_ANNOTATIONS__true
+        SECTION_ADDTIONAL_ANNOTATIONS__true,
+        SECTION_MATERIAL_ID__url_false
     ],
     render: citation => {
-        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
-        const producer = sectionRender(SECTION_PRODUCER__false, citation)
-        return (script ? script + ' & ': '') +
-            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
+        const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
+        return sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
-            (producer ? 'I: ' + producer + ', ' : '') + '<i>' +
+            '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
-            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.' +
+            (url ? ' ' + url : '')
 
     },
     sortKey: citation => {
@@ -1330,165 +1349,87 @@ const programTvFictionType = {
     }
 }
 
-const programTvFictionSerierType = {
+const programSerie = {
     id: '61',
-    formatTitle: 'Program (TV / Online)',
-    type: 'programTvFictionSerierType',
-    urlSlug: 'program-tv-fiction-serier',
-    materialTitle: 'Tv-fiktion / serier',
-    materialType: MATERIAL_TV_PROGRAM,
-    navigationType: NAVIGATION_IMAGERY,
-    navigationVisible: false,
-    sections: [
-        SECTION_TITLE_serie,
-        SECTION_INSTRUCTOR,
-        SECTION_PRODUCER__false,
-        SECTION_PROGRAM_SCRIPT_WRITER,
-        SECTION_VERSION__release_year,
-        SECTION_SERIE,
-        SECTION_PROGRAM_PRODUCTION,
-        SECTION_ADDTIONAL_ANNOTATIONS__true
-    ],
-    render: citation => {
-        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
-        const producer = sectionRender(SECTION_PRODUCER__false, citation)
-        const title = sectionRender(SECTION_TITLE_serie, citation)
-        const episode = sectionRender(SECTION_SERIE, citation)
-        return (script ? script + ' & ': '') +
-            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
-            (title[1] ? title[1] + ', s' : 'S') +
-            'æson ' + episode[0] + ', episode ' + episode[1] +
-            ' [' +sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
-            (producer ? 'I: ' + producer + ', ' : '') + '<i>' +
-            title[0] + '</i>. ' +
-            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
-    },
-    sortKey: citation => {
-        const title = sectionRender(SECTION_TITLE_serie, citation)
-        return sectionRender(SECTION_INSTRUCTOR, citation, true) + ' (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
-            title[0]
-    }
-}
-
-const programTvFactsType = {
-    id: '62',
-    formatTitle: 'Program (TV / Online)',
-    type: 'programTvFactsType',
-    urlSlug: 'program-tv-fakta',
-    materialTitle: 'Tv-fakta',
+    formatTitle: 'Program',
+    type: 'programSerie',
+    urlSlug: 'program-serie',
+    materialTitle: 'Samlet programserie eller program',
     materialType: MATERIAL_TV_PROGRAM,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: false,
     sections: [
         SECTION_TITLE_title,
-        SECTION_ORGANIZER,
-        SECTION_EDITOR,
-        SECTION_RELEASE_DATE__true,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
         SECTION_PROGRAM_PRODUCTION,
-        SECTION_ADDTIONAL_ANNOTATIONS__true
+        SECTION_ADDTIONAL_ANNOTATIONS__true,
+        SECTION_MATERIAL_ID__url_false
     ],
     render: citation => {
-        const editor = joinNames(sectionRender(SECTION_EDITOR, citation, true))
-        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
-        return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
-            (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
-            date[3] + '). ' + '<i>' +
+        const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
+        return sectionRender(SECTION_PRODUCER, citation) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
-            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.'
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.' +
+            (url ? ' ' + url : '')
 
     },
     sortKey: citation => {
-        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
-        return sectionRender(SECTION_ORGANIZER, citation, true) + ' (' +
-            date[0] + ') ' +
+        return sectionRender(SECTION_PRODUCER, citation, false, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
             sectionRender(SECTION_TITLE_title, citation)
+    }
+
+}
+
+const programEpisode = {
+    id: '62',
+    formatTitle: 'Program',
+    type: 'programEpisode',
+    urlSlug: 'program-episode',
+    materialTitle: 'Enkeltstående episode af programserie',
+    materialType: MATERIAL_TV_PROGRAM,
+    navigationType: NAVIGATION_IMAGERY,
+    navigationVisible: false,
+    sections: [
+        SECTION_TITLE_serie,
+        SECTION_INSTRUCTOR__with_checkbox,
+        SECTION_PROGRAM_SCRIPT_WRITER,
+        SECTION_PRODUCER,
+        SECTION_VERSION__release_year,
+        SECTION_SERIE,
+        SECTION_PROGRAM_PRODUCTION,
+        SECTION_ADDTIONAL_ANNOTATIONS__true,
+        SECTION_MATERIAL_ID__url_false
+    ],
+    render: citation => {
+        let names = [sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)]
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        names = names.concat(sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation))
+        const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
+        return joinNames(names) + '. (' +
+            sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
+            title[1] + ' ' + sectionRender(SECTION_SERIE, citation) + ' [' +
+            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. I: ' +
+            sectionRender(SECTION_PRODUCER, citation, false, false, true) +
+            '. <i>' + title[0] + '</i>. ' +
+            sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.' +
+            (url ? ' ' + url : '')
+
+    },
+    sortKey: citation => {
+        const title = sectionRender(SECTION_TITLE_serie, citation)
+        return sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation, true) + ' (' +
+            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            title[0]
     }
 }
 
-const programTvOnlineFactType = {
-    id: '63',
-    formatTitle: 'Program (TV / Online)',
-    type: 'programTvOnlineFactType',
-    urlSlug: 'program-tv-online-fakta',
-    materialTitle: 'Online-fakta',
-    materialType: MATERIAL_TV_PROGRAM,
-    navigationType: NAVIGATION_IMAGERY,
-    navigationVisible: false,
-    sections: programTvFactsType.sections
-        .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
-        .concat([SECTION_MATERIAL_ID__url_true]),
-    render: citation => {
-        const editor = joinNames(sectionRender(SECTION_EDITOR, citation, true))
-        const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
-        return sectionRender(SECTION_ORGANIZER, citation) + ' (Tilrettelægger)' +
-            (editor ? ' & ' + editor + ' (Redaktør)' : '') + '. (' +
-            date[3] + '). ' + '<i>' +
-            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
-            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
+// -----------------------------------
 
-    },
-    sortKey: programTvFactsType.sortKey
-}
-
-const programTvOnlineFiktionType = {
-    id: '63',
-    formatTitle: 'Program (TV / Online)',
-    type: 'programTvOnlineFiktionType',
-    urlSlug: 'program-tv-online-fiktion',
-    materialTitle: 'Online-fiktion',
-    materialType: MATERIAL_TV_PROGRAM,
-    navigationType: NAVIGATION_IMAGERY,
-    navigationVisible: false,
-    sections: programTvFictionType.sections
-        .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
-        .concat([SECTION_MATERIAL_ID__url_true]),
-    render: citation => {
-        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
-        const producer = sectionRender(SECTION_PRODUCER__false, citation)
-        return (script ? script + ' & ': '') +
-            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
-            (producer ? 'I: ' + producer + ', ' : '') + '<i>' +
-            sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
-            sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
-    },
-    sortKey: programTvFictionType.sortKey
-}
-
-const programTvOnlineFictionSerierType = {
-    id: '64',
-    formatTitle: 'Program (TV / Online)',
-    type: 'programTvOnlineFictionSerierType',
-    urlSlug: 'program-tv-online-fiction-serier',
-    materialTitle: 'Online-fiktion / serier',
-    materialType: MATERIAL_TV_PROGRAM,
-    navigationType: NAVIGATION_IMAGERY,
-    navigationVisible: false,
-    sections: programTvFictionSerierType.sections
-        .filter(i => i.keyName !== "SECTION_PROGRAM_PRODUCTION")
-        .concat([SECTION_MATERIAL_ID__url_true]),
-    render: citation => {
-        const script = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
-        const producer = sectionRender(SECTION_PRODUCER__false, citation)
-        const title = sectionRender(SECTION_TITLE_serie, citation)
-        const episode = sectionRender(SECTION_SERIE, citation)
-        return (script ? script + ' & ': '') +
-            sectionRender(SECTION_INSTRUCTOR, citation) + '. (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ '). ' +
-            (title[1] ? title[1] + ', s' : 'S') +
-            'æson ' + episode[0] + ', episode ' + episode[1] +
-            ' [' +sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. ' +
-            (producer ? 'I: ' + producer + ' ' : '') + '<i>' +
-            title[0] + '</i>. ' +
-            sectionRender(SECTION_MATERIAL_ID__url_true, citation)
-    },
-    sortKey: programTvFictionSerierType.sortKey
-}
 
 const citationTypes = [
     bookType,
@@ -1528,12 +1469,15 @@ const citationTypes = [
     visualChildrenBookType,
     visualArtworkPhysical,
     visualArtworkOnline,
-    programTvFictionType,
-    programTvFictionSerierType,
-    programTvFactsType,
-    programTvOnlineFactType,
-    programTvOnlineFiktionType,
-    programTvOnlineFictionSerierType,
+    // programTvFictionType,
+    // programTvFictionSerierType,
+    // programTvFactsType,
+    // programTvOnlineFactType,
+    // programTvOnlineFiktionType,
+    // programTvOnlineFictionSerierType,
+    programOnly,
+    programSerie,
+    programEpisode,
 ]
 
 export default citationTypes

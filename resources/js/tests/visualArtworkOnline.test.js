@@ -21,13 +21,14 @@ describe('visualArtworkOnline', () => {
             SECTION_TYPE_OF_ART: {
                 FIELD_TYPE_OF_ART: '{type af kunstværk}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer}. ({produktionsår}). <i>{titel}</i> [{type af kunstværk}]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{kunstnerefternavn}, {fornavns initialer}. ({produktionsår}). <i>{titel}</i> [{type af kunstværk}]. {site navn}. {url}')
     })
 
     it('supplies a sort key', () => {
@@ -47,8 +48,9 @@ describe('visualArtworkOnline', () => {
             SECTION_TYPE_OF_ART: {
                 FIELD_TYPE_OF_ART: '{type af kunstværk}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}'
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
             }
         }
 
