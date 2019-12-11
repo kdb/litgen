@@ -1043,6 +1043,27 @@ const SECTION_RELEASE_DATE__true = {
     }
 }
 
+const SECTION_RELEASE_DATE__year__true = {
+    keyName: "SECTION_RELEASE_DATE__year__true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-3-col`,
+    title: "Udgivelsesdato",
+    fields: [
+        {
+            field: FIELD_DAY,
+            required: false
+        },
+        {
+            field: FIELD_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_YEAR,
+            required: true
+        },
+    ]
+}
+
 const SECTION_LOCALIZATION_DATE= {
     keyName: "SECTION_LOCALIZATION_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1634,6 +1655,23 @@ const SECTION_YEAR_AND_NUMBER = {
     ]
 }
 
+const SECTION_YEAR_AND_NUMBER__false = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: null,
+    keyName: "SECTION_YEAR_AND_NUMBER__false",
+    fields: [
+        {
+            field: FIELD_YEAR_PERIOD,
+            required: false
+        },
+        {
+            field: FIELD_NUMBER,
+            required: false
+        },
+    ]
+}
+
 
 
 // ----------------------------------------------------------------
@@ -1743,6 +1781,7 @@ export const SECTIONS_TYPES = {
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
     SECTION_RELEASE_DATE__true,
+    SECTION_RELEASE_DATE__year__true,
     SECTION_LOCALIZATION_DATE,
     SECTION_PUBLICATION_DATE,
     SECTION_ADDTIONAL_ANNOTATIONS,
@@ -1766,6 +1805,7 @@ export const SECTIONS_TYPES = {
     SECTION_PRODUCTION_YEAR,
     SECTION_THESIS_TYPES,
     SECTION_YEAR_AND_NUMBER,
+    SECTION_YEAR_AND_NUMBER__false,
     SECTION_NODE_PIECE,
     SECTION_ART_ARTIST,
     SECTION_PROGRAM_PRODUCTION,
