@@ -1130,9 +1130,9 @@ const SECTION_PROGRAM_PRODUCTION = {
             required: true
         }
     ],
-    // render: function (data) {
-    //     return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
-    // }
+    render: function (data) {
+        return data.FIELD_NAME
+    }
 }
 
 
@@ -1213,9 +1213,12 @@ const SECTION_INSTRUCTOR = {
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
     ],
-    render: function (data, plain = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
+    render: function (data, plain = false, firstNameFirst = false) {
+        const suffix = plain ? null : '(Instruktør)'
+
+        return firstNameFirst ?
+            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
+            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)
     }
 }
 
