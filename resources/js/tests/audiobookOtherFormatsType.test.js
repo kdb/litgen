@@ -23,15 +23,13 @@ describe('audiobookOtherFormatsType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [{format}]. {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [{format}]. {forlag}.')
     })
 
     it('supplies a sort key', () => {
@@ -53,10 +51,8 @@ describe('audiobookOtherFormatsType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 

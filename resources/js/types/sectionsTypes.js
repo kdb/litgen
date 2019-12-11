@@ -485,7 +485,7 @@ const SECTION_VERSION__releaseyear_orginalyear = {
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-publisher`,
-    title: "Forlag"
+    title: "Forlag",
 }
 
 
@@ -520,7 +520,8 @@ const SECTION_PUBLISHER__name = {
             field: FIELD_PUBLISHER_NAME,
             required: true
         }
-    ]
+    ],
+    render: data => data.FIELD_PUBLISHER_NAME
 };
 
 const SECTION_PUBLISHER__name__false = {
@@ -531,7 +532,8 @@ const SECTION_PUBLISHER__name__false = {
             field: FIELD_PUBLISHER_NAME,
             required: false
         }
-    ]
+    ],
+    render: data => data.FIELD_PUBLISHER_NAME
 };
 
 const SECTION_PUBLISHER__eBook = {
@@ -926,7 +928,8 @@ const SECTION_EDUCATION_AND_INSTITUTION__name__false = {
             field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
             required: false
         }
-    ]
+    ],
+    render: data => data.FIELD_EDUCATION_AND_INSTITUTION_NAME
 };
 
 
@@ -1122,7 +1125,8 @@ const SECTION_MOVIE_PRODUCTION__name__false = {
             field: FIELD_MOVIE_PRODUCTION_NAME,
             required: false
         }
-    ]
+    ],
+    render: data => data.FIELD_MOVIE_PRODUCTION_NAME
 };
 
 const SECTION_PROGRAM_PRODUCTION = {
@@ -1443,7 +1447,8 @@ const SECTION_MUSIC_RECORD__name__false = {
             field: FIELD_MUSIC_RECORD_NAME,
             required: false
         }
-    ]
+    ],
+    render: data => data.FIELD_MUSIC_RECORD_NAME
 };
 
 

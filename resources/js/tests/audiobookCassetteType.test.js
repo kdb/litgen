@@ -20,15 +20,13 @@ describe('audiobookCassetteType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_true: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Kassette]. {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Kassette]. {forlag}.')
     })
 
     it('supplies a sort key', () => {
@@ -47,10 +45,8 @@ describe('audiobookCassetteType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_true: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 

@@ -27,15 +27,13 @@ describe('visualCartoonSerieType', () => {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_ORIGINAL_YEAR: '{originalår}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}. (Originalværk udgivet {originalår})')
     })
 
     // LIT-110
@@ -61,15 +59,13 @@ describe('visualCartoonSerieType', () => {
                 FIELD_PUBLICATION_EDITION: '{udgave}',
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {fornavns initialer}. & {forfatter efternavn2}, {fornavns initialer2}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
     it('supplies a sort key', () => {
@@ -88,10 +84,8 @@ describe('visualCartoonSerieType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 

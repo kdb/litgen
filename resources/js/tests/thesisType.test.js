@@ -20,9 +20,8 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             // Cannot set SECTION_THESIS_TYPES, so we'll roll with the default.
-            SECTION_EDUCATION_AND_INSTITUTION: {
+            SECTION_EDUCATION_AND_INSTITUTION__name__false: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
-                FIELD_EDUCATION_AND_INSTITUTION_CITY: '{by}'
             },
             SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: 'http://{url}'
@@ -30,7 +29,7 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}, {by}. http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. http://{url}')
     })
 
     // LIT-134
@@ -50,7 +49,7 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             // Cannot set SECTION_THESIS_TYPES, so we'll roll with the default.
-            SECTION_EDUCATION_AND_INSTITUTION: {
+            SECTION_EDUCATION_AND_INSTITUTION__name__false: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
             SECTION_MATERIAL_ID: {
@@ -79,9 +78,8 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             // Cannot set SECTION_THESIS_TYPES, so we'll roll with the default.
-            SECTION_EDUCATION_AND_INSTITUTION: {
+            SECTION_EDUCATION_AND_INSTITUTION__name__false: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
-                FIELD_EDUCATION_AND_INSTITUTION_CITY: '{by}'
             },
             SECTION_MATERIAL_ID: {
                 test_toggle: true,
@@ -90,7 +88,7 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}, {by}. doi:{doi}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. doi:{doi}')
     })
 
     it('supplies a sort key', () => {

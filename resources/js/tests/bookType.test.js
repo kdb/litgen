@@ -20,54 +20,13 @@ describe('bookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
-    })
-
-    // LIT-134
-    it('renders without with optional city/country', () => {
-        const data = {
-            SECTION_AUTHOR__all_true: {
-                fields: [{
-                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
-                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
-                }],
-            },
-            SECTION_VERSION__edition_release: {
-                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
-                FIELD_PUBLICATION_EDITION: '{udgave}'
-            },
-            SECTION_TITLE: {
-                FIELD_SOURCE_TITLE: '{titel}'
-            },
-            SECTION_PUBLISHER: {
-                FIELD_PUBLISHER_NAME: '{forlag}',
-            }
-        }
-
-        let citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {forlag}.')
-
-        data.SECTION_PUBLISHER = {
-            FIELD_PUBLISHER_NAME: '{forlag}',
-            FIELD_PUBLISHER_COUNTRY: '{land}'
-        }
-        citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {land}: {forlag}.')
-
-        data.SECTION_PUBLISHER = {
-            FIELD_PUBLISHER_NAME: '{forlag}',
-            FIELD_PUBLISHER_CITY: '{by}',
-        }
-        citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {by}: {forlag}.')
     })
 
     it('handles 1st edition', () => {
@@ -85,14 +44,12 @@ describe('bookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i>. {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i>. {forlag}.')
     })
 
     // Alle obligatoriske felter + undertitel.
@@ -112,14 +69,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
     // Alle oligatoriske felter og 1 forfatter.
@@ -152,14 +107,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}., {forfatter efternavn2}, {forfatter initials2}. & {forfatter efternavn3}, {forfatter initials3}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}., {forfatter efternavn2}, {forfatter initials2}. & {forfatter efternavn3}, {forfatter initials3}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
     // Alle obligatoriske felter udfyldt og  >8 forfattere.
@@ -213,14 +166,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}., {forfatter efternavn2}, {forfatter initials2}., {forfatter efternavn3}, {forfatter initials3}., {forfatter efternavn4}, {forfatter initials4}., {forfatter efternavn5}, {forfatter initials5}., {forfatter efternavn6}, {forfatter initials6}., . . . {forfatter efternavn9}, {forfatter initials9}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}., {forfatter efternavn2}, {forfatter initials2}., {forfatter efternavn3}, {forfatter initials3}., {forfatter efternavn4}, {forfatter initials4}., {forfatter efternavn5}, {forfatter initials5}., {forfatter efternavn6}, {forfatter initials6}., . . . {forfatter efternavn9}, {forfatter initials9}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
     // Ukendt forfatter eller red.
@@ -243,15 +194,13 @@ describe('bookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i>. ({år}). ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i>. ({år}). ({udgave}. udg.). {forlag}.')
     })
 
 
@@ -271,14 +220,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('Anonym. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
 
@@ -304,14 +251,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{redaktør efternavn}, {redaktør initials}. (Red.). ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{redaktør efternavn}, {redaktør initials}. (Red.). ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
     // Flere redaktører
@@ -341,14 +286,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{redaktør efternavn}, {redaktør initials}. & {redaktør efternavn2}, {redaktør initials2}. (Red.). ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{redaktør efternavn}, {redaktør initials}. & {redaktør efternavn2}, {redaktør initials2}. (Red.). ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
     // Ved flere bind i serien, hvor begge bind opgives
@@ -369,14 +312,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bd. 1-3). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bd. 1-3). {forlag}.')
     })
 
     // Kun det ene bind opgives
@@ -397,14 +338,12 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bd. 3). {by}, {land}: {forlag}.')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}: {undertitel}</i> (2. udg., Bd. 3). {forlag}.')
     })
 
     // LIT-102
@@ -424,15 +363,13 @@ describe('bookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {by}, {land}: {forlag}. (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). <i>{titel}</i> ({udgave}. udg.). {forlag}. (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
@@ -451,10 +388,8 @@ describe('bookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER: {
+            SECTION_PUBLISHER__name: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             }
         }
 
