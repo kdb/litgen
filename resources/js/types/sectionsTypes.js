@@ -923,7 +923,11 @@ const SECTION_MATERIAL_ID_AND_DOI__publisher__true = {
             field: FIELD_URL_OR_DB,
             required: true
         }
-    ]
+    ],
+    render: function (data, accessDate, italize = false) {
+        return (italize ? '<i>' : '') + data.FIELD_NAME_OF_PUBLISHER +
+            (italize ? '</i>' : '') + '. ' + data.FIELD_URL_OR_DB
+    }
 }
 
 
