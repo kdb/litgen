@@ -1364,7 +1364,7 @@ const SECTION_INSTRUCTOR__unknown = {
         FIELD_MOVIE_INSTRUCTOR_UNKNOWN
     ],
     render: data => {
-        return data.FIELD_MOVIE_INSTRUCTOR_UNKNOWN ? null : SECTION_INSTRUCTOR__with_checkbox.render(data)
+        return data.checkboxes.FIELD_MOVIE_INSTRUCTOR_UNKNOWN ? null : SECTION_INSTRUCTOR__with_checkbox.render(data)
     }
 }
 

@@ -790,7 +790,7 @@ const movieType = {
     render: function(citation) {
         const instructor = sectionRender(SECTION_INSTRUCTOR__unknown, citation)
         const production = sectionRender(SECTION_MOVIE_PRODUCTION__name__false, citation)
-        return sectionRender(SECTION_PRODUCER__false, citation, !instructor) +
+        return sectionRender(SECTION_PRODUCER__false, citation) +
             (instructor ? ' & ' + instructor : '') + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Film]. ' +
