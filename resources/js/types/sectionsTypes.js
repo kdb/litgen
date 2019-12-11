@@ -1,9 +1,8 @@
-import React, { Suspense } from 'react'
+import React, { Suspense } from "react";
 
-import { COMPONENT_TYPES } from './inputTypes'
-import { INPUT_FIELD_TYPES } from './inputFieldTypes'
-import { HelpButton } from '../components/HelpButton'
-
+import { COMPONENT_TYPES } from "./inputTypes";
+import { INPUT_FIELD_TYPES } from "./inputFieldTypes";
+import { HelpButton } from "../components/HelpButton";
 
 const {
     FIELD_ORIGINAL_YEAR,
@@ -75,82 +74,100 @@ const {
     FIELD_NAME_PODCAST,
     FIELD_PODCAST_PRODUCER_IS_HOST,
     FIELD_EPISODE_TITLE,
-    FIELD_TYPE_OF_RECORDINGS,
-} = INPUT_FIELD_TYPES
+    FIELD_TYPE_OF_RECORDINGS
+} = INPUT_FIELD_TYPES;
 
-export const Sections = (props) => {
-    const { onStateUpdate, initialCitationState, citationType } = props
+export const Sections = props => {
+    const { onStateUpdate, initialCitationState, citationType } = props;
 
-    return (
-        citationType.sections.map(section => {
-            const { componentType, className } = section
-            const SectionComponent = componentType
+    return citationType.sections.map(section => {
+        const { componentType, className } = section;
+        const SectionComponent = componentType;
 
-            const onStateChange = (state) => {
-                onStateUpdate({[section.keyName]: state})
-            }
+        const onStateChange = state => {
+            onStateUpdate({ [section.keyName]: state });
+        };
 
-            return (
-                <div className="section-container" key={section.keyName}>
-                    { section.title && <h3>{section.title}</h3> }
-                    <div key={section.keyName} className={`${className} test-${section.keyName}`}>
-                        <SectionComponent
-                            section={section}
-                            onStateUpdate={onStateChange}
-                            initialState={initialCitationState[section.keyName]}
-                        />
-                    <HelpButton sectionType={section.keyName} citationType={citationType.type}/>
-                    </div>
+        return (
+            <div className="section-container" key={section.keyName}>
+                {section.title && <h3>{section.title}</h3>}
+                <div
+                    key={section.keyName}
+                    className={`${className} test-${section.keyName}`}
+                >
+                    <SectionComponent
+                        section={section}
+                        onStateUpdate={onStateChange}
+                        initialState={initialCitationState[section.keyName]}
+                    />
+                    <HelpButton
+                        sectionType={section.keyName}
+                        citationType={citationType.type}
+                    />
                 </div>
+            </div>
+        );
+    });
+};
 
-            )
-        })
-    )
-}
-
-const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') => {
-    const formatName = (name) => {
+const formatNames = (
+    names,
+    order,
+    separator,
+    firstNameFirst = 0,
+    suffix = ""
+) => {
+    const formatName = name => {
         if (order.length == 1) {
             // Handle alias.
-            return name[order[0]]
+            return name[order[0]];
         }
-        return name[order[0]] + (firstNameFirst == 0 ? '.' : '') + separator + name[order[1]] +
-            (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '');
-    }
+        return (
+            name[order[0]] +
+            (firstNameFirst == 0 ? "." : "") +
+            separator +
+            name[order[1]] +
+            (firstNameFirst == 1 ? "." : "") +
+            (suffix ? " " + suffix : "")
+        );
+    };
 
     if (!names || names.length == 0) {
-        return
-    }
-    else if (names.length == 1) {
+        return;
+    } else if (names.length == 1) {
         // Special handling of the case that the first entry is empty.
         if (!names[0][order[0]] && !names[0][order[1]]) {
-            return
+            return;
         }
-        return formatName(names[0])
-    }
-    else {
+        return formatName(names[0]);
+    } else {
         return names.map(name => {
-            return formatName(name)
-        })
+            return formatName(name);
+        });
     }
-}
+};
 
-export const joinNames = (formattedNames) => {
+export const joinNames = formattedNames => {
     if (formattedNames && Array.isArray(formattedNames)) {
         if (formattedNames.length < 2) {
-            return formattedNames.join('');
+            return formattedNames.join("");
         }
         if (formattedNames.length < 7) {
-            return formattedNames.slice(0, formattedNames.length - 1).join(', ') + ' & ' +
+            return (
+                formattedNames.slice(0, formattedNames.length - 1).join(", ") +
+                " & " +
                 formattedNames[formattedNames.length - 1]
-        }
-        else {
-            return formattedNames.slice(0, 6).join(', ') + ', . . . ' +
+            );
+        } else {
+            return (
+                formattedNames.slice(0, 6).join(", ") +
+                ", . . . " +
                 formattedNames[formattedNames.length - 1]
+            );
         }
     }
     return formattedNames;
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -158,7 +175,7 @@ const SECTION_AUTHOR__base = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
     title: "Forfatter"
-}
+};
 
 const SECTION_AUTHOR__all_true = {
     ...SECTION_AUTHOR__base,
@@ -179,25 +196,45 @@ const SECTION_AUTHOR__all_true = {
         FIELD_AUTHOR_EDITOR,
         FIELD_AUTHOR_ALIAS
     ],
-    render: function (data, firstNameFirst = false, suffix = '') {
+    render: function(data, firstNameFirst = false, suffix = "") {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
-            return "Anonym."
+            return "Anonym.";
         }
         if (data.checkboxes.FIELD_AUTHOR_UNKNOWN) {
-            return
+            return;
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ', 0, suffix) + '.'
+            return (
+                formatNames(
+                    data.inputrows,
+                    ["FIELD_AUTHOR_FIRST_NAME"],
+                    ", ",
+                    0,
+                    suffix
+                ) + "."
+            );
         }
         if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
-            return
+            return;
         }
 
-        return firstNameFirst ?
-            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
-            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)
+        return firstNameFirst
+            ? formatNames(
+                  data.inputrows,
+                  ["FIELD_AUTHOR_FIRST_NAME", "FIELD_AUTHOR_LAST_NAME"],
+                  " ",
+                  0,
+                  suffix
+              )
+            : formatNames(
+                  data.inputrows,
+                  ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+                  ", ",
+                  1,
+                  suffix
+              );
     }
-}
+};
 
 const SECTION_AUTHOR__eBook = {
     ...SECTION_AUTHOR__base,
@@ -210,7 +247,7 @@ const SECTION_AUTHOR__eBook = {
         {
             field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        },
+        }
     ],
     checkboxes: [
         FIELD_AUTHOR_ANONYMOUS,
@@ -219,7 +256,7 @@ const SECTION_AUTHOR__eBook = {
         FIELD_AUTHOR_ALIAS
     ],
     render: SECTION_AUTHOR__all_true.render
-}
+};
 
 const SECTION_AUTHOR__thesis = {
     ...SECTION_AUTHOR__base,
@@ -232,13 +269,18 @@ const SECTION_AUTHOR__thesis = {
         {
             field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        },
+        }
     ],
     checkboxes: [],
     render: function(data) {
-        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        return formatNames(
+            data.inputrows,
+            ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+            ", ",
+            1
+        );
     }
-}
+};
 
 const SECTION_AUTHOR__bookPart_part = {
     ...SECTION_AUTHOR__base,
@@ -252,27 +294,36 @@ const SECTION_AUTHOR__bookPart_part = {
         {
             field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        },
+        }
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN_PART,
         FIELD_AUTHOR_ANONYMOUS_PART,
         FIELD_AUTHOR_ALIAS
     ],
-    render: function (data) {
+    render: function(data) {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS_PART) {
-            return "Anonym."
+            return "Anonym.";
         }
         if (data.checkboxes.FIELD_AUTHOR_UNKNOWN_PART) {
-            return
+            return;
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
+            return formatNames(
+                data.inputrows,
+                ["FIELD_AUTHOR_FIRST_NAME"],
+                ", "
+            );
         }
 
-        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        return formatNames(
+            data.inputrows,
+            ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+            ", ",
+            1
+        );
     }
-}
+};
 
 const SECTION_AUTHOR__unknown_anonymous = {
     ...SECTION_AUTHOR__base,
@@ -285,27 +336,35 @@ const SECTION_AUTHOR__unknown_anonymous = {
         {
             field: FIELD_AUTHOR_FIRST_NAME,
             required: true
-        },
+        }
     ],
     checkboxes: [
         FIELD_AUTHOR_UNKNOWN,
         FIELD_AUTHOR_ANONYMOUS,
         FIELD_AUTHOR_ALIAS
     ],
-    render: function (data) {
+    render: function(data) {
         if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
-            return "Anonym."
+            return "Anonym.";
         }
         if (data.checkboxes.FIELD_AUTHOR_UNKNOWN) {
-            return
+            return;
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ')
+            return formatNames(
+                data.inputrows,
+                ["FIELD_AUTHOR_FIRST_NAME"],
+                ", "
+            );
         }
-        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        return formatNames(
+            data.inputrows,
+            ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+            ", ",
+            1
+        );
     }
-}
-
+};
 
 // ----------------------------------------------------------------
 
@@ -322,25 +381,24 @@ const SECTION_EDITOR = {
         {
             field: FIELD_EDITOR_FIRST_NAME,
             required: false
-        },
+        }
     ],
     checkboxes: [],
-    render: function (data, first = false) {
+    render: function(data, first = false) {
         let order, separator, initialPos;
         if (first) {
-            order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
-            separator = ', '
-            initialPos = 1
-        }
-        else {
-            order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
-            separator = ' '
-            initialPos = 0
+            order = ["FIELD_EDITOR_LAST_NAME", "FIELD_EDITOR_FIRST_NAME"];
+            separator = ", ";
+            initialPos = 1;
+        } else {
+            order = ["FIELD_EDITOR_FIRST_NAME", "FIELD_EDITOR_LAST_NAME"];
+            separator = " ";
+            initialPos = 0;
         }
 
-        return formatNames(data.inputrows, order, separator, initialPos)
+        return formatNames(data.inputrows, order, separator, initialPos);
     }
-}
+};
 
 const SECTION_EDITOR__true = {
     keyName: "SECTION_EDITOR__true",
@@ -355,33 +413,32 @@ const SECTION_EDITOR__true = {
         {
             field: FIELD_EDITOR_FIRST_NAME,
             required: true
-        },
+        }
     ],
     checkboxes: [],
-    render: function (data, first = false) {
+    render: function(data, first = false) {
         let order, separator, initialPos;
         if (first) {
-            order = ['FIELD_EDITOR_LAST_NAME', 'FIELD_EDITOR_FIRST_NAME']
-            separator = ', '
-            initialPos = 1
-        }
-        else {
-            order = ['FIELD_EDITOR_FIRST_NAME', 'FIELD_EDITOR_LAST_NAME']
-            separator = ' '
-            initialPos = 0
+            order = ["FIELD_EDITOR_LAST_NAME", "FIELD_EDITOR_FIRST_NAME"];
+            separator = ", ";
+            initialPos = 1;
+        } else {
+            order = ["FIELD_EDITOR_FIRST_NAME", "FIELD_EDITOR_LAST_NAME"];
+            separator = " ";
+            initialPos = 0;
         }
 
-        return formatNames(data.inputrows, order, separator, initialPos)
+        return formatNames(data.inputrows, order, separator, initialPos);
     }
-}
+};
 
 // ----------------------------------------------------------------
 
 const SECTION_VERSION__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-version`,
-    title: "Detaljer om materialet",
-}
+    title: "Detaljer om materialet"
+};
 
 const SECTION_VERSION__edition_release = {
     ...SECTION_VERSION__base,
@@ -404,22 +461,27 @@ const SECTION_VERSION__edition_release = {
             required: false
         }
     ],
-    render: function (data) {
-        let edition = []
-        if (data.FIELD_PUBLICATION_EDITION && data.FIELD_PUBLICATION_EDITION != '1') {
-            edition.push(data.FIELD_PUBLICATION_EDITION + '. udg.')
+    render: function(data) {
+        let edition = [];
+        if (
+            data.FIELD_PUBLICATION_EDITION &&
+            data.FIELD_PUBLICATION_EDITION != "1"
+        ) {
+            edition.push(data.FIELD_PUBLICATION_EDITION + ". udg.");
         }
         if (data.FIELD_PUBLICATION_SERIE) {
-            edition.push('Bd. ' + data.FIELD_PUBLICATION_SERIE)
+            edition.push("Bd. " + data.FIELD_PUBLICATION_SERIE);
         }
 
         return [
             data.FIELD_PUBLICATION_YEAR_RELEASE,
-            edition.join(', '),
-            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
-        ]
+            edition.join(", "),
+            data.FIELD_ORIGINAL_YEAR
+                ? " (Originalværk udgivet " + data.FIELD_ORIGINAL_YEAR + ")"
+                : ""
+        ];
     }
-}
+};
 
 const SECTION_VERSION = {
     ...SECTION_VERSION__base,
@@ -443,7 +505,7 @@ const SECTION_VERSION = {
         }
     ],
     render: SECTION_VERSION__edition_release.render
-}
+};
 
 const SECTION_VERSION__release_year = {
     ...SECTION_VERSION__base,
@@ -452,12 +514,12 @@ const SECTION_VERSION__release_year = {
         {
             field: FIELD_PUBLICATION_YEAR_RELEASE,
             required: true
-        },
+        }
     ],
-    render: function (data) {
-        return data.FIELD_PUBLICATION_YEAR_RELEASE
+    render: function(data) {
+        return data.FIELD_PUBLICATION_YEAR_RELEASE;
     }
-}
+};
 
 const SECTION_VERSION__releaseyear_orginalyear = {
     ...SECTION_VERSION__base,
@@ -471,23 +533,24 @@ const SECTION_VERSION__releaseyear_orginalyear = {
         {
             field: FIELD_ORIGINAL_YEAR,
             required: false
-        },
+        }
     ],
-    render: function (data) {
+    render: function(data) {
         return [
             data.FIELD_PUBLICATION_YEAR_RELEASE,
-            data.FIELD_ORIGINAL_YEAR ? ' (Originalværk udgivet ' + data.FIELD_ORIGINAL_YEAR + ')' : ''
-        ]
+            data.FIELD_ORIGINAL_YEAR
+                ? " (Originalværk udgivet " + data.FIELD_ORIGINAL_YEAR + ")"
+                : ""
+        ];
     }
-}
+};
 
 // ----------------------------------------------------------------
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-publisher`,
     title: "Forlag"
-}
-
+};
 
 const SECTION_PUBLISHER = {
     ...SECTION_PUBLISHER__base,
@@ -504,13 +567,15 @@ const SECTION_PUBLISHER = {
         {
             field: FIELD_PUBLISHER_COUNTRY,
             required: false
-        },
+        }
     ],
-    render: function (data) {
-        const loc = [data.FIELD_PUBLISHER_CITY, data.FIELD_PUBLISHER_COUNTRY].filter(item => item).join(', ')
-        return (loc ? loc + ': ' : '') + data.FIELD_PUBLISHER_NAME
+    render: function(data) {
+        const loc = [data.FIELD_PUBLISHER_CITY, data.FIELD_PUBLISHER_COUNTRY]
+            .filter(item => item)
+            .join(", ");
+        return (loc ? loc + ": " : "") + data.FIELD_PUBLISHER_NAME;
     }
-}
+};
 
 const SECTION_PUBLISHER__eBook = {
     ...SECTION_PUBLISHER__base,
@@ -519,10 +584,10 @@ const SECTION_PUBLISHER__eBook = {
         {
             field: FIELD_PUBLISHER_NAME,
             required: false
-        },
+        }
     ],
     render: SECTION_PUBLISHER.render
-}
+};
 
 const SECTION_PUBLISHER__thesis = {
     ...SECTION_PUBLISHER__base,
@@ -537,7 +602,7 @@ const SECTION_PUBLISHER__thesis = {
             required: false
         }
     ]
-}
+};
 
 const SECTION_PUBLISHER__all_true = {
     ...SECTION_PUBLISHER__base,
@@ -554,11 +619,10 @@ const SECTION_PUBLISHER__all_true = {
         {
             field: FIELD_PUBLISHER_COUNTRY,
             required: true
-        },
+        }
     ],
     render: SECTION_PUBLISHER.render
-}
-
+};
 
 const SECTION_PUBLISHER__all_false = {
     ...SECTION_PUBLISHER__base,
@@ -575,11 +639,32 @@ const SECTION_PUBLISHER__all_false = {
         {
             field: FIELD_PUBLISHER_COUNTRY,
             required: false
-        },
+        }
     ],
     render: SECTION_PUBLISHER.render
-}
+};
 
+const SECTION_PUBLISHER__name = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER__name",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: true
+        }
+    ]
+};
+
+const SECTION_PUBLISHER__name__false = {
+    ...SECTION_PUBLISHER__base,
+    keyName: "SECTION_PUBLISHER__name__false",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: false
+        }
+    ]
+};
 
 const SECTION_PUBLISHER_PERSONS = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -596,13 +681,9 @@ const SECTION_PUBLISHER_PERSONS = {
             required: true
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-    ],
+    checkboxes: [FIELD_AUTHOR_ALIAS],
     render: SECTION_AUTHOR__all_true.render
-}
-
-
+};
 
 // ----------------------------------------------------------------
 
@@ -610,7 +691,7 @@ const SECTION_TITLE__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-title`,
     title: null
-}
+};
 
 const SECTION_TITLE = {
     ...SECTION_TITLE__base,
@@ -625,10 +706,13 @@ const SECTION_TITLE = {
             required: false
         }
     ],
-    render: function (data) {
-        return data.FIELD_SOURCE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : '')
+    render: function(data) {
+        return (
+            data.FIELD_SOURCE_TITLE +
+            (data.FIELD_UNDER_TITLE ? ": " + data.FIELD_UNDER_TITLE : "")
+        );
     }
-}
+};
 
 const SECTION_TITLE__movie = {
     ...SECTION_TITLE__base,
@@ -643,10 +727,13 @@ const SECTION_TITLE__movie = {
             required: false
         }
     ],
-    render: function (data) {
-        return data.FIELD_SOURCE_TITLE + (data.FIELD_SERIE_TITLE ? ': ' + data.FIELD_SERIE_TITLE : '')
+    render: function(data) {
+        return (
+            data.FIELD_SOURCE_TITLE +
+            (data.FIELD_SERIE_TITLE ? ": " + data.FIELD_SERIE_TITLE : "")
+        );
     }
-}
+};
 
 const SECTION_PART_TITLE__bookPart = {
     ...SECTION_TITLE__base,
@@ -657,10 +744,10 @@ const SECTION_PART_TITLE__bookPart = {
             required: true
         }
     ],
-    render: function (data) {
-        return data.FIELD_PART_TITLE
+    render: function(data) {
+        return data.FIELD_PART_TITLE;
     }
-}
+};
 
 const SECTION_TITLE__journal = {
     ...SECTION_TITLE__base,
@@ -677,15 +764,16 @@ const SECTION_TITLE__journal = {
         {
             field: FIELD_JOURNAL_TITLE,
             required: true
-        },
+        }
     ],
     render: data => [
-        data.FIELD_ARTICLE_TITLE + (data.FIELD_UNDER_TITLE ? ': ' + data.FIELD_UNDER_TITLE : ''),
+        data.FIELD_ARTICLE_TITLE +
+            (data.FIELD_UNDER_TITLE ? ": " + data.FIELD_UNDER_TITLE : ""),
         data.FIELD_ARTICLE_TITLE,
         data.FIELD_UNDER_TITLE,
         data.FIELD_JOURNAL_TITLE
     ]
-}
+};
 
 const SECTION_TITLE_title = {
     ...SECTION_TITLE__base,
@@ -696,10 +784,10 @@ const SECTION_TITLE_title = {
             required: true
         }
     ],
-    render: function (data) {
-        return data.FIELD_SOURCE_TITLE
+    render: function(data) {
+        return data.FIELD_SOURCE_TITLE;
     }
-}
+};
 
 const SECTION_TITLE_ORIGINAL_LANGUAGE = {
     ...SECTION_TITLE__base,
@@ -716,7 +804,7 @@ const SECTION_TITLE_ORIGINAL_LANGUAGE = {
         }
     ],
     render: SECTION_TITLE.render
-}
+};
 
 const SECTION_TITLE_serie = {
     ...SECTION_TITLE__base,
@@ -733,8 +821,7 @@ const SECTION_TITLE_serie = {
         }
     ],
     render: data => [data.FIELD_SOURCE_TITLE, data.FIELD_EPISODE_TITLE]
-}
-
+};
 
 // ----------------------------------------------------------------
 
@@ -753,10 +840,10 @@ const SECTION_PAGE_NR = {
             required: false
         }
     ],
-    render: function (data) {
-        return 's. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO
+    render: function(data) {
+        return "s. " + data.FIELD_PAGENR_FROM + "-" + data.FIELD_PAGENR_TO;
     }
-}
+};
 
 const SECTION_PAGE_NR__true = {
     keyName: "SECTION_PAGE_NR__true",
@@ -773,12 +860,12 @@ const SECTION_PAGE_NR__true = {
             required: true
         }
     ]
-}
+};
 
 const SECTION_PAGE_NR__list = {
     keyName: "SECTION_PAGE_NR__list",
     componentType: COMPONENT_TYPES.INPUT_LIST,
-    className: '',
+    className: "",
     title: "Sidetal",
     fields: [
         {
@@ -792,20 +879,30 @@ const SECTION_PAGE_NR__list = {
     ],
     checkboxes: [],
     render: function(data, esses = true) {
-        const es = esses ? 's. ' : ''
-        return data.inputrows.map(item => {
-            if (item.FIELD_PAGENR_FROM && item.FIELD_PAGENR_TO) {
-                if (item.FIELD_PAGENR_FROM == item.FIELD_PAGENR_TO) {
-                    return es + item.FIELD_PAGENR_FROM
+        const es = esses ? "s. " : "";
+        return data.inputrows
+            .map(item => {
+                if (item.FIELD_PAGENR_FROM && item.FIELD_PAGENR_TO) {
+                    if (item.FIELD_PAGENR_FROM == item.FIELD_PAGENR_TO) {
+                        return es + item.FIELD_PAGENR_FROM;
+                    } else {
+                        return (
+                            es +
+                            item.FIELD_PAGENR_FROM +
+                            "-" +
+                            item.FIELD_PAGENR_TO
+                        );
+                    }
                 }
-                else {
-                    return es + item.FIELD_PAGENR_FROM + '-' + item.FIELD_PAGENR_TO
-                }
-            }
-            return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && es + val ) || last, null)
-        }).filter(item => !!item).join(', ')
+                return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce(
+                    (last, val) => (val && es + val) || last,
+                    null
+                );
+            })
+            .filter(item => !!item)
+            .join(", ");
     }
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -826,14 +923,12 @@ const SECTION_MATERIAL_ID = {
     ],
     render: function(data) {
         if (data.toggleIndex != 1) {
-            return data.FIELD_URL_OR_DB
-        }
-        else
-        {
-            return 'doi:' + data.FIELD_DOI
+            return data.FIELD_URL_OR_DB;
+        } else {
+            return "doi:" + data.FIELD_DOI;
         }
     }
-}
+};
 
 const SECTION_MATERIAL_ID__url_false = {
     keyName: "SECTION_MATERIAL_ID__url_false",
@@ -846,10 +941,13 @@ const SECTION_MATERIAL_ID__url_false = {
             required: false
         }
     ],
-    render: function (data, accessDate) {
-        return data.FIELD_URL_OR_DB ? (accessDate ? 'Lokaliseret den ' + accessDate + ' på ' : '') + data.FIELD_URL_OR_DB : ''
+    render: function(data, accessDate) {
+        return data.FIELD_URL_OR_DB
+            ? (accessDate ? "Lokaliseret den " + accessDate + " på " : "") +
+                  data.FIELD_URL_OR_DB
+            : "";
     }
-}
+};
 
 const SECTION_MATERIAL_ID__url_true = {
     keyName: "SECTION_MATERIAL_ID__url_true",
@@ -863,8 +961,7 @@ const SECTION_MATERIAL_ID__url_true = {
         }
     ],
     render: SECTION_MATERIAL_ID__url_false.render
-}
-
+};
 
 // ----------------------------------------------------------------
 
@@ -885,14 +982,30 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
         {
             field: FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
             required: false
-        },
+        }
     ],
     render: function(data) {
-        return data.FIELD_EDUCATION_AND_INSTITUTION_NAME +
-            (data.FIELD_EDUCATION_AND_INSTITUTION_CITY ? ', ' +
-             data.FIELD_EDUCATION_AND_INSTITUTION_CITY : '')
+        return (
+            data.FIELD_EDUCATION_AND_INSTITUTION_NAME +
+            (data.FIELD_EDUCATION_AND_INSTITUTION_CITY
+                ? ", " + data.FIELD_EDUCATION_AND_INSTITUTION_CITY
+                : "")
+        );
     }
-}
+};
+
+const SECTION_EDUCATION_AND_INSTITUTION__name__false = {
+    keyName: "SECTION_EDUCATION_AND_INSTITUTION__name__false",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-education-and-institution`,
+    title: "Uddannelse & Institution",
+    fields: [
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
+            required: false
+        }
+    ]
+};
 
 // ----------------------------------------------------------------
 
@@ -904,9 +1017,9 @@ const SECTION_THESIS_TYPES = {
     title: "Type",
     fields: FIELD_THESIS_ITEMS,
     render: function(data) {
-        return data.value
+        return data.value;
     }
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -919,12 +1032,14 @@ const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
         {
             field: FIELD_NAME_SECTION_OR_APPENDIX,
             required: false
-        },
+        }
     ],
     render: function(data) {
-        return data.FIELD_NAME_SECTION_OR_APPENDIX ? ', ' + data.FIELD_NAME_SECTION_OR_APPENDIX : ''
+        return data.FIELD_NAME_SECTION_OR_APPENDIX
+            ? ", " + data.FIELD_NAME_SECTION_OR_APPENDIX
+            : "";
     }
-}
+};
 
 const SECTION_NAME_OF_NEWSPAPER = {
     keyName: "SECTION_NAME_OF_NEWSPAPER",
@@ -935,12 +1050,12 @@ const SECTION_NAME_OF_NEWSPAPER = {
         {
             field: FIELD_NAME_NEWSPAPER,
             required: true
-        },
+        }
     ],
     render: function(data) {
-        return data.FIELD_NAME_NEWSPAPER
+        return data.FIELD_NAME_NEWSPAPER;
     }
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -961,19 +1076,22 @@ const SECTION_RELEASE_DATE = {
         {
             field: FIELD_YEAR,
             required: false
-        },
+        }
     ],
     render: data => [
         data.FIELD_YEAR,
         data.FIELD_DAY,
         data.FIELD_MONTH,
-        data.FIELD_YEAR ?
-            data.FIELD_YEAR + (data.FIELD_MONTH ?
-                               ', ' + (data.FIELD_DAY ? data.FIELD_DAY + '. ' : '') + data.FIELD_MONTH
-                               : '')
-            : 's.d.'
+        data.FIELD_YEAR
+            ? data.FIELD_YEAR +
+              (data.FIELD_MONTH
+                  ? ", " +
+                    (data.FIELD_DAY ? data.FIELD_DAY + ". " : "") +
+                    data.FIELD_MONTH
+                  : "")
+            : "s.d."
     ]
-}
+};
 
 const SECTION_RELEASE_DATE__true = {
     keyName: "SECTION_RELEASE_DATE__true",
@@ -992,15 +1110,19 @@ const SECTION_RELEASE_DATE__true = {
         {
             field: FIELD_YEAR,
             required: true
-        },
+        }
     ],
-    render: function (data) {
-        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH,
-                data.FIELD_YEAR + ', ' + data.FIELD_DAY + '. ' + data.FIELD_MONTH]
+    render: function(data) {
+        return [
+            data.FIELD_YEAR,
+            data.FIELD_DAY,
+            data.FIELD_MONTH,
+            data.FIELD_YEAR + ", " + data.FIELD_DAY + ". " + data.FIELD_MONTH
+        ];
     }
-}
+};
 
-const SECTION_LOCALIZATION_DATE= {
+const SECTION_LOCALIZATION_DATE = {
     keyName: "SECTION_LOCALIZATION_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-3-col`,
@@ -1017,17 +1139,21 @@ const SECTION_LOCALIZATION_DATE= {
         {
             field: FIELD_YEAR,
             required: false
-        },
+        }
     ],
-    render: function (data) {
-        return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH,
-                (data.FIELD_DAY ? data.FIELD_DAY + '.' : '') +
-                (data.FIELD_MONTH ? data.FIELD_MONTH + ' ' : '') +
-                (data.FIELD_YEAR ? data.FIELD_YEAR : '')]
+    render: function(data) {
+        return [
+            data.FIELD_YEAR,
+            data.FIELD_DAY,
+            data.FIELD_MONTH,
+            (data.FIELD_DAY ? data.FIELD_DAY + "." : "") +
+                (data.FIELD_MONTH ? data.FIELD_MONTH + " " : "") +
+                (data.FIELD_YEAR ? data.FIELD_YEAR : "")
+        ];
     }
-}
+};
 
-const SECTION_PUBLICATION_DATE= {
+const SECTION_PUBLICATION_DATE = {
     keyName: "SECTION_PUBLICATION_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-3-col`,
@@ -1044,10 +1170,10 @@ const SECTION_PUBLICATION_DATE= {
         {
             field: FIELD_YEAR,
             required: false
-        },
+        }
     ],
     render: SECTION_RELEASE_DATE.render
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -1068,13 +1194,31 @@ const SECTION_MOVIE_PRODUCTION = {
         {
             field: FIELD_MOVIE_PRODUCTION_COUNTRY,
             required: false
-        },
+        }
     ],
-    render: function (data) {
-        const loc = [data.FIELD_MOVIE_PRODUCTION_CITY, data.FIELD_MOVIE_PRODUCTION_COUNTRY].filter(item => item).join(', ')
-        return (loc ? loc + ': ' : '') + data.FIELD_MOVIE_PRODUCTION_NAME
+    render: function(data) {
+        const loc = [
+            data.FIELD_MOVIE_PRODUCTION_CITY,
+            data.FIELD_MOVIE_PRODUCTION_COUNTRY
+        ]
+            .filter(item => item)
+            .join(", ");
+        return (loc ? loc + ": " : "") + data.FIELD_MOVIE_PRODUCTION_NAME;
     }
-}
+};
+
+const SECTION_MOVIE_PRODUCTION__name__false = {
+    keyName: "SECTION_MOVIE_PRODUCTION__name__false",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-1-col`,
+    title: "Filmselskab",
+    fields: [
+        {
+            field: FIELD_MOVIE_PRODUCTION_NAME,
+            required: false
+        }
+    ]
+};
 
 const SECTION_PROGRAM_PRODUCTION = {
     keyName: "SECTION_PROGRAM_PRODUCTION",
@@ -1093,14 +1237,17 @@ const SECTION_PROGRAM_PRODUCTION = {
         {
             field: FIELD_COUNTRY,
             required: false
-        },
+        }
     ],
-    render: function (data) {
-        return data.FIELD_CITY + (data.FIELD_COUNTRY ? ', ' + data.FIELD_COUNTRY : '') + ': ' + data.FIELD_NAME
+    render: function(data) {
+        return (
+            data.FIELD_CITY +
+            (data.FIELD_COUNTRY ? ", " + data.FIELD_COUNTRY : "") +
+            ": " +
+            data.FIELD_NAME
+        );
     }
-
-}
-
+};
 
 const SECTION_PROGRAM_SCRIPT_WRITER = {
     keyName: "SECTION_PROGRAM_SCRIPT_WRITER",
@@ -1117,14 +1264,12 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
             required: false
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS
-    ],
+    checkboxes: [FIELD_AUTHOR_ALIAS],
     render: data => {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ' (Manuskriptforfatter)' : ''
+        const render = SECTION_AUTHOR__all_true.render(data);
+        return render ? render + " (Manuskriptforfatter)" : "";
     }
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -1139,11 +1284,10 @@ const SECTION_ADDTIONAL_ANNOTATIONS = {
             required: false
         }
     ],
-    render: function (data) {
-        return data.FIELD_ADDITIONAL_ANNOTATIONS
+    render: function(data) {
+        return data.FIELD_ADDITIONAL_ANNOTATIONS;
     }
-}
-
+};
 
 const SECTION_ADDTIONAL_ANNOTATIONS__true = {
     keyName: "SECTION_ADDTIONAL_ANNOTATIONS__true",
@@ -1157,7 +1301,7 @@ const SECTION_ADDTIONAL_ANNOTATIONS__true = {
         }
     ],
     render: data => data.FIELD_ADDITIONAL_ANNOTATIONS
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -1176,15 +1320,12 @@ const SECTION_INSTRUCTOR = {
             required: true
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-        FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
-    ],
-    render: function (data, plain = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
+    checkboxes: [FIELD_AUTHOR_ALIAS, FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER],
+    render: function(data, plain = false) {
+        const render = SECTION_AUTHOR__all_true.render(data);
+        return render ? render + (plain ? "" : " (Instruktør)") : "";
     }
-}
+};
 
 const SECTION_PRODUCER = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1202,12 +1343,18 @@ const SECTION_PRODUCER = {
         }
     ],
     checkboxes: [],
-    render: function (data, isInstructor = false, noSuffix = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
+    render: function(data, isInstructor = false, noSuffix = false) {
+        const render = SECTION_AUTHOR__all_true.render(data);
+        return render
+            ? render +
+                  (noSuffix
+                      ? ""
+                      : " (Producer" +
+                        (isInstructor ? ", Instruktør" : "") +
+                        ")")
+            : "";
     }
-}
-
+};
 
 const SECTION_PRODUCER__false = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1224,14 +1371,12 @@ const SECTION_PRODUCER__false = {
             required: false
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS
-    ],
+    checkboxes: [FIELD_AUTHOR_ALIAS],
     render: (data, noSuffix = false) => {
-        const render = SECTION_AUTHOR__all_true.render(data, true)
-        return render ? render + (noSuffix ? '' : ' (Producent)') : ''
+        const render = SECTION_AUTHOR__all_true.render(data, true);
+        return render ? render + (noSuffix ? "" : " (Producent)") : "";
     }
-}
+};
 
 const SECTION_PRODUCER_host_false = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1248,15 +1393,17 @@ const SECTION_PRODUCER_host_false = {
             required: false
         }
     ],
-    checkboxes: [
-        FIELD_PODCAST_PRODUCER_IS_HOST
-    ],
-    render: function (data, ignored = false, noSuffix = false) {
-        const suffix = (noSuffix ? '' : '(Producer' + (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ', Vært' : '') + ')');
-        const render = SECTION_AUTHOR__all_true.render(data, false, suffix)
-        return render ? render : ''
+    checkboxes: [FIELD_PODCAST_PRODUCER_IS_HOST],
+    render: function(data, ignored = false, noSuffix = false) {
+        const suffix = noSuffix
+            ? ""
+            : "(Producer" +
+              (data.checkboxes.FIELD_PODCAST_PRODUCER_IS_HOST ? ", Vært" : "") +
+              ")";
+        const render = SECTION_AUTHOR__all_true.render(data, false, suffix);
+        return render ? render : "";
     }
-}
+};
 
 const SECTION_HOST__false = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1277,13 +1424,13 @@ const SECTION_HOST__false = {
     render: (data, withSuffix = false) => {
         return formatNames(
             data.inputrows,
-            ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'],
-            ', ',
+            ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+            ", ",
             1,
-            (withSuffix ? '(Vært)' : '')
-        )
+            withSuffix ? "(Vært)" : ""
+        );
     }
-}
+};
 
 // ----------------------------------------------------------------
 
@@ -1302,18 +1449,14 @@ const SECTION_MUSIC_COMPOSER = {
             required: true
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-        FIELD_MUSIC_COMPOSER_UKNOWN,
-    ],
-    render: function (data) {
+    checkboxes: [FIELD_AUTHOR_ALIAS, FIELD_MUSIC_COMPOSER_UKNOWN],
+    render: function(data) {
         if (data.checkboxes.FIELD_MUSIC_COMPOSER_UKNOWN) {
-            return
+            return;
         }
-        return SECTION_AUTHOR__all_true.render(data)
+        return SECTION_AUTHOR__all_true.render(data);
     }
-
-}
+};
 
 const SECTION_MUSIC_ARTIST = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1330,13 +1473,11 @@ const SECTION_MUSIC_ARTIST = {
             required: false
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-    ],
-    render: function (data) {
-        return SECTION_AUTHOR__all_true.render(data, true)
+    checkboxes: [FIELD_AUTHOR_ALIAS],
+    render: function(data) {
+        return SECTION_AUTHOR__all_true.render(data, true);
     }
-}
+};
 
 const SECTION_MUSIC_SONG_WRITER = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1353,12 +1494,9 @@ const SECTION_MUSIC_SONG_WRITER = {
             required: false
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-    ],
+    checkboxes: [FIELD_AUTHOR_ALIAS],
     render: SECTION_AUTHOR__all_true.render
-}
-
+};
 
 const SECTION_MUSIC_RECORD = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1379,10 +1517,27 @@ const SECTION_MUSIC_RECORD = {
             required: false
         }
     ],
-    render: function (data) {
-        return [data.FIELD_MUSIC_RECORD_NAME, data.FIELD_MUSIC_RECORD_CITY, data.FIELD_MUSIC_RECORD_COUNTRY]
+    render: function(data) {
+        return [
+            data.FIELD_MUSIC_RECORD_NAME,
+            data.FIELD_MUSIC_RECORD_CITY,
+            data.FIELD_MUSIC_RECORD_COUNTRY
+        ];
     }
-}
+};
+
+const SECTION_MUSIC_RECORD__name__false = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-1-col",
+    title: "Pladeselskab",
+    keyName: "SECTION_MUSIC_RECORD__name__false",
+    fields: [
+        {
+            field: FIELD_MUSIC_RECORD_NAME,
+            required: false
+        }
+    ]
+};
 
 const SECTION_MUSIC_TITLE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1399,10 +1554,10 @@ const SECTION_MUSIC_TITLE = {
             required: true
         }
     ],
-    render: function (data) {
-        return [data.FIELD_MUSIC_SONG_TITLE, data.FIELD_MUSIC_TITLE_OF_ALBUM]
+    render: function(data) {
+        return [data.FIELD_MUSIC_SONG_TITLE, data.FIELD_MUSIC_TITLE_OF_ALBUM];
     }
-}
+};
 
 const SECTION_MUSIC_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1419,10 +1574,13 @@ const SECTION_MUSIC_YEAR = {
             required: false
         }
     ],
-    render: function (data) {
-        return [data.FIELD_MUSIC_YEAR_COPYRIGHT, data.FIELD_MUSIC_YEAR_RECORDING]
+    render: function(data) {
+        return [
+            data.FIELD_MUSIC_YEAR_COPYRIGHT,
+            data.FIELD_MUSIC_YEAR_RECORDING
+        ];
     }
-}
+};
 
 const SECTION_MUSIC_YEAR__copyright_true = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1440,10 +1598,9 @@ const SECTION_MUSIC_YEAR__copyright_true = {
         }
     ],
     render: SECTION_MUSIC_YEAR.render
-}
+};
 
 // ----------------------------------------------------------------
-
 
 const SECTION_DESCRIBE_FORMAT = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1456,10 +1613,10 @@ const SECTION_DESCRIBE_FORMAT = {
             required: true
         }
     ],
-    render: function (data) {
-        return data.FIELD_DESCRIBE_FORMAT
+    render: function(data) {
+        return data.FIELD_DESCRIBE_FORMAT;
     }
-}
+};
 
 const SECTION_ABOUT_REVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1473,7 +1630,7 @@ const SECTION_ABOUT_REVIEW = {
         }
     ],
     render: data => data.FIELD_REVIEW
-}
+};
 
 const SECTION_ABOUT_INTERVIEW = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1487,7 +1644,7 @@ const SECTION_ABOUT_INTERVIEW = {
         }
     ],
     render: data => data.FIELD_INTERVIEW
-}
+};
 
 const SECTION_PHYSICAL_LOCATION = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1506,13 +1663,12 @@ const SECTION_PHYSICAL_LOCATION = {
         {
             field: FIELD_COUNTRY,
             required: false
-        },
+        }
     ],
-    render: function (data) {
-        return [data.FIELD_LOCATION, data.FIELD_CITY, data.FIELD_COUNTRY]
+    render: function(data) {
+        return [data.FIELD_LOCATION, data.FIELD_CITY, data.FIELD_COUNTRY];
     }
-}
-
+};
 
 const SECTION_ART_ARTIST = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
@@ -1529,20 +1685,20 @@ const SECTION_ART_ARTIST = {
             required: true
         }
     ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-        FIELD_ARTIST_UNKNOWN,
-    ],
-    render: function (data) {
+    checkboxes: [FIELD_AUTHOR_ALIAS, FIELD_ARTIST_UNKNOWN],
+    render: function(data) {
         if (data.checkboxes.FIELD_ARTIST_UNKNOWN) {
-            return "Anonym"
-        }
-        else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+            return "Anonym";
+        } else {
+            return formatNames(
+                data.inputrows,
+                ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+                ", ",
+                1
+            );
         }
     }
-}
-
+};
 
 const SECTION_TYPE_OF_ART = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1555,10 +1711,10 @@ const SECTION_TYPE_OF_ART = {
             required: true
         }
     ],
-    render: function (data) {
-        return data.FIELD_TYPE_OF_ART
+    render: function(data) {
+        return data.FIELD_TYPE_OF_ART;
     }
-}
+};
 
 const SECTION_PRODUCTION_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1571,10 +1727,10 @@ const SECTION_PRODUCTION_YEAR = {
             required: true
         }
     ],
-    render: function (data) {
-        return data.FIELD_PRODUCTION_YEAR
+    render: function(data) {
+        return data.FIELD_PRODUCTION_YEAR;
     }
-}
+};
 
 const SECTION_YEAR_AND_NUMBER = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1589,16 +1745,17 @@ const SECTION_YEAR_AND_NUMBER = {
         {
             field: FIELD_NUMBER,
             required: true
-        },
+        }
     ],
     render: data => [
-        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '</i>(' + data.FIELD_NUMBER + ')',
+        (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : "") +
+            "</i>(" +
+            data.FIELD_NUMBER +
+            ")",
         data.FIELD_YEAR_PERIOD,
-        data.FIELD_NUMBER,
+        data.FIELD_NUMBER
     ]
-}
-
-
+};
 
 // ----------------------------------------------------------------
 
@@ -1617,10 +1774,10 @@ const SECTION_NODE_PIECE = {
             required: false
         }
     ],
-    render: function (data) {
-        return [data.FIELD_NODETYPE, data.FIELD_WORK_NUMBER]
+    render: function(data) {
+        return [data.FIELD_NODETYPE, data.FIELD_WORK_NUMBER];
     }
-}
+};
 
 const SECTION_SERIE = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1635,10 +1792,10 @@ const SECTION_SERIE = {
         {
             field: FIELD_EPISODE_NR,
             required: true
-        },
+        }
     ],
     render: data => [data.FIELD_SEASON_NR, data.FIELD_EPISODE_NR]
-}
+};
 
 const SECTION_ORGANIZER = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1657,9 +1814,14 @@ const SECTION_ORGANIZER = {
     ],
     checkboxes: [],
     render: data => {
-        return formatNames([data], ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        return formatNames(
+            [data],
+            ["FIELD_AUTHOR_LAST_NAME", "FIELD_AUTHOR_FIRST_NAME"],
+            ", ",
+            1
+        );
     }
-}
+};
 
 const SECTION_NAME_OF_PODCAST = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1674,7 +1836,7 @@ const SECTION_NAME_OF_PODCAST = {
     ],
     checkboxes: [],
     render: data => data.FIELD_NAME_PODCAST
-}
+};
 
 const SECTION_TYPE_OF_RECORDINGS = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -1689,7 +1851,7 @@ const SECTION_TYPE_OF_RECORDINGS = {
     ],
     checkboxes: [],
     render: data => data.FIELD_TYPE_OF_RECORDINGS
-}
+};
 
 export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
@@ -1714,6 +1876,8 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_true,
     SECTION_PUBLISHER__all_false,
+    SECTION_PUBLISHER__name,
+    SECTION_PUBLISHER__name__false,
     SECTION_PUBLISHER_PERSONS,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
@@ -1722,6 +1886,7 @@ export const SECTIONS_TYPES = {
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
+    SECTION_EDUCATION_AND_INSTITUTION__name__false,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
@@ -1731,11 +1896,13 @@ export const SECTIONS_TYPES = {
     SECTION_ADDTIONAL_ANNOTATIONS,
     SECTION_ADDTIONAL_ANNOTATIONS__true,
     SECTION_MOVIE_PRODUCTION,
+    SECTION_MOVIE_PRODUCTION__name__false,
     SECTION_INSTRUCTOR,
     SECTION_PRODUCER,
     SECTION_PRODUCER__false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
+    SECTION_MUSIC_RECORD__name__false,
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_SONG_WRITER,
@@ -1759,5 +1926,5 @@ export const SECTIONS_TYPES = {
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,
     SECTION_TITLE_serie,
-    SECTION_TYPE_OF_RECORDINGS,
-}
+    SECTION_TYPE_OF_RECORDINGS
+};
