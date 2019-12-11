@@ -1269,31 +1269,6 @@ const SECTION_PRODUCER = {
     }
 }
 
-
-const SECTION_PRODUCER__false = {
-    componentType: COMPONENT_TYPES.INPUT_LIST,
-    className: "section-author",
-    title: "Producer",
-    keyName: "SECTION_PRODUCER__false",
-    fields: [
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: false
-        },
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: false
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS
-    ],
-    render: (data, noSuffix = false) => {
-        const render = SECTION_AUTHOR__all_true.render(data, true)
-        return render ? render + (noSuffix ? '' : ' (Producent)') : ''
-    }
-}
-
 const SECTION_PRODUCER_host_false = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
@@ -1701,27 +1676,6 @@ const SECTION_SERIE = {
     render: data => '(Sæson ' + data.FIELD_SEASON_NR + ', Episode ' + data.FIELD_EPISODE_NR + ')'
 }
 
-const SECTION_ORGANIZER = {
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: "section-2-col",
-    title: "Tilrettelægger",
-    keyName: "SECTION_ORGANIZER",
-    fields: [
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: true
-        },
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: true
-        }
-    ],
-    checkboxes: [],
-    render: data => {
-        return formatNames([data], ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
-    }
-}
-
 const SECTION_NAME_OF_PODCAST = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
@@ -1797,7 +1751,6 @@ export const SECTIONS_TYPES = {
     SECTION_INSTRUCTOR,
     SECTION_INSTRUCTOR__with_checkbox,
     SECTION_PRODUCER,
-    SECTION_PRODUCER__false,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_TITLE,
@@ -1818,7 +1771,6 @@ export const SECTIONS_TYPES = {
     SECTION_PROGRAM_PRODUCTION,
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
-    SECTION_ORGANIZER,
     SECTION_NAME_OF_PODCAST,
     SECTION_PRODUCER_host_false,
     SECTION_HOST__false,
