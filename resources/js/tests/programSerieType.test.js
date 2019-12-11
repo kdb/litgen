@@ -1,7 +1,7 @@
 import {submitCitation, getCitationType } from './utils'
 
-describe('programTvOnlineFiktionType', () => {
-    const citationType = getCitationType('program-tv-online-fiktion')
+describe('programSerieType', () => {
+    const citationType = getCitationType('program-serie')
 
 
     // TV-fiktion serie: Alle obligatoriske felter
@@ -10,19 +10,17 @@ describe('programTvOnlineFiktionType', () => {
             SECTION_TITLE_title: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_PRODUCER: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
                 }]
             },
-            SECTION_PRODUCER__false: {},
-            SECTION_PROGRAM_SCRIPT_WRITER: {},
             SECTION_VERSION__release_year: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}',
+            SECTION_PROGRAM_PRODUCTION: {
+                FIELD_NAME: '{produktionsselskab}',
             },
             SECTION_ADDTIONAL_ANNOTATIONS__true: {
                 FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
@@ -30,7 +28,35 @@ describe('programTvOnlineFiktionType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Producer). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {produktionsselskab}.')
+    })
+
+    // LIT-134
+    it('renders with optional city', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_PRODUCER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                }]
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS__true: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            }
+        }
+
+        data.SECTION_PROGRAM_PRODUCTION = {
+            FIELD_NAME: '{produktionsselskab}',
+        }
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Producer). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {produktionsselskab}.')
+
     })
 
     // TV-fiktion serie: Alle obligatoriske felter + Titel på episode
@@ -39,37 +65,28 @@ describe('programTvOnlineFiktionType', () => {
             SECTION_TITLE_title: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_PRODUCER: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
                 }]
             },
-            SECTION_PRODUCER__false: {
-                fields: [{
-                    FIELD_AUTHOR_LAST_NAME: '{producer efternavn}',
-                    FIELD_AUTHOR_FIRST_NAME: '{producer initialer}'
-                }]
-            },
-            SECTION_PROGRAM_SCRIPT_WRITER: {
-                fields: [{
-                    FIELD_AUTHOR_LAST_NAME: '{manus efternavn}',
-                    FIELD_AUTHOR_FIRST_NAME: '{manus fornavnsinitialer}'
-                }]
-            },
             SECTION_VERSION__release_year: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}',
+            SECTION_PROGRAM_PRODUCTION: {
+                FIELD_NAME: '{produktionsselskab}',
             },
             SECTION_ADDTIONAL_ANNOTATIONS__true: {
                 FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). I: {producer initialer}. {producer efternavn} (Producent), <i>{titel}</i> [{uddybende oplysninger}]. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Producer). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {produktionsselskab}. {url}')
     })
 
     it('supplies a sort key', () => {
@@ -77,19 +94,17 @@ describe('programTvOnlineFiktionType', () => {
             SECTION_TITLE_title: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
-            SECTION_INSTRUCTOR: {
+            SECTION_PRODUCER: {
                 fields: [{
                     FIELD_AUTHOR_LAST_NAME: '{efternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
                 }]
             },
-            SECTION_PRODUCER__false: {},
-            SECTION_PROGRAM_SCRIPT_WRITER: {},
             SECTION_VERSION__release_year: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
             },
-            SECTION_MATERIAL_ID__url_true: {
-                FIELD_URL_OR_DB: '{url}',
+            SECTION_PROGRAM_PRODUCTION: {
+                FIELD_NAME: '{produktionsselskab}',
             },
             SECTION_ADDTIONAL_ANNOTATIONS__true: {
                 FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'

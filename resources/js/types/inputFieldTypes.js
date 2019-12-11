@@ -390,7 +390,7 @@ const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
     keyName: "FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER",
     fieldType: "checkbox",
     name: null,
-    label: "Instruktør er også producer",
+    label: "Instruktør er også manuskriptforfatter",
     placeholder: null
 }
 
