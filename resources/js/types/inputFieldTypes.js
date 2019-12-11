@@ -394,6 +394,15 @@ const FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER = {
     placeholder: null
 }
 
+const FIELD_MOVIE_INSTRUCTOR_UNKNOWN = {
+    id: uuidv4(),
+    keyName: "FIELD_MOVIE_INSTRUCTOR_UNKNOWN",
+    fieldType: "checkbox",
+    name: null,
+    label: "Instruktør ukendt, kun producer kendt",
+    placeholder: null
+}
+
 //--------------------------------------------------------------
 
 
@@ -710,6 +719,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_MOVIE_PRODUCTION_CITY,
     FIELD_MOVIE_PRODUCTION_COUNTRY,
     FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MOVIE_INSTRUCTOR_UNKNOWN,
     FIELD_MUSIC_COMPOSER_UKNOWN,
     FIELD_MUSIC_RECORD_NAME,
     FIELD_MUSIC_RECORD_CITY,
