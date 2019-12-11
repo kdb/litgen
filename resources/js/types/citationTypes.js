@@ -961,7 +961,22 @@ const audiobookType = {
         SECTION_PUBLISHER__all_false,
         SECTION_VERSION__releaseyear_orginalyear,
         SECTION_MATERIAL_ID__url_false
-    ]
+    ],
+    render: function (data) {
+        const year = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data);
+        return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
+            year[0] + '). <i>' +
+            sectionRender(SECTION_TITLE, data) + '</i> [Lydbog]. ' +
+            (publisher ? publisher + '. ' : '') +
+            sectionRender(SECTION_MATERIAL_ID__url_false, data) + year[1]
+    },
+    sortKey: function (citation) {
+        const year = sectionRender(SECTION_VERSION__releaseyear_orginalyear, citation)
+        return sectionRender(SECTION_AUTHOR__all_true, citation) + ' (' +
+            year[0] + ') ' +
+            sectionRender(SECTION_TITLE, citation)
+    }
 }
 
 const audioPodcastType = {
