@@ -76,11 +76,13 @@ describe('otherRecordingsType', () => {
                 FIELD_TYPE_OF_RECORDINGS: '{type af online optagelse}'
             },
             SECTION_PUBLISHER_PERSONS: {
-                test_toggle: true,
                 fields: [{
                     FIELD_AUTHOR_FIRST_NAME: '{alias}',
                     FIELD_AUTHOR_LAST_NAME: ''
                 }],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true
+                }
             },
             SECTION_RELEASE_DATE__true: {
                 FIELD_YEAR: '{år}',
