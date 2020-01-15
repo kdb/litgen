@@ -212,9 +212,11 @@ const eBookType = {
         }
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
+        const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation)
         return author  + ' ('
             + edition[0] + '). <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
+            (publisher ? publisher + '. ' : '') +
             sectionRender(SECTION_MATERIAL_ID_AND_DOI__publisher__true, citation)  + edition[2]
     },
     sortKey: function (citation) {

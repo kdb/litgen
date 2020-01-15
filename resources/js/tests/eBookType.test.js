@@ -25,6 +25,9 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
+            SECTION_PUBLISHER__eBook: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            },
             SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
                 FIELD_NAME_OF_PUBLISHER: '{forlag}',
                 FIELD_URL_OR_DB: '{doi}'
@@ -56,8 +59,11 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
+            SECTION_PUBLISHER__eBook: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            },
             SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{forlag}',
+                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -87,8 +93,11 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
+            SECTION_PUBLISHER__eBook: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            },
             SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{forlag}',
+                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
@@ -114,8 +123,11 @@ describe('eBookType', () => {
             SECTION_TITLE: {
                 FIELD_SOURCE_TITLE: '{titel}'
             },
+            SECTION_PUBLISHER__eBook: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            },
             SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{forlag}',
+                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
@@ -140,8 +152,11 @@ describe('eBookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
+            SECTION_PUBLISHER__eBook: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            },
             SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{forlag}',
+                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
