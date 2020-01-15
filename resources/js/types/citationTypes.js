@@ -1234,7 +1234,7 @@ const programSerie = {
     ],
     render: citation => {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
-        return sectionRender(SECTION_PRODUCER, citation) + '. (' +
+        return joinNames(sectionRender(SECTION_PRODUCER, citation)) + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
             '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
@@ -1244,7 +1244,7 @@ const programSerie = {
 
     },
     sortKey: citation => {
-        return sectionRender(SECTION_PRODUCER, citation, false, true) + ' (' +
+        return joinNames(sectionRender(SECTION_PRODUCER, citation, false, true)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
             sectionRender(SECTION_TITLE_title, citation)
     }
