@@ -828,7 +828,7 @@ const onlineRecordingsType = {
     render: function(citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
-        return sectionRender(SECTION_PUBLISHER_PERSONS, citation) + ' ' +
+        return joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation)) + ' ' +
             (additional ? '[' + additional + ']. ' : '')+ '(' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
@@ -837,7 +837,7 @@ const onlineRecordingsType = {
     },
     sortKey: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation);
-        return sectionRender(SECTION_PUBLISHER_PERSONS, citation) + ' (' +
+        return joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation)) + ' (' +
             date[0] + ') ' +
             sectionRender(SECTION_TITLE_title, citation)
     }
