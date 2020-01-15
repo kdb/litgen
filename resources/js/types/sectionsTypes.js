@@ -1289,6 +1289,10 @@ const SECTION_INSTRUCTOR = {
     render: function (data, plain = false, firstNameFirst = false) {
         const suffix = plain ? null : '(Instruktør)'
 
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ') + (suffix ? ' ' + suffix : '')
+        }
+
         return firstNameFirst ?
             formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
             formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)

@@ -129,6 +129,38 @@ describe('programOnly', () => {
         expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Instruktør), {efternavn2}, {fornavnsinitialer2}. (Instruktør) & {efternavn3}, {fornavnsinitialer3}. (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {produktionsselskab}.')
     })
 
+    // LIT-256
+    it('renders with instructor alias', () => {
+        const data = {
+            SECTION_TITLE_title: {
+                FIELD_SOURCE_TITLE: '{titel}',
+            },
+            SECTION_INSTRUCTOR: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{not shown}',
+                    FIELD_AUTHOR_FIRST_NAME: '{alias}'
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true,
+                }
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_PROGRAM_PRODUCTION: {
+                FIELD_NAME: '{produktionsselskab}',
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS__true: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            },
+            SECTION_MATERIAL_ID__url_false: {
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{alias} (Instruktør). ({år}). <i>{titel}</i> [{uddybende oplysninger}]. {produktionsselskab}.')
+    })
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_TITLE_title: {
