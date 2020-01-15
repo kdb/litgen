@@ -1360,8 +1360,18 @@ const SECTION_PRODUCER = {
     ],
     checkboxes: [],
     render: function (data, isInstructor = false, noSuffix = false, firstNameFirst = false) {
-        return SECTION_AUTHOR__all_true.render(data, firstNameFirst,
-                                               (noSuffix ? '' : '(Producer' + (isInstructor ? ', Instruktør' : '') + ')'))
+        if (firstNameFirst) {
+            const names = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
+            const plural = names.length > 1
+            let suffix = ''
+            if (!noSuffix) {
+                suffix = ' (Producer' + (plural ? 'e' : '') + ')'
+            }
+            return joinNames(names) + suffix
+        } else {
+            return SECTION_AUTHOR__all_true.render(data, firstNameFirst,
+                                                   (noSuffix ? '' : '(Producer)'))
+        }
     }
 }
 

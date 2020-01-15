@@ -1272,7 +1272,7 @@ const programEpisode = {
         SECTION_MATERIAL_ID__url_false
     ],
     render: citation => {
-        let names = [sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)]
+        let names = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
         const title = sectionRender(SECTION_TITLE_serie, citation)
         names = names.concat(sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation))
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
