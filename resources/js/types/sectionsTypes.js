@@ -892,19 +892,19 @@ const SECTION_MATERIAL_ID__all_true = {
     }
 }
 
-const SECTION_MATERIAL_ID_AND_DOI__all_true = {
-    keyName: "SECTION_MATERIAL_ID_AND_DOI__all_true",
+const SECTION_MATERIAL_ID_AND_DOI = {
+    keyName: "SECTION_MATERIAL_ID_AND_DOI",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-1-col`,
     title: "URL, databasenavn eller DOI",
     fields: [
         {
             field: FIELD_NAME_OF_SITE,
-            required: true
+            required: false
         },
         {
             field: FIELD_URL_OR_DB,
-            required: true
+            required: false
         }
     ],
     render: SECTION_MATERIAL_ID__all_true.render
@@ -968,6 +968,20 @@ const SECTION_EDUCATION_AND_INSTITUTION__name__false = {
         {
             field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
             required: false
+        }
+    ],
+    render: data => data.FIELD_EDUCATION_AND_INSTITUTION_NAME
+};
+
+const SECTION_EDUCATION_AND_INSTITUTION__name__true = {
+    keyName: "SECTION_EDUCATION_AND_INSTITUTION__name__true",
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-education-and-institution`,
+    title: "Uddannelse & Institution",
+    fields: [
+        {
+            field: FIELD_EDUCATION_AND_INSTITUTION_NAME,
+            required: true
         }
     ],
     render: data => data.FIELD_EDUCATION_AND_INSTITUTION_NAME
@@ -1897,13 +1911,14 @@ export const SECTIONS_TYPES = {
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
     SECTION_MATERIAL_ID__all_true,
-    SECTION_MATERIAL_ID_AND_DOI__all_true,
+    SECTION_MATERIAL_ID_AND_DOI,
     SECTION_MATERIAL_ID_AND_DOI__publisher__true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_EDUCATION_AND_INSTITUTION__name__false,
+    SECTION_EDUCATION_AND_INSTITUTION__name__true,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,

@@ -30,13 +30,14 @@ const {
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
     SECTION_MATERIAL_ID__all_true,
-    SECTION_MATERIAL_ID_AND_DOI__all_true,
+    SECTION_MATERIAL_ID_AND_DOI,
     SECTION_MATERIAL_ID_AND_DOI__publisher__true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
     SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_EDUCATION_AND_INSTITUTION__name__false,
+    SECTION_EDUCATION_AND_INSTITUTION__name__true,
     SECTION_NAME_OF_SECTION_OR_APPENDIX,
     SECTION_NAME_OF_NEWSPAPER,
     SECTION_RELEASE_DATE,
@@ -343,16 +344,16 @@ const thesisType = {
         SECTION_TITLE,
         SECTION_AUTHOR__thesis,
         SECTION_VERSION__release_year,
-        SECTION_EDUCATION_AND_INSTITUTION__name__false,
-        SECTION_MATERIAL_ID_AND_DOI__all_true,
+        SECTION_EDUCATION_AND_INSTITUTION__name__true,
+        SECTION_MATERIAL_ID_AND_DOI,
     ],
     render: function (data) {
         return sectionRender(SECTION_AUTHOR__thesis, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> (' +
             sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
-            sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__false, data) + '. ' +
-            sectionRender(SECTION_MATERIAL_ID_AND_DOI__all_true, data)
+            sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__true, data) + '. ' +
+            sectionRender(SECTION_MATERIAL_ID_AND_DOI, data)
     },
     sortKey: function (citation) {
         return sectionRender(SECTION_AUTHOR__thesis, citation) + ' (' +

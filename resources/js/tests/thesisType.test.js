@@ -23,7 +23,7 @@ describe('thesisType', () => {
             SECTION_EDUCATION_AND_INSTITUTION__name__false: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__all_true: {
+            SECTION_MATERIAL_ID_AND_DOI: {
                 FIELD_URL_OR_DB: '{url}',
                 FIELD_NAME_OF_SITE: '{site navn}'
             }
@@ -53,7 +53,7 @@ describe('thesisType', () => {
             SECTION_EDUCATION_AND_INSTITUTION__name__false: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__all_true: {
+            SECTION_MATERIAL_ID_AND_DOI: {
                 FIELD_URL_OR_DB: '{url}',
                 FIELD_NAME_OF_SITE: '{site navn}'
             }
@@ -83,7 +83,7 @@ describe('thesisType', () => {
             SECTION_EDUCATION_AND_INSTITUTION__name__false: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__all_true: {
+            SECTION_MATERIAL_ID_AND_DOI: {
                 FIELD_URL_OR_DB: '{url}',
                 FIELD_NAME_OF_SITE: '{site navn}'
             }
@@ -108,7 +108,7 @@ describe('thesisType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_MATERIAL_ID_AND_DOI__all_true: {
+            SECTION_MATERIAL_ID_AND_DOI: {
                 FIELD_URL_OR_DB: '{url}',
                 FIELD_NAME_OF_SITE: '{site navn}'
             }
