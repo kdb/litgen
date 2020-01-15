@@ -856,7 +856,7 @@ const audiobookType = {
         SECTION_TITLE,
         SECTION_AUTHOR__all_true,
         SECTION_EDITOR,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_VERSION__releaseyear_orginalyear,
         SECTION_MATERIAL_ID__url_false
     ],
