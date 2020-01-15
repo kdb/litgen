@@ -11,8 +11,10 @@
     padding: 16px;
     background-color: $list-background-color;
     position: absolute;
-    top: -50%;
-    left: calc(100% + 20px);
+    top: -55%;
+    right: calc(100% + 20px);
+    width: 350px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
   }
 
   &.shown .text {
@@ -39,4 +41,13 @@
   font-size: $m;
   font-weight: bold;
   color: #ffffff;
+}
+
+
+@media only screen and (min-width: 1650px) {
+  .help {
+    .text {
+      left: calc(100% + 20px);
+    }
+  }
 }

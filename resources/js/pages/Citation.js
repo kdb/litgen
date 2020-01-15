@@ -80,7 +80,7 @@ export const Citation = (props) => {
     useEffect(() => window.scrollTo(0,0) )
     const materialType = citationTypes
           .filter(({materialType}) => materialType === citationType.materialType)
-
+          
     return (
         <div className="citation-container">
             <Helmet><title>{CREATE_MODE ? "Litteraturlisteautomaten - Opret reference" : "Litteraturlisteautomaten - Rediger reference"}</title></Helmet>
@@ -98,6 +98,7 @@ export const Citation = (props) => {
                     onStateUpdate={handleCitationChange}
                     citationType={citationType}
                     initialCitationState={citationState}
+                    pathname={history.location.pathname}
                 />
             </div>
             <div className="citation-cta">
