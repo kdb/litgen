@@ -64,7 +64,7 @@ const InputListType = (props) => {
     const defaultState = { inputrows: [{...fieldInputs}], checkboxes: fieldCheckbox }
 
     const [state, setState] = useState(initialState || defaultState)
-    
+
     const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
 
         let newState = {
@@ -163,12 +163,13 @@ const InputListType = (props) => {
                 <div className="section-add-inputrow">
                     <div>
                         {
-                            state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && <label>
-                                <Toggle
-                                    checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
-                                    onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")} />
-                                <span>Alias</span>
-                            </label>
+                            state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") &&
+                                <label className='test-FIELD_AUTHOR_ALIAS'>
+                                    <Toggle
+                                        checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
+                                        onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")} />
+                                    <span>Alias</span>
+                                </label>
                         }
                     </div>
                     <Button outline onClick={handleAddInputRow}>Tilføj {title}</Button>
@@ -256,7 +257,7 @@ const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const items = section.fields.items.map(i => ({value: i, label: i}))
     const defaultValue = items[0]
-    
+
     const [selectedItem, setItem] = useState(initialState || defaultValue)
 
     useEffect(() => {
@@ -265,8 +266,8 @@ const InputDropdownType = (props) => {
 
     return (
             <div className="section-inputdropdown" key={"a"}>
-                <Select 
-                    options={items} 
+                <Select
+                    options={items}
                     onChange={(e) => { setItem(e) }}
                     isSearchable={false}
                     defaultValue={selectedItem}
