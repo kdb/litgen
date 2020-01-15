@@ -129,7 +129,7 @@ const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') =
         if (!names[0][order[0]] && !names[0][order[1]]) {
             return
         }
-        return formatName(names[0])
+        return [formatName(names[0])]
     }
     else {
         return names.map(name => {
@@ -1316,8 +1316,7 @@ const SECTION_INSTRUCTOR__with_checkbox = {
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
     render: function (data, plain = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
+        return SECTION_AUTHOR__all_true.render(data, false, ( plain ? '' : '(Instruktør)'))
     }
 }
 
@@ -1361,8 +1360,8 @@ const SECTION_PRODUCER = {
     ],
     checkboxes: [],
     render: function (data, isInstructor = false, noSuffix = false, firstNameFirst = false) {
-        const render = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
-        return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
+        return SECTION_AUTHOR__all_true.render(data, firstNameFirst,
+                                               (noSuffix ? '' : '(Producer' + (isInstructor ? ', Instruktør' : '') + ')'))
     }
 }
 

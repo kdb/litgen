@@ -787,17 +787,20 @@ const movieType = {
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function(citation) {
-        const instructor = sectionRender(SECTION_INSTRUCTOR__unknown, citation)
+        let names = sectionRender(SECTION_INSTRUCTOR__unknown, citation)
+        const producers = sectionRender(SECTION_PRODUCER__false, citation)
         const production = sectionRender(SECTION_MOVIE_PRODUCTION__name__false, citation)
-        return sectionRender(SECTION_PRODUCER__false, citation) +
-            (instructor ? ' & ' + instructor : '') + '. (' +
+        if (producers) {
+            names = producers.concat(names)
+        }
+        return joinNames(names) + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Film]. ' +
             (production ? production + '. ' : '') +
             sectionRender(SECTION_MATERIAL_ID__url_false, citation)
     },
     sortKey: function (citation) {
-        return sectionRender(SECTION_PRODUCER__false, citation, false, true) + ' (' +
+        return joinNames(sectionRender(SECTION_PRODUCER__false, citation, false, true)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             sectionRender(SECTION_TITLE__movie, citation)
     }
