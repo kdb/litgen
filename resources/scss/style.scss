@@ -322,6 +322,15 @@
   span {
     color: $text-accent-color;
   }
+
+  p {
+    color: $text-main-color-dark;
+    width: 700px;
+    font-size: $s;
+    margin-top: $spacing--tiny;
+    margin-bottom: $spacing--small;
+  }
+
 }
 
 .citation-element {
