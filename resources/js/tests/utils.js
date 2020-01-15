@@ -77,7 +77,7 @@ const populateInput = (wrapper, sectionName, fieldName, value) => {
     // Use "input.{className}" in order to avoid hitting the
     // Input component as well as the input element.
     const element = wrapper.find('.test-' + sectionName + ' input.test-' + fieldName)
-    if (element.length !== 1) {
+    if (!element.exists()) {
         console.log('Could not find .test-' + sectionName + ' input.test-' + fieldName)
         return
     }
@@ -88,8 +88,9 @@ const populateCheckbox = (wrapper, sectionName, fieldName, value) => {
     // Use "input.{className}" in order to avoid hitting the
     // Input component as well as the input element.
     const element = wrapper.find('.test-' + sectionName + ' .test-' + fieldName + ' input')
-    if (element.length !== 1) {
+    if (!element.exists()) {
         console.log('Could not find .test-' + sectionName + ' .test-' + fieldName + ' input')
+        return
     }
     element.simulate('change', { target: { value: value}})
 }

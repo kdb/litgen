@@ -129,7 +129,7 @@ const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') =
         if (!names[0][order[0]] && !names[0][order[1]]) {
             return
         }
-        return formatName(names[0])
+        return [formatName(names[0])]
     }
     else {
         return names.map(name => {
@@ -926,8 +926,7 @@ const SECTION_MATERIAL_ID_AND_DOI__publisher__true = {
         }
     ],
     render: function (data, accessDate, italize = false) {
-        return (italize ? '<i>' : '') + data.FIELD_NAME_OF_PUBLISHER +
-            (italize ? '</i>' : '') + '. ' + data.FIELD_URL_OR_DB
+        return data.FIELD_URL_OR_DB
     }
 }
 
@@ -1290,6 +1289,10 @@ const SECTION_INSTRUCTOR = {
     render: function (data, plain = false, firstNameFirst = false) {
         const suffix = plain ? null : '(Instruktør)'
 
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ') + (suffix ? ' ' + suffix : '')
+        }
+
         return firstNameFirst ?
             formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
             formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)
@@ -1316,8 +1319,7 @@ const SECTION_INSTRUCTOR__with_checkbox = {
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
     render: function (data, plain = false) {
-        const render = SECTION_AUTHOR__all_true.render(data)
-        return render ? render + ( plain ? '' : ' (Instruktør)') : ''
+        return SECTION_AUTHOR__all_true.render(data, false, ( plain ? '' : '(Instruktør)'))
     }
 }
 
@@ -1361,8 +1363,18 @@ const SECTION_PRODUCER = {
     ],
     checkboxes: [],
     render: function (data, isInstructor = false, noSuffix = false, firstNameFirst = false) {
-        const render = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
-        return render ? render + (noSuffix ? '' : ' (Producer' + (isInstructor ? ', Instruktør' : '') + ')') : ''
+        if (firstNameFirst) {
+            const names = SECTION_AUTHOR__all_true.render(data, firstNameFirst)
+            const plural = names.length > 1
+            let suffix = ''
+            if (!noSuffix) {
+                suffix = ' (Producer' + (plural ? 'e' : '') + ')'
+            }
+            return joinNames(names) + suffix
+        } else {
+            return SECTION_AUTHOR__all_true.render(data, firstNameFirst,
+                                                   (noSuffix ? '' : '(Producer)'))
+        }
     }
 }
 

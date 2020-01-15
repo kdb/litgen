@@ -198,6 +198,45 @@ describe('audioPodcastType', () => {
         expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer), {producer efternavn2}, {producer fornavnsinitialer2}. (Producer) & {efternavn}, {fornavnsinitialer}. (Vært). (s.d.). {titel} [Audio podcast]. {url}')
     })
 
+    // LIT-19
+    it('renders with multiple host and multiple producers', () => {
+        const data = {
+            SECTION_HOST__false: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                        FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{efternavn2}',
+                        FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer2}'
+                    },
+                ]
+            },
+            SECTION_PRODUCER_host_false: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{producer efternavn}',
+                        FIELD_AUTHOR_FIRST_NAME: '{producer fornavnsinitialer}'
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{producer efternavn2}',
+                        FIELD_AUTHOR_FIRST_NAME: '{producer fornavnsinitialer2}'
+                    }
+                ]
+            },
+            SECTION_NAME_OF_PODCAST: {
+                FIELD_NAME_PODCAST: '{titel}'
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer), {producer efternavn2}, {producer fornavnsinitialer2}. (Producer), {efternavn}, {fornavnsinitialer}. (Vært) & {efternavn2}, {fornavnsinitialer2}. (Vært). (s.d.). {titel} [Audio podcast]. {url}')
+    })
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_HOST__false: {
