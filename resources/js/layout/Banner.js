@@ -31,13 +31,18 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
     const startValue = paramSlugType
         ? materiale => materiale.urlSlug === paramSlugType
         : materiale => materiale.type === bibliography[paramSlugId].type
+    const seletedFormat = options[options.findIndex(startValue)]
 
+    const description = bannerDescriptions[seletedFormat.type]
     return (
         <div>
             <div className="title">
                 <h2>Du har valgt: </h2>
                 <h1>{ citationType.formatTitle }</h1>
             </div>
+            {
+                description && <p>{description}</p>
+            }
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
             {
                 options.length > 1 && <>
@@ -45,7 +50,7 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
                     <Select 
                         isSearchable={false}
                         options={options} 
-                        value={options[options.findIndex(startValue)]}
+                        value={seletedFormat}
                         onChange={(e) => { history.push(`/opret/${e.urlSlug}`) }}
                         className="react-select-container"
                         />
@@ -53,6 +58,10 @@ const Banner = ({ citationType, materialType, history, match, bibliography }) =>
             }
         </div>
     )
+}
+
+const bannerDescriptions = {
+    book: "Brug ‘del af bog’, hvis du vil registrere en del af en antologi, eller hvis bogen består af bidrag fra forskellige forfattere. Har du derimod brugt enkelte dele af en bog med samme forfatter, skal du vælge kildetypen ‘bog’."
 }
 
 export default Banner
