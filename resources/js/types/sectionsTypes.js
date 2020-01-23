@@ -82,8 +82,8 @@ const {
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
-    const { onStateUpdate, initialCitationState, citationType } = props
-
+    const { onStateUpdate, initialCitationState, citationType, pathname } = props
+    
     return (
         citationType.sections.map(section => {
             const { componentType, className } = section
@@ -102,7 +102,7 @@ export const Sections = (props) => {
                             onStateUpdate={onStateChange}
                             initialState={initialCitationState[section.keyName]}
                         />
-                    <HelpButton sectionType={section.keyName} citationType={citationType.type}/>
+                    <HelpButton key={pathname} sectionType={section.keyName} citationType={citationType.type}/>
                     </div>
                 </div>
 
