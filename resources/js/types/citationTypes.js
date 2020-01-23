@@ -594,9 +594,12 @@ const journalOnlineType = {
 
 const websiteRender = (citation, type) => {
     const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
-    const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
+    let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
     const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
     if (author) {
+        if (author.charAt(author.length - 1) != '.') {
+            author += '.'
+        }
         return author + ' (' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. ' +
@@ -611,9 +614,12 @@ const websiteRender = (citation, type) => {
 
 const websiteBlogRender = (citation, type) => {
     const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
-    const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
+    let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
     const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
     if (author) {
+        if (author.charAt(author.length - 1) != '.') {
+            author += '.'
+        }
         return author + ' (' +
             date[3] + '). ' +
             sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. ' +
@@ -829,7 +835,7 @@ const onlineRecordingsType = {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
         let names = joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation))
-        if (names.charAt(names.length-1) != '.') {
+        if (names.charAt(names.length - 1) != '.') {
             names += '.'
         }
         return names + ' ' +
