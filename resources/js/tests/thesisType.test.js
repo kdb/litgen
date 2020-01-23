@@ -20,7 +20,7 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             // Cannot set SECTION_THESIS_TYPES, so we'll roll with the default.
-            SECTION_EDUCATION_AND_INSTITUTION__name__false: {
+            SECTION_EDUCATION_AND_INSTITUTION__name__true: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
             SECTION_MATERIAL_ID_AND_DOI: {
@@ -50,7 +50,7 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             // Cannot set SECTION_THESIS_TYPES, so we'll roll with the default.
-            SECTION_EDUCATION_AND_INSTITUTION__name__false: {
+            SECTION_EDUCATION_AND_INSTITUTION__name__true: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
             SECTION_MATERIAL_ID_AND_DOI: {
@@ -80,7 +80,7 @@ describe('thesisType', () => {
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
             // Cannot set SECTION_THESIS_TYPES, so we'll roll with the default.
-            SECTION_EDUCATION_AND_INSTITUTION__name__false: {
+            SECTION_EDUCATION_AND_INSTITUTION__name__true: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
             SECTION_MATERIAL_ID_AND_DOI: {
@@ -111,7 +111,10 @@ describe('thesisType', () => {
             SECTION_MATERIAL_ID_AND_DOI: {
                 FIELD_URL_OR_DB: '{url}',
                 FIELD_NAME_OF_SITE: '{site navn}'
-            }
+            },
+            SECTION_EDUCATION_AND_INSTITUTION__name__true: {
+                FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
+            },
         }
 
         const citation = submitCitation(citationType, data)
