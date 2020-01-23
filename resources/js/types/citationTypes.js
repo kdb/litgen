@@ -916,8 +916,9 @@ const audioPodcastType = {
         return joinNames(names) +
             (host || producer ? '. ' + dateFormatted : '') +
             sectionRender(SECTION_NAME_OF_PODCAST
-                          , data) + ' [Audio podcast]. ' +
+                          , data) + ' [Audiopodcast]. ' +
             (host || producer ? '' : dateFormatted) +
+            sectionRender(SECTION_PUBLISHER_PERSONS__name, data) + '. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
     },
     sortKey: data => {

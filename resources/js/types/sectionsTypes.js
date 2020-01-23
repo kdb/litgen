@@ -619,6 +619,7 @@ const SECTION_PUBLISHER_PERSONS__name = {
             required: true
         },
     ],
+    render: data => data.FIELD_AUTHOR_LAST_NAME
 }
 
 
