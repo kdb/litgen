@@ -296,7 +296,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. doi:{doi}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}), 3, 10-12, 42. {doi}')
     })
 
     it('renders without page numbers', () => {

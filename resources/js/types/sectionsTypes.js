@@ -834,7 +834,7 @@ const SECTION_MATERIAL_ID = {
         }
         else
         {
-            return 'doi:' + data.FIELD_DOI
+            return data.FIELD_DOI
         }
     }
 }
