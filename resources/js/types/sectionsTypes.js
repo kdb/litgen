@@ -115,10 +115,10 @@ const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') =
     const formatName = (name) => {
         if (order.length == 1) {
             // Handle alias.
-            return name[order[0]]
+            return name[order[0]] + (suffix ? ' ' + suffix : '')
         }
         return name[order[0]] + (firstNameFirst == 0 ? '.' : '') + separator + name[order[1]] +
-            (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '');
+            (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '')
     }
 
     if (!names || names.length == 0) {
@@ -190,7 +190,7 @@ const SECTION_AUTHOR__all_true = {
             return
         }
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ', 0, suffix) + '.'
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], '', 0, suffix)
         }
         if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
             return
@@ -1290,7 +1290,7 @@ const SECTION_INSTRUCTOR = {
         const suffix = plain ? null : '(Instruktør)'
 
         if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], ', ') + (suffix ? ' ' + suffix : '')
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], '', 0, suffix)
         }
 
         return firstNameFirst ?

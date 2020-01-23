@@ -828,7 +828,11 @@ const onlineRecordingsType = {
     render: function(citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
-        return joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation)) + ' ' +
+        let names = joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation))
+        if (names.charAt(names.length-1) != '.') {
+            names += '.'
+        }
+        return names + ' ' +
             (additional ? '[' + additional + ']. ' : '')+ '(' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
