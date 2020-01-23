@@ -15,7 +15,7 @@ export const getCitationType = (slug) => {
 
 export const submitCitation = (citationType, data) => {
     const {urlSlug} = citationType
-    const match = {params: {type: urlSlug, id: null}}, bibliography = [], history = {push: () => {}}
+    const match = {params: {type: urlSlug, id: null}}, bibliography = [], history = {location: {'pathname': ''}, push: () => {}}
     let citation
     const saveCitation = (state) => {
         citation = state
