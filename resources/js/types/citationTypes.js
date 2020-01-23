@@ -862,7 +862,7 @@ const audiobookType = {
     ],
     render: function (data) {
         const year = sectionRender(SECTION_VERSION__releaseyear_orginalyear, data)
-        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
+        const publisher = sectionRender(SECTION_PUBLISHER__name__false, data)
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
         return joinNames(sectionRender(SECTION_AUTHOR__all_true, data)) + ' (' +
             year[0] + '). <i>' +
