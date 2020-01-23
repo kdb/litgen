@@ -20,7 +20,7 @@ describe('audiobookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}'
             },
             SECTION_MATERIAL_ID__url_false: {
@@ -49,7 +49,7 @@ describe('audiobookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}'
             },
             SECTION_MATERIAL_ID__url_false: {
@@ -77,7 +77,7 @@ describe('audiobookType', () => {
                 FIELD_SOURCE_TITLE: '{titel}',
                 FIELD_UNDER_TITLE: '{undertitel}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}'
             },
             SECTION_MATERIAL_ID__url_false: {
