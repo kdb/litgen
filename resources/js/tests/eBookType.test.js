@@ -28,8 +28,7 @@ describe('eBookType', () => {
             SECTION_PUBLISHER__eBook: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{forlag}',
+            SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: '{doi}'
             }
         }
@@ -62,8 +61,7 @@ describe('eBookType', () => {
             SECTION_PUBLISHER__eBook: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
+            SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: 'http://{url}'
             }
         }
@@ -96,8 +94,7 @@ describe('eBookType', () => {
             SECTION_PUBLISHER__eBook: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
+            SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
@@ -126,8 +123,7 @@ describe('eBookType', () => {
             SECTION_PUBLISHER__eBook: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
+            SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
@@ -155,8 +151,7 @@ describe('eBookType', () => {
             SECTION_PUBLISHER__eBook: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
             },
-            SECTION_MATERIAL_ID_AND_DOI__publisher__true: {
-                FIELD_NAME_OF_PUBLISHER: '{bad forlag}',
+            SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: '{databasenavn}'
             }
         }
