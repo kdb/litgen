@@ -774,25 +774,10 @@ const SECTION_PAGE_NR = {
         }
     ],
     render: function (data) {
-        return 's. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO
+        const from = data.FIELD_PAGENR_FROM
+        const to = data.FIELD_PAGENR_TO
+        return 's. ' + (from && to ? from + '-' + to : (from ? from : to))
     }
-}
-
-const SECTION_PAGE_NR__true = {
-    keyName: "SECTION_PAGE_NR__true",
-    componentType: COMPONENT_TYPES.INPUT_FIELD,
-    className: `section-2-col`,
-    title: "Sidetal",
-    fields: [
-        {
-            field: FIELD_PAGENR_FROM,
-            required: true
-        },
-        {
-            field: FIELD_PAGENR_TO,
-            required: true
-        }
-    ]
 }
 
 const SECTION_PAGE_NR__list = {
@@ -1936,7 +1921,6 @@ export const SECTIONS_TYPES = {
     SECTION_MATERIAL_ID_AND_DOI__publisher__true,
     SECTION_PAGE_NR,
     SECTION_PAGE_NR__list,
-    SECTION_PAGE_NR__true,
     SECTION_EDUCATION_AND_INSTITUTION,
     SECTION_EDUCATION_AND_INSTITUTION__name__false,
     SECTION_EDUCATION_AND_INSTITUTION__name__true,
