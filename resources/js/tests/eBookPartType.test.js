@@ -287,11 +287,14 @@ describe('eBookPartType', () => {
             },
             SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: 'http://{url}'
+            },
+            SECTION_PUBLISHER__name: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}). http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}). {forlag}. http://{url}')
     })
 
     // LIT-266
@@ -324,11 +327,14 @@ describe('eBookPartType', () => {
             },
             SECTION_MATERIAL_ID: {
                 FIELD_URL_OR_DB: 'http://{url}'
+            },
+            SECTION_PUBLISHER__name: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side til}). http://{url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side til}). {forlag}. http://{url}')
     })
 
 
