@@ -31,6 +31,80 @@ describe('websiteWikipediaArticleType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. {url}')
     })
 
+    // LIT-265
+    it('renders with author alias', () => {
+        const data = {
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias}',
+                    }
+                ],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true,
+                }
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{pub år}',
+                FIELD_MONTH: '{pub måned}',
+                FIELD_DAY: '{pub dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{alias}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. {url}')
+    })
+
+    // LIT-265
+    it('renders with multiple author aliases', () => {
+        const data = {
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias2}',
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias3}',
+                    }
+                ],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true,
+                }
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{pub år}',
+                FIELD_MONTH: '{pub måned}',
+                FIELD_DAY: '{pub dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{alias}, {alias2} & {alias3}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. {url}')
+    })
+
     // Uden dato, men derudover alle andre felter.
     it('renders without date', () => {
         const data = {
