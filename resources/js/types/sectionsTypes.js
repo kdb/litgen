@@ -143,12 +143,12 @@ export const joinNames = (formattedNames) => {
         if (formattedNames.length < 2) {
             return formattedNames.join('');
         }
-        if (formattedNames.length < 7) {
+        if (formattedNames.length < 20) {
             return formattedNames.slice(0, formattedNames.length - 1).join(', ') + ' & ' +
                 formattedNames[formattedNames.length - 1]
         }
         else {
-            return formattedNames.slice(0, 6).join(', ') + ', . . . ' +
+            return formattedNames.slice(0, 19).join(', ') + ', . . . ' +
                 formattedNames[formattedNames.length - 1]
         }
     }
