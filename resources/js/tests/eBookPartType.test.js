@@ -239,6 +239,81 @@ describe('eBookPartType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> ({udgave}. udg., s. {side fra}-{side til}). http://{url} (Originalværk udgivet {originalår})')
     })
 
+    // LIT-266
+    it('renders handles no to page', () => {
+        const data = {
+            SECTION_PART_TITLE__bookPart: {
+                FIELD_PART_TITLE: '{kapitel}'
+            },
+            SECTION_AUTHOR__bookPart_part: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_PAGE_NR: {
+                FIELD_PAGENR_FROM: "{side fra}",
+                FIELD_PAGENR_TO: ""
+            },
+            SECTION_EDITOR__true: {
+                fields: [{
+                    FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
+                    FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
+                }],
+            },
+            SECTION_VERSION: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: 'http://{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}). http://{url}')
+    })
+
+    // LIT-266
+    it('renders handles no from page', () => {
+        const data = {
+            SECTION_PART_TITLE__bookPart: {
+                FIELD_PART_TITLE: '{kapitel}'
+            },
+            SECTION_AUTHOR__bookPart_part: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_PAGE_NR: {
+                FIELD_PAGENR_FROM: "",
+                FIELD_PAGENR_TO: "{side til}"
+            },
+            SECTION_EDITOR__true: {
+                fields: [{
+                    FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
+                    FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
+                }],
+            },
+            SECTION_VERSION: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: 'http://{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side til}). http://{url}')
+    })
+
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_PART_TITLE__bookPart: {

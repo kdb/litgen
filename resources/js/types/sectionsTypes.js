@@ -83,7 +83,7 @@ const {
 
 export const Sections = (props) => {
     const { onStateUpdate, initialCitationState, citationType, pathname } = props
-    
+
     return (
         citationType.sections.map(section => {
             const { componentType, className } = section
@@ -757,7 +757,9 @@ const SECTION_PAGE_NR = {
         }
     ],
     render: function (data) {
-        return 's. ' + data.FIELD_PAGENR_FROM + '-' + data.FIELD_PAGENR_TO
+        const from = data.FIELD_PAGENR_FROM
+        const to = data.FIELD_PAGENR_TO
+        return 's. ' + (from && to ? from + '-' + to : (from ? from : to))
     }
 }
 
