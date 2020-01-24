@@ -1238,7 +1238,7 @@ const programSerie = {
     formatTitle: 'Program',
     type: 'programSerie',
     urlSlug: 'program-serie',
-    materialTitle: 'Samlet programserie eller program',
+    materialTitle: 'Samlet programserie',
     materialType: MATERIAL_TV_PROGRAM,
     navigationType: NAVIGATION_IMAGERY,
     navigationVisible: false,
