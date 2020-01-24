@@ -800,7 +800,11 @@ const movieType = {
         const producers = sectionRender(SECTION_PRODUCER__false, citation)
         const production = sectionRender(SECTION_MOVIE_PRODUCTION__name__false, citation)
         if (producers) {
-            names = producers.concat(names)
+            if (names) {
+                names = producers.concat(names)
+            } else {
+                names = producers
+            }
         }
         return joinNames(names) + '. (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +

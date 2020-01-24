@@ -114,6 +114,42 @@ describe('movieType', () => {
         expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer), {producers efternavn2}, {producers initialer2}. (Producer), {instruktørs efternavn}, {instruktørs initialer}. (Instruktør) & {instruktørs efternavn2}, {instruktørs initialer2}. (Instruktør). ({år}). <i>{titel}: {undertitel}</i> [Film]. {url}')
     })
 
+    // LIT-263
+    it('renders simple case', () => {
+        const data = {
+            SECTION_TITLE__movie: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_SERIE_TITLE: '{undertitel}',
+            },
+            SECTION_INSTRUCTOR__unknown: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                    FIELD_AUTHOR_FIRST_NAME: '{ignored}'
+                }],
+                checkboxes: {
+                    FIELD_MOVIE_INSTRUCTOR_UNKNOWN: true,
+                }
+            },
+            SECTION_PRODUCER__false: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{producers efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{producers initialer}'
+                }]
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+            }
+
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{producers efternavn}, {producers initialer}. (Producer). ({år}). <i>{titel}: {undertitel}</i> [Film]. {url}')
+    })
 
     it('supplies a sort key', () => {
         const data = {
