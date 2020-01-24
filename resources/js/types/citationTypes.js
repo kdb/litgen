@@ -26,6 +26,7 @@ const {
     SECTION_PUBLISHER__name,
     SECTION_PUBLISHER__name__false,
     SECTION_PUBLISHER_PERSONS,
+    SECTION_PUBLISHER_PERSONS__name,
     SECTION_MATERIAL_ID,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
@@ -79,7 +80,7 @@ const {
     SECTION_PROGRAM_SCRIPT_WRITER,
     SECTION_SERIE,
     SECTION_NAME_OF_PODCAST,
-    SECTION_HOST__false,
+    SECTION_HOST,
     SECTION_TITLE_serie,
     SECTION_TYPE_OF_RECORDINGS
 } = SECTIONS_TYPES
@@ -907,16 +908,17 @@ const audioPodcastType = {
     navigationVisible: true,
     sections: [
         SECTION_NAME_OF_PODCAST,
-        SECTION_HOST__false,
+        SECTION_HOST,
         SECTION_PRODUCER_host_false,
         SECTION_RELEASE_DATE,
         SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_PUBLISHER_PERSONS__name,
         SECTION_MATERIAL_ID__url_true
     ],
     render: data => {
         const date = sectionRender(SECTION_RELEASE_DATE, data);
         const dateFormatted = (date[3] ? '(' + date[3] + '). ': '')
-        const host = sectionRender(SECTION_HOST__false, data, true);
+        const host = sectionRender(SECTION_HOST, data, true);
         const producer = sectionRender(SECTION_PRODUCER_host_false, data, !host);
 
         let names = []
@@ -932,12 +934,13 @@ const audioPodcastType = {
         return joinNames(names) +
             (host || producer ? '. ' + dateFormatted : '') +
             sectionRender(SECTION_NAME_OF_PODCAST
-                          , data) + ' [Audio podcast]. ' +
+                          , data) + ' [Audiopodcast]. ' +
             (host || producer ? '' : dateFormatted) +
+            sectionRender(SECTION_PUBLISHER_PERSONS__name, data) + '. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
     },
     sortKey: data => {
-        return sectionRender(SECTION_HOST__false, data) + ' (' +
+        return sectionRender(SECTION_HOST, data) + ' (' +
             sectionRender(SECTION_RELEASE_DATE, data)[0] + ') ' +
             sectionRender(SECTION_NAME_OF_PODCAST, data)
     }

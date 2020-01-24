@@ -478,12 +478,12 @@ const FIELD_MUSIC_YEAR_RECORDING = {
     placeholder: "2001"
 }
 
-const FIELD_PODCAST_PRODUCER_IS_HOST = {
+const FIELD_PODCAST_ONLY_PRODUCER = {
     id: uuidv4(),
-    keyName: "FIELD_PODCAST_PRODUCER_IS_HOST",
+    keyName: "FIELD_PODCAST_ONLY_PRODUCER",
     fieldType: "checkbox",
     name: null,
-    label: "Producer er også vært",
+    label: "Ingen vært, kun producer",
     placeholder: null
 }
 
@@ -747,7 +747,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_EPISODE_NR,
     FIELD_SEASON_NR,
     FIELD_NAME_PODCAST,
-    FIELD_PODCAST_PRODUCER_IS_HOST,
-    FIELD_NAME_OF_SITE,
     FIELD_NAME_OF_PUBLISHER,
+    FIELD_PODCAST_ONLY_PRODUCER,
+    FIELD_NAME_OF_SITE
 }
