@@ -76,7 +76,7 @@ describe('eBookPartType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). doi:{doi}')
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side fra}-{side til}). {doi}')
     })
 
     // Ved flere forfattere og redaktører.
