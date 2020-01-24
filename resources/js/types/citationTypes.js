@@ -1112,7 +1112,7 @@ const visualArtworkPhysical = {
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
-            location[1] + (location[2] ? ', ' + location[2] : '') +': ' + location[0] + '.'
+            location[0] + ', ' + location[1] + (location[2] ? ', ' + location[2] : '') + '.'
     },
     sortKey: function (data) {
         return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
