@@ -305,7 +305,8 @@ const eBookPartType = {
         SECTION_EDITOR__true,
         SECTION_TITLE,
         SECTION_VERSION,
-        SECTION_MATERIAL_ID
+        SECTION_MATERIAL_ID,
+        SECTION_PUBLISHER__name
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
