@@ -353,7 +353,7 @@ const thesisType = {
     render: function (data) {
         const url = sectionRender(SECTION_MATERIAL_ID_AND_DOI, data)
         const institution = sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__true, data)
-        return sectionRender(SECTION_AUTHOR__thesis, data) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__thesis, data)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
             sectionRender(SECTION_TITLE, data) + '</i> [' +
             sectionRender(SECTION_THESIS_TYPES, data) + (url ? ', ' + institution : '') + '].' +
@@ -361,7 +361,7 @@ const thesisType = {
             (url ? ' ' + url : '')
     },
     sortKey: function (citation) {
-        return sectionRender(SECTION_AUTHOR__thesis, citation) + ' (' +
+        return joinNames(sectionRender(SECTION_AUTHOR__thesis, citation)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             sectionRender(SECTION_TITLE, citation)
     }
