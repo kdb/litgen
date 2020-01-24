@@ -30,7 +30,7 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Bachelorprojekt, {intstitutionsnavn}]. {site navn}. {url}')
     })
 
     // LIT-134
@@ -60,11 +60,11 @@ describe('thesisType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Bachelorprojekt, {intstitutionsnavn}]. {site navn}. {url}')
     })
 
-    // Alle felter udfyldt. DOI
-    it('renders simple case', () => {
+    // Renders without url.
+    it('renders without url', () => {
         const data = {
             SECTION_AUTHOR__thesis: {
                 fields: [{
@@ -83,14 +83,10 @@ describe('thesisType', () => {
             SECTION_EDUCATION_AND_INSTITUTION__name__true: {
                 FIELD_EDUCATION_AND_INSTITUTION_NAME: '{intstitutionsnavn}',
             },
-            SECTION_MATERIAL_ID_AND_DOI: {
-                FIELD_URL_OR_DB: '{url}',
-                FIELD_NAME_OF_SITE: '{site navn}'
-            }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> (Bachelorprojekt). {intstitutionsnavn}. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavns initialer}. ({år}). <i>{titel}: {undertitel}</i> [Bachelorprojekt]. {intstitutionsnavn}.')
     })
 
     it('supplies a sort key', () => {

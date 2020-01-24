@@ -352,12 +352,15 @@ const thesisType = {
         SECTION_MATERIAL_ID_AND_DOI,
     ],
     render: function (data) {
+        const url = sectionRender(SECTION_MATERIAL_ID_AND_DOI, data)
+        console.log(url)
+        const institution = sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__true, data)
         return sectionRender(SECTION_AUTHOR__thesis, data) + ' (' +
             sectionRender(SECTION_VERSION__release_year, data) + '). <i>' +
-            sectionRender(SECTION_TITLE, data) + '</i> (' +
-            sectionRender(SECTION_THESIS_TYPES, data) + '). ' +
-            sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__true, data) + '. ' +
-            sectionRender(SECTION_MATERIAL_ID_AND_DOI, data)
+            sectionRender(SECTION_TITLE, data) + '</i> [' +
+            sectionRender(SECTION_THESIS_TYPES, data) + (url ? ', ' + institution : '') + '].' +
+            (url ? '' : ' ' + sectionRender(SECTION_EDUCATION_AND_INSTITUTION__name__true, data) + '.') +
+            (url ? ' ' + url : '')
     },
     sortKey: function (citation) {
         return sectionRender(SECTION_AUTHOR__thesis, citation) + ' (' +

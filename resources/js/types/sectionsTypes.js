@@ -83,7 +83,7 @@ const {
 
 export const Sections = (props) => {
     const { onStateUpdate, initialCitationState, citationType, pathname } = props
-    
+
     return (
         citationType.sections.map(section => {
             const { componentType, className } = section
@@ -903,6 +903,9 @@ const SECTION_MATERIAL_ID__all_true = {
         }
     ],
     render: function (data, accessDate, italize = false) {
+        if (!data.FIELD_NAME_OF_SITE && !data.FIELD_URL_OR_DB) {
+            return ''
+        }
         return (italize ? '<i>' : '') + data.FIELD_NAME_OF_SITE +
             (italize ? '</i>' : '') +
             '. ' + (accessDate ? 'Lokaliseret den ' + accessDate + ' på ' : '') + data.FIELD_URL_OR_DB
