@@ -305,7 +305,8 @@ const eBookPartType = {
         SECTION_EDITOR__true,
         SECTION_TITLE,
         SECTION_VERSION,
-        SECTION_MATERIAL_ID
+        SECTION_MATERIAL_ID,
+        SECTION_PUBLISHER__name
     ],
     render: function(citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
@@ -317,6 +318,7 @@ const eBookPartType = {
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
+                sectionRender(SECTION_PUBLISHER__name, citation) + '. ' +
                 location + edition[2]
         }
         else {
@@ -324,6 +326,7 @@ const eBookPartType = {
                 + edition[0] + '). ' +
                 'I: ' + sectionRender(SECTION_EDITOR__true, citation) + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
+                sectionRender(SECTION_PUBLISHER__name, citation) + '. ' +
                 location + edition[2]
         }
     },
