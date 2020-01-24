@@ -1428,9 +1428,7 @@ const SECTION_PRODUCER_host_false = {
             required: false
         }
     ],
-    checkboxes: [
-        FIELD_PODCAST_ONLY_PRODUCER
-    ],
+    checkboxes: [],
     render: function (data, ignored = false, noSuffix = false) {
         const suffix = (noSuffix ? '' : '(Producer' + (data.checkboxes.FIELD_PODCAST_ONLY_PRODUCER ? ', Vært' : '') + ')');
         const render = SECTION_AUTHOR__all_true.render(data, false, suffix)
@@ -1453,7 +1451,9 @@ const SECTION_HOST = {
             required: true
         }
     ],
-    checkboxes: [],
+    checkboxes: [
+        FIELD_PODCAST_ONLY_PRODUCER
+    ],
     render: (data, withSuffix = false) => {
         return formatNames(
             data.inputrows,
