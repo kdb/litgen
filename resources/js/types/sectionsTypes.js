@@ -1456,13 +1456,13 @@ const SECTION_HOST = {
         FIELD_PODCAST_ONLY_PRODUCER
     ],
     render: (data, withSuffix = false) => {
-        return formatNames(
+        return (data.checkboxes.FIELD_PODCAST_ONLY_PRODUCER ? null : formatNames(
             data.inputrows,
             ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'],
             ', ',
             1,
             (withSuffix ? '(Vært)' : '')
-        )
+        ))
     }
 }
 
