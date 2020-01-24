@@ -396,8 +396,8 @@ const newspaperType = {
             sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
             sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
             '</i>' +
-            (pageNr ? ', ' + pageNr : '') +
-            (url ? '. ' + url : '')
+            (pageNr ? ', ' + pageNr : '') + '.' +
+            (url ? ' ' + url : '')
     },
     sortKey: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
