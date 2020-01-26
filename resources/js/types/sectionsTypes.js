@@ -615,7 +615,7 @@ const SECTION_PUBLISHER_PERSONS__name = {
     keyName: "SECTION_PUBLISHER_PERSONS__name",
     fields: [
         {
-            field: FIELD_AUTHOR_LAST_NAME,
+            field: FIELD_NAME,
             required: true
         },
     ],
