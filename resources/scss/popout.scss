@@ -30,9 +30,20 @@
     transform: translateX(100%);
     transition: transform ease .2s;
 
+    .title {
+        font-size: $xxl;
+        font-weight: 700;
+        color: $main-color;
+        padding-left: $spacing;
+        padding-top: $spacing;
+    }
+
     > .popout-close {
         border-bottom: 1px solid $border-color;
-        padding: $spacing;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        padding-left: $spacing;
 
         > button {
             display: flex;
@@ -41,12 +52,27 @@
     }
 
     > .popout-content {
-        height: 100%;
+        height: calc(100vh - 100px);
         display: flex;
         flex-direction: column;
         overflow-y: scroll;
+        
         > div {
-            padding: $spacing;
+            padding: $spacing--small $spacing;
+        }
+
+        ol {
+            list-style: decimal;
+            padding: $spacing--small 0;
+            li {
+                margin-left: $spacing--small;
+                padding-left: $spacing--small;
+            }
+        }
+
+        p {
+            line-height: $xxxl;
+            margin-bottom: $spacing--small;
         }
     }
 }

@@ -1,14 +1,21 @@
 export function popoutOpen (page) {
     return {
         type: "SIDEBAR_POPOUT_OPEN",
-        payload: page
+        payload: {
+            popoutOpen: true,
+            popoutData: page
+        }
     }
 }
 
 export function popoutClose () {
+    console.log("popoutClose");
+    
     return {
         type: "SIDEBAR_POPOUT_CLOSE",
-        payload: null
+        payload: {
+            popoutOpen: false
+        }
     }
 }
 
