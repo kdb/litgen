@@ -1521,6 +1521,26 @@ const SECTION_MUSIC_ARTIST = {
     }
 }
 
+const SECTION_MUSIC_ARTIST__true = {
+    componentType: COMPONENT_TYPES.INPUT_LIST,
+    className: "section-author",
+    title: "Udøvende kunstner",
+    keyName: "SECTION_MUSIC_ARTIST__true",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ]
+}
+
 const SECTION_MUSIC_SONG_WRITER = {
     componentType: COMPONENT_TYPES.INPUT_LIST,
     className: "section-author",
@@ -1614,6 +1634,10 @@ const SECTION_MUSIC_YEAR = {
         },
         {
             field: FIELD_MUSIC_YEAR_RECORDING,
+            required: false
+        },
+        {
+            field: FIELD_ORIGINAL_YEAR,
             required: false
         }
     ],
@@ -1944,6 +1968,7 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_RECORD__name__false,
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
+    SECTION_MUSIC_ARTIST__true,
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,

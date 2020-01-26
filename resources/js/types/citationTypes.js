@@ -61,6 +61,7 @@ const {
     SECTION_MUSIC_RECORD__name__false,
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
+    SECTION_MUSIC_ARTIST__true,
     SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
@@ -974,46 +975,12 @@ const musicRender = (format, dateField, data, extra) => {
 
 }
 
-const musicOtherFormatsType = {
+const musicAlbumClassic = {
     id: '41',
     formatTitle: 'Musik',
-    type: 'musicOtherFormats',
-    urlSlug: 'musik-andre-formater',
-    materialTitle: 'Andre formater',
-    materialType: MATERIAL_MUSIC,
-    navigationType: NAVIGATION_AUDIBLE,
-    navigationVisible: false,
-    sections: [
-        SECTION_DESCRIBE_FORMAT,
-        SECTION_MUSIC_TITLE,
-        SECTION_MUSIC_COMPOSER,
-        SECTION_MUSIC_ARTIST,
-        SECTION_MUSIC_SONG_WRITER,
-        SECTION_MUSIC_YEAR,
-        SECTION_MUSIC_RECORD__name__false,
-        SECTION_ADDTIONAL_ANNOTATIONS,
-        SECTION_MATERIAL_ID__url_false,
-    ],
-    render: function (data) {
-        const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
-        return musicRender(sectionRender(SECTION_DESCRIBE_FORMAT, data), SECTION_MUSIC_YEAR, data) +
-            (url ? ' ' + url : '')
-    },
-    sortKey: function (data) {
-        const title = sectionRender(SECTION_MUSIC_TITLE, data)
-        const date = sectionRender(SECTION_MUSIC_YEAR, data)
-        return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
-            date[0] + ') ' +
-            title[0]
-    }
-}
-
-const musicStreamingType = {
-    id: '42',
-    formatTitle: 'Musik',
-    type: 'musicSreaming',
-    urlSlug: 'musik-streaming',
-    materialTitle: 'Streaming',
+    type: 'musicAlbumClassic',
+    urlSlug: 'musik-klassisk-helt-album',
+    materialTitle: 'Helt album (Klassisk musik)',
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: true,
@@ -1021,80 +988,198 @@ const musicStreamingType = {
         SECTION_MUSIC_TITLE,
         SECTION_MUSIC_COMPOSER,
         SECTION_MUSIC_ARTIST,
-        SECTION_MUSIC_SONG_WRITER,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
-        SECTION_MATERIAL_ID__url_true,
+        SECTION_MATERIAL_ID__url_false,
     ],
-    render: function (data) {
-        const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
-        return musicRender('Streaming', SECTION_MUSIC_YEAR, data, (url ? ' ' + url : ''))
-    },
-    sortKey: musicOtherFormatsType.sortKey
 }
 
-const musicCDType = {
+const musicAlbumModern = {
+    id: '42',
+    formatTitle: 'Musik',
+    type: 'musicAlbumModern',
+    urlSlug: 'musik-moderne-helt-album',
+    materialTitle: 'Helt album (Moderne musik)',
+    materialType: MATERIAL_MUSIC,
+    navigationType: NAVIGATION_AUDIBLE,
+    navigationVisible: false,
+    sections: [
+        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_ARTIST__true,
+        SECTION_MUSIC_YEAR,
+        SECTION_MUSIC_RECORD__name__false,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_false,
+    ],
+}
+
+const musicSingleClassic = {
     id: '43',
     formatTitle: 'Musik',
-    type: 'musicCD',
-    urlSlug: 'musik-cd',
-    materialTitle: 'CD',
+    type: 'musicSingleClassic',
+    urlSlug: 'musik-klassisk-enkelt-nummer',
+    materialTitle: 'Enkelt nummer (Klassisk musik)',
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
     sections: [
         SECTION_MUSIC_TITLE,
         SECTION_MUSIC_COMPOSER,
-        SECTION_MUSIC_ARTIST,
-        SECTION_MUSIC_SONG_WRITER,
-        SECTION_MUSIC_YEAR__copyright_true,
+        SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_false,
     ],
-    render: function (data) {
-        return musicRender('CD', SECTION_MUSIC_YEAR__copyright_true, data)
-    },
-    sortKey: function (data) {
-        const title = sectionRender(SECTION_MUSIC_TITLE, data)
-        const date = sectionRender(SECTION_MUSIC_YEAR__copyright_true, data)
-        return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
-            date[0] + ') ' +
-            title[0]
-    }
 }
 
-const musicCassetteType = {
+const musicSingleModern = {
     id: '44',
     formatTitle: 'Musik',
-    type: 'musicCassette',
-    urlSlug: 'musik-kassette',
-    materialTitle: 'Kassette',
+    type: 'musicSingleModern',
+    urlSlug: 'musik-moderne-enkelt-nummer',
+    materialTitle: 'Enkelt nummer (Moderne musik)',
     materialType: MATERIAL_MUSIC,
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
-    sections: musicCDType.sections,
-    render: function (data) {
-        return musicRender('Kassette', SECTION_MUSIC_YEAR__copyright_true, data)
-    },
-    sortKey: musicCDType.sortKey
+    sections: [
+        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_ARTIST__true,
+        SECTION_MUSIC_YEAR,
+        SECTION_MUSIC_RECORD__name__false,
+        SECTION_ADDTIONAL_ANNOTATIONS,
+        SECTION_MATERIAL_ID__url_false,
+    ],
 }
 
-const musicLPType = {
-    id: '45',
-    formatTitle: 'Musik',
-    type: 'musicLP',
-    urlSlug: 'musik-lp',
-    materialTitle: 'LP',
-    materialType: MATERIAL_MUSIC,
-    navigationType: NAVIGATION_AUDIBLE,
-    navigationVisible: false,
-    sections: musicCDType.sections,
-    render: function (data) {
-        return musicRender('LP', SECTION_MUSIC_YEAR__copyright_true, data)
-    },
-    sortKey: musicCDType.sortKey
-}
+// musicAlbumClassic
+// musicAlbumModern
+// musicSingleClassic
+// musicSingleModern
+
+
+// const musicOtherFormatsType = {
+//     id: '41',
+//     formatTitle: 'Musik',
+//     type: 'musicOtherFormats',
+//     urlSlug: 'musik-andre-formater',
+//     materialTitle: 'Andre formater',
+//     materialType: MATERIAL_MUSIC,
+//     navigationType: NAVIGATION_AUDIBLE,
+//     navigationVisible: false,
+//     sections: [
+//         SECTION_DESCRIBE_FORMAT,
+//         SECTION_MUSIC_TITLE,
+//         SECTION_MUSIC_COMPOSER,
+//         SECTION_MUSIC_ARTIST,
+//         SECTION_MUSIC_SONG_WRITER,
+//         SECTION_MUSIC_YEAR,
+//         SECTION_MUSIC_RECORD__name__false,
+//         SECTION_ADDTIONAL_ANNOTATIONS,
+//         SECTION_MATERIAL_ID__url_false,
+//     ],
+//     render: function (data) {
+//         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
+//         return musicRender(sectionRender(SECTION_DESCRIBE_FORMAT, data), SECTION_MUSIC_YEAR, data) +
+//             (url ? ' ' + url : '')
+//     },
+//     sortKey: function (data) {
+//         const title = sectionRender(SECTION_MUSIC_TITLE, data)
+//         const date = sectionRender(SECTION_MUSIC_YEAR, data)
+//         return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
+//             date[0] + ') ' +
+//             title[0]
+//     }
+// }
+
+
+// const musicStreamingType = {
+//     id: '42',
+//     formatTitle: 'Musik',
+//     type: 'musicSreaming',
+//     urlSlug: 'musik-streaming',
+//     materialTitle: 'Streaming',
+//     materialType: MATERIAL_MUSIC,
+//     navigationType: NAVIGATION_AUDIBLE,
+//     navigationVisible: true,
+//     sections: [
+//         SECTION_MUSIC_TITLE,
+//         SECTION_MUSIC_COMPOSER,
+//         SECTION_MUSIC_ARTIST,
+//         SECTION_MUSIC_SONG_WRITER,
+//         SECTION_MUSIC_YEAR,
+//         SECTION_MUSIC_RECORD__name__false,
+//         SECTION_ADDTIONAL_ANNOTATIONS,
+//         SECTION_MATERIAL_ID__url_true,
+//     ],
+//     render: function (data) {
+//         const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
+//         return musicRender('Streaming', SECTION_MUSIC_YEAR, data, (url ? ' ' + url : ''))
+//     },
+//     sortKey: musicOtherFormatsType.sortKey
+// }
+
+// const musicCDType = {
+//     id: '43',
+//     formatTitle: 'Musik',
+//     type: 'musicCD',
+//     urlSlug: 'musik-cd',
+//     materialTitle: 'CD',
+//     materialType: MATERIAL_MUSIC,
+//     navigationType: NAVIGATION_AUDIBLE,
+//     navigationVisible: false,
+//     sections: [
+//         SECTION_MUSIC_TITLE,
+//         SECTION_MUSIC_COMPOSER,
+//         SECTION_MUSIC_ARTIST,
+//         SECTION_MUSIC_SONG_WRITER,
+//         SECTION_MUSIC_YEAR__copyright_true,
+//         SECTION_MUSIC_RECORD__name__false,
+//         SECTION_ADDTIONAL_ANNOTATIONS,
+//     ],
+//     render: function (data) {
+//         return musicRender('CD', SECTION_MUSIC_YEAR__copyright_true, data)
+//     },
+//     sortKey: function (data) {
+//         const title = sectionRender(SECTION_MUSIC_TITLE, data)
+//         const date = sectionRender(SECTION_MUSIC_YEAR__copyright_true, data)
+//         return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
+//             date[0] + ') ' +
+//             title[0]
+//     }
+// }
+
+// const musicCassetteType = {
+//     id: '44',
+//     formatTitle: 'Musik',
+//     type: 'musicCassette',
+//     urlSlug: 'musik-kassette',
+//     materialTitle: 'Kassette',
+//     materialType: MATERIAL_MUSIC,
+//     navigationType: NAVIGATION_AUDIBLE,
+//     navigationVisible: false,
+//     sections: musicCDType.sections,
+//     render: function (data) {
+//         return musicRender('Kassette', SECTION_MUSIC_YEAR__copyright_true, data)
+//     },
+//     sortKey: musicCDType.sortKey
+// }
+
+// const musicLPType = {
+//     id: '45',
+//     formatTitle: 'Musik',
+//     type: 'musicLP',
+//     urlSlug: 'musik-lp',
+//     materialTitle: 'LP',
+//     materialType: MATERIAL_MUSIC,
+//     navigationType: NAVIGATION_AUDIBLE,
+//     navigationVisible: false,
+//     sections: musicCDType.sections,
+//     render: function (data) {
+//         return musicRender('LP', SECTION_MUSIC_YEAR__copyright_true, data)
+//     },
+//     sortKey: musicCDType.sortKey
+// }
 
 
 const visualArtworkPhysical = {
@@ -1345,11 +1430,15 @@ const citationTypes = [
     onlineRecordingsType,
     audiobookType,
     audioPodcastType,
-    musicOtherFormatsType,
-    musicStreamingType,
-    musicCDType,
-    musicCassetteType,
-    musicLPType,
+    musicAlbumClassic,
+    musicAlbumModern,
+    musicSingleClassic,
+    musicSingleModern,
+    // musicOtherFormatsType,
+    // musicStreamingType,
+    // musicCDType,
+    // musicCassetteType,
+    // musicLPType,
     visualCartoonSerieType,
     visualChildrenBookType,
     visualArtworkPhysical,
