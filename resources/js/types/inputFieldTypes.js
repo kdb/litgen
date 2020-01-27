@@ -322,7 +322,7 @@ const FIELD_AUTHOR_UNKNOWN_PART = {
 
 const FIELD_ARTIST_UNKNOWN = {
     id: uuidv4(),
-    keyName: "FIELD_AUTHOR_UNKNOWN",
+    keyName: "FIELD_ARTIST_UNKNOWN",
     fieldType: "checkbox",
     name: null,
     label: "Ukendt kunster",

@@ -138,21 +138,27 @@ const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') =
     }
 }
 
-export const joinNames = (formattedNames) => {
+export const joinNames = (formattedNames, suffix = '.') => {
+    let joined = formattedNames
     if (formattedNames && Array.isArray(formattedNames)) {
         if (formattedNames.length < 2) {
-            return formattedNames.join('');
+            joined = formattedNames.join('');
         }
-        if (formattedNames.length < 21) {
-            return formattedNames.slice(0, formattedNames.length - 1).join(', ') + ' & ' +
+        else if (formattedNames.length < 21) {
+            joined = formattedNames.slice(0, formattedNames.length - 1).join(', ') + ' & ' +
                 formattedNames[formattedNames.length - 1]
         }
         else {
-            return formattedNames.slice(0, 19).join(', ') + ', . . . ' +
+            joined = formattedNames.slice(0, 19).join(', ') + ', . . . ' +
                 formattedNames[formattedNames.length - 1]
         }
     }
-    return formattedNames;
+
+    if (joined && suffix && joined.charAt(joined.length - 1) != suffix) {
+        joined += suffix
+    }
+
+    return joined;
 }
 
 // ----------------------------------------------------------------
@@ -1389,7 +1395,7 @@ const SECTION_PRODUCER = {
             if (!noSuffix) {
                 suffix = ' (Producer' + (plural ? 'e' : '') + ')'
             }
-            return joinNames(names) + suffix
+            return joinNames(names, '') + suffix
         } else {
             return SECTION_AUTHOR__all_true.render(data, firstNameFirst,
                                                    (noSuffix ? '' : '(Producer)'))
@@ -1738,11 +1744,12 @@ const SECTION_ART_ARTIST = {
     ],
     render: function (data) {
         if (data.checkboxes.FIELD_ARTIST_UNKNOWN) {
-            return "Anonym"
+            return
         }
-        else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], '', 0)
         }
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
 
