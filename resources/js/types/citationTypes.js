@@ -1113,7 +1113,7 @@ const visualArtworkPhysical = {
     ],
     render: function (data) {
         const location = sectionRender(SECTION_PHYSICAL_LOCATION, data)
-        return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
+        return joinNames(sectionRender(SECTION_ART_ARTIST, data)) + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
@@ -1144,7 +1144,7 @@ const visualArtworkOnline = {
         SECTION_MATERIAL_ID__all_true,
     ],
     render: function (data) {
-        return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
+        return joinNames(sectionRender(SECTION_ART_ARTIST, data)) + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
