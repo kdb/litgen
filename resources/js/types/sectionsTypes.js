@@ -143,7 +143,7 @@ export const joinNames = (formattedNames) => {
         if (formattedNames.length < 2) {
             return formattedNames.join('');
         }
-        if (formattedNames.length < 21) {
+        if (formattedNames.length < 20) {
             return formattedNames.slice(0, formattedNames.length - 1).join(', ') + ' & ' +
                 formattedNames[formattedNames.length - 1]
         }
