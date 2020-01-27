@@ -4,33 +4,42 @@ import { popoutClose } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
 
-const DummyContent = ({title}) => {
+const SidebarParagraph = ({sidebarSection}) => {
+    const { header, paragraph } = sidebarSection
+    
     return (
         <div>
-            <h2>{title || "Title"}</h2>
-            <p>
-            But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system, and expound the actual teachings of the great explorer of the truth, the master-builder of human happiness. No one rejects, dislikes, or avoids pleasure itself, because it is pleasure, but because those who do not know how to pursue pleasure rationally encounter consequences that are extremely painful. 
-            </p>
+           {header && <h2>{header}</h2>}
+            <div dangerouslySetInnerHTML={{__html: paragraph}} />
         </div>
     )
 }
 
-const Popout = ({ popoutClose, sidebarPopout }) => {
-    if (sidebarPopout === null) {
+const Popout = ({ popoutClose, popout }) => {
+    const { popoutOpen, popoutData } = popout
+    
+    if (popoutOpen) {
         const scrollableContainer = document.querySelector('.popout-content')
         if (scrollableContainer) {
             scrollableContainer.scrollTop = 0
         }
     }
+    const { title, data } = popoutData
+    
+    if (!data) {
+        return null
+    }
+
     return (
-        <aside className={`popout-container ${sidebarPopout ? "popout-open" : ""}`} onClick={popoutClose}>
+        <aside className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}>
             <div className="popout" onClick={(e) => { e.stopPropagation() }}>
                 <div className="popout-close">
                     <ButtonIcon onClick={popoutClose} > <IconClose width="40" height="40"/> </ButtonIcon>
                 </div>
                <div className="popout-content">
+                <h2 className="title">{title}</h2>
                 {
-                    [true,true,true,true,true,true,true,true,true, true,true,true].map((i, index) => <DummyContent title={sidebarPopout} key={index} />)
+                    data.map((sidebarSection, index) => <SidebarParagraph sidebarSection={sidebarSection} key={index} />)
                 }
                </div>
             </div>
@@ -38,4 +47,4 @@ const Popout = ({ popoutClose, sidebarPopout }) => {
     )
 }
 
-export default connect((store) => ({ sidebarPopout: store.reducerPopout.sidebarPopout }), { popoutClose })(Popout)
+export default connect((store) => ({ popout: store.reducerPopout }), { popoutClose })(Popout)

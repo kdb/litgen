@@ -3,13 +3,14 @@ import { popoutOpen } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
 
 import Logo from '../components/Logo'
+import { help } from '../data/siteContent'
 
 const Header = ({ popoutOpen }) => {
     return (
         <header className='header'>
             <Logo color='text-color-light' />
             <ButtonIcon
-                onClick={() => { popoutOpen("Hjælp") }}
+                onClick={() => { popoutOpen(help) }}
             >
                 Hjælp
             </ButtonIcon>
