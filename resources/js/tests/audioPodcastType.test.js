@@ -19,7 +19,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
@@ -47,7 +47,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
@@ -77,7 +77,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
 
         }
@@ -110,7 +110,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
@@ -139,7 +139,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
@@ -174,7 +174,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
@@ -216,7 +216,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
@@ -244,7 +244,7 @@ describe('audioPodcastType', () => {
                 FIELD_URL_OR_DB: '{url}'
             },
             SECTION_PUBLISHER_PERSONS__name: {
-                FIELD_AUTHOR_LAST_NAME: '{publisher navn}'
+                FIELD_NAME: '{publisher navn}'
             }
         }
 
