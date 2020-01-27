@@ -270,14 +270,14 @@ const bookPartType = {
         if (author) {
             return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
+                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation), '') + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
                 publisher + '.' + edition[2]
         }
         else {
             return sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ('
                 + edition[0] + '). ' +
-                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
+                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation), '') + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
                 publisher + '.' + edition[2]
         }
@@ -316,7 +316,7 @@ const eBookPartType = {
         if (author) {
             return author  + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
-                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation)) + ' (Red.), <i>' +
+                'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation), '') + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
                 sectionRender(SECTION_PUBLISHER__name, citation) + '. ' +
                 location + edition[2]
@@ -603,9 +603,6 @@ const websiteRender = (citation, type) => {
     let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
     const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
     if (author) {
-        if (author.charAt(author.length - 1) != '.') {
-            author += '.'
-        }
         return author + ' (' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE, citation) + '</i>' + (type ? ' [' + type + ']' : '') + '. ' +
@@ -623,9 +620,6 @@ const websiteBlogRender = (citation, type) => {
     let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
     const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
     if (author) {
-        if (author.charAt(author.length - 1) != '.') {
-            author += '.'
-        }
         return author + ' (' +
             date[3] + '). ' +
             sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. ' +
@@ -811,7 +805,7 @@ const movieType = {
                 names = producers
             }
         }
-        return joinNames(names) + '. (' +
+        return joinNames(names) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). <i>' +
             sectionRender(SECTION_TITLE__movie, citation) + '</i> [Film]. ' +
             (production ? production + '. ' : '') +
@@ -845,9 +839,6 @@ const onlineRecordingsType = {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
         let names = joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation))
-        if (names.charAt(names.length - 1) != '.') {
-            names += '.'
-        }
         return names + ' ' +
             (additional ? '[' + additional + ']. ' : '')+ '(' +
             date[3] + '). <i>' +
@@ -933,7 +924,7 @@ const audioPodcastType = {
         }
 
         return joinNames(names) +
-            (host || producer ? '. ' + dateFormatted : '') +
+            (host || producer ? ' ' + dateFormatted : '') +
             sectionRender(SECTION_NAME_OF_PODCAST
                           , data) + ' [Audiopodcast]. ' +
             (host || producer ? '' : dateFormatted) +
@@ -951,7 +942,7 @@ const musicRender = (format, author, song, data, extra) => {
     const composer = joinNames(sectionRender(author, data))
     const date = sectionRender(SECTION_MUSIC_YEAR, data)
     const title = sectionRender(SECTION_MUSIC_TITLE, data)
-    const artists = joinNames(sectionRender(SECTION_MUSIC_ARTIST, data, true))
+    const artists = joinNames(sectionRender(SECTION_MUSIC_ARTIST, data, true), '')
     const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
     const label = sectionRender(SECTION_MUSIC_RECORD__name__false, data)
 
@@ -1114,15 +1105,11 @@ const visualArtworkPhysical = {
     render: function (data) {
         const location = sectionRender(SECTION_PHYSICAL_LOCATION, data)
         let names = joinNames(sectionRender(SECTION_ART_ARTIST, data))
-        // Todo: refactor this into joinNames.
         if (names) {
-            if (names.charAt(names.length - 1) != '.') {
-                names += '.'
-            }
-        return names + ' (' +
-            sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
-            sectionRender(SECTION_TITLE_title, data) + '</i> [' +
-            sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
+            return names + ' (' +
+                sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
+                sectionRender(SECTION_TITLE_title, data) + '</i> [' +
+                sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
                 location[0] + ', ' + location[1] + (location[2] ? ', ' + location[2] : '') + '.'
         }
         else {
@@ -1159,11 +1146,7 @@ const visualArtworkOnline = {
     ],
     render: function (data) {
         let names = joinNames(sectionRender(SECTION_ART_ARTIST, data))
-        // Todo: refactor this into joinNames.
         if (names) {
-            if (names.charAt(names.length - 1) != '.') {
-                names += '.'
-            }
             return names + ' (' +
                 sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
                 sectionRender(SECTION_TITLE_title, data) + '</i> [' +
@@ -1250,7 +1233,7 @@ const programOnly = {
     ],
     render: citation => {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
-        return joinNames(sectionRender(SECTION_INSTRUCTOR, citation)) + '. (' +
+        return joinNames(sectionRender(SECTION_INSTRUCTOR, citation)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
             '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
@@ -1285,7 +1268,7 @@ const programSerie = {
     ],
     render: citation => {
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
-        return joinNames(sectionRender(SECTION_PRODUCER, citation)) + '. (' +
+        return joinNames(sectionRender(SECTION_PRODUCER, citation)) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
             '<i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
@@ -1327,7 +1310,7 @@ const programEpisode = {
         const title = sectionRender(SECTION_TITLE_serie, citation)
         names = names.concat(sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation))
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
-        return joinNames(names) + '. (' +
+        return joinNames(names) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
             title[1] + ' ' + sectionRender(SECTION_SERIE, citation) + ' [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. I: ' +
