@@ -1516,8 +1516,10 @@ const SECTION_MUSIC_ARTIST = {
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
     ],
-    render: function (data) {
-        return SECTION_AUTHOR__all_true.render(data, true)
+    render: function (data, firstNameFirst = false) {
+        return firstNameFirst ?
+            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, '') :
+            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, '')
     }
 }
 
@@ -1538,29 +1540,30 @@ const SECTION_MUSIC_ARTIST__true = {
     ],
     checkboxes: [
         FIELD_AUTHOR_ALIAS,
-    ]
+    ],
+    render: SECTION_MUSIC_ARTIST.render
 }
 
-const SECTION_MUSIC_SONG_WRITER = {
-    componentType: COMPONENT_TYPES.INPUT_LIST,
-    className: "section-author",
-    title: "Tekstforfatter",
-    keyName: "SECTION_MUSIC_SONG_WRITER",
-    fields: [
-        {
-            field: FIELD_AUTHOR_LAST_NAME,
-            required: false
-        },
-        {
-            field: FIELD_AUTHOR_FIRST_NAME,
-            required: false
-        }
-    ],
-    checkboxes: [
-        FIELD_AUTHOR_ALIAS,
-    ],
-    render: SECTION_AUTHOR__all_true.render
-}
+// const SECTION_MUSIC_SONG_WRITER = {
+//     componentType: COMPONENT_TYPES.INPUT_LIST,
+//     className: "section-author",
+//     title: "Tekstforfatter",
+//     keyName: "SECTION_MUSIC_SONG_WRITER",
+//     fields: [
+//         {
+//             field: FIELD_AUTHOR_LAST_NAME,
+//             required: false
+//         },
+//         {
+//             field: FIELD_AUTHOR_FIRST_NAME,
+//             required: false
+//         }
+//     ],
+//     checkboxes: [
+//         FIELD_AUTHOR_ALIAS,
+//     ],
+//     render: SECTION_AUTHOR__all_true.render
+// }
 
 
 const SECTION_MUSIC_RECORD = {
@@ -1642,7 +1645,7 @@ const SECTION_MUSIC_YEAR = {
         }
     ],
     render: function (data) {
-        return [data.FIELD_MUSIC_YEAR_COPYRIGHT, data.FIELD_MUSIC_YEAR_RECORDING]
+        return [data.FIELD_MUSIC_YEAR_COPYRIGHT, data.FIELD_MUSIC_YEAR_RECORDING, data.FIELD_ORIGINAL_YEAR]
     }
 }
 
@@ -1969,7 +1972,7 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_ARTIST__true,
-    SECTION_MUSIC_SONG_WRITER,
+    // SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,

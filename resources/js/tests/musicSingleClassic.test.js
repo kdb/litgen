@@ -1,8 +1,8 @@
 
 import {submitCitation, getCitationType } from './utils'
 
-describe('musicCassetteType', () => {
-    const citationType = getCitationType('musik-kassette')
+describe('musicSingleClassic', () => {
+    const citationType = getCitationType('musik-klassisk-enkelt-nummer')
 
     // Alle obligatoriske felter udfyldt
     it('renders simple case', () => {
@@ -16,39 +16,11 @@ describe('musicCassetteType', () => {
                     FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
                     FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
                 }]
-            },
-            SECTION_MUSIC_YEAR__copyright_true: {
-                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Kassette].')
-    })
-
-    // LIT-134
-    it('renders with optional city/country', () => {
-        const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
-                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
-            },
-            SECTION_MUSIC_COMPOSER: {
-                fields: [{
-                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
-                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
-                }]
-            },
-            SECTION_MUSIC_YEAR__copyright_true: {
-                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
-            }
-        }
-
-        data.SECTION_MUSIC_RECORD__name__false = {
-            FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
-        }
-        let citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Nummer].')
     })
 
     // Alle obligatoriske felter udfyldt + kunstner:
@@ -70,7 +42,7 @@ describe('musicCassetteType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{kunstnerfornavnsinitialer}'
                 }]
             },
-            SECTION_MUSIC_YEAR__copyright_true: {
+            SECTION_MUSIC_YEAR: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
             },
             SECTION_MUSIC_RECORD__name__false: {
@@ -79,7 +51,7 @@ describe('musicCassetteType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. {pladeselskabets navn}.')
     })
 
     // Alle obligatoriske felter udfyldt + flere kunstnere.
@@ -111,47 +83,19 @@ describe('musicCassetteType', () => {
                     }
                 ]
             },
-            SECTION_MUSIC_YEAR__copyright_true: {
+            SECTION_MUSIC_YEAR: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
             },
             SECTION_MUSIC_RECORD__name__false: {
                 FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}, {kunstnerfornavnsinitialer2}. {kunsterefternavn2} & {kunstnerfornavnsinitialer3}. {kunsterefternavn3}]. På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}.')
-    })
-
-    // Alle obligatoriske felter inklusiv tekstforfatter:
-    it('renders with song writer', () => {
-        const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
-                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
-            },
-            SECTION_MUSIC_COMPOSER: {
-                fields: [{
-                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
-                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
-                }]
-            },
-            SECTION_MUSIC_SONG_WRITER: {
-                fields: [{
-                    FIELD_AUTHOR_LAST_NAME: '{tekstforfatterefternavn}',
-                    FIELD_AUTHOR_FIRST_NAME: '{tekstforfatterfornavnsinitialer}'
-                }]
-            },
-            SECTION_MUSIC_YEAR__copyright_true: {
-                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
-            },
-            SECTION_MUSIC_RECORD__name__false: {
-                FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
-            }
-        }
-
-        const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{tekstforfatterefternavn}, {tekstforfatterfornavnsinitialer}. (Tekstforfatter) & {komponistefternavn}, {komponistfornavnsinitialer}. (Komponist). ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}, {kunstnerfornavnsinitialer2}. {kunsterefternavn2} & {kunstnerfornavnsinitialer3}. {kunsterefternavn3}]. {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + “Ukendt komponist”:
@@ -172,20 +116,23 @@ describe('musicCassetteType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{kunstnerfornavnsinitialer}'
                 }]
             },
-            SECTION_MUSIC_YEAR__copyright_true: {
+            SECTION_MUSIC_YEAR: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
             },
             SECTION_MUSIC_RECORD__name__false: {
                 FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{sangtitel} [Indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{sangtitel}. [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> {pladeselskabets navn}. {url}')
     })
 
-    // Alle obligatoriske felter + år for indspilning
-    it('renders with recording year', () => {
+    // Alle obligatoriske felter + URL
+    it('renders with URL', () => {
         const data = {
             SECTION_MUSIC_TITLE: {
                 FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
@@ -197,17 +144,44 @@ describe('musicCassetteType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
                 }]
             },
-            SECTION_MUSIC_YEAR__copyright_true: {
-                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
-                FIELD_MUSIC_YEAR_RECORDING: '{år for indspilning}'
-            },
             SECTION_MUSIC_RECORD__name__false: {
                 FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
             }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}. ({år for indspilning})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Nummer]. {pladeselskabets navn}. {url}')
+    })
+
+    it('renders with original year', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_COMPOSER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
+                }]
+            },
+            SECTION_MUSIC_YEAR: {
+                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+                FIELD_ORIGINAL_YEAR: '{originalår}',
+            },
+            SECTION_MUSIC_RECORD__name__false: {
+                FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer]. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
     })
 
     it('renders with all possible fields', () => {
@@ -222,17 +196,20 @@ describe('musicCassetteType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
                 }]
             },
-            SECTION_MUSIC_YEAR__copyright_true: {
+            SECTION_MUSIC_YEAR: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
-                FIELD_MUSIC_YEAR_RECORDING: '{år for indspilning}',
+                FIELD_ORIGINAL_YEAR: '{originalår}',
             },
             SECTION_MUSIC_RECORD__name__false: {
                 FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
             },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            }
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Kassette]. {pladeselskabets navn}. ({år for indspilning})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer]. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
@@ -247,9 +224,12 @@ describe('musicCassetteType', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
                 }]
             },
-            SECTION_MUSIC_YEAR__copyright_true: {
+            SECTION_MUSIC_YEAR: {
                 FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
             },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            }
         }
 
         const citation = submitCitation(citationType, data)

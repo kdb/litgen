@@ -62,7 +62,7 @@ const {
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_ARTIST__true,
-    SECTION_MUSIC_SONG_WRITER,
+    // SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,
@@ -948,29 +948,32 @@ const audioPodcastType = {
     }
 }
 
-const musicRender = (format, dateField, data, extra) => {
-    const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
-    const date = sectionRender(dateField, data)
+const musicRender = (format, author, song, data, extra) => {
+    const composer = joinNames(sectionRender(author, data))
+    const date = sectionRender(SECTION_MUSIC_YEAR, data)
     const title = sectionRender(SECTION_MUSIC_TITLE, data)
-    const artists = joinNames(sectionRender(SECTION_MUSIC_ARTIST, data))
+    const artists = joinNames(sectionRender(SECTION_MUSIC_ARTIST, data, true))
+    const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
     const label = sectionRender(SECTION_MUSIC_RECORD__name__false, data)
-    const songWriter = sectionRender(SECTION_MUSIC_SONG_WRITER, data)
+
     if (composer) {
-        return (songWriter ? songWriter + ' (Tekstforfatter) & ' : '') +
-            composer + (songWriter ? ' (Komponist). ' : ' ') +
+        return composer + ' ' +
             (date[0] ? '(' + date[0] + '). ' : '') +
-            title[0] + (artists ? ' [Indspillet af ' + artists + ']' : '') +
-            '. På <i>' + title[1] + '</i> [' +
-            format + '].' + (label ? ' ' + label + '.' : '') +
+            (song ? title[0] + '. På ' : '') +
+            '<i>' + title[1] + '</i> [' +
+            format + (artists ? ' indspillet af ' + artists + '' : '') + '].' + (label ? ' ' + label + '.' : '') +
             (extra ? extra : '') +
-            (date[1] ? ' (' + date[1] + ')' : '')
+            (url ? ' ' + url : '') +
+            (date[2] ? ' (Originalværk udgivet ' + date[2] + ')' : '')
     }
     else {
-        return title[0] + (artists ? ' [Indspillet af ' + artists + ']. ' : '. ') +
-            (date[0] ? '(' + date[0] + '). ' : '') +
-            'På <i>' + title[1] + '</i> [' +
-            format + '].' + (label ? ' ' + label + '.' : '') + (extra ? extra : '') +
-            (date[1] ? ' (' + date[1] + ')' : '')
+        return (song ? title[0] : '<i>' + title[1] + '</i>') + '. [' +
+            format + (artists ? ' indspillet af ' + artists + '' : '') + '].' +
+            (date[0] ? ' (' + date[0] + ').' : '') +
+            (song ? ' På <i>' + title[1] + '</i>' : '') +
+            (label ? ' ' + label + '.' : '') + (extra ? extra : '') +
+            (url ? ' ' + url : '') +
+            (date[2] ? ' (Originalværk udgivet ' + date[2] + ')' : '')
     }
 
 }
@@ -993,6 +996,16 @@ const musicAlbumClassic = {
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
+    render: function (data) {
+        return musicRender('Album', SECTION_MUSIC_COMPOSER, false, data)
+    },
+    sortKey: function (data) {
+        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const date = sectionRender(SECTION_MUSIC_YEAR, data)
+        return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
+            date[0] + ') ' +
+            title[1]
+    }
 }
 
 const musicAlbumModern = {
@@ -1012,6 +1025,16 @@ const musicAlbumModern = {
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
+    render: function (data) {
+        return musicRender('Album', SECTION_MUSIC_ARTIST__true, false, data)
+    },
+    sortKey: function (data) {
+        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const date = sectionRender(SECTION_MUSIC_YEAR, data)
+        return sectionRender(SECTION_MUSIC_ARTIST__true, data) + ' (' +
+            date[0] + ') ' +
+            title[1]
+    }
 }
 
 const musicSingleClassic = {
@@ -1026,11 +1049,22 @@ const musicSingleClassic = {
     sections: [
         SECTION_MUSIC_TITLE,
         SECTION_MUSIC_COMPOSER,
+        SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
+    render: function (data) {
+        return musicRender('Nummer', SECTION_MUSIC_COMPOSER, true, data)
+    },
+    sortKey: function (data) {
+        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const date = sectionRender(SECTION_MUSIC_YEAR, data)
+        return sectionRender(SECTION_MUSIC_COMPOSER, data) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 const musicSingleModern = {
@@ -1050,6 +1084,16 @@ const musicSingleModern = {
         SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
+    render: function (data) {
+        return musicRender('Nummer', SECTION_MUSIC_ARTIST__true, true, data)
+    },
+    sortKey: function (data) {
+        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const date = sectionRender(SECTION_MUSIC_YEAR, data)
+        return sectionRender(SECTION_MUSIC_ARTIST__true, data) + ' (' +
+            date[0] + ') ' +
+            title[0]
+    }
 }
 
 // musicAlbumClassic
