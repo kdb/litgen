@@ -175,7 +175,66 @@ describe('bookType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}., {forfatter efternavn2}, {forfatter initials2}., {forfatter efternavn3}, {forfatter initials3}., {forfatter efternavn4}, {forfatter initials4}., {forfatter efternavn5}, {forfatter initials5}., {forfatter efternavn6}, {forfatter initials6}., {forfatter efternavn7}, {forfatter initials7}., {forfatter efternavn8}, {forfatter initials8}. & {forfatter efternavn9}, {forfatter initials9}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
     })
 
-    it('handles multiple authors >20', () => {
+    it('handles 20 authors', () => {
+        const data = {
+            SECTION_AUTHOR__all_true: {
+                fields: [],
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_PUBLISHER__name: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            }
+        }
+
+        for (let i = 1; i < 21; i++) {
+            data.SECTION_AUTHOR__all_true.fields.push({
+                FIELD_AUTHOR_LAST_NAME: '{fe' + i + '}',
+                FIELD_AUTHOR_FIRST_NAME: '{fi' + i + '}',
+            })
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{fe1}, {fi1}., {fe2}, {fi2}., {fe3}, {fi3}., {fe4}, {fi4}., {fe5}, {fi5}., {fe6}, {fi6}., {fe7}, {fi7}., {fe8}, {fi8}., {fe9}, {fi9}., {fe10}, {fi10}., {fe11}, {fi11}., {fe12}, {fi12}., {fe13}, {fi13}., {fe14}, {fi14}., {fe15}, {fi15}., {fe16}, {fi16}., {fe17}, {fi17}., {fe18}, {fi18}., {fe19}, {fi19}. & {fe20}, {fi20}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
+    })
+
+    it('handles 21 authors', () => {
+        const data = {
+            SECTION_AUTHOR__all_true: {
+                fields: [],
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+                FIELD_PUBLICATION_EDITION: '{udgave}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_PUBLISHER__name: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            }
+        }
+
+        for (let i = 1; i < 22; i++) {
+            data.SECTION_AUTHOR__all_true.fields.push({
+                FIELD_AUTHOR_LAST_NAME: '{fe' + i + '}',
+                FIELD_AUTHOR_FIRST_NAME: '{fi' + i + '}',
+            })
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{fe1}, {fi1}., {fe2}, {fi2}., {fe3}, {fi3}., {fe4}, {fi4}., {fe5}, {fi5}., {fe6}, {fi6}., {fe7}, {fi7}., {fe8}, {fi8}., {fe9}, {fi9}., {fe10}, {fi10}., {fe11}, {fi11}., {fe12}, {fi12}., {fe13}, {fi13}., {fe14}, {fi14}., {fe15}, {fi15}., {fe16}, {fi16}., {fe17}, {fi17}., {fe18}, {fi18}., {fe19}, {fi19}., . . . {fe21}, {fi21}. ({år}). <i>{titel}: {undertitel}</i> ({udgave}. udg.). {forlag}.')
+    })
+
+
+    it('handles >20 authors', () => {
         const data = {
             SECTION_AUTHOR__all_true: {
                 fields: [],
