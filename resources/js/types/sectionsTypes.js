@@ -1544,28 +1544,6 @@ const SECTION_MUSIC_ARTIST__true = {
     render: SECTION_MUSIC_ARTIST.render
 }
 
-// const SECTION_MUSIC_SONG_WRITER = {
-//     componentType: COMPONENT_TYPES.INPUT_LIST,
-//     className: "section-author",
-//     title: "Tekstforfatter",
-//     keyName: "SECTION_MUSIC_SONG_WRITER",
-//     fields: [
-//         {
-//             field: FIELD_AUTHOR_LAST_NAME,
-//             required: false
-//         },
-//         {
-//             field: FIELD_AUTHOR_FIRST_NAME,
-//             required: false
-//         }
-//     ],
-//     checkboxes: [
-//         FIELD_AUTHOR_ALIAS,
-//     ],
-//     render: SECTION_AUTHOR__all_true.render
-// }
-
-
 const SECTION_MUSIC_RECORD = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
@@ -1972,7 +1950,6 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_ARTIST__true,
-    // SECTION_MUSIC_SONG_WRITER,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,
