@@ -1113,11 +1113,25 @@ const visualArtworkPhysical = {
     ],
     render: function (data) {
         const location = sectionRender(SECTION_PHYSICAL_LOCATION, data)
-        return joinNames(sectionRender(SECTION_ART_ARTIST, data)) + ' (' +
+        let names = joinNames(sectionRender(SECTION_ART_ARTIST, data))
+        // Todo: refactor this into joinNames.
+        if (names) {
+            if (names.charAt(names.length - 1) != '.') {
+                names += '.'
+            }
+        return names + ' (' +
             sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
             sectionRender(SECTION_TITLE_title, data) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
-            location[0] + ', ' + location[1] + (location[2] ? ', ' + location[2] : '') + '.'
+                location[0] + ', ' + location[1] + (location[2] ? ', ' + location[2] : '') + '.'
+        }
+        else {
+            return '<i>' +
+                sectionRender(SECTION_TITLE_title, data) + '</i> [' +
+                sectionRender(SECTION_TYPE_OF_ART, data) + ']. (' +
+                sectionRender(SECTION_PRODUCTION_YEAR, data) + '). ' +
+                location[0] + ', ' + location[1] + (location[2] ? ', ' + location[2] : '') + '.'
+        }
     },
     sortKey: function (data) {
         return sectionRender(SECTION_ART_ARTIST, data) + ' (' +
@@ -1144,11 +1158,25 @@ const visualArtworkOnline = {
         SECTION_MATERIAL_ID__all_true,
     ],
     render: function (data) {
-        return joinNames(sectionRender(SECTION_ART_ARTIST, data)) + ' (' +
-            sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
-            sectionRender(SECTION_TITLE_title, data) + '</i> [' +
-            sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
-            sectionRender(SECTION_MATERIAL_ID__all_true, data)
+        let names = joinNames(sectionRender(SECTION_ART_ARTIST, data))
+        // Todo: refactor this into joinNames.
+        if (names) {
+            if (names.charAt(names.length - 1) != '.') {
+                names += '.'
+            }
+            return names + ' (' +
+                sectionRender(SECTION_PRODUCTION_YEAR, data) + '). <i>' +
+                sectionRender(SECTION_TITLE_title, data) + '</i> [' +
+                sectionRender(SECTION_TYPE_OF_ART, data) + ']. ' +
+                sectionRender(SECTION_MATERIAL_ID__all_true, data)
+        }
+        else {
+            return '<i>' +
+                sectionRender(SECTION_TITLE_title, data) + '</i> [' +
+                sectionRender(SECTION_TYPE_OF_ART, data) + ']. (' +
+                sectionRender(SECTION_PRODUCTION_YEAR, data) + '). ' +
+                sectionRender(SECTION_MATERIAL_ID__all_true, data)
+        }
     },
     sortKey: visualArtworkPhysical.sortKey
 }

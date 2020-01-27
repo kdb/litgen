@@ -1738,11 +1738,12 @@ const SECTION_ART_ARTIST = {
     ],
     render: function (data) {
         if (data.checkboxes.FIELD_ARTIST_UNKNOWN) {
-            return "Anonym"
+            return
         }
-        else {
-            return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], '', 0)
         }
+        return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
 
