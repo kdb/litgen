@@ -20,7 +20,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Nummer].')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel} [Nummer]. På <i>{titel på album}</i>.')
     })
 
     // Alle obligatoriske felter udfyldt + kunstner:
@@ -51,7 +51,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. {pladeselskabets navn}.')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. På <i>{titel på album}</i>. {pladeselskabets navn}.')
     })
 
     // Alle obligatoriske felter udfyldt + flere kunstnere.
@@ -95,7 +95,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}, {kunstnerfornavnsinitialer2}. {kunsterefternavn2} & {kunstnerfornavnsinitialer3}. {kunsterefternavn3}]. {pladeselskabets navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}, {kunstnerfornavnsinitialer2}. {kunsterefternavn2} & {kunstnerfornavnsinitialer3}. {kunsterefternavn3}]. På <i>{titel på album}</i>. {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + “Ukendt komponist”:
@@ -128,7 +128,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{sangtitel}. [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> {pladeselskabets navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{sangtitel} [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + URL
@@ -153,7 +153,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel}. På <i>{titel på album}</i> [Nummer]. {pladeselskabets navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel} [Nummer]. På <i>{titel på album}</i>. {pladeselskabets navn}. {url}')
     })
 
     it('renders with original year', () => {
@@ -181,7 +181,35 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer]. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Nummer]. På <i>{titel på album}</i>. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
+    })
+
+    // LIT-226
+    it('renders artist alias', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_COMPOSER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
+                }]
+            },
+            SECTION_MUSIC_ARTIST: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                    FIELD_AUTHOR_FIRST_NAME: '{alias}'
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true
+                }
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. {sangtitel} [Nummer indspillet af {alias}]. På <i>{titel på album}</i>.')
     })
 
     it('renders with all possible fields', () => {
@@ -209,7 +237,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel}. På <i>{titel på album}</i> [Nummer]. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). {sangtitel} [Nummer]. På <i>{titel på album}</i>. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
     })
 
     it('supplies a sort key', () => {
