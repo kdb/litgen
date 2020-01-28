@@ -231,6 +231,55 @@ describe('programEpisodeType', () => {
         expect(citationType.render(citation.data)).toEqual('{alias3} (Manuskriptforfatter), {alias4} (Manuskriptforfatter), {alias1} (Instruktør) & {alias2} (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} & {producer initialer2}. {producer efternavn2} (Producere). <i>{titel}</i>. {produktionsselskab}. {url}')
     })
 
+    // LIT-271
+    it('renders instructor as scriptwriter', () => {
+        const data = {
+            SECTION_TITLE_serie: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_EPISODE_TITLE: '{episode titel}',
+            },
+            SECTION_INSTRUCTOR__with_checkbox: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                    FIELD_AUTHOR_FIRST_NAME: '{ignored}'
+                }],
+                checkboxes: {
+                    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER: true
+                }
+            },
+            SECTION_PROGRAM_SCRIPT_WRITER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{manus efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{manus fornavnsinitialer}'
+                }]
+            },
+            SECTION_PRODUCER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{producer efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{producer initialer}'
+                }]
+            },
+            SECTION_VERSION__release_year: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_SERIE: {
+                FIELD_SEASON_NR: '{sæson nummer}',
+                FIELD_EPISODE_NR: '{episode nummer}'
+            },
+            SECTION_PROGRAM_PRODUCTION: {
+                FIELD_NAME: '{produktionsselskab}',
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS__true: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            },
+            SECTION_MATERIAL_ID__url_false: {
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter & Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer). <i>{titel}</i>. {produktionsselskab}.')
+    })
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_TITLE_serie: {

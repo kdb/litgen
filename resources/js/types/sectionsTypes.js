@@ -1255,8 +1255,9 @@ const SECTION_PROGRAM_SCRIPT_WRITER = {
     checkboxes: [
         FIELD_AUTHOR_ALIAS
     ],
-    render: (data, noSuffix) => {
-        const suffix = noSuffix ? '' : '(Manuskriptforfatter)'
+    render: (data, noSuffix, extra = '') => {
+        const role = 'Manuskriptforfatter' + (extra ? ' & ' + extra : '')
+        const suffix = noSuffix ? '' : '(' + role + ')'
         return SECTION_AUTHOR__all_true.render(data, false, suffix)
     }
 }
@@ -1347,6 +1348,9 @@ const SECTION_INSTRUCTOR__with_checkbox = {
         FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER
     ],
     render: function (data, plain = false) {
+        if (data.checkboxes.FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER) {
+            return
+        }
         return SECTION_AUTHOR__all_true.render(data, false, ( plain ? '' : '(Instruktør)'))
     }
 }
