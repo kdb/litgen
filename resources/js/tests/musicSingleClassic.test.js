@@ -263,4 +263,27 @@ describe('musicSingleClassic', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}) {sangtitel}')
     })
+
+    it('supplies a sort key when no composer', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_COMPOSER: {
+                checkboxes: {
+                    FIELD_MUSIC_COMPOSER_UKNOWN: true
+                }
+            },
+            SECTION_MUSIC_YEAR: {
+                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{sangtitel} ({år for copyright})')
+    })
 })

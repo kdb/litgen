@@ -224,4 +224,33 @@ describe('nodeOnlineType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}) {titel}')
     })
+
+    it('supplies a sort key when composer unknown', () => {
+        const data = {
+            SECTION_NODE_PIECE: {
+                FIELD_NODETYPE: '{nodetype}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+            },
+            SECTION_MUSIC_COMPOSER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
+                }],
+                checkboxes: {
+                    FIELD_MUSIC_COMPOSER_UKNOWN: true,
+                }
+            },
+            SECTION_VERSION__releaseyear_orginalyear: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+            },
+            SECTION_MATERIAL_ID__url_true: {
+                FIELD_URL_OR_DB: 'http://{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{titel} ({år})')
+    })
 })

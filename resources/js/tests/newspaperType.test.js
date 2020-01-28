@@ -247,4 +247,33 @@ describe('newspaperType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}) {titel}: {undertitel}')
     })
+
+    it('supplies a sort key when no author', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true
+                }
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_DAY: '{dag}',
+                FIELD_MONTH: '{måned}',
+                FIELD_YEAR: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_NAME_OF_NEWSPAPER: {
+                FIELD_NAME_NEWSPAPER: '{navn på avis}'
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{titel}: {undertitel} ({år})')
+    })
 })

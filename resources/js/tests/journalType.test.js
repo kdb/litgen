@@ -335,4 +335,32 @@ describe('journalType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesdato}) {titel på artikel}')
     })
+
+    it('supplies a sort key when author unknown', () => {
+        const data = {
+            SECTION_TITLE__journal: {
+                FIELD_ARTICLE_TITLE: '{titel på artikel}',
+                FIELD_JOURNAL_TITLE: '{titel på tidsskrift}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields:[{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true,
+                }
+            },
+            SECTION_YEAR_AND_NUMBER: {
+                FIELD_YEAR_PERIOD: '{årgang}',
+                FIELD_NUMBER: '{nummer}',
+            },
+            SECTION_RELEASE_DATE__year__true: {
+                FIELD_YEAR: '{udgivelsesdato}'
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{titel på artikel} ({udgivelsesdato})')
+    })
 })

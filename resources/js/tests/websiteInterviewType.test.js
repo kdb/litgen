@@ -239,4 +239,37 @@ describe('websiteInterviewType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. ({år}) {titel}')
     })
+
+    it('supplies a sort key when no author', () => {
+        const data = {
+            SECTION_ABOUT_INTERVIEW: {
+                FIELD_INTERVIEW: '{beskrivelse}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true
+                }
+            },
+            SECTION_PUBLICATION_DATE: {
+                FIELD_YEAR: '{år}',
+                FIELD_MONTH: '{måned}',
+                FIELD_DAY: '{dag}'
+            },
+            SECTION_LOCALIZATION_DATE: {},
+            SECTION_MATERIAL_ID__all_true: {
+                FIELD_URL_OR_DB: '{url}',
+                FIELD_NAME_OF_SITE: '{site navn}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{titel} ({år})')
+    })
 })
