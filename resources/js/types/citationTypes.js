@@ -240,7 +240,7 @@ const renderDetail = (edition, pageNr) => {
         return ' (' + detail.join(', ') + '). '
     }
 
-    return ''
+    return '. '
 }
 
 const bookPartType = {

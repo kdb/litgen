@@ -337,6 +337,46 @@ describe('eBookPartType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i> (s. {side til}). {forlag}. http://{url}')
     })
 
+    // LIT-277
+    it('renders handles no page', () => {
+        const data = {
+            SECTION_PART_TITLE__bookPart: {
+                FIELD_PART_TITLE: '{kapitel}'
+            },
+            SECTION_AUTHOR__bookPart_part: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initials}',
+                }],
+            },
+            SECTION_PAGE_NR: {
+                FIELD_PAGENR_FROM: "",
+                FIELD_PAGENR_TO: ""
+            },
+            SECTION_EDITOR__true: {
+                fields: [{
+                    FIELD_EDITOR_LAST_NAME: '{redaktør efternavn}',
+                    FIELD_EDITOR_FIRST_NAME: '{redaktør initials}',
+                }],
+            },
+            SECTION_VERSION: {
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}'
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: 'http://{url}'
+            },
+            SECTION_PUBLISHER__name: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            }
+        }
+
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initials}. ({år}). {kapitel}. I: {redaktør initials}. {redaktør efternavn} (Red.), <i>{titel}</i>. {forlag}. http://{url}')
+    })
 
     it('supplies a sort key', () => {
         const data = {

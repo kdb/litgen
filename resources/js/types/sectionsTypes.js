@@ -782,6 +782,9 @@ const SECTION_PAGE_NR = {
     render: function (data) {
         const from = data.FIELD_PAGENR_FROM
         const to = data.FIELD_PAGENR_TO
+        if (!from && !to) {
+            return
+        }
         return 's. ' + (from && to ? from + '-' + to : (from ? from : to))
     }
 }
