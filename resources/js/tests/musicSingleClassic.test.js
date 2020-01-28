@@ -128,7 +128,7 @@ describe('musicSingleClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{sangtitel} [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i> {pladeselskabets navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{sangtitel} [Nummer indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). På <i>{titel på album}</i>. {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + URL

@@ -990,7 +990,7 @@ const musicRender = (format, author, artist, song, data, extra) => {
         return (song ? title[0] : '<i>' + title[1] + '</i>') + ' ' +
             formatSection + '.' +
             (date[0] ? ' (' + date[0] + ').' : '') +
-            (song ? ' På <i>' + title[1] + '</i>' : '') +
+            (song ? ' På <i>' + title[1] + '</i>.' : '') +
             (label ? ' ' + label + '.' : '') + (extra ? extra : '') +
             (url ? ' ' + url : '') +
             (date[2] ? ' (Originalværk udgivet ' + date[2] + ')' : '')
