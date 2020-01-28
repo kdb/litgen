@@ -1306,9 +1306,13 @@ const programEpisode = {
         SECTION_MATERIAL_ID__url_false
     ],
     render: citation => {
-        let names = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation)
+        const instructor = sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation)
+        // If instructor is empty, assume scriptwriter is also instructor.
+        let names = sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation, false, (instructor ? '' : 'Instruktør'))
         const title = sectionRender(SECTION_TITLE_serie, citation)
-        names = names.concat(sectionRender(SECTION_INSTRUCTOR__with_checkbox, citation))
+        if (instructor) {
+            names = names.concat(instructor)
+        }
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, citation)
         return joinNames(names) + ' (' +
             sectionRender(SECTION_VERSION__release_year, citation) + '). ' +
