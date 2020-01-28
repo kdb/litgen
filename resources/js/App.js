@@ -44,9 +44,9 @@ const App = function(props) {
             </div>
             <div className="mobile-fallback" aria-hidden="true">
                 <p >
-                    Læg mobiltelefonen og besøg litteraturlisteautomaten.dk via din tablet eller bærbare/stationære computer.
+                    Vil du igang med at lave en litteraturliste?
                     <br/><br/>
-                    Herfra kan du komme igang med at lave din litteraturliste. 
+                    Læg mobiltelefonen og besøg litteraturlisteautomaten.dk via din tablet eller bærbare/stationære computer.
                 </p>
             </div>
             <Footer />
