@@ -140,10 +140,10 @@ En cookie er en datafil, som lægges på din computer, mobil eller tablet. Den g
             `
         },
         {
-            header: "Cookies på litteraturlisteautomaten",
+            header: "Cookies på Litteraturlisteautomaten",
             paragraph: `
 <p>
-Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
+Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på itteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
 </p>
 <p>
 Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies. Den sørger for, at boksen kun vises én gang. 
@@ -154,7 +154,7 @@ Udover cookies til statistik lægges en cookie,  når du har lukket for boksen m
             header: "Eksterne links",
             paragraph: `
 <p>
-På litteraturlisteautomaten linker vi til andre hjemmesider. Det kan f.eks. være links til skrivopgave.dk og apastyle.apa.org. Når du klikker på et eksternt link, skal du være opmærksom på, at den hjemmeside, du lander på, har sin egen cookiepolitik og vil lægge sine egne cookies.
+På Litteraturlisteautomaten linker vi til andre hjemmesider. Det kan f.eks. være links til skrivopgave.dk og apastyle.apa.org. Når du klikker på et eksternt link, skal du være opmærksom på, at den hjemmeside, du lander på, har sin egen cookiepolitik og vil lægge sine egne cookies.
 </p>
             `
         },
