@@ -114,6 +114,47 @@ describe('musicAlbumModern', () => {
         expect(citationType.render(citation.data)).toEqual('{kunstner efternavn}, {kunstner fornavnsinitialer}. ({år for copyright}). <i>{titel på album}</i> [Album]. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
     })
 
+    // LIT-226
+    it('renders with artist aliases', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_ARTIST__true: {
+                fields: [
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias}'
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias2}'
+                    },
+                    {
+                        FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                        FIELD_AUTHOR_FIRST_NAME: '{alias3}'
+                    }
+                ],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true
+                }
+            },
+            SECTION_MUSIC_YEAR: {
+                FIELD_MUSIC_YEAR_COPYRIGHT: '{år for copyright}',
+            },
+            SECTION_MUSIC_RECORD__name__false: {
+                FIELD_MUSIC_RECORD_NAME: '{pladeselskabets navn}',
+            },
+            SECTION_MATERIAL_ID__url_false: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{alias}, {alias2} & {alias3}. ({år for copyright}). <i>{titel på album}</i> [Album]. {pladeselskabets navn}. {url}')
+    })
+
     it('renders with all possible fields', () => {
         const data = {
             SECTION_MUSIC_TITLE: {

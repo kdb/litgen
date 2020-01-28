@@ -128,7 +128,7 @@ describe('musicAlbumClassic', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel på album}</i>. [Album indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). {pladeselskabets navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel på album}</i> [Album indspillet af {kunstnerfornavnsinitialer}. {kunsterefternavn}]. ({år for copyright}). {pladeselskabets navn}. {url}')
     })
 
     // Alle obligatoriske felter + URL
@@ -182,6 +182,34 @@ describe('musicAlbumClassic', () => {
 
         const citation = submitCitation(citationType, data)
         expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år for copyright}). <i>{titel på album}</i> [Album]. {pladeselskabets navn}. {url} (Originalværk udgivet {originalår})')
+    })
+
+    // LIT-266
+    it('renders with artist alias', () => {
+        const data = {
+            SECTION_MUSIC_TITLE: {
+                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+                FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
+            },
+            SECTION_MUSIC_COMPOSER: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{komponistefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{komponistfornavnsinitialer}'
+                }]
+            },
+            SECTION_MUSIC_ARTIST: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{ignored}',
+                    FIELD_AUTHOR_FIRST_NAME: '{alias}'
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_ALIAS: true
+                }
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. <i>{titel på album}</i> [Album indspillet af {alias}].')
     })
 
     it('renders with all possible fields', () => {

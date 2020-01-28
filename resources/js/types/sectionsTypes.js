@@ -1523,6 +1523,10 @@ const SECTION_MUSIC_ARTIST = {
         FIELD_AUTHOR_ALIAS,
     ],
     render: function (data, firstNameFirst = false) {
+        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+            return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], '', 0)
+        }
+
         return firstNameFirst ?
             formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, '') :
             formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, '')
