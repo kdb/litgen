@@ -8,7 +8,7 @@ export const about = {
 Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste: Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek. 
 </p>
 <p>
-Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen på Litteraturlisteautomaten, og udfylder de tilknyttede felter. Automaten klarer resten og sorterer listen alfabetisk, når du kopierer listen over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med. 
+Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen og udfylder de tilknyttede felter. Automaten klarer resten og sorterer litteraturlisten alfabetisk, når du kopierer den over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med. 
 </p>
 <p>
 Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste. 
@@ -19,13 +19,13 @@ Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. Litteraturlis
             header: "Hvilken standard følger Litteraturlisteautomaten?",
             paragraph: `
 <p>
-Litteraturlisteautomaten følger standarden APA 7. En standard beskriver bl.a., hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
+Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
 </p>
 <p>
 På skrivopgave.dk har du mulighed for at læse hvilke tillempninger, der er lavet på litteraturlisteautomaten.dk, og hvilke afvigelser og fravalg der er fra den engelske version af APA 7.  
 </p>
 <p>
-Læs mere på <a href="https://skrivopgave.kk.dk/apa7" target="_blank">skrivopgave.kk.dk</a>
+<a href="https://skrivopgave.kk.dk/apa7" target="_blank">Læs mere på skrivopgave.dk</a>
 </p>
 `
         },
@@ -42,7 +42,7 @@ Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme t
 Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (ctrl+v) i et passende dokument, som kan deles frit. 
 </p>
 <p>
-Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
+Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
 </p>
 <p>
 Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet. 
@@ -69,7 +69,7 @@ export const help = {
             paragraph: `
             <ol>
                 <li>Vælg kilde.</li>
-                <li>Udfyld felterne med *. Klik på “?” hvis du er i tvivl.</li>
+                <li>Udfyld som minimum felterne med *. Klik på “?” hvis du er i tvivl.</li>
                 <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder og du kan kopiere den ind i din opgave.</li>
             </ol>
             <p>
@@ -89,14 +89,14 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad skal du ikke medtage i litteraturlisten:",
             paragraph: `
             <p>
-            Du skal ikke have indhold med på litteraturlisten, som læseren ikke har en reel mulighed for at genfinde. Personlig kommunikation som e-mail, telefonsamtaler eller sms skal ikke med I en litteraturliste, da læseren ikke kan genfinde indholdet. Du kan evt. citere fra disse i din tekst, hvis du har transskriberet teksten og vedlagt den som bilag.
+            Du skal ikke have indhold med på litteraturlisten, som læseren ikke har en reel mulighed for at genfinde. Personlig kommunikation som e-mail, telefonsamtaler eller sms skal ikke med i en litteraturliste, da læseren ikke kan genfinde indholdet. Du kan evt. citere fra disse i din tekst, hvis du har transskriberet teksten og vedlagt den som bilag.
             </p>
             `
         },   {
             header: "Hvad gør du med kompendier:",
             paragraph: `
             <p>
-            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Er kompendiet skrevet af en lærer, så brug formatet for bog og udfyld med de oplysninger, du har. 
+            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen 'Bog'. 
             </p>
             `
         }
@@ -110,13 +110,10 @@ export const contact = {
             header: "",
             paragraph: `
 <p>
-Har du spørgsmål, feedback, kommentarer eller udviklingsønsker, kan du henvende dig til os via kontaktformularen på skrivopgave.kk.dk.
+Har du spørgsmål, feedback, kommentarer eller udviklingsønsker, kan du henvende dig til os via kontaktformularen på skrivopgave.dk.
 </p>
 <p>
-Kontakt redaktionen bag litteraturlisteautomaten.dk:
-</p>
-<p>
-Link: <a href="https://skrivopgave.kk.dk/indhold/kontakt" target="_blank">https://skrivopgave.kk.dk/indhold/kontakt</a>
+<a href="https://skrivopgave.kk.dk/indhold/kontakt" target="_blank">Kontakt redaktionen bag litteraturlisteautomaten.dk</a>
 </p>
             `
         }
@@ -143,10 +140,13 @@ En cookie er en datafil, som lægges på din computer, mobil eller tablet. Den g
             `
         },
         {
-            header: "Cookies på litteraturlisteautomaten",
+            header: "Cookies på Litteraturlisteautomaten",
             paragraph: `
 <p>
-Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger det tyske statistikprogram Webtrekk. Disse cookies bruges kun til at spore dit besøg på litteraturlisteautomaten.dk og indeholder kun anonyme data, der ikke er personhenførbare. Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies, der vises i bunden af hjemmesiden. Den sørger for, at boksen kun vises én gang.  
+Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på itteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
+</p>
+<p>
+Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies. Den sørger for, at boksen kun vises én gang. 
 </p>
             `
         },
@@ -154,7 +154,7 @@ Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litt
             header: "Eksterne links",
             paragraph: `
 <p>
-På litteraturlisteautomaten linker vi til andre hjemmesider. Det kan f.eks. være links til skrivopgave.kk.dk og apastyle.apa.org. Når du klikker på et eksternt link, skal du være opmærksom på, at den hjemmeside, du lander på, har sin egen cookiepolitik og vil lægge sine egne cookies.
+På Litteraturlisteautomaten linker vi til andre hjemmesider. Det kan f.eks. være links til skrivopgave.dk og apastyle.apa.org. Når du klikker på et eksternt link, skal du være opmærksom på, at den hjemmeside, du lander på, har sin egen cookiepolitik og vil lægge sine egne cookies.
 </p>
             `
         },
@@ -168,10 +168,7 @@ Du kan altid afvise cookies på din computer ved at ændre indstillingerne i din
 På Erhvervsstyrelsens hjemmeside kan du finde vejledninger i at afvise og slette cookies i forskellige browsertyper. 
 </p>
 <p>
-Læs mere på Erhvervsstyrelsens hjemmeside. 
-</p>
-<p>
-Link: <a href="https://erhvervsstyrelsen.dk/saadan-undgaar-du-cookies" target="_blank">https://erhvervsstyrelsen.dk/saadan-undgaar-du-cookies</a>
+<a href="https://erhvervsstyrelsen.dk/saadan-undgaar-du-cookies" target="_blank">Læs mere på Erhvervsstyrelsens hjemmeside. </a>
 </p>
             `
         }
