@@ -632,7 +632,7 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
   }
 }
 
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 767px) {
   .main, .footer, .header>button {
     display: none
   }
