@@ -38,7 +38,6 @@ const Banner = ({
     const seletedFormat = options[options.findIndex(startValue)];
 
     const description = bannerDescriptions[seletedFormat.type];
-    console.log(seletedFormat.type);
 
     return (
         <div>
@@ -71,7 +70,7 @@ const musicDescription =  `‘Musik’ kan bruges til at oprette referencer til 
 
 const bookPartDescription =  `Brug ‘del af bog’, hvis du vil registrere en del af en antologi, eller hvis bogen består af bidrag fra forskellige forfattere.`
 const bookDescription = `Brug ‘Bog’ både hvis du vil registrere fysiske bøger, e- eller i-bøger eller bøger, der ligger som pdf.
-Brug også denne kildetype, hvis du vil registrere et enkelt kapitel i en bog med kun én forfatter. 
+Brug også denne kildetype, hvis du vil registrere et enkelt kapitel i en bog med kun én forfatter.
 `
 
 const journalDescription = `Brug ‘tidsskriftartikel’ hvis du vil registrere en artikel fra et magasin eller et blad, f. eks. Gaffa, Eurowoman eller Illustreret Videnskab.`
@@ -99,7 +98,7 @@ const bannerDescriptions = {
     programEpisode: programDescription,
     programSerie: programDescription,
     journalType: journalDescription,
-    journalOnlineType: journalDescription, 
+    journalOnlineType: journalDescription,
     newspaper: `‘Avis’ kan bruges til at oprette referencer til artikler i aviser. Brug ‘Avis’ uanset om der refereres til den trykte udgave eller online udgaven f.eks. en artikel på politiken.dk.`,
     movieType: `‘Film’ kan bruges til at oprette referencer til f.eks. spillefilm, kortfilm eller dokumentarfilm.`,
     onlineRecordingsType: `‘Online optagelse’ kan bruges til at oprette referencer til f.eks. YouTube-videoer og vlogs. Bemærk at film uanset om de er gjort tilgængelige på YouTube oprettes med kildetypen ‘Film’.`,

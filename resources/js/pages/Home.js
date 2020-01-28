@@ -81,9 +81,9 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
         <div className='main-home'>
             <Helmet><title>Litteraturlisteautomaten</title></Helmet>
             <ModalCopy active={state.modalCopy} handleModalClose={() => setModalClose("modalCopy")} />
-            <ModalDelete 
-                active={state.modalDelete} 
-                handleModalClose={() => setModalClose("modalDelete")} 
+            <ModalDelete
+                active={state.modalDelete}
+                handleModalClose={() => setModalClose("modalDelete")}
                 handleModalDeleteBibliography={removeBibliography}
                 handleModalDeleteCitation={removeCitation}
                 modalMode={state.modalMode}

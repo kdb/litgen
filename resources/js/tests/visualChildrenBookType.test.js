@@ -129,4 +129,32 @@ describe('visualChildrenBookType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({år}) {titel}: {undertitel}')
     })
+
+    it('supplies a sort key when author unknown', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavns initialer}',
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}'
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true
+                }
+            },
+            SECTION_VERSION__edition_release: {
+                FIELD_PUBLICATION_EDITION: '{udgave}',
+                FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_PUBLISHER__name: {
+                FIELD_PUBLISHER_NAME: '{forlag}',
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.sortKey(citation.data)).toEqual('{titel}: {undertitel} ({år})')
+    })
 })
