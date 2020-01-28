@@ -25,7 +25,7 @@ const FIELD_MONTH = {
     fieldType: "input",
     name: null,
     label: "Måned",
-    placeholder: "September"
+    placeholder: "september"
 }
 
 const FIELD_YEAR = {
@@ -179,7 +179,7 @@ const FIELD_DOI = {
     fieldType: "input",
     name: null,
     label: "DOI-nummer",
-    placeholder: "10.1038/nphys1170"
+    placeholder: "https://doi.org/10.1037/a0040251"
 }
 
 const FIELD_URL_OR_DB = {
@@ -263,7 +263,7 @@ const FIELD_EDITOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B, B.P eller H.-C"
+    placeholder: "B, B. P eller H.-C"
 }
 
 const FIELD_EDITOR_LAST_NAME = {
@@ -272,7 +272,7 @@ const FIELD_EDITOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Christensen eller Larsen-Ledet"
+    placeholder: "Schultz Jørgensen eller Larsen-Ledet"
 }
 
 const FIELD_AUTHOR_FIRST_NAME = {
@@ -281,7 +281,7 @@ const FIELD_AUTHOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B, B.P eller H.-C"
+    placeholder: "B, B. P eller H.-C"
 }
 
 const FIELD_AUTHOR_LAST_NAME = {
@@ -290,7 +290,7 @@ const FIELD_AUTHOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Christensen eller Larsen-Ledet"
+    placeholder: "Schultz Jørgensen eller Larsen-Ledet"
 }
 
 const FIELD_AUTHOR_ALIAS = {
@@ -364,7 +364,7 @@ const FIELD_MOVIE_PRODUCTION_NAME = {
     fieldType: "input",
     name: null,
     label: "Navn",
-    placeholder: "Warner Bros"
+    placeholder: "Nimbus Film"
 }
 
 const FIELD_MOVIE_PRODUCTION_CITY = {
@@ -496,7 +496,7 @@ const FIELD_DESCRIBE_FORMAT = {
     fieldType: "input",
     name: null,
     label: "Beskriv andet format",
-    placeholder: "Mp3"
+    placeholder: "Brochure eller Tale"
 }
 
 const FIELD_REVIEW = {
@@ -505,7 +505,7 @@ const FIELD_REVIEW = {
     fieldType: "input",
     name: null,
     label: "Om anmeldelse",
-    placeholder: null
+    placeholder: "Anmeldelse af bogen The social life of information af J.S. Brown & P. Duguid"
 }
 
 
@@ -527,7 +527,7 @@ const FIELD_TYPE_OF_ART = {
     fieldType: "input",
     name: null,
     label: "Type af kunstværk",
-    placeholder: "Skulptur"
+    placeholder: "Bronzeskulptur"
 }
 
 const FIELD_TYPE_OF_RECORDINGS = {
@@ -535,7 +535,7 @@ const FIELD_TYPE_OF_RECORDINGS = {
     keyName: "FIELD_TYPE_OF_RECORDINGS",
     fieldType: "input",
     name: null,
-    placeholder: "MANGLER",
+    placeholder: "YouTube",
     label: "Type af online optagelse",
 }
 

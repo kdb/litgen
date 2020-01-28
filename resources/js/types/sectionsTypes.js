@@ -1887,7 +1887,7 @@ const SECTION_NAME_OF_PODCAST = {
 const SECTION_TYPE_OF_RECORDINGS = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
-    title: "MANGLER",
+    title: "Type",
     keyName: "SECTION_TYPE_OF_RECORDINGS",
     fields: [
         {
