@@ -111,7 +111,7 @@ export const Sections = (props) => {
     )
 }
 
-const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') => {
+export const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') => {
     const formatName = (name) => {
         if (order.length == 1) {
             // Handle alias.
@@ -120,22 +120,25 @@ const formatNames = (names, order, separator, firstNameFirst = 0, suffix = '') =
         return name[order[0]] + (firstNameFirst == 0 ? '.' : '') + separator + name[order[1]] +
             (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '')
     }
-
-    if (!names || names.length == 0) {
+    if (!names) {
         return
     }
-    else if (names.length == 1) {
-        // Special handling of the case that the first entry is empty.
-        if (!names[0][order[0]] && !names[0][order[1]]) {
-            return
-        }
-        return [formatName(names[0])]
+
+    // Filter out empty names.
+    names = names.filter(name => {
+        return order.reduce((found, field) => {
+            return found || !!name[field]
+        }, false)
+    })
+
+    // Return undefined if we don't have any names.
+    if (names.length == 0) {
+        return
     }
-    else {
-        return names.map(name => {
-            return formatName(name)
-        })
-    }
+
+    return names.map(name => {
+        return formatName(name)
+    })
 }
 
 export const joinNames = (formattedNames, suffix = '.') => {
