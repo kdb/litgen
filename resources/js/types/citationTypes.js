@@ -158,12 +158,12 @@ const bookType = {
         SECTION_VERSION__edition_release,
         SECTION_PUBLISHER__name
     ],
-    render: function(citation) {
+    render: function (citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__all_true, citation))
         if (!author) {
             let editor = joinNames(sectionRender(SECTION_EDITOR, citation, true))
             if (editor) {
-                author =  editor + ' (Red.).'
+                author = editor + ' (Red.).'
             }
         }
         const edition = sectionRender(SECTION_VERSION__edition_release, citation)
@@ -176,10 +176,10 @@ const bookType = {
                 publisher + '.' + edition[2]
         }
         else {
-            return author  + ' ('
+            return author + ' ('
                 + edition[0] + '). '
                 + '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
-                publisher + '.'  + edition[2]
+                publisher + '.' + edition[2]
         }
     },
     sortKey: function (citation) {
@@ -214,19 +214,19 @@ const eBookType = {
         SECTION_PUBLISHER__eBook,
         SECTION_MATERIAL_ID
     ],
-    render: function(citation) {
+    render: function (citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__eBook, citation))
         if (!author) {
             author = joinNames(sectionRender(SECTION_EDITOR, citation, true)) + ' (Red.).'
         }
         const edition = sectionRender(SECTION_VERSION, citation)
-        const editionRender = edition[1] ? ' (' + edition[1]+ ')' : ''
+        const editionRender = edition[1] ? ' (' + edition[1] + ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation)
-        return author  + ' ('
+        return author + ' ('
             + edition[0] + '). <i>'
             + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
             (publisher ? publisher + '. ' : '') +
-            sectionRender(SECTION_MATERIAL_ID, citation)  + edition[2]
+            sectionRender(SECTION_MATERIAL_ID, citation) + edition[2]
     },
     sortKey: function (citation) {
         const edition = sectionRender(SECTION_VERSION, citation)
@@ -277,14 +277,14 @@ const bookPartType = {
         SECTION_VERSION,
         SECTION_PUBLISHER__name
     ],
-    render: function(citation) {
+    render: function (citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
         const edition = sectionRender(SECTION_VERSION, citation)
         const publisher = sectionRender(SECTION_PUBLISHER__name, citation)
         const detail = renderDetail(edition, sectionRender(SECTION_PAGE_NR, citation))
 
         if (author) {
-            return author  + ' ('
+            return author + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation), '') + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
@@ -326,13 +326,13 @@ const eBookPartType = {
         SECTION_PUBLISHER__name,
         SECTION_MATERIAL_ID,
     ],
-    render: function(citation) {
+    render: function (citation) {
         let author = joinNames(sectionRender(SECTION_AUTHOR__bookPart_part, citation))
         const edition = sectionRender(SECTION_VERSION, citation)
         const location = sectionRender(SECTION_MATERIAL_ID, citation)
         const detail = renderDetail(edition, sectionRender(SECTION_PAGE_NR, citation))
         if (author) {
-            return author  + ' ('
+            return author + ' ('
                 + edition[0] + '). ' + sectionRender(SECTION_PART_TITLE__bookPart, citation) + '. ' +
                 'I: ' + joinNames(sectionRender(SECTION_EDITOR__true, citation), '') + ' (Red.), <i>' +
                 sectionRender(SECTION_TITLE, citation) + '</i>' + detail +
@@ -461,7 +461,7 @@ const nodeType = {
                 sectionRender(SECTION_TITLE, data) + '</i>' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
                 (type[1] ? ', ' + type[1] : '') +
-                (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
+                (type[0] ? ' [' + type[0] + ']' : '') + '.' +
                 (publisher ? ' ' + publisher + '.' : '') +
                 date[1]
 
@@ -471,7 +471,7 @@ const nodeType = {
                 '</i>.' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
                 (type[1] ? ', ' + type[1] : '') +
-                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
+                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0] + '].' : '') +
                 (publisher ? ' ' + publisher + '.' : '') +
                 date[1]
         }
@@ -517,7 +517,7 @@ const nodeOnlineType = {
                 sectionRender(SECTION_TITLE, data) + '</i>' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
                 (type[1] ? ', ' + type[1] : '') +
-                (type[0] ? ' [' + type[0]+ ']' : '') + '.' +
+                (type[0] ? ' [' + type[0] + ']' : '') + '.' +
                 (publisher ? ' ' + publisher + '.' : '') +
                 (url ? ' ' + url : '') +
                 date[1]
@@ -528,7 +528,7 @@ const nodeOnlineType = {
                 '</i>.' +
                 (alternativeTitle ? ' [' + alternativeTitle + ']' : '') +
                 (type[1] ? ', ' + type[1] : '') +
-                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0]+ '].' : '') +
+                ' (' + date[0] + ').' + (type[0] ? ' [' + type[0] + '].' : '') +
                 (publisher ? ' ' + publisher + '.' : '') +
                 (url ? ' ' + url : '') +
                 date[1]
@@ -557,11 +557,11 @@ const journalType = {
     render: function (citation, altNum) {
         const title = sectionRender(SECTION_TITLE__journal, citation)
         const date = altNum ?
-              sectionRender(SECTION_RELEASE_DATE, citation) :
-              sectionRender(SECTION_RELEASE_DATE__year__true, citation)
+            sectionRender(SECTION_RELEASE_DATE, citation) :
+            sectionRender(SECTION_RELEASE_DATE__year__true, citation)
         const issueYear = altNum ?
-              sectionRender(SECTION_YEAR_AND_NUMBER__false, citation) :
-              sectionRender(SECTION_YEAR_AND_NUMBER, citation)
+            sectionRender(SECTION_YEAR_AND_NUMBER__false, citation) :
+            sectionRender(SECTION_YEAR_AND_NUMBER, citation)
         const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
         const pageNr = sectionRender(SECTION_PAGE_NR__list, citation, !issueYear[1])
         let annotation = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
@@ -817,7 +817,7 @@ const movieType = {
         SECTION_MOVIE_PRODUCTION__name__false,
         SECTION_MATERIAL_ID__url_false,
     ],
-    render: function(citation) {
+    render: function (citation) {
         let names = sectionRender(SECTION_INSTRUCTOR__unknown, citation)
         const producers = sectionRender(SECTION_PRODUCER__false, citation)
         const production = sectionRender(SECTION_MOVIE_PRODUCTION__name__false, citation)
@@ -862,12 +862,12 @@ const onlineRecordingsType = {
         SECTION_MATERIAL_ID__all_true,
         SECTION_ADDTIONAL_ANNOTATIONS,
     ],
-    render: function(citation) {
+    render: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
         const additional = sectionRender(SECTION_ADDTIONAL_ANNOTATIONS, citation)
         let names = joinNames(sectionRender(SECTION_PUBLISHER_PERSONS, citation))
         return names + ' ' +
-            (additional ? '[' + additional + ']. ' : '')+ '(' +
+            (additional ? '[' + additional + ']. ' : '') + '(' +
             date[3] + '). <i>' +
             sectionRender(SECTION_TITLE_title, citation) + '</i> [' +
             sectionRender(SECTION_TYPE_OF_RECORDINGS, citation) + ']. ' +
@@ -932,13 +932,12 @@ const audioPodcastType = {
         SECTION_HOST,
         SECTION_PRODUCER_host_false,
         SECTION_RELEASE_DATE,
-        SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_PUBLISHER_PERSONS__name,
         SECTION_MATERIAL_ID__url_true
     ],
     render: data => {
         const date = sectionRender(SECTION_RELEASE_DATE, data);
-        const dateFormatted = (date[3] ? '(' + date[3] + '). ': '')
+        const dateFormatted = (date[3] ? '(' + date[3] + '). ' : '')
         const host = sectionRender(SECTION_HOST, data, true);
         const producer = sectionRender(SECTION_PRODUCER_host_false, data, !host);
 
@@ -955,7 +954,7 @@ const audioPodcastType = {
         return joinNames(names) +
             (host || producer ? ' ' + dateFormatted : '') +
             sectionRender(SECTION_NAME_OF_PODCAST
-                          , data) + ' [Audiopodcast]. ' +
+                , data) + ' [Audiopodcast]. ' +
             (host || producer ? '' : dateFormatted) +
             sectionRender(SECTION_PUBLISHER_PERSONS__name, data) + '. ' +
             sectionRender(SECTION_MATERIAL_ID__url_true, data)
@@ -1216,7 +1215,7 @@ const visualCartoonSerieType = {
         SECTION_PUBLISHER__name,
         SECTION_MATERIAL_ID__url_false,
     ],
-    render: function(data) {
+    render: function (data) {
         const edition = sectionRender(SECTION_VERSION__edition_release, data)
         const publisher = sectionRender(SECTION_PUBLISHER__name, data)
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
@@ -1281,7 +1280,7 @@ const programOnly = {
     },
     sortKey: citation => {
         return joinNames(sectionRender(SECTION_INSTRUCTOR, citation, true)) + ' (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             sectionRender(SECTION_TITLE_title, citation)
     }
 }
@@ -1316,7 +1315,7 @@ const programSerie = {
     },
     sortKey: citation => {
         return joinNames(sectionRender(SECTION_PRODUCER, citation, false, true)) + ' (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             sectionRender(SECTION_TITLE_title, citation)
     }
 
@@ -1364,7 +1363,7 @@ const programEpisode = {
     sortKey: citation => {
         const title = sectionRender(SECTION_TITLE_serie, citation)
         return sectionRender(SECTION_PROGRAM_SCRIPT_WRITER, citation, true) + ' (' +
-            sectionRender(SECTION_VERSION__release_year, citation)+ ') ' +
+            sectionRender(SECTION_VERSION__release_year, citation) + ') ' +
             title[0]
     }
 }
