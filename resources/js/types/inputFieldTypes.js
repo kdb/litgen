@@ -60,7 +60,7 @@ const FIELD_PUBLICATION_SERIE = {
     keyName: "FIELD_PUBLICATION_SERIE",
     fieldType: "input",
     name: null,
-    label: "Bind nr",
+    label: "Bindnummer",
     placeholder: "1"
 }
 
