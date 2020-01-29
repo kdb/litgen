@@ -1623,6 +1623,20 @@ const SECTION_MUSIC_TITLE = {
     }
 }
 
+const SECTION_MUSIC_ALBUM = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-1-col",
+    title: null,
+    keyName: "SECTION_MUSIC_ALBUM",
+    fields: [
+        {
+            field: FIELD_MUSIC_TITLE_OF_ALBUM,
+            required: true
+        }
+    ]
+}
+
+
 const SECTION_MUSIC_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
@@ -1631,10 +1645,6 @@ const SECTION_MUSIC_YEAR = {
     fields: [
         {
             field: FIELD_MUSIC_YEAR_COPYRIGHT,
-            required: false
-        },
-        {
-            field: FIELD_MUSIC_YEAR_RECORDING,
             required: false
         },
         {
@@ -1971,6 +1981,7 @@ export const SECTIONS_TYPES = {
     SECTION_MUSIC_TITLE,
     SECTION_MUSIC_ARTIST,
     SECTION_MUSIC_ARTIST__true,
+    SECTION_MUSIC_ALBUM,
     SECTION_MUSIC_YEAR,
     SECTION_MUSIC_YEAR__copyright_true,
     SECTION_DESCRIBE_FORMAT,

@@ -56,6 +56,7 @@ const {
     SECTION_PRODUCER,
     SECTION_PRODUCER__false,
     SECTION_PRODUCER_host_false,
+    SECTION_MUSIC_ALBUM,
     SECTION_MUSIC_COMPOSER,
     SECTION_MUSIC_RECORD,
     SECTION_MUSIC_RECORD__name__false,
@@ -1007,12 +1008,11 @@ const musicAlbumClassic = {
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: true,
     sections: [
-        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_ALBUM,
         SECTION_MUSIC_COMPOSER,
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
-        SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
@@ -1039,11 +1039,10 @@ const musicAlbumModern = {
     navigationType: NAVIGATION_AUDIBLE,
     navigationVisible: false,
     sections: [
-        SECTION_MUSIC_TITLE,
+        SECTION_MUSIC_ALBUM,
         SECTION_MUSIC_ARTIST__true,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
-        SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
@@ -1073,7 +1072,6 @@ const musicSingleClassic = {
         SECTION_MUSIC_ARTIST,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
-        SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
@@ -1103,7 +1101,6 @@ const musicSingleModern = {
         SECTION_MUSIC_ARTIST__true,
         SECTION_MUSIC_YEAR,
         SECTION_MUSIC_RECORD__name__false,
-        SECTION_ADDTIONAL_ANNOTATIONS,
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
