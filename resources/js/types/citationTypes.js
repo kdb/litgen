@@ -970,7 +970,7 @@ const audioPodcastType = {
 const musicRender = (format, author, artist, song, data, extra) => {
     const composer = joinNames(sectionRender(author, data))
     const date = sectionRender(SECTION_MUSIC_YEAR, data)
-    const title = sectionRender(SECTION_MUSIC_TITLE, data)
+    const title = sectionRender(song ? SECTION_MUSIC_TITLE : SECTION_MUSIC_ALBUM, data)
     const artists = artist ? joinNames(sectionRender(artist, data, true), '') : ''
     const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
     const label = sectionRender(SECTION_MUSIC_RECORD__name__false, data)
@@ -1019,7 +1019,7 @@ const musicAlbumClassic = {
         return musicRender('Album', SECTION_MUSIC_COMPOSER, SECTION_MUSIC_ARTIST, false, data)
     },
     sortKey: function (data) {
-        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const title = sectionRender(SECTION_MUSIC_ALBUM, data)
         const date = sectionRender(SECTION_MUSIC_YEAR, data)
         const composer = sectionRender(SECTION_MUSIC_COMPOSER, data)
         return composer ?
@@ -1049,7 +1049,7 @@ const musicAlbumModern = {
         return musicRender('Album', SECTION_MUSIC_ARTIST__true, null, false, data)
     },
     sortKey: function (data) {
-        const title = sectionRender(SECTION_MUSIC_TITLE, data)
+        const title = sectionRender(SECTION_MUSIC_ALBUM, data)
         const date = sectionRender(SECTION_MUSIC_YEAR, data)
         return sectionRender(SECTION_MUSIC_ARTIST__true, data) + ' (' +
             date[0] + ') ' +

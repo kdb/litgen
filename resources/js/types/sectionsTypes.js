@@ -1633,7 +1633,12 @@ const SECTION_MUSIC_ALBUM = {
             field: FIELD_MUSIC_TITLE_OF_ALBUM,
             required: true
         }
-    ]
+    ],
+    render: function (data) {
+        // Using the same position as SECTION_MUSIC_TITLE.
+        return ['', data.FIELD_MUSIC_TITLE_OF_ALBUM]
+    }
+
 }
 
 

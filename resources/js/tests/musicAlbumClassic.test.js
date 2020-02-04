@@ -7,8 +7,7 @@ describe('musicAlbumClassic', () => {
     // Alle obligatoriske felter udfyldt
     it('renders simple case', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -26,8 +25,7 @@ describe('musicAlbumClassic', () => {
     // Alle obligatoriske felter udfyldt + kunstner:
     it('renders with artist', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -57,8 +55,7 @@ describe('musicAlbumClassic', () => {
     // Alle obligatoriske felter udfyldt + flere kunstnere.
     it('renders with multiple artists', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -101,8 +98,7 @@ describe('musicAlbumClassic', () => {
     // Alle obligatoriske felter + “Ukendt komponist”:
     it('renders with unknown composer', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -134,8 +130,7 @@ describe('musicAlbumClassic', () => {
     // Alle obligatoriske felter + URL
     it('renders with URL', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -158,8 +153,7 @@ describe('musicAlbumClassic', () => {
 
     it('renders with original year', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -187,8 +181,7 @@ describe('musicAlbumClassic', () => {
     // LIT-266
     it('renders with artist alias', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -214,8 +207,7 @@ describe('musicAlbumClassic', () => {
 
     it('renders with all possible fields', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -242,8 +234,7 @@ describe('musicAlbumClassic', () => {
 
     it('supplies a sort key', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
@@ -266,8 +257,7 @@ describe('musicAlbumClassic', () => {
 
     it('supplies a sort key when no composer', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_COMPOSER: {
