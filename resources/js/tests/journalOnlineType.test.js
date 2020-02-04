@@ -154,7 +154,7 @@ describe('journalOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, </i>({nummer}), s. 3, s. 10-12, s. 42. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}</i>, ({nummer}), s. 3, s. 10-12, s. 42. {url}')
     })
 
     // Alle obligatoriske felter + anonym forfatter.
@@ -335,7 +335,7 @@ describe('journalOnlineType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>({nummer}). {url}')
     })
 
-    it('renders simple case', () => {
+    it('renders with additional annotation', () => {
         const data = {
             SECTION_TITLE__journal: {
                 FIELD_ARTICLE_TITLE: '{titel på artikel}',
@@ -409,6 +409,118 @@ describe('journalOnlineType', () => {
         const citation = submitCitation(citationType, data)
         expect(citationType.sortKey(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesdato}) {titel på artikel}')
     })
+
+    // LIT-282
+    it('renders without year and number', () => {
+        const data = {
+            SECTION_TITLE__journal: {
+                FIELD_ARTICLE_TITLE: '{titel på artikel}',
+                FIELD_JOURNAL_TITLE: '{titel på tidsskrift}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }]
+            },
+            SECTION_YEAR_AND_NUMBER__false: {
+                FIELD_YEAR_PERIOD: '',
+                FIELD_NUMBER: '',
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_YEAR: '{udgivelsesår}'
+            },
+            SECTION_PAGE_NR__list: {
+                fields: [
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: '',
+                    }
+                ]
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}</i>. {url}')
+    })
+
+    // LIT-282
+    it('renders with year only', () => {
+        const data = {
+            SECTION_TITLE__journal: {
+                FIELD_ARTICLE_TITLE: '{titel på artikel}',
+                FIELD_JOURNAL_TITLE: '{titel på tidsskrift}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }]
+            },
+            SECTION_YEAR_AND_NUMBER__false: {
+                FIELD_YEAR_PERIOD: '{årgang}',
+                FIELD_NUMBER: '',
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_YEAR: '{udgivelsesår}'
+            },
+            SECTION_PAGE_NR__list: {
+                fields: [
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: '',
+                    }
+                ]
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, {årgang}</i>. {url}')
+    })
+
+    // LIT-282
+    it('renders with number only', () => {
+        const data = {
+            SECTION_TITLE__journal: {
+                FIELD_ARTICLE_TITLE: '{titel på artikel}',
+                FIELD_JOURNAL_TITLE: '{titel på tidsskrift}'
+            },
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_LAST_NAME: '{forfatterefternavn}',
+                    FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}',
+                }]
+            },
+            SECTION_YEAR_AND_NUMBER__false: {
+                FIELD_YEAR_PERIOD: '',
+                FIELD_NUMBER: '{nummer}',
+            },
+            SECTION_RELEASE_DATE: {
+                FIELD_YEAR: '{udgivelsesår}'
+            },
+            SECTION_PAGE_NR__list: {
+                fields: [
+                    {
+                        FIELD_PAGENR_FROM: '',
+                        FIELD_PAGENR_TO: '',
+                    }
+                ]
+            },
+            SECTION_MATERIAL_ID: {
+                FIELD_URL_OR_DB: '{url}'
+            }
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}</i>, ({nummer}). {url}')
+    })
+
 
     it('supplies a sort key when author unknown', () => {
         const data = {

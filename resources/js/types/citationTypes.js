@@ -571,11 +571,15 @@ const journalType = {
         }
         if (author) {
             return author +
-                ' (' + date[3] + '). ' + title[0] + annotation + '. <i>' + title[3] + ', ' + issueYear[0] +
+                ' (' + date[3] + '). ' + title[0] + annotation + '. <i>' + title[3] +
+                (issueYear[1] ? ', ' + issueYear[1] : '') +
+                '</i>' + (issueYear[2] ? (issueYear[1] ? '' : ', ') + '(' + issueYear[2] + ')' : '') +
                 (pageNr ? ', ' + pageNr : '') + '.'
         }
         else {
-            return title[0] + annotation + '. (' + date[3] + '). <i>' + title[3] + ', ' + issueYear[0] +
+            return title[0] + annotation + '. (' + date[3] + '). <i>' + title[3] +
+                (issueYear[1] ? ', ' + issueYear[1] : '') +
+                '</i>' + (issueYear[2] ? (issueYear[1] ? '' : ', ') + '(' + issueYear[2] + ')' : '') +
                 (pageNr ? ', ' + pageNr : '') + '.'
         }
 

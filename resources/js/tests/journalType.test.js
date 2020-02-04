@@ -141,7 +141,7 @@ describe('journalType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}, </i>({nummer}), s. 3, s. 10-12, s. 42.')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavnsinitialer}. ({udgivelsesår}). {titel på artikel}. <i>{titel på tidsskrift}</i>, ({nummer}), s. 3, s. 10-12, s. 42.')
     })
 
     // Alle obligatoriske felter + anonym forfatter.
