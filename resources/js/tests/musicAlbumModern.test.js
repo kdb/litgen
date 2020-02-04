@@ -7,8 +7,7 @@ describe('musicAlbumModern', () => {
     // Alle obligatoriske felter udfyldt
     it('renders simple case', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
@@ -26,8 +25,7 @@ describe('musicAlbumModern', () => {
     // Alle obligatoriske felter udfyldt + flere kunstnere.
     it('renders with multiple artists', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
@@ -64,8 +62,7 @@ describe('musicAlbumModern', () => {
     // Alle obligatoriske felter + URL
     it('renders with URL', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
@@ -88,8 +85,7 @@ describe('musicAlbumModern', () => {
 
     it('renders with original year', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
@@ -117,8 +113,7 @@ describe('musicAlbumModern', () => {
     // LIT-226
     it('renders with artist aliases', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
@@ -157,8 +152,7 @@ describe('musicAlbumModern', () => {
 
     it('renders with all possible fields', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
@@ -185,8 +179,7 @@ describe('musicAlbumModern', () => {
 
     it('supplies a sort key', () => {
         const data = {
-            SECTION_MUSIC_TITLE: {
-                FIELD_MUSIC_SONG_TITLE: '{sangtitel}',
+            SECTION_MUSIC_ALBUM: {
                 FIELD_MUSIC_TITLE_OF_ALBUM: '{titel på album}'
             },
             SECTION_MUSIC_ARTIST__true: {
