@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 
 const getLabel = (label, required) => {
     return label 
@@ -6,7 +6,16 @@ const getLabel = (label, required) => {
         : <span>&nbsp;</span> 
 }
 
-const Input = ({ id, label, required, placeholder = '', ...props }) => {
+const Input = ({ id, label, required, placeholder = '', onChange, className, value, ...props }) => {
+    const [beenTouched, setTouched] = useState(false)
+    
+    function getWarningState () {
+        if (beenTouched && required) {
+            return Boolean(value) ? "validated" : "warning" 
+        }
+        return ""
+    }
+
     return (
         <>
             {<label htmlFor={id}>{ getLabel(label, required) }</label>}
@@ -16,6 +25,13 @@ const Input = ({ id, label, required, placeholder = '', ...props }) => {
                 id={id}
                 name='name'
                 aria-label={label || null}
+                onChange={(e) => {
+                    setTouched(true)
+                    onChange(e)
+                }}
+                className={className + ` ${getWarningState()}`}
+                value={value}
+                required={required} 
                 {...props}
             />
         </>

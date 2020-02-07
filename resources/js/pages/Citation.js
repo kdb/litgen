@@ -22,6 +22,7 @@ export const Citation = (props) => {
     const { type, id } = match.params
 
     const [modalActive, handleModalState] = useState(false)
+    const [showInputWarnings, handleShowWarning] = useState(false)
 
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
@@ -77,6 +78,11 @@ export const Citation = (props) => {
             : handleModalState(true)
     }
 
+    const handleStay = () => {
+        handleModalState(false)
+        handleShowWarning(true)
+    }
+    
     useEffect(() => window.scrollTo(0,0) )
     const materialType = citationTypes
           .filter(({materialType}) => materialType === citationType.materialType)
@@ -93,7 +99,7 @@ export const Citation = (props) => {
                     bibliography={bibliography}
                 />
             </div>
-            <div className="citation-element">
+            <div className={`citation-element ${showInputWarnings ? "input-warnings" : ""}`}>
                 <Sections
                     onStateUpdate={handleCitationChange}
                     citationType={citationType}
@@ -106,8 +112,8 @@ export const Citation = (props) => {
             </div>
             <ModalConfirmation
                 active={modalActive}
-                handleModalState={handleModalState}
                 handleCitationSave={handleCitationSave}
+                handleStay={handleStay}
             />
         </div>
     )
