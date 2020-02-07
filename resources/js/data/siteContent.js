@@ -57,6 +57,18 @@ Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil 
 Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTML5. HTML5 har eksisteret siden 2014, og gør det bl.a. muligt for hjemmesider at gemme data lokalt i brugerens browser. Når du opretter en litteraturliste, gemmes den i den browser, du bruger i forbindelse med oprettelsen. 
 </p>
             `
+        },
+        {
+            header:
+                "Driftsinformation og fejloversigt ",
+            paragraph: `
+<p>
+På skrivopgave.dk kan du se aktuel driftsinformation og fejloversigt for Litteraturlisteautomaten.
+</p>
+<p>
+<a href="https://skrivopgave.kk.dk/driftsinformation" target="_blank">Gå til driftsinformation på skriveopgave.dk </a>
+</p>
+            `
         }
     ]
 };
