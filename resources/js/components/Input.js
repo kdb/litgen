@@ -10,7 +10,15 @@ const Input = ({ id, label, required, placeholder = '', onChange, className, val
     const [beenTouched, setTouched] = useState(false)
     
     function getWarningState () {
-        if (beenTouched && required) {
+        if (!required) {
+            return ""
+        }
+
+        if (Boolean(value)) {
+            return "validated"
+        }
+
+        if (beenTouched) {
             return Boolean(value) ? "validated" : "warning" 
         }
         return ""

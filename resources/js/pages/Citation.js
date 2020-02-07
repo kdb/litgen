@@ -20,12 +20,12 @@ import { validateCitations } from '../util/validation'
 export const Citation = (props) => {
     const { match, saveCitation, bibliography, history } = props
     const { type, id } = match.params
-
-    const [modalActive, handleModalState] = useState(false)
-    const [showInputWarnings, handleShowWarning] = useState(false)
-
+    
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
+
+    const [modalActive, handleModalState] = useState(false)
+    const [showInputWarnings, handleShowWarning] = useState(EDIT_MODE)
 
     let citationState = {}
     let citationType = null
