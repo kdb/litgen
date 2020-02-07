@@ -95,10 +95,10 @@ const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavi
 
 const Navigation = ({ history, location }) => {
     const initialState = {
-        typeImagery: false,
-        typeAudible: false,
-        typeText: false,
-        typeVisual: false
+        menuImagery: false,
+        menuAudible: false,
+        menuText: false,
+        menuVisual: false
     }
 
     const [state, setState] = useState(initialState)
