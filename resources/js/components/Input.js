@@ -22,7 +22,6 @@ const Input = ({ id, label, required, placeholder = '', onChange, className, val
             <input
                 placeholder={placeholder ? `F.eks. ${placeholder}` : null}
                 type='text'
-                id={id}
                 name='name'
                 aria-label={label || null}
                 onChange={(e) => {
