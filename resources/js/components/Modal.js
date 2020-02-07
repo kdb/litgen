@@ -21,11 +21,11 @@ export const ModalCopy = ({ handleModalClose, active }) => {
     )
 }
 
-export const ModalConfirmation = ({ handleModalState, handleCitationSave, active }) => {
+export const ModalConfirmation = ({ handleCitationSave, handleStay, active }) => {
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
-                <ButtonIcon className="modal-close-icon" onClick={() => handleModalState(false)}>
+                <ButtonIcon className="modal-close-icon" onClick={handleStay}>
                     <IconClose />
                 </ButtonIcon>
                 <h2>Vil du virkelig gemme?</h2>
@@ -34,11 +34,10 @@ export const ModalConfirmation = ({ handleModalState, handleCitationSave, active
                 <div className="buttons">
                     <Button onClick={() => {
                         handleCitationSave()
-                        handleModalState(false)
                     }}>
                         Gem alligevel
                     </Button>
-                    <Button outline onClick={() => handleModalState(false)}>
+                    <Button outline onClick={handleStay}>
                         Bliv på siden
                     </Button>
                 </div>

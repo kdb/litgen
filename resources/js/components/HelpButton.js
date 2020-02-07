@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { ButtonIcon } from '../components/Button'
+import { IconClose } from '../components/Icons'
 
 export const HelpButton = (props) => {
     const {sectionType, citationType} = props
@@ -18,13 +19,19 @@ export const HelpButton = (props) => {
 
     return (
             <div className={open ? 'help shown' : 'help hidden'}>
-                <ButtonIcon
-                    className="help-button" 
-                    data-help-id={sectionType + '/' + citationType} 
-                    onClick={toggleState}
-                >
-                    ?
-                </ButtonIcon>
+                {open ? (
+                        <ButtonIcon onClick={toggleState} style={{padding: "0px"}}>
+                            <IconClose bgColor="black" strokeColor="white" width="22" height="22"  />
+                        </ButtonIcon>
+                    ) : (
+                        <ButtonIcon
+                            className="help-button"
+                            data-help-id={sectionType + "/" + citationType}
+                            onClick={toggleState}
+                        >
+                            ?
+                        </ButtonIcon>
+                    )}
                {
                     text 
                     ? <div className="text" dangerouslySetInnerHTML={{ __html: text }} />

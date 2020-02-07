@@ -40,6 +40,25 @@ input[disabled] {
   }
 }
 
+.input-warnings input[required] {
+  border-color: $btn-danger-dark;
+  outline-color: $btn-danger-dark;
+}
+
+.warning {
+  border-color: $btn-danger-dark;
+  outline-color: $btn-danger-dark;
+}
+
+.warning[type=text]:focus {
+  box-shadow: 0 0 2px rgba($btn-danger-dark, 0.5);
+}
+
+input[required].validated {
+  border-color: $main-color;
+  outline-color: $main-color;
+}
+
 label {
   font-size: $xs;
   font-weight: 600;

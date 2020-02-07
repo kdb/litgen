@@ -57,6 +57,18 @@ Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil 
 Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTML5. HTML5 har eksisteret siden 2014, og gør det bl.a. muligt for hjemmesider at gemme data lokalt i brugerens browser. Når du opretter en litteraturliste, gemmes den i den browser, du bruger i forbindelse med oprettelsen. 
 </p>
             `
+        },
+        {
+            header:
+                "Driftsinformation og fejloversigt ",
+            paragraph: `
+<p>
+På skrivopgave.dk kan du se aktuel driftsinformation og fejloversigt for Litteraturlisteautomaten.
+</p>
+<p>
+<a href="https://skrivopgave.kk.dk/driftsinformation" target="_blank">Gå til driftsinformation på skriveopgave.dk </a>
+</p>
+            `
         }
     ]
 };
@@ -85,14 +97,16 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             I en litteraturliste registrerer du de materialer, du bruger i din opgave. Alle værker, du henviser til i din tekst, skal med i litteraturlisten. Omvendt skal alle materialer opført i litteraturlisten optræde som en henvisning i teksten. I en litteraturliste henviser man som udgangspunkt ikke til baggrundslitteratur og videre læsning. Gælder der specielle regler på din skole for opstilling og indhold, skal du selvfølgelig følge disse.
             </p>
             `
-        },   {
+        },
+        {
             header: "Hvad skal du ikke medtage i litteraturlisten:",
             paragraph: `
             <p>
             Du skal ikke have indhold med på litteraturlisten, som læseren ikke har en reel mulighed for at genfinde. Personlig kommunikation som e-mail, telefonsamtaler eller sms skal ikke med i en litteraturliste, da læseren ikke kan genfinde indholdet. Du kan evt. citere fra disse i din tekst, hvis du har transskriberet teksten og vedlagt den som bilag.
             </p>
             `
-        },   {
+        },
+        {
             header: "Hvad gør du med kompendier:",
             paragraph: `
             <p>
@@ -101,7 +115,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             `
         }
     ]
-}
+};
 
 export const contact = {
     title: "Kontakt",
@@ -118,7 +132,7 @@ Har du spørgsmål, feedback, kommentarer eller udviklingsønsker, kan du henven
             `
         }
     ]
-}
+};
 
 export const cookiepolicy = {
     title: "Cookiepolitik",
@@ -143,7 +157,7 @@ En cookie er en datafil, som lægges på din computer, mobil eller tablet. Den g
             header: "Cookies på Litteraturlisteautomaten",
             paragraph: `
 <p>
-Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på itteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
+Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
 </p>
 <p>
 Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies. Den sørger for, at boksen kun vises én gang. 
@@ -173,4 +187,4 @@ På Erhvervsstyrelsens hjemmeside kan du finde vejledninger i at afvise og slett
             `
         }
     ]
-}
+};
