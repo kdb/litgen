@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, withRouter } from 'react-router-dom'
+import { Link, useHistory, useLocation } from 'react-router-dom'
 
 import { IconFoldout, IconClose } from '../components/Icons'
 import { ButtonIcon } from '../components/Button'
@@ -93,7 +93,10 @@ const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavi
     )
 }
 
-const Navigation = ({ history, location }) => {
+const Navigation = () => {
+    const {pathname} = useLocation()
+    const history = useHistory()
+    
     const initialState = {
         menuImagery: false,
         menuAudible: false,
@@ -110,10 +113,10 @@ const Navigation = ({ history, location }) => {
         })
     }
 
-    const handleNavigation = () => history.push('/')
+    const handleNavigation = () => {history.push('/')}
 
     const showCloseAllButton = Object.values(state).some(i => i)
-    const currentRoute = location.pathname
+    const currentRoute = pathname
     return (
         <nav className='navigation' aria-label="Kildemenu">
             <div className='menu-header'>
@@ -142,4 +145,4 @@ const Navigation = ({ history, location }) => {
     )
 }
 
-export default withRouter(Navigation)
+export default Navigation
