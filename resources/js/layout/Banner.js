@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import Select from "react-select";
 
 function createOptionItem(item, index) {
@@ -39,6 +39,15 @@ const Banner = ({
 
     const description = bannerDescriptions[seletedFormat.type];
 
+    const ref = useRef();
+
+    useEffect(() => {
+        if (ref.current) {
+            const elem = ref.current.select.inputRef;
+            elem.setAttribute("aria-label", "Vælger til kildens materialetype");
+        }
+    }, []);
+
     return (
         <div>
             <div className="title">
@@ -51,6 +60,7 @@ const Banner = ({
                 <>
                     <h3>Format</h3>
                     <Select
+                        ref={ref}
                         isSearchable={false}
                         options={options}
                         value={seletedFormat}
