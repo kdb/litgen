@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
+import uuidv4 from "uuid/v4";
 
 const getLabel = (label, required) => {
     return label 
@@ -8,7 +9,7 @@ const getLabel = (label, required) => {
 
 const Input = ({ id, label, required, placeholder = '', onChange, className, value, ...props }) => {
     const [beenTouched, setTouched] = useState(false)
-    
+    const uId = uuidv4()
     function getWarningState () {
         if (!required) {
             return ""
@@ -26,8 +27,9 @@ const Input = ({ id, label, required, placeholder = '', onChange, className, val
 
     return (
         <>
-            {<label htmlFor={id}>{ getLabel(label, required) }</label>}
+            {<label htmlFor={uId}>{ getLabel(label, required) }</label>}
             <input
+                id={uId}
                 placeholder={placeholder ? `F.eks. ${placeholder}` : null}
                 type='text'
                 name='name'

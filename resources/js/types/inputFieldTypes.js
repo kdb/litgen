@@ -535,7 +535,7 @@ const FIELD_TYPE_OF_RECORDINGS = {
     keyName: "FIELD_TYPE_OF_RECORDINGS",
     fieldType: "input",
     name: null,
-    placeholder: "YouTube",
+    placeholder: "Video eller Audio",
     label: "Type af online optagelse",
 }
 
@@ -644,7 +644,7 @@ const FIELD_EPISODE_NR = {
     fieldType: "input",
     name: null,
     placeholder: "4",
-    label: "Episode nummer",
+    label: "Episodenummer",
 }
 
 const FIELD_SEASON_NR = {

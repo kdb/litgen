@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useRef, useEffect } from "react";
 import Select from "react-select";
 
 function createOptionItem(item, index) {
@@ -39,6 +39,15 @@ const Banner = ({
 
     const description = bannerDescriptions[seletedFormat.type];
 
+    const ref = useRef();
+
+    useEffect(() => {
+        if (ref.current) {
+            const elem = ref.current.select.inputRef;
+            elem.setAttribute("aria-label", "Vælger til kildens materialetype");
+        }
+    }, []);
+
     return (
         <div>
             <div className="title">
@@ -51,6 +60,7 @@ const Banner = ({
                 <>
                     <h3>Format</h3>
                     <Select
+                        ref={ref}
                         isSearchable={false}
                         options={options}
                         value={seletedFormat}
@@ -65,7 +75,7 @@ const Banner = ({
     );
 };
 
-const programDescription = `‘Program’ bruges til at oprette referencer til enkeltstående programmer, hele serier eller enkelte afsnit af serier. Det kan være nyhedsudsendelser (f.eks.” Deadline”), underholdningsprogrammer (f.eks. "Kender du typen") eller serier ("Game of Thrones").`
+const programDescription = `Det kan være nyhedsudsendelser (f.eks.” Deadline”), underholdningsprogrammer (f.eks. "Kender du typen") eller serier (f.eks. "Game of Thrones").`
 const musicDescription =  `‘Musik’ kan bruges til at oprette referencer til et helt album eller et enkelt nummer indenfor klassisk eller moderne musik. Sidstnævnte forstås som alle typer musik der ikke er klassisk musik f.eks. pop, rock, jazz eller verdensmusik.`
 
 const bookPartDescription =  `Brug ‘del af bog’, hvis du vil registrere en del af en antologi, eller hvis bogen består af bidrag fra forskellige forfattere.`

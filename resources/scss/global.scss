@@ -1,6 +1,6 @@
 body {
   background-color: white;
-  font-family: 'Open Sans', sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 h1,
@@ -41,6 +41,7 @@ input[disabled] {
 }
 
 .input-warnings input[required] {
+  border-width: 2px;
   border-color: $btn-danger-dark;
   outline-color: $btn-danger-dark;
 }
@@ -50,7 +51,7 @@ input[disabled] {
   outline-color: $btn-danger-dark;
 }
 
-.warning[type=text]:focus {
+.warning[type="text"]:focus {
   box-shadow: 0 0 2px rgba($btn-danger-dark, 0.5);
 }
 
@@ -69,7 +70,7 @@ label {
 
 .input-required {
   &::after {
-    content: '*';
+    content: "*";
     color: $btn-danger-dark;
   }
 }
