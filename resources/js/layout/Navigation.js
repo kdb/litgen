@@ -28,25 +28,25 @@ let menuSections = {
     [NAVIGATION_IMAGERY]: {
         id: NAVIGATION_IMAGERY,
         title: 'levende billeder',
-        description: 'F.eks.: film, serier, YouTube, nyheder & andre programmer.',
+        description: 'F.eks.: film, serier, YouTube, nyheder og andre programmer.',
         bibliographies: []
     },
     [NAVIGATION_AUDIBLE]: {
         id: NAVIGATION_AUDIBLE,
         title: 'lyd',
-        description: 'F.eks.: musik, lydbog & podcast.',
+        description: 'F.eks.: musik, lydbog og podcast.',
         bibliographies: []
     },
     [NAVIGATION_TEXT]: {
         id: NAVIGATION_TEXT,
         title: 'tekst og node',
-        description: 'F.eks.: bog, node, blogpost & andre typer webtekst.',
+        description: 'F.eks.: bog, node, blogpost og andre typer webtekst.',
         bibliographies: []
     },
     [NAVIGATION_VISUAL]: {
         id: NAVIGATION_VISUAL,
         title: 'visuelt',
-        description: 'F.eks.: kunstværk (foto, maleri & skulptur), tegneserier & børnebilledbog.',
+        description: 'F.eks.: kunstværk (foto, maleri og skulptur), tegneserier og børnebilledbog.',
         bibliographies: []
     }
 }

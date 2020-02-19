@@ -5,13 +5,16 @@ export const about = {
             header: "Om Litteraturlisteautomaten",
             paragraph: `
 <p>
-Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste: Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek. 
+Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste. Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek. 
 </p>
 <p>
 Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen og udfylder de tilknyttede felter. Automaten klarer resten og sorterer litteraturlisten alfabetisk, når du kopierer den over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med. 
 </p>
 <p>
-Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste. 
+Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste. 
+</p>
+<p>
+Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. 
 </p>
 `
         },
@@ -19,7 +22,7 @@ Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. Litteraturlis
             header: "Hvilken standard følger Litteraturlisteautomaten?",
             paragraph: `
 <p>
-Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
+Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver, hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
 </p>
 <p>
 På skrivopgave.dk har du mulighed for at læse hvilke tillempninger, der er lavet på litteraturlisteautomaten.dk, og hvilke afvigelser og fravalg der er fra den engelske version af APA 7.  
@@ -45,7 +48,7 @@ Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier list
 Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
 </p>
 <p>
-Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet. 
+Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet. 
 </p>
 `
         },
@@ -62,10 +65,10 @@ Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTM
             header: "Driftsinformation og fejloversigt ",
             paragraph: `
 <p>
-På skrivopgave.dk kan du se aktuel driftsinformation og fejloversigt for Litteraturlisteautomaten.
+På skrivopgave.dk kan du se aktuel driftsinformation for Litteraturlisteautomaten.
 </p>
 <p>
-<a href="https://skrivopgave.kk.dk/driftsinformation" target="_blank">Gå til driftsinformation på skriveopgave.dk </a>
+<a href="https://skrivopgave.kk.dk/driftsinformation" target="_blank">Gå til driftsinformation på skrivopgave.dk </a>
 </p>
             `
         }
@@ -93,7 +96,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad skal du medtage i en litteraturliste:",
             paragraph: `
             <p>
-            I en litteraturliste registrerer du de materialer, du bruger i din opgave. Alle værker, du henviser til i din tekst, skal med i litteraturlisten. Omvendt skal alle materialer opført i litteraturlisten optræde som en henvisning i teksten. I en litteraturliste henviser man som udgangspunkt ikke til baggrundslitteratur og videre læsning. Gælder der specielle regler på din skole for opstilling og indhold, skal du selvfølgelig følge disse.
+            I en litteraturliste registrerer du de materialer, du bruger i din opgave. Alle værker, du henviser til i din tekst, skal med i litteraturlisten. Desuden skal alle materialer opført i litteraturlisten optræde som en henvisning i teksten. I en litteraturliste henviser man som udgangspunkt ikke til baggrundslitteratur og videre læsning. Gælder der specielle regler på din skole for opstilling og indhold, skal du selvfølgelig følge disse.
             </p>
             `
         },
