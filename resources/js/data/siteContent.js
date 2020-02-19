@@ -42,7 +42,7 @@ Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage�
 Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.
 </p>
 <p>
-Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (ctrl+v) i et passende dokument, som kan deles frit. 
+Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit. 
 </p>
 <p>
 Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
@@ -84,7 +84,7 @@ export const help = {
             <ol>
                 <li>Vælg kilde.</li>
                 <li>Udfyld som minimum felterne med *. Klik på “?” hvis du er i tvivl.</li>
-                <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder og du kan kopiere den ind i din opgave.</li>
+                <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder, og du kan kopiere den ind i din opgave.</li>
             </ol>
             <p>
             Ved valg af kildetype skelnes der ikke mellem en fysisk tekst eller en tekst på nettet.
@@ -112,7 +112,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad gør du med kompendier:",
             paragraph: `
             <p>
-            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen 'Bog'. 
+            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen ’Bog’. 
             </p>
             `
         },
@@ -120,7 +120,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvor indsætter du litteraturlisten:",
             paragraph: `
             <p>
-            Placér din litteraturliste sidst i din opgave før eventuelle bilag.
+            Placér din litteraturliste sidst i opgaven før eventuelle bilag.
             </p>
             `
         },
@@ -163,13 +163,13 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.    	
             </p>
             <p>
-            Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (ctrl+v) i et passende dokument, som kan deles frit. 
+            Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit. 
             </p>
             <p>
             Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
             </p>
             <p>
-            Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil litteraturlisten forsvinde, når du lukker browservindue
+            Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet.
             </p>
             `
         },
@@ -180,16 +180,15 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             Litteraturlisteautomaten følger APA-standarden, version 7, med visse tillempninger.
             </p>
             <p>
-            For yderligere info om brug af APA: 
+            For yderligere info om brugen af APA: 
             </p>
             <a href="https://apastyle.apa.org/style-grammar-guidelines/references" target="_blank">Læs mere på APA’s blog om brugen af APA</a>
             <p>
             </p>
-            <a href="https://apastyle.apa.org/contact " target="_blank">Gå til APA's kontaktside for at stille spørgsmål</a>
+            <a href="https://apastyle.apa.org/contact " target="_blank">Gå til APA’s kontaktside for at stille spørgsmål</a>
             <p>
             </p>
             <a href="https://bibliotek.dk/linkme.php?rec.id=831020-katalog%3A126465203" target="_blank">Se APA 7 manualen på bibliotek.dk</a>
- 
             `
         }
     ]
