@@ -62,7 +62,19 @@ Object.keys(menuSections).forEach(menuKey => {
     menuSections[menuKey].bibliographies = menuSections[menuKey].bibliographies.sort(sortByTitle)
 })
 
-const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavigation }) => {
+const NavigationSection = (props) => {
+    const { section, toggleMenu, show, currentRoute, history } = props
+
+    const handleClose = (e) => {
+        e.preventDefault()
+        history.push("/")
+    }
+
+    const handleNavigation = (e, route) => {
+        e.preventDefault()
+        history.push(route)
+    }
+
     return (
         <li className='menu-list-item'>
             <ButtonIcon className='menu-item-header' onClick={toggleMenu}>
@@ -78,10 +90,10 @@ const NavigationSection = ({ section, toggleMenu, show, currentRoute, handleNavi
                     const route = `/opret/${urlSlug}`
                     return (
                         <li key={urlSlug} className={`${currentRoute === route ? 'list-active' : ''}`}>
-                            <Link to={route}> {formatTitle} </Link>
+                            <a onClick={(e) => {handleNavigation(e, route)}}>{formatTitle}</a>
                             {
                                 currentRoute === route && <ButtonIcon 
-                                    onClick={handleNavigation} > 
+                                    onClick={handleClose} > 
                                     <IconClose bgColor="black" strokeColor="white"/> 
                                 </ButtonIcon>
                             }
@@ -113,8 +125,6 @@ const Navigation = () => {
         })
     }
 
-    const handleNavigation = () => {history.push('/')}
-
     const showCloseAllButton = Object.values(state).some(i => i)
     const currentRoute = pathname
     return (
@@ -137,7 +147,7 @@ const Navigation = () => {
                         toggleMenu={() => toggleNavMenu(section.id)}
                         show={state[section.id]}
                         currentRoute={currentRoute}
-                        handleNavigation={handleNavigation}
+                        history={history}
                     />
                 ))}
             </ul>
