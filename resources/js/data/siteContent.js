@@ -59,8 +59,7 @@ Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTM
             `
         },
         {
-            header:
-                "Driftsinformation og fejloversigt ",
+            header: "Driftsinformation og fejloversigt ",
             paragraph: `
 <p>
 På skrivopgave.dk kan du se aktuel driftsinformation og fejloversigt for Litteraturlisteautomaten.
@@ -112,6 +111,82 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             <p>
             Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen 'Bog'. 
             </p>
+            `
+        },
+        {
+            header: "Hvor indsætter du litteraturlisten:",
+            paragraph: `
+            <p>
+            Placér din litteraturliste sidst i din opgave før eventuelle bilag.
+            </p>
+            `
+        },
+        {
+            header: "Sådan laver du henvisninger til litteraturlisten:",
+            paragraph: `
+            <p>
+            Henvisninger kan enten laves som parentes inde i teksten eller være en del af teksten. 
+            </p>
+            <p>
+            Eksempel hvor henvisningen står i parentes inde i teksten:
+            </p>
+            <p class="indent">
+            “Stalin gik stadig officielt ind for en tysk genforening (Barner, 2011, side 35)”
+            </p>
+            <p>
+            Eksempel hvor henvisningen er en del af teksten: 
+            </p>
+            <p class="indent">
+            “Forskere som Sørensen og Holm (2002) har påvist at….”
+            </p>
+            <p>
+            Du skal være opmærksom på, at henvisningerne kan formateres forskelligt bl.a. afhængigt af, om der er en eller flere forfattere. 
+            </p>
+            <p>
+            <a href="https://skrivopgave.kk.dk/artikel/henvisninger-i-opgaven" target="_blank">Læs hvordan du laver henvisninger på skrivopgave.dk</a>
+            </p>
+            <p>
+            APA-standarden bruger ikke fodnoter til henvisninger, men kun til information, der supplerer teksten. 
+            </p>
+            `
+        },
+        {
+            header: "Sådan gemmer du litteraturlisten:",
+            paragraph: `
+            <p>
+            Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage” og vil først forsvinde, hvis du selv rydder hukommelsen. 
+            </p>
+            <p>
+            Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.    	
+            </p>
+            <p>
+            Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (ctrl+v) i et passende dokument, som kan deles frit. 
+            </p>
+            <p>
+            Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
+            </p>
+            <p>
+            Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil litteraturlisten forsvinde, når du lukker browservindue
+            </p>
+            `
+        },
+        {
+            header: "Sådan finder du flere oplysninger:",
+            paragraph: `
+            <p>
+            Litteraturlisteautomaten følger APA-standarden, version 7, med visse tillempninger.
+            </p>
+            <p>
+            For yderligere info om brug af APA: 
+            </p>
+            <a href="https://apastyle.apa.org/style-grammar-guidelines/references" target="_blank">Læs mere på APA’s blog om brugen af APA</a>
+            <p>
+            </p>
+            <a href="https://apastyle.apa.org/contact " target="_blank">Gå til APA's kontaktside for at stille spørgsmål</a>
+            <p>
+            </p>
+            <a href="https://bibliotek.dk/linkme.php?rec.id=831020-katalog%3A126465203" target="_blank">Se APA 7 manualen på bibliotek.dk</a>
+ 
             `
         }
     ]

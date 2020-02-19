@@ -74,5 +74,10 @@
             line-height: $xxxl;
             margin-bottom: $spacing--small;
         }
+
+        a {
+            border-bottom-width: 1px;
+            border-bottom-style: solid;
+        }
     }
 }
