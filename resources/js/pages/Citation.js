@@ -83,7 +83,12 @@ export const Citation = (props) => {
         handleShowWarning(true)
     }
     
-    useEffect(() => window.scrollTo(0,0) )
+    useEffect(() => {
+        window.scrollTo(0,0)
+        if (match.path === "/opret/:type") {
+            handleShowWarning(false)
+        }
+    }, [match.url])
     const materialType = citationTypes
           .filter(({materialType}) => materialType === citationType.materialType)
           
