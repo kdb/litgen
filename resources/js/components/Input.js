@@ -38,6 +38,7 @@ const Input = ({ id, label, required, placeholder = '', onChange, className, val
                     setTouched(true)
                     onChange(e)
                 }}
+                autocapitalize="none"
                 className={className + ` ${getWarningState()}`}
                 value={value}
                 required={required} 
