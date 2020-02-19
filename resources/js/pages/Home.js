@@ -35,7 +35,7 @@ const BibliographyItem = ({ listItem,  history, handleDelete }) => {
                 }
                 {!validation && (
                     <p className="warning">
-                        <span>! Referencen mangler oplysinger for at være udfyldt korrekt. </span>
+                        <span>! Referencen mangler oplysninger for at være udfyldt korrekt. </span>
                         <Link to={`/rediger/${id}`} aria-label="Rediger kilde">
                             {'Tilføj de manglende oplysninger.'}
                         </Link>
