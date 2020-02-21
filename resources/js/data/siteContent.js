@@ -5,13 +5,16 @@ export const about = {
             header: "Om Litteraturlisteautomaten",
             paragraph: `
 <p>
-Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste: Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek. 
+Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste. Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek. 
 </p>
 <p>
 Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen og udfylder de tilknyttede felter. Automaten klarer resten og sorterer litteraturlisten alfabetisk, når du kopierer den over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med. 
 </p>
 <p>
-Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste. 
+Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste. 
+</p>
+<p>
+Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. 
 </p>
 `
         },
@@ -19,7 +22,7 @@ Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. Litteraturlis
             header: "Hvilken standard følger Litteraturlisteautomaten?",
             paragraph: `
 <p>
-Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
+Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver, hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
 </p>
 <p>
 På skrivopgave.dk har du mulighed for at læse hvilke tillempninger, der er lavet på litteraturlisteautomaten.dk, og hvilke afvigelser og fravalg der er fra den engelske version af APA 7.  
@@ -39,13 +42,13 @@ Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage�
 Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.
 </p>
 <p>
-Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (ctrl+v) i et passende dokument, som kan deles frit. 
+Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit. 
 </p>
 <p>
 Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
 </p>
 <p>
-Bemærk at hvis du bruger en browser i privatlivs- eller incognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet. 
+Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet. 
 </p>
 `
         },
@@ -59,14 +62,13 @@ Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTM
             `
         },
         {
-            header:
-                "Driftsinformation og fejloversigt ",
+            header: "Driftsinformation og fejloversigt ",
             paragraph: `
 <p>
-På skrivopgave.dk kan du se aktuel driftsinformation og fejloversigt for Litteraturlisteautomaten.
+På skrivopgave.dk kan du se aktuel driftsinformation for Litteraturlisteautomaten.
 </p>
 <p>
-<a href="https://skrivopgave.kk.dk/driftsinformation" target="_blank">Gå til driftsinformation på skriveopgave.dk </a>
+<a href="https://skrivopgave.kk.dk/driftsinformation" target="_blank">Gå til driftsinformation på skrivopgave.dk </a>
 </p>
             `
         }
@@ -82,7 +84,7 @@ export const help = {
             <ol>
                 <li>Vælg kilde.</li>
                 <li>Udfyld som minimum felterne med *. Klik på “?” hvis du er i tvivl.</li>
-                <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder og du kan kopiere den ind i din opgave.</li>
+                <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder, og du kan kopiere den ind i din opgave.</li>
             </ol>
             <p>
             Ved valg af kildetype skelnes der ikke mellem en fysisk tekst eller en tekst på nettet.
@@ -94,7 +96,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad skal du medtage i en litteraturliste:",
             paragraph: `
             <p>
-            I en litteraturliste registrerer du de materialer, du bruger i din opgave. Alle værker, du henviser til i din tekst, skal med i litteraturlisten. Omvendt skal alle materialer opført i litteraturlisten optræde som en henvisning i teksten. I en litteraturliste henviser man som udgangspunkt ikke til baggrundslitteratur og videre læsning. Gælder der specielle regler på din skole for opstilling og indhold, skal du selvfølgelig følge disse.
+            I en litteraturliste registrerer du de materialer, du bruger i din opgave. Alle værker, du henviser til i din tekst, skal med i litteraturlisten. Desuden skal alle materialer opført i litteraturlisten optræde som en henvisning i teksten. I en litteraturliste henviser man som udgangspunkt ikke til baggrundslitteratur og videre læsning. Gælder der specielle regler på din skole for opstilling og indhold, skal du selvfølgelig følge disse.
             </p>
             `
         },
@@ -110,8 +112,83 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad gør du med kompendier:",
             paragraph: `
             <p>
-            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen 'Bog'. 
+            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen ’Bog’. 
             </p>
+            `
+        },
+        {
+            header: "Hvor indsætter du litteraturlisten:",
+            paragraph: `
+            <p>
+            Placér din litteraturliste sidst i opgaven før eventuelle bilag.
+            </p>
+            `
+        },
+        {
+            header: "Sådan laver du henvisninger til litteraturlisten:",
+            paragraph: `
+            <p>
+            Henvisninger kan enten laves som parentes inde i teksten eller være en del af teksten. 
+            </p>
+            <p>
+            Eksempel hvor henvisningen står i parentes inde i teksten:
+            </p>
+            <p class="indent">
+            “Stalin gik stadig officielt ind for en tysk genforening (Barner, 2011, side 35)”
+            </p>
+            <p>
+            Eksempel hvor henvisningen er en del af teksten: 
+            </p>
+            <p class="indent">
+            “Forskere som Sørensen og Holm (2002) har påvist at….”
+            </p>
+            <p>
+            Du skal være opmærksom på, at henvisningerne kan formateres forskelligt bl.a. afhængigt af, om der er en eller flere forfattere. 
+            </p>
+            <p>
+            <a href="https://skrivopgave.kk.dk/artikel/henvisninger-i-opgaven" target="_blank">Læs hvordan du laver henvisninger på skrivopgave.dk</a>
+            </p>
+            <p>
+            APA-standarden bruger ikke fodnoter til henvisninger, men kun til information, der supplerer teksten. 
+            </p>
+            `
+        },
+        {
+            header: "Sådan gemmer du litteraturlisten:",
+            paragraph: `
+            <p>
+            Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage” og vil først forsvinde, hvis du selv rydder hukommelsen. 
+            </p>
+            <p>
+            Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.    	
+            </p>
+            <p>
+            Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit. 
+            </p>
+            <p>
+            Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
+            </p>
+            <p>
+            Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet.
+            </p>
+            `
+        },
+        {
+            header: "Sådan finder du flere oplysninger:",
+            paragraph: `
+            <p>
+            Litteraturlisteautomaten følger APA-standarden, version 7, med visse tillempninger.
+            </p>
+            <p>
+            For yderligere info om brugen af APA: 
+            </p>
+            <a href="https://apastyle.apa.org/style-grammar-guidelines/references" target="_blank">Læs mere på APA’s blog om brugen af APA</a>
+            <p>
+            </p>
+            <a href="https://apastyle.apa.org/contact " target="_blank">Gå til APA’s kontaktside for at stille spørgsmål</a>
+            <p>
+            </p>
+            <a href="https://bibliotek.dk/linkme.php?rec.id=831020-katalog%3A126465203" target="_blank">Se APA 7 manualen på bibliotek.dk</a>
             `
         }
     ]

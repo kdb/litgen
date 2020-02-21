@@ -29,12 +29,10 @@ export const ModalConfirmation = ({ handleCitationSave, handleStay, active }) =>
                     <IconClose />
                 </ButtonIcon>
                 <h2>Vil du virkelig gemme?</h2>
-                <p>Du har ikke udfyldt de felter, Litteraturlisteautomaten som minimum kræver for at lave referencen.</p>
-                <p>Hvis du gemmer, kan du altid tilføje de manglende oplysninger senere.</p>
+                <p>Du har ikke udfyldt de felter, der kræves for at lave referencen.</p>
+                <p>Hvis du gemmer nu, kan du altid tilføje de manglende oplysninger senere.</p>
                 <div className="buttons">
-                    <Button onClick={() => {
-                        handleCitationSave()
-                    }}>
+                    <Button onClick={handleCitationSave}>
                         Gem alligevel
                     </Button>
                     <Button outline onClick={handleStay}>

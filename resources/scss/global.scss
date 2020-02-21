@@ -46,6 +46,12 @@ input[disabled] {
   outline-color: $btn-danger-dark;
 }
 
+.input-warnings {
+  .validated {
+    border-width: 1px !important;
+  }
+}
+  
 .warning {
   border-color: $btn-danger-dark;
   outline-color: $btn-danger-dark;
