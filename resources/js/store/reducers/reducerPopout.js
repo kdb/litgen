@@ -1,12 +1,12 @@
 const initialState = {
     popoutOpen: false,
     popoutData: { title: "", data: [] },
-    cookieAccepted: false
+    cookieAccepted: null
 }
 
 const popout = (state = initialState, action) => {
     const { type, payload } = action
-    
+
     switch (type) {
     case 'SIDEBAR_POPOUT_OPEN':
         document.body.classList.add("lock-bodyscroll");
@@ -16,6 +16,10 @@ const popout = (state = initialState, action) => {
         return { ...state, ...payload }
     case 'COOKIE_ACCEPTED':
         return { ...state, cookieAccepted: true }
+    case 'COOKIE_REJECTED':
+        return { ...state, cookieAccepted: false }
+    case 'COOKIE_RESET':
+        return { ...state, cookieAccepted: null }
     default:
         return state
     }

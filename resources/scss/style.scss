@@ -557,24 +557,30 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
 
 .cookie-container {
   width: 100vw;
-  height: $COOKIE_CONTAINER_HEIGHT;
-  background-color: $text-light-color;
   position: fixed;
   bottom: 0px;
   display: flex;
-  box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2),
-    0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12);
+  flex-direction: column;
   transition: transform 0.2s;
 
-  .close {
-    width: $COOKIE_CONTAINER_HEIGHT;
-    border-right: 1px solid $border-color;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .tab {
+    margin-left: 5vw;
+    margin-right: auto;
+    padding: 10px;
+    background-color: $text-light-color;
+    box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2),
+                0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12);
   }
 
-  .description {
+  .content {
+    height: $COOKIE_CONTAINER_HEIGHT;
+    display: flex;
+    background-color: $text-light-color;
+    box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2),
+                0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12);
+  }
+
+  .description, .reset {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -591,8 +597,8 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
   }
 }
 
-.cookie-container.accepted {
-  transform: translateY(100%);
+.cookie-container.hidden {
+  transform: translateY($COOKIE_CONTAINER_HEIGHT);
 }
 
 /* SKIP TO CONTENT -------------------------------------------- */
@@ -647,4 +653,3 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
     font-size: $xxxxl;
   }
 }
-

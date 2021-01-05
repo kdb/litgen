@@ -9,8 +9,6 @@ export function popoutOpen (page) {
 }
 
 export function popoutClose () {
-    console.log("popoutClose");
-    
     return {
         type: "SIDEBAR_POPOUT_CLOSE",
         payload: {
@@ -22,6 +20,20 @@ export function popoutClose () {
 export function acceptCookies () {
     return {
         type: "COOKIE_ACCEPTED",
+        payload: null
+    }
+}
+
+export function rejectCookies () {
+    return {
+        type: "COOKIE_REJECTED",
+        payload: null
+    }
+}
+
+export function resetCookies () {
+    return {
+        type: "COOKIE_RESET",
         payload: null
     }
 }

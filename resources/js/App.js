@@ -6,29 +6,18 @@ import Footer from './layout/Footer'
 import Navigation from './layout/Navigation'
 import Popout from './layout/Popout'
 import CookieConsent from './layout/CookieConsent'
+import Webtrekk from './layout/Webtrekk'
 
 import Home from './pages/Home'
 import Citation  from './pages/Citation'
 import Page404 from './pages/Page404'
 
-let previoutUrlPath = null
-
-const App = function(props) {
-    // Tracking page change for WebTrekk
-    const urlPath = props.location.pathname
-    if (previoutUrlPath !== urlPath) {
-        previoutUrlPath = urlPath
-        wts.push(['send', 'click',
-            {
-                linkId:'SPA sidevisning',
-                customClickParameter:{ 10: `SPA URL : ${window.location.origin + urlPath}` }
-            }
-        ])
-    }
+const App = function({ location }) {
     return (
         <>
             <a className="offscreen skip-to-content" href="#content">Gå til hovedindhold</a>
             <Header />
+            <Webtrekk path={location.pathname}/>
             <div className="main">
                 <Navigation />
                 <main className="main-routes">
