@@ -13,9 +13,9 @@ const CookieConsent = ({ acceptCookies, rejectCookies, resetCookies, popoutOpen,
     const resetOpen = cookieState !== true
     return (
         <div className={`cookie-container ${open ? "" : "hidden"}`} >
-            <div className="tab" onClick={() => {setOpen(!open)}}>
+            <button className="tab" onClick={() => {setOpen(!open)}}>
                 Samtykkeindstillinger
-            </div>
+            </button>
             <div className="content" aria-hidden={open ? null : "true"}>
                 <div className="reset"
                      aria-hidden={cookieState === null ? "true" : null}
