@@ -5,16 +5,16 @@ export const about = {
             header: "Om Litteraturlisteautomaten",
             paragraph: `
 <p>
-Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste. Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek. 
+Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste. Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek.
 </p>
 <p>
-Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen og udfylder de tilknyttede felter. Automaten klarer resten og sorterer litteraturlisten alfabetisk, når du kopierer den over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med. 
+Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen og udfylder de tilknyttede felter. Automaten klarer resten og sorterer litteraturlisten alfabetisk, når du kopierer den over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med.
 </p>
 <p>
-Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste. 
+Litteraturlisteautomaten.dk er særligt målrettet unge i de ældste klasser i folkeskolen og de studieforberedende ungdomsuddannelser, men kan bruges af alle, som har behov for at oprette en litteraturliste.
 </p>
 <p>
-Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk. 
+Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk.
 </p>
 `
         },
@@ -22,10 +22,10 @@ Bag Litteraturlisteautomaten står redaktionen for skrivopgave.dk.
             header: "Hvilken standard følger Litteraturlisteautomaten?",
             paragraph: `
 <p>
-Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver, hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse. 
+Litteraturlisteautomaten følger standarden APA 7, som bl.a. beskriver, hvordan de enkelte kilder skal formateres, og hvilke oplysninger der som minimum skal med. APA 7 er i øjeblikket (2020) seneste udgave af APA-standarden og en af de mest benyttede akademiske referencestandarder. Den officielle udgave af APA 7 er engelsksproget, og der findes ingen officiel oversættelse til dansk. Litteraturlisteautomaten tilbyder en konsistent dansk oversættelse.
 </p>
 <p>
-På skrivopgave.dk har du mulighed for at læse hvilke tillempninger, der er lavet på litteraturlisteautomaten.dk, og hvilke afvigelser og fravalg der er fra den engelske version af APA 7.  
+På skrivopgave.dk har du mulighed for at læse hvilke tillempninger, der er lavet på litteraturlisteautomaten.dk, og hvilke afvigelser og fravalg der er fra den engelske version af APA 7.
 </p>
 <p>
 <a href="https://skrivopgave.kk.dk/apa7" target="_blank">Læs mere på skrivopgave.dk</a>
@@ -36,19 +36,19 @@ På skrivopgave.dk har du mulighed for at læse hvilke tillempninger, der er lav
             header: "Hvor gemmes min litteraturliste?",
             paragraph: `
 <p>
-Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage” og vil først forsvinde, hvis du selv rydder hukommelsen. 
+Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage” og vil først forsvinde, hvis du selv rydder hukommelsen.
 </p>
 <p>
 Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.
 </p>
 <p>
-Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit. 
+Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit.
 </p>
 <p>
-Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
+Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk.
 </p>
 <p>
-Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet. 
+Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet.
 </p>
 `
         },
@@ -57,7 +57,7 @@ Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil 
                 "Hvad kræves af din browser for at kunne bruge Litteraturlisteautomaten?",
             paragraph: `
 <p>
-Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTML5. HTML5 har eksisteret siden 2014, og gør det bl.a. muligt for hjemmesider at gemme data lokalt i brugerens browser. Når du opretter en litteraturliste, gemmes den i den browser, du bruger i forbindelse med oprettelsen. 
+Litteraturlisteautomaten er tilpasset alle nyere browsere, som understøtter HTML5. HTML5 har eksisteret siden 2014, og gør det bl.a. muligt for hjemmesider at gemme data lokalt i brugerens browser. Når du opretter en litteraturliste, gemmes den i den browser, du bruger i forbindelse med oprettelsen.
 </p>
             `
         },
@@ -112,7 +112,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad gør du med kompendier:",
             paragraph: `
             <p>
-            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen ’Bog’. 
+            Kompendier er ofte sammensat af artikler og kapitler fra bøger. Her skal du referere til originalkilden. Har du fået grønt lys til at henvise til et kompendium, som eksempelvis er samlet af en lærer, kan du oprette den med kildetypen ’Bog’.
             </p>
             `
         },
@@ -128,7 +128,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Sådan laver du henvisninger til litteraturlisten:",
             paragraph: `
             <p>
-            Henvisninger kan enten laves som parentes inde i teksten eller være en del af teksten. 
+            Henvisninger kan enten laves som parentes inde i teksten eller være en del af teksten.
             </p>
             <p>
             Eksempel hvor henvisningen står i parentes inde i teksten:
@@ -137,19 +137,19 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             “Stalin gik stadig officielt ind for en tysk genforening (Barner, 2011, side 35)”
             </p>
             <p>
-            Eksempel hvor henvisningen er en del af teksten: 
+            Eksempel hvor henvisningen er en del af teksten:
             </p>
             <p class="indent">
             “Forskere som Sørensen og Holm (2002) har påvist at….”
             </p>
             <p>
-            Du skal være opmærksom på, at henvisningerne kan formateres forskelligt bl.a. afhængigt af, om der er en eller flere forfattere. 
+            Du skal være opmærksom på, at henvisningerne kan formateres forskelligt bl.a. afhængigt af, om der er en eller flere forfattere.
             </p>
             <p>
             <a href="https://skrivopgave.kk.dk/artikel/henvisninger-i-opgaven" target="_blank">Læs hvordan du laver henvisninger på skrivopgave.dk</a>
             </p>
             <p>
-            APA-standarden bruger ikke fodnoter til henvisninger, men kun til information, der supplerer teksten. 
+            APA-standarden bruger ikke fodnoter til henvisninger, men kun til information, der supplerer teksten.
             </p>
             `
         },
@@ -157,16 +157,16 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Sådan gemmer du litteraturlisten:",
             paragraph: `
             <p>
-            Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage” og vil først forsvinde, hvis du selv rydder hukommelsen. 
+            Litteraturlisten gemmes i din browsers hukommelse også kaldet “local storage” og vil først forsvinde, hvis du selv rydder hukommelsen.
             </p>
             <p>
-            Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.    	
+            Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme tilbage på et senere tidspunkt. Da litteraturlisten gemmes i den specifikke browser og computer, du arbejder fra, skal du være opmærksom på, at den ikke vil være tilgængelig, hvis du arbejder fra en anden computer.
             </p>
             <p>
-            Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit. 
+            Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit.
             </p>
             <p>
-            Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk. 
+            Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk.
             </p>
             <p>
             Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet.
@@ -180,7 +180,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             Litteraturlisteautomaten følger APA-standarden, version 7, med visse tillempninger.
             </p>
             <p>
-            For yderligere info om brugen af APA: 
+            For yderligere info om brugen af APA:
             </p>
             <a href="https://apastyle.apa.org/style-grammar-guidelines/references" target="_blank">Læs mere på APA’s blog om brugen af APA</a>
             <p>
@@ -218,7 +218,7 @@ export const cookiepolicy = {
             header: "",
             paragraph: `
 <p>
-På litteraturlisteautomaten.dk anvender vi cookies til at opsamle webstatistik. 
+På litteraturlisteautomaten.dk anvender vi cookies til at opsamle webstatistik.
 </p>
             `
         },
@@ -237,7 +237,7 @@ En cookie er en datafil, som lægges på din computer, mobil eller tablet. Den g
 Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
 </p>
 <p>
-Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies. Den sørger for, at boksen kun vises én gang. 
+Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies. Den sørger for, at boksen kun vises én gang.
 </p>
             `
         },
@@ -256,7 +256,7 @@ På Litteraturlisteautomaten linker vi til andre hjemmesider. Det kan f.eks. væ
 Du kan altid afvise cookies på din computer ved at ændre indstillingerne i din browser. Alle browsere tillader, at du sletter cookies enkeltvis, alle på én gang eller når du lukker din browser. Hvordan du gør, afhænger af hvilken browser, du bruger. Husk, at hvis du bruger flere browsere, skal du være opmærksom på indstillingerne i dem alle.
 </p>
 <p>
-På Erhvervsstyrelsens hjemmeside kan du finde vejledninger i at afvise og slette cookies i forskellige browsertyper. 
+På Erhvervsstyrelsens hjemmeside kan du finde vejledninger i at afvise og slette cookies i forskellige browsertyper.
 </p>
 <p>
 <a href="https://erhvervsstyrelsen.dk/saadan-undgaar-du-cookies" target="_blank">Læs mere på Erhvervsstyrelsens hjemmeside. </a>
