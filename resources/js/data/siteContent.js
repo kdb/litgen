@@ -236,9 +236,6 @@ En cookie er en datafil, som lægges på din computer, mobil eller tablet. Den g
 <p>
 Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
 </p>
-<p>
-Udover cookies til statistik lægges en cookie,  når du har lukket for boksen med information om, at vi lægger cookies. Den sørger for, at boksen kun vises én gang.
-</p>
             `
         },
         {
@@ -253,7 +250,10 @@ På Litteraturlisteautomaten linker vi til andre hjemmesider. Det kan f.eks. væ
             header: "Du kan afvise eller slette cookies",
             paragraph: `
 <p>
-Du kan altid afvise cookies på din computer ved at ændre indstillingerne i din browser. Alle browsere tillader, at du sletter cookies enkeltvis, alle på én gang eller når du lukker din browser. Hvordan du gør, afhænger af hvilken browser, du bruger. Husk, at hvis du bruger flere browsere, skal du være opmærksom på indstillingerne i dem alle.
+Så længe du ikke har taget stilling til, om du accepterer at Litteraturlisteautomaten lægger cookies på din computer, vil sitet vise et cookiebanner, hvor du opfordres til at tage stilling. Før du har givet dit samtykke lægger sitet ingen cookies. Når du har taget stilling, kan du altid ændre dit valg under tabben “Samtykkeindstillinger”.
+</p>
+<p>
+Generelt kan du altid afvise cookies på din computer ved at ændre indstillingerne i din browser. Alle browsere tillader, at du sletter cookies enkeltvis, alle på én gang eller når du lukker din browser. Hvordan du gør, afhænger af hvilken browser, du bruger. Husk, at hvis du bruger flere browsere, skal du være opmærksom på indstillingerne i dem alle.
 </p>
 <p>
 På Erhvervsstyrelsens hjemmeside kan du finde vejledninger i at afvise og slette cookies i forskellige browsertyper.
