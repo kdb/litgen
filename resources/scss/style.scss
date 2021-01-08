@@ -570,6 +570,11 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
     padding: $spacing--mini;
     font-size: $s;
     background-color: $text-light-color;
+    // Fix the line-height. 20px is what Firefox and Chrome make this
+    // element with a font-size of 14px, but Safari only makes it
+    // 19px. So to not mess up the .cookie-container.hidden style we
+    // set it explicitly here.
+    line-height: 20px;
     box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2),
                 0 16px 24px 2px rgba(0, 0, 0, 0.14), 0 6px 30px 5px rgba(0, 0, 0, 0.12);
   }
@@ -603,8 +608,8 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
 }
 
 .cookie-container.hidden {
-  // 30px is the size of the tab, 14px font-size gives a 20px element,
-  // plus 5px padding on top and bottom.
+  // 30px is the size of the tab, line-height 20px plus 5px padding on
+  // top and bottom.
   transform: translateY(calc(100% - 30px));
 }
 
