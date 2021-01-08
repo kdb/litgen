@@ -564,6 +564,7 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
   transition: transform 0.2s;
 
   .tab {
+    margin: 0;
     margin-left: 5vw;
     margin-right: auto;
     padding: $spacing--mini;
