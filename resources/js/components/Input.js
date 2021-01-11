@@ -2,9 +2,9 @@ import React, { useState } from "react";
 import uuidv4 from "uuid/v4";
 
 const getLabel = (label, required) => {
-    return label 
+    return label
         ? <span className={required ? 'input-required' : ''}>{label} </span>
-        : <span>&nbsp;</span> 
+    : <span>&nbsp;</span>
 }
 
 const Input = ({ id, label, required, placeholder = '', onChange, className, value, ...props }) => {
@@ -20,7 +20,7 @@ const Input = ({ id, label, required, placeholder = '', onChange, className, val
         }
 
         if (beenTouched) {
-            return Boolean(value) ? "validated" : "warning" 
+            return Boolean(value) ? "validated" : "warning"
         }
         return ""
     }
@@ -41,7 +41,7 @@ const Input = ({ id, label, required, placeholder = '', onChange, className, val
                 autoCapitalize="none"
                 className={className + ` ${getWarningState()}`}
                 value={value}
-                required={required} 
+                required={required}
                 {...props}
             />
         </>
