@@ -8,6 +8,7 @@ import { composeWithDevTools } from "redux-devtools-extension"
 import { persistStore, persistReducer } from 'redux-persist'
 import { PersistGate } from 'redux-persist/integration/react'
 import storage from 'redux-persist/lib/storage'
+import reconciler from 'redux-persist/lib/stateReconciler/autoMergeLevel2'
 
 import App from './App'
 
@@ -19,6 +20,7 @@ const root = document.getElementById("AppRoot")
 const persistConfig = {
   key: 'root',
   storage,
+  stateReconciler: reconciler
 }
 const persistedReducer = persistReducer(persistConfig, rootReducer)
 
