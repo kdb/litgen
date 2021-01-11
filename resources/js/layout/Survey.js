@@ -5,12 +5,18 @@ import { motion } from "framer-motion"
 import { useDispatch, useSelector } from 'react-redux'
 import { setSurveyStatus } from '../store/actions/actionsPopout'
 
+/**
+ * Pop-up window asking the visitors wether they want to participate in a survey.
+ */
 function Survey  ()  {
     const [isOpen, setOpen] = useState(false)
     const {cookieAccepted, surveyShowed} = useSelector(store => store.reducerPopout)
     const dispatch = useDispatch()
 
     useEffect(() => {
+        /**
+         * Show the visitors the pop-up survey, if they have accepted cookies, and haven't been asked before.
+         */
         if (cookieAccepted && !surveyShowed) {
             setOpen(true)
         } else {
