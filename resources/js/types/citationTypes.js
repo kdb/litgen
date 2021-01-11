@@ -736,13 +736,30 @@ const websitePressReleaseType = {
     render: citation => websiteRender(citation, 'Pressemeddelelse'),
 }
 
+const websiteWikipediaRender = (citation, type) => {
+    const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
+    let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
+    const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
+    if (author) {
+        return author + ' (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. I: ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
+    }
+    else {
+        return sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. (' +
+            date[3] + '). I: ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
+    }
+}
+
 const websiteWikipediaArticleType = {
     id: '16',
     type: 'websiteWikipediaArticle',
     urlSlug: 'webside-artikel-på-wikipedia',
     materialTitle: 'Artikel på Wikipedia',
     ...website_BASE,
-    render: citation => websiteRender(citation, null),
+    render: citation => websiteWikipediaRender(citation, null),
 }
 
 const websiteOtherformatType = {
