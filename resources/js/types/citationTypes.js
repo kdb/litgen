@@ -1356,7 +1356,7 @@ const programEpisode = {
             title[1] + ' ' + sectionRender(SECTION_SERIE, citation) + ' [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. I: ' +
             sectionRender(SECTION_PRODUCER, citation, false, false, true) +
-            '. <i>' + title[0] + '</i>. ' +
+            ', <i>' + title[0] + '</i>. ' +
             sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.' +
             (url ? ' ' + url : '')
 

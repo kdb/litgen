@@ -47,7 +47,7 @@ describe('programEpisodeType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer). <i>{titel}</i>. {produktionsselskab}.')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer), <i>{titel}</i>. {produktionsselskab}.')
     })
 
     it('renders with all data', () => {
@@ -93,7 +93,7 @@ describe('programEpisodeType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer). <i>{titel}</i>. {produktionsselskab}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter) & {efternavn}, {fornavnsinitialer}. (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer), <i>{titel}</i>. {produktionsselskab}. {url}')
     })
 
     it('renders with multiple script writers/instructors/producers', () => {
@@ -157,7 +157,7 @@ describe('programEpisodeType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter), {manus efternavn2}, {manus fornavnsinitialer2}. (Manuskriptforfatter), {efternavn}, {fornavnsinitialer}. (Instruktør) & {efternavn2}, {fornavnsinitialer2}. (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} & {producer initialer2}. {producer efternavn2} (Producere). <i>{titel}</i>. {produktionsselskab}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter), {manus efternavn2}, {manus fornavnsinitialer2}. (Manuskriptforfatter), {efternavn}, {fornavnsinitialer}. (Instruktør) & {efternavn2}, {fornavnsinitialer2}. (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} & {producer initialer2}. {producer efternavn2} (Producere), <i>{titel}</i>. {produktionsselskab}. {url}')
     })
 
     // LIT-218
@@ -228,7 +228,7 @@ describe('programEpisodeType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{alias3} (Manuskriptforfatter), {alias4} (Manuskriptforfatter), {alias1} (Instruktør) & {alias2} (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} & {producer initialer2}. {producer efternavn2} (Producere). <i>{titel}</i>. {produktionsselskab}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{alias3} (Manuskriptforfatter), {alias4} (Manuskriptforfatter), {alias1} (Instruktør) & {alias2} (Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} & {producer initialer2}. {producer efternavn2} (Producere), <i>{titel}</i>. {produktionsselskab}. {url}')
     })
 
     // LIT-271
@@ -277,8 +277,9 @@ describe('programEpisodeType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter & Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer). <i>{titel}</i>. {produktionsselskab}.')
+        expect(citationType.render(citation.data)).toEqual('{manus efternavn}, {manus fornavnsinitialer}. (Manuskriptforfatter & Instruktør). ({år}). {episode titel} (Sæson {sæson nummer}, Episode {episode nummer}) [{uddybende oplysninger}]. I: {producer initialer}. {producer efternavn} (Producer), <i>{titel}</i>. {produktionsselskab}.')
     })
+
 
     it('supplies a sort key', () => {
         const data = {
