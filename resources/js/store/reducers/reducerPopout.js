@@ -1,7 +1,8 @@
 const initialState = {
     popoutOpen: false,
     popoutData: { title: "", data: [] },
-    cookieAccepted: null
+    cookieAccepted: null,
+    surveyShowed: false
 }
 
 const popout = (state = initialState, action) => {
@@ -20,6 +21,8 @@ const popout = (state = initialState, action) => {
         return { ...state, cookieAccepted: false }
     case 'COOKIE_RESET':
         return { ...state, cookieAccepted: null }
+    case 'SURVEY_SHOWED':
+        return { ...state, surveyShowed: payload }
     default:
         return state
     }

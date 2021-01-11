@@ -7,6 +7,7 @@ import Navigation from './layout/Navigation'
 import Popout from './layout/Popout'
 import CookieConsent from './layout/CookieConsent'
 import Webtrekk from './layout/Webtrekk'
+import Survey from './layout/Survey'
 
 import Home from './pages/Home'
 import Citation  from './pages/Citation'
@@ -31,6 +32,7 @@ const App = function({ location }) {
                 <Popout />
                 <CookieConsent />
             </div>
+            <Survey/>
             <div className="mobile-fallback" aria-hidden="true">
                 <p >
                     Vil du igang med at lave en litteraturliste?

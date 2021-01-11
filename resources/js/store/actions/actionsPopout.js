@@ -37,3 +37,10 @@ export function resetCookies () {
         payload: null
     }
 }
+
+export function setSurveyStatus (value) {
+    return {
+        type: "SURVEY_SHOWED",
+        payload: value
+    }
+}
