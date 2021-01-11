@@ -13,9 +13,9 @@ const CookieConsent = ({ acceptCookies, rejectCookies, resetCookies, popoutOpen,
     const resetOpen = cookieState !== true
     return (
         <div className={`cookie-container ${open ? "" : "hidden"}`} >
-            <div className="tab" onClick={() => {setOpen(!open)}}>
+            <button className="tab" onClick={() => {setOpen(!open)}}>
                 Samtykkeindstillinger
-            </div>
+            </button>
             <div className="content" aria-hidden={open ? null : "true"}>
                 <div className="reset"
                      aria-hidden={cookieState === null ? "true" : null}
@@ -31,12 +31,13 @@ const CookieConsent = ({ acceptCookies, rejectCookies, resetCookies, popoutOpen,
                 >
                     <div className="description-text">
                         <h3>Cookies på Litteraturlisteautomaten.</h3>
-                        <p>Vi bruger cookies for at kunne give dig en bedre brugeroplevelse. Når du klikker videre på siden, accepterer du dette.</p>
+                        <p>Vi bruger statistikcookies til at få viden om, hvordan brugerne anvender Litteraturlisteautomaten. Den viden gør det lettere at videreudvikle sitet til gavn for dig som bruger.</p>
+                        <p>Du kan altid ændre dine valg om cookies ved at klikke på tabben ”Samtykkeindstillinger”.</p>
                         <a href="#" onClick={() => {popoutOpen(cookiepolicy)}}>Læs om sitets cookiepolitik</a>
                     </div>
                     <div>
-                        <Button onClick={() => {setOpen(false); acceptCookies()}}>Accepter</Button>
-                        <Button onClick={() => {setOpen(false); rejectCookies()}}>Afvis</Button>
+                        <Button onClick={() => {setOpen(false); acceptCookies()}}>Accepter cookies</Button>
+                        <Button onClick={() => {setOpen(false); rejectCookies()}}>Afvis cookies</Button>
                     </div>
                 </div>
             </div>
