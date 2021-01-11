@@ -222,6 +222,40 @@ describe('newspaperType', () => {
         expect(citationType.render(citation.data)).toEqual('{forfatter efternavn}, {forfatter initialer}. ({år}, {dag}. {måned}). {artiklens titel}: {undertitel} [{uddybende oplysninger}]. <i>{navn på avis}</i>. {url}')
     })
 
+    // LIT-294
+    it('renders without author', () => {
+        const data = {
+            SECTION_AUTHOR__unknown_anonymous: {
+                fields: [{
+                    FIELD_AUTHOR_FIRST_NAME: '{forfatter initialer}',
+                    FIELD_AUTHOR_LAST_NAME: '{forfatter efternavn}'
+                }],
+                checkboxes: {
+                    FIELD_AUTHOR_UNKNOWN: true
+                }
+            },
+            SECTION_RELEASE_DATE__true: {
+                FIELD_DAY: '{dag}',
+                FIELD_MONTH: '{måned}',
+                FIELD_YEAR: '{år}',
+            },
+            SECTION_TITLE: {
+                FIELD_SOURCE_TITLE: '{artiklens titel}',
+                FIELD_UNDER_TITLE: '{undertitel}'
+            },
+            SECTION_ADDTIONAL_ANNOTATIONS: {
+                FIELD_ADDITIONAL_ANNOTATIONS: '{uddybende oplysninger}'
+            },
+            SECTION_NAME_OF_NEWSPAPER: {
+                FIELD_NAME_NEWSPAPER: '{navn på avis}'
+            },
+        }
+
+        const citation = submitCitation(citationType, data)
+        expect(citationType.render(citation.data)).toEqual('{artiklens titel}: {undertitel} [{uddybende oplysninger}]. ({år}, {dag}. {måned}). <i>{navn på avis}</i>.')
+    })
+
+
     it('supplies a sort key', () => {
         const data = {
             SECTION_AUTHOR__unknown_anonymous: {

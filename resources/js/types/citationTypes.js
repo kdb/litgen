@@ -406,6 +406,7 @@ const newspaperType = {
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
+        const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data))
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
         const date = sectionRender(SECTION_RELEASE_DATE__true, data)
         const pageNr = sectionRender(SECTION_PAGE_NR__list, data)
@@ -413,15 +414,27 @@ const newspaperType = {
         if (annotation) {
             annotation = ' [' + annotation + ']'
         }
-        return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' +
-            date[3] + '). ' +
-            sectionRender(SECTION_TITLE, data) +
-            annotation + '. <i>' +
-            sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
-            sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
-            '</i>' +
-            (pageNr ? ', ' + pageNr : '') + '.' +
+        if (author) {
+            return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' +
+                date[3] + '). ' +
+                sectionRender(SECTION_TITLE, data) +
+                annotation + '. <i>' +
+                sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
+                sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
+                '</i>' +
+                (pageNr ? ', ' + pageNr : '') + '.' +
+                (url ? ' ' + url : '')
+        } else {
+            return sectionRender(SECTION_TITLE, data) +
+                annotation + '. (' +
+                date[3] + '). <i>' +
+                sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
+                sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
+                '</i>' +
+                (pageNr ? ', ' + pageNr : '') + '.' +
             (url ? ' ' + url : '')
+
+        }
     },
     sortKey: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
