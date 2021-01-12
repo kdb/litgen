@@ -87,7 +87,7 @@ const journalDescription = `Brug ‘tidsskriftartikel’ hvis du vil registrere 
 const websiteDescription = `Brug ‘Webside/Internetkilde’, hvis du vil registrere online materialer, som ikke kan oprettes med en af de andre kildetyper. Under ‘Format’ kan du f. eks. vælge ‘Blogkommentar’ eller ‘Wikipediartikel’. Hvis din tekst ikke er med, så vælg “andet format” og beskriv selv formatet, f.eks. abstract, kort, læserbrev, notat, powerpoint-præsentation, tale, teknisk rapport eller webinar.
 Brug ikke denne kategori hvis du f. eks. vil registrere en online avis- eller tidsskriftartikel, da de har deres egne skabeloner.`
 
-const visualArtworkDescription = `Brug ‘Kunstværk’ hvis du skal registrere et fotografi, et maleri, en skulptur eller lignende.
+const visualArtworkDescription = `Brug ‘Kunstværk’ hvis du skal registrere et fotografi, et maleri, en skulptur eller lignende, og har set kunstværket på et fysisk sted eller på nettet.
 Har du set kunstværket i en bog eller et tidsskrift, så registrér hele bogen eller tidsskriftsartiklen ved hjælp af disse kildetyper.`
 
 const bannerDescriptions = {
