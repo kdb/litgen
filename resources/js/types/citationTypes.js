@@ -756,7 +756,7 @@ const websiteWikipediaArticleType = {
     id: '16',
     type: 'websiteWikipediaArticle',
     urlSlug: 'webside-artikel-på-wikipedia',
-    materialTitle: 'Artikel på Wikipedia',
+    materialTitle: 'Artikel på Wikipedia/online lesika',
     ...website_BASE,
     render: citation => websiteWikipediaRender(citation, null),
 }
