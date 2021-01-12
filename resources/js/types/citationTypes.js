@@ -406,6 +406,7 @@ const newspaperType = {
         SECTION_MATERIAL_ID__url_false,
     ],
     render: function (data) {
+        const author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data))
         const url = sectionRender(SECTION_MATERIAL_ID__url_false, data)
         const date = sectionRender(SECTION_RELEASE_DATE__true, data)
         const pageNr = sectionRender(SECTION_PAGE_NR__list, data)
@@ -413,15 +414,27 @@ const newspaperType = {
         if (annotation) {
             annotation = ' [' + annotation + ']'
         }
-        return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' +
-            date[3] + '). ' +
-            sectionRender(SECTION_TITLE, data) +
-            annotation + '. <i>' +
-            sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
-            sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
-            '</i>' +
-            (pageNr ? ', ' + pageNr : '') + '.' +
+        if (author) {
+            return joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, data)) + ' (' +
+                date[3] + '). ' +
+                sectionRender(SECTION_TITLE, data) +
+                annotation + '. <i>' +
+                sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
+                sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
+                '</i>' +
+                (pageNr ? ', ' + pageNr : '') + '.' +
+                (url ? ' ' + url : '')
+        } else {
+            return sectionRender(SECTION_TITLE, data) +
+                annotation + '. (' +
+                date[3] + '). <i>' +
+                sectionRender(SECTION_NAME_OF_NEWSPAPER, data) +
+                sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
+                '</i>' +
+                (pageNr ? ', ' + pageNr : '') + '.' +
             (url ? ' ' + url : '')
+
+        }
     },
     sortKey: function (citation) {
         const date = sectionRender(SECTION_RELEASE_DATE__true, citation)
@@ -501,7 +514,7 @@ const nodeOnlineType = {
         SECTION_TITLE_ORIGINAL_LANGUAGE,
         SECTION_MUSIC_COMPOSER,
         SECTION_VERSION__releaseyear_orginalyear,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {
@@ -509,8 +522,7 @@ const nodeOnlineType = {
         const type = sectionRender(SECTION_NODE_PIECE, data)
         const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
         const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
-        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
-        let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
+        const publisher = sectionRender(SECTION_PUBLISHER__name__false, data)
         const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
 
         if (composer) {
@@ -723,13 +735,30 @@ const websitePressReleaseType = {
     render: citation => websiteRender(citation, 'Pressemeddelelse'),
 }
 
+const websiteWikipediaRender = (citation, type) => {
+    const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
+    let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
+    const accessDate = sectionRender(SECTION_LOCALIZATION_DATE, citation)
+    if (author) {
+        return author + ' (' +
+            date[3] + '). ' +
+            sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. I: ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
+    }
+    else {
+        return sectionRender(SECTION_TITLE, citation) + (type ? ' [' + type + ']' : '') + '. (' +
+            date[3] + '). I: ' +
+            sectionRender(SECTION_MATERIAL_ID__all_true, citation, accessDate[3], true)
+    }
+}
+
 const websiteWikipediaArticleType = {
     id: '16',
     type: 'websiteWikipediaArticle',
     urlSlug: 'webside-artikel-på-wikipedia',
-    materialTitle: 'Artikel på Wikipedia',
+    materialTitle: 'Artikel på Wikipedia/online lesika',
     ...website_BASE,
-    render: citation => websiteRender(citation, null),
+    render: citation => websiteWikipediaRender(citation, null),
 }
 
 const websiteOtherformatType = {
@@ -1356,7 +1385,7 @@ const programEpisode = {
             title[1] + ' ' + sectionRender(SECTION_SERIE, citation) + ' [' +
             sectionRender(SECTION_ADDTIONAL_ANNOTATIONS__true, citation) + ']. I: ' +
             sectionRender(SECTION_PRODUCER, citation, false, false, true) +
-            '. <i>' + title[0] + '</i>. ' +
+            ', <i>' + title[0] + '</i>. ' +
             sectionRender(SECTION_PROGRAM_PRODUCTION, citation) + '.' +
             (url ? ' ' + url : '')
 

@@ -28,7 +28,7 @@ describe('websiteWikipediaArticleType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). {titel}. I: <i>{site navn}</i>. {url}')
     })
 
     // LIT-265
@@ -61,7 +61,7 @@ describe('websiteWikipediaArticleType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{alias}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{alias}. ({pub år}, {pub dag}. {pub måned}). {titel}. I: <i>{site navn}</i>. {url}')
     })
 
     // LIT-265
@@ -102,7 +102,7 @@ describe('websiteWikipediaArticleType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{alias}, {alias2} & {alias3}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{alias}, {alias2} & {alias3}. ({pub år}, {pub dag}. {pub måned}). {titel}. I: <i>{site navn}</i>. {url}')
     })
 
     // Uden dato, men derudover alle andre felter.
@@ -126,7 +126,7 @@ describe('websiteWikipediaArticleType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). <i>{titel}</i>. {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. (s.d.). {titel}. I: <i>{site navn}</i>. {url}')
     })
 
     // Uden forfatter, men derudover alle andre felter.
@@ -157,7 +157,7 @@ describe('websiteWikipediaArticleType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}</i>. ({pub år}, {pub dag}. {pub måned}). {site navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{titel}. ({pub år}, {pub dag}. {pub måned}). I: <i>{site navn}</i>. {url}')
     })
 
     // Med angivelse af “Lokaliseringsdato”
@@ -189,7 +189,7 @@ describe('websiteWikipediaArticleType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). <i>{titel}</i>. {site navn}. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). {titel}. I: <i>{site navn}</i>. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
     })
 
     it('supplies a sort key', () => {
