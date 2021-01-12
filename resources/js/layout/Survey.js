@@ -9,6 +9,10 @@ import { setSurveyStatus } from '../store/actions/actionsPopout'
  * Pop-up window asking the visitors wether they want to participate in a survey.
  */
 function Survey  ()  {
+    /**
+     * REMOVE NEXT LINE WHEN READY TO LAUNCH SURVEY
+     */
+    return null
     const [isOpen, setOpen] = useState(false)
     const {cookieAccepted, surveyShowed} = useSelector(store => store.reducerPopout)
     const dispatch = useDispatch()
@@ -38,9 +42,9 @@ function Survey  ()  {
             <ButtonIcon className="modal-close-icon" onClick={closeSurvey}>
                 <IconClose />
             </ButtonIcon>
-            <h3>Vil du hjælpe os?</h3>
-            <p>Deltag i et spørgeskema på bibliotek.kk.dk, således vi kan gøre litteraturlisteautomaten endnu bedre.</p>
-            <a href="https://bibliotek.kk.dk/" target="_blank" onClick={closeSurvey}><button className="btn">Gå til spørgeskema</button></a>
+            <h3>Vil du hjælpe os med at gøre Litteraturlisteautomaten endnu bedre?</h3>
+            <p>Svar på spørgeskemaet og hjælp os med viden om hvordan du oplever og bruger Litteraturlisteautomaten. Det tager 3-5 minutter at besvare.</p>
+            <a href="https://bibliotek.kk.dk/" target="_blank" onClick={closeSurvey}><button className="btn">Svar på spø<rgeskema></rgeskema></button></a>
         </motion.div>
     )
 }
