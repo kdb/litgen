@@ -514,7 +514,7 @@ const nodeOnlineType = {
         SECTION_TITLE_ORIGINAL_LANGUAGE,
         SECTION_MUSIC_COMPOSER,
         SECTION_VERSION__releaseyear_orginalyear,
-        SECTION_PUBLISHER__all_false,
+        SECTION_PUBLISHER__name__false,
         SECTION_MATERIAL_ID__url_true
     ],
     render: function (data) {
@@ -522,8 +522,7 @@ const nodeOnlineType = {
         const type = sectionRender(SECTION_NODE_PIECE, data)
         const composer = joinNames(sectionRender(SECTION_MUSIC_COMPOSER, data))
         const alternativeTitle = sectionRender(SECTION_TITLE_ORIGINAL_LANGUAGE, data)
-        const publisher = sectionRender(SECTION_PUBLISHER__all_false, data)
-        let publisherDate = publisher[1] || publisher[2] ? [publisher[1], publisher[2]].join(', ') : ''
+        const publisher = sectionRender(SECTION_PUBLISHER__name__false, data)
         const url = sectionRender(SECTION_MATERIAL_ID__url_true, data)
 
         if (composer) {

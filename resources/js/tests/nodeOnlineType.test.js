@@ -74,10 +74,8 @@ describe('nodeOnlineType', () => {
             SECTION_VERSION__releaseyear_orginalyear: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             },
             SECTION_MATERIAL_ID__url_true: {
                 FIELD_URL_OR_DB: 'http://{url}'
@@ -85,7 +83,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('<i>{titel}: {undertitel}</i>. ({år}). {by}, {land}: {forlag}. http://{url}')
+        expect(citationType.render(citation.data)).toEqual('<i>{titel}: {undertitel}</i>. ({år}). {forlag}. http://{url}')
     })
 
     // Alle obligatoriske felter udfyldt + originalår
@@ -104,10 +102,8 @@ describe('nodeOnlineType', () => {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_ORIGINAL_YEAR: '{originalår}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             },
             SECTION_MATERIAL_ID__url_true: {
                 FIELD_URL_OR_DB: 'http://{url}'
@@ -115,7 +111,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}</i>. {by}, {land}: {forlag}. http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}</i>. {forlag}. http://{url} (Originalværk udgivet {originalår})')
     })
 
     // Alle obligatoriske felter udfyldt + Titel på andet sprog + nummer på værk + nodetype + originalår.
@@ -144,10 +140,8 @@ describe('nodeOnlineType', () => {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_ORIGINAL_YEAR: '{originalår}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             },
             SECTION_MATERIAL_ID__url_true: {
                 FIELD_URL_OR_DB: 'http://{url}'
@@ -155,7 +149,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {forlag}. http://{url} (Originalværk udgivet {originalår})')
     })
 
     // Alle obligatoriske felter udfyldt + Titel på andet sprog + nummer på værk + nodetype + originalår + URL eller databasenavn.
@@ -184,10 +178,8 @@ describe('nodeOnlineType', () => {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}',
                 FIELD_ORIGINAL_YEAR: '{originalår}'
             },
-            SECTION_PUBLISHER__all_false: {
+            SECTION_PUBLISHER__name__false: {
                 FIELD_PUBLISHER_NAME: '{forlag}',
-                FIELD_PUBLISHER_CITY: '{by}',
-                FIELD_PUBLISHER_COUNTRY: '{land}'
             },
             SECTION_MATERIAL_ID__url_true: {
                 FIELD_URL_OR_DB: 'http://{url}'
@@ -195,7 +187,7 @@ describe('nodeOnlineType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {by}, {land}: {forlag}. http://{url} (Originalværk udgivet {originalår})')
+        expect(citationType.render(citation.data)).toEqual('{komponistefternavn}, {komponistfornavnsinitialer}. ({år}). <i>{titel}: {undertitel}</i> [{titel på andet sprog}: {undertitel på andet sprog}], {nummer på værk} [{nodetype}]. {forlag}. http://{url} (Originalværk udgivet {originalår})')
     })
 
 
