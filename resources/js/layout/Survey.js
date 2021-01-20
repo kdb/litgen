@@ -9,10 +9,6 @@ import { setSurveyStatus } from '../store/actions/actionsPopout'
  * Pop-up window asking the visitors wether they want to participate in a survey.
  */
 function Survey  ()  {
-    /**
-     * REMOVE NEXT LINE WHEN READY TO LAUNCH SURVEY
-     */
-    return null
     const [isOpen, setOpen] = useState(false)
     const {cookieAccepted, surveyShowed} = useSelector(store => store.reducerPopout)
     const dispatch = useDispatch()
@@ -44,7 +40,7 @@ function Survey  ()  {
             </ButtonIcon>
             <h3>Vil du hjælpe os med at gøre Litteraturlisteautomaten endnu bedre?</h3>
             <p>Svar på spørgeskemaet og hjælp os med viden om hvordan du oplever og bruger Litteraturlisteautomaten. Det tager 3-5 minutter at besvare.</p>
-            <a href="https://bibliotek.kk.dk/" target="_blank" onClick={closeSurvey}><button className="btn">Svar på spø<rgeskema></rgeskema></button></a>
+            <a href="https://www.survey-xact.dk/LinkCollector?key=F7LPJW61J51J" target="_blank" onClick={closeSurvey}><button className="btn">Svar på spørgeskema</button></a>
         </motion.div>
     )
 }
