@@ -32,7 +32,7 @@ const App = function({ location }) {
                 <Popout />
                 <CookieConsent />
             </div>
-            <Survey/>
+            {/* <Survey/> */}
             <div className="mobile-fallback" aria-hidden="true">
                 <p >
                     Vil du igang med at lave en litteraturliste?
