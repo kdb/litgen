@@ -297,16 +297,16 @@
       display: flex;
       align-items: flex-end;
 
-      > h2 {
+      > h1 > span {
         font-size: $xxl;
         color: $secondary-color;
         font-weight: 700;
+        margin-right: $spacing--tiny;
       }
 
       > h1 {
         font-size: $xxl;
         font-weight: 700;
-        margin-left: $spacing--tiny;
         color: $main-color;
       }
     }
@@ -366,7 +366,8 @@
   border-bottom: 1px solid $border-color;
   padding: $spacing 0px;
 
-  > h3 {
+  > h2 {
+    color: $main-color;
     margin-bottom: $spacing--tiny;
   }
 
