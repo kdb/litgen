@@ -18,7 +18,7 @@ export const HelpButton = (props) => {
     }
 
     return (
-            <div className={open ? 'help shown' : 'help hidden'}>
+            <div className={open ? 'help shown' : 'help hidden'} aria-expanded={open}>
                 {open ? (
                         <ButtonIcon onClick={toggleState} style={{padding: "0px"}}>
                             <IconClose bgColor="black" strokeColor="white" width="22" height="22"  />
