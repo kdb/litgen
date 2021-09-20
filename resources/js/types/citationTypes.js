@@ -1150,7 +1150,7 @@ const musicSingleModern = {
 
 const visualArtworkPhysical = {
     id: '50',
-    formatTitle: 'Kunstværk',
+    formatTitle: 'Kunstværk (foto, maleri og skulptur)',
     type: 'visualArtworkPhysical',
     urlSlug: 'kunstværk-fysisk-sted',
     materialTitle: 'På fysisk sted',
