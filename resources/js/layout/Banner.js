@@ -111,7 +111,7 @@ const bannerDescriptions = {
     journalOnlineType: journalDescription,
     newspaper: `‘Avis’ kan bruges til at oprette referencer til artikler i aviser. Brug ‘Avis’ uanset om der refereres til den trykte udgave eller online udgaven f.eks. en artikel på politiken.dk.`,
     movieType: `‘Film’ kan bruges til at oprette referencer til f.eks. spillefilm, kortfilm eller dokumentarfilm.`,
-    onlineRecordingsType: `‘Online optagelse’ kan bruges til at oprette referencer til f.eks. YouTube-videoer og vlogs. Bemærk at film uanset om de er gjort tilgængelige på YouTube oprettes med kildetypen ‘Film’.`,
+    onlineRecordingsType: `‘Online optagelse’ kan bruges til at oprette referencer til f.eks. YouTube-videoer og vlogs.`,
     audioType: `‘Lydbog’ kan bruges til at oprette referencer til alle typer af lydbøger.`,
     musicSingleClassic: musicDescription,
     musicSingleModern: musicDescription,
