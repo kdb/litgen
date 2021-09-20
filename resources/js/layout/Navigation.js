@@ -76,7 +76,7 @@ const NavigationSection = (props) => {
     }
 
     return (
-        <li className='menu-list-item'>
+        <li className='menu-list-item' aria-expanded={show} >
             <ButtonIcon className='menu-item-header' onClick={toggleMenu}>
                 <h3>{section.title}</h3>
                 <IconFoldout show={show} />
