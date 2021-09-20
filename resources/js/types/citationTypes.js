@@ -860,6 +860,7 @@ const reportLiteratureType = {
     ],
     render: function (data) {
         // TEMP
+        return "TEMP"
     },
     sortKey: function (citation) {
         // TEMP

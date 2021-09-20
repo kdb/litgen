@@ -39,6 +39,7 @@ const {
     FIELD_AUTHOR_ANONYMOUS,
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
+    FIELD_AUTHOR_AND_PUBLISHER,
     FIELD_EDITOR_FIRST_NAME,
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
@@ -582,13 +583,14 @@ const SECTION_PUBLISHER__name = {
 };
 
 const SECTION_PUBLISHER_EDITOR = {
-    ...SECTION_PUBLISHER__base,
+    componentType: COMPONENT_TYPES.INPUT_FIELD_CHECKBOX,
+    className: `section-publisher`,
     title: "Forlag / Udgiver",
     keyName: "SECTION_PUBLISHER__EDITOR",
     fields: [
         {
-            field: FIELD_PUBLISHER_NAME,
-            required: false
+            field: FIELD_AUTHOR_AND_PUBLISHER,
+            required: true
         }
     ],
     render: function (data) {

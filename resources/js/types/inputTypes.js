@@ -48,6 +48,56 @@ const InputFieldType = (props) => {
     )
 }
 
+
+const InputFieldCheckboxType = (props) => {
+    const { onStateUpdate, initialState, section } = props
+    const { fields } = section
+    const { field, required } = fields[0]
+
+    const [isChecked, setChecked] = useState(false)
+    const [state, setState] = useState("")
+
+    useEffect(() => {
+        onStateUpdate({
+            input: state,
+            isChecked
+        })
+    })
+    const { id, name, label, placeholder, keyName } = field
+        return (
+            <div key={id}>
+                <div className="section-input">
+                    <Input
+                        required={required}
+                        id={keyName}
+                        label={name}
+                        disabled={isChecked}
+                        placeholder={placeholder}
+                        value={state}
+                        onChange={e => {
+                            setState(e.target.value)
+                        }}
+                        className={`test-${keyName}`}
+                    />
+                </div>
+                <div className="section-checkbox" style={{marginTop: "20px"}}>
+                    <label key={keyName} >
+                        <Checkbox
+                            checked={isChecked}
+                            key={field.keyName}
+                            onChange={() => setChecked(!isChecked)}
+                            className={'test-' + keyName}
+                        />
+                        {
+                            label
+                        }
+                    </label>
+                </div> 
+            </div>
+        )
+}
+
+
 const InputListType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { title, fields, checkboxes } = section
@@ -279,6 +329,7 @@ const InputDropdownType = (props) => {
 
 export const COMPONENT_TYPES = {
     INPUT_FIELD: InputFieldType,
+    INPUT_FIELD_CHECKBOX: InputFieldCheckboxType,
     INPUT_LIST: InputListType,
     INPUT_TOGGLE_FIELD: InputToggleType,
     INPUT_DROPDOWN: InputDropdownType

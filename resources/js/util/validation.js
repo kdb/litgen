@@ -67,6 +67,13 @@ export function validateSection (section, citationState) {
                     return true
                 }
                 return false
+
+        case COMPONENT_TYPES.INPUT_FIELD_CHECKBOX.name:
+            const { input, isChecked } = citationState[section.keyName]
+
+            if (isChecked || input.length > 0) return true
+            
+            return false
         default:
             console.warn(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
             return false
