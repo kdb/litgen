@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { connect } from 'react-redux'
 import { popoutClose } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
@@ -16,6 +16,7 @@ const SidebarParagraph = ({sidebarSection}) => {
 }
 
 const Popout = ({ popoutClose, popout }) => {
+    const ref = useRef(null)
     const { popoutOpen, popoutData } = popout
     
     if (popoutOpen) {
@@ -30,16 +31,29 @@ const Popout = ({ popoutClose, popout }) => {
         return null
     }
 
+    useEffect(() => {
+        if (!ref.current) return
+
+        if (popoutOpen) {
+            ref.current.tabIndex = 0
+            ref.current.focus()
+        } else {
+            ref.current.tabIndex = -1
+            ref.current.focus()
+        }
+    }, [ref, popoutOpen])
+
+
     return (
-        <aside className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}>
-            <div className="popout" onClick={(e) => { e.stopPropagation() }}>
+        <aside  aria-modal={true} className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}  aria-expanded={popoutOpen}>
+            <div className="popout" onClick={(e) => { e.stopPropagation() }} ref={ref} >
                 <div className="popout-close">
-                    <ButtonIcon onClick={popoutClose} > <IconClose width="40" height="40"/> </ButtonIcon>
+                    {popoutOpen && <ButtonIcon onClick={popoutClose} > <IconClose width="40" height="40"/> </ButtonIcon>}
                 </div>
                <div className="popout-content">
                 <h2 className="title">{title}</h2>
                 {
-                    data.map((sidebarSection, index) => <SidebarParagraph sidebarSection={sidebarSection} key={index} />)
+                    popoutOpen && data.map((sidebarSection, index) => <SidebarParagraph sidebarSection={sidebarSection} key={index} />)
                 }
                </div>
             </div>
