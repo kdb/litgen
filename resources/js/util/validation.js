@@ -54,11 +54,11 @@ export function validateSection (section, citationState) {
             return false
 
         case COMPONENT_TYPES.INPUT_TOGGLE_FIELD.name:
-                if (section.fields[0].required) {
+                return section.fields.every(field => {
+                    if (!field.required) return true
                     const citationStateSection = citationState[section.keyName]
                     return Boolean(citationStateSection[citationStateSection.currentKeyName])
-                }
-                return false;
+                })
 
         case COMPONENT_TYPES.INPUT_DROPDOWN.name:
                 const selectedDropdownItem = citationState[section.keyName]
