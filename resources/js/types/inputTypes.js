@@ -152,7 +152,7 @@ const InputListType = (props) => {
                                     </div>
                                     <div className="list-close">
                                         {
-                                            (state.inputrows.length > 1) && <ButtonIcon onClick={() => handleRemoveInputRow(inputRowIndex)} > <IconClose/> </ButtonIcon>
+                                            (state.inputrows.length > 1) && <ButtonIcon onClick={() => handleRemoveInputRow(inputRowIndex)} aria-label="Fjern række" > <IconClose/> </ButtonIcon>
                                         }
                                     </div>
                                 </div>

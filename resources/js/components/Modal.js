@@ -7,13 +7,13 @@ export const ModalCopy = ({ handleModalClose, active }) => {
     return (
         <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
-                <ButtonIcon className="modal-close-icon" onClick={handleModalClose}>
+                <ButtonIcon className="modal-close-icon" onClick={handleModalClose} aria-label="Luk vindue">
                     <IconClose />
                 </ButtonIcon>
                 <h2>Kopieret</h2>
                 <p>Din referenceliste er nu kopieret til din udklipsholder i <strong>alfabetiseret rækkefølge.</strong></p>
                 <p>Du kan nu sætte den ind i din opgave</p>
-                <ButtonIcon className="modal-accept-icon" onClick={handleModalClose}>
+                <ButtonIcon className="modal-accept-icon" onClick={handleModalClose} aria-label="Luk vindue">
                     <IconCheckmark width="60" height="60" />
                 </ButtonIcon>
             </div>

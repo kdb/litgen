@@ -43,10 +43,10 @@ const BibliographyItem = ({ listItem,  history, handleDelete }) => {
                 )}
             </div>
             <div className='main-list-buttons'>
-                <ButtonIcon onClick={() => { history.push(`/rediger/${id}`) }}>
+                <ButtonIcon onClick={() => { history.push(`/rediger/${id}`) }} aria-label="Rediger reference">
                     <IconPencil />
                 </ButtonIcon>
-                <ButtonIcon onClick={handleDelete}>
+                <ButtonIcon onClick={handleDelete} aria-label="Slet reference">
                     <IconTrash/>
                 </ButtonIcon>
             </div>
@@ -103,14 +103,14 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
             <div id="content">
                 <div className='main-nav'>
                     <div className='nav-header'>
-                        <ButtonIcon onClick={ () => setModalOpen("modalDelete", "list") } >
+                        <ButtonIcon onClick={ () => setModalOpen("modalDelete", "list") } aria-label="Ryd din litteraturliste" >
                             <IconTrash/>
                         </ButtonIcon>
                         <h3>Din liste</h3>
                     </div>
                     <div className='nav-buttons'>
                         <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={() => setModalOpen("modalCopy")}>
-                            <Button>
+                            <Button aria-label="Kopier din litteraturliste">
                                 Kopier liste
                             </Button>
                         </CopyToClipboard>

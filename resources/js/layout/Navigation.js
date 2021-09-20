@@ -76,8 +76,8 @@ const NavigationSection = (props) => {
     }
 
     return (
-        <li className='menu-list-item' aria-expanded={show} >
-            <ButtonIcon className='menu-item-header' onClick={toggleMenu}>
+        <li className='menu-list-item'>
+            <ButtonIcon className='menu-item-header' onClick={toggleMenu} aria-expanded={show} aria-label="Luk kilde menu">
                 <h3>{section.title}</h3>
                 <IconFoldout show={show} />
             </ButtonIcon>
@@ -93,8 +93,9 @@ const NavigationSection = (props) => {
                             <a onClick={(e) => {handleNavigation(e, route)}}>{formatTitle}</a>
                             {
                                 currentRoute === route && <ButtonIcon 
+                                aria-label="Luk kilde side" 
                                     onClick={handleClose} > 
-                                    <IconClose bgColor="black" strokeColor="white"/> 
+                                    <IconClose bgColor="black" strokeColor="white" /> 
                                 </ButtonIcon>
                             }
                         </li>
