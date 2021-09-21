@@ -19,9 +19,10 @@ import { ModalCopy, ModalDelete } from '../components/Modal'
 const BibliographyItem = ({ listItem,  history, handleDelete }) => {
     const { materialTitle, formatTitle, validation, data, id } = listItem
     const citationType = citationTypes.find(({type}) => type === listItem.type)
-    const citationReference = citationType.render && citationType.render(data)
+    const citationReference = citationType && citationType.render && citationType.render(data)
     if (!citationType || !citationReference) {
         console.warn("Couldn't find citationType or create citationReference");
+        console.log(listItem)
         return null
     }
 
