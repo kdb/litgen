@@ -288,10 +288,11 @@
 
   > div {
     width: 100%;
-    height: 320px;
+    min-height: 320px;
     display: flex;
     justify-content: center;
     flex-direction: column;
+    padding: 40px 0px;
 
     .title {
       display: flex;

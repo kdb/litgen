@@ -721,7 +721,7 @@ const websiteInformationType = {
     id: '14',
     type: 'websiteInformation',
     urlSlug: 'webside-med-information',
-    materialTitle: 'Information på en webside',
+    materialTitle: 'Side på websted',
     ...website_BASE,
     render: citation => websiteRender(citation, null),
 }
@@ -765,7 +765,7 @@ const websiteOtherformatType = {
     id: '17',
     type: 'websiteOtherformat',
     urlSlug: 'webside-andet-format',
-    materialTitle: 'Andet format',
+    materialTitle: 'Øvrige formater',
     formatTitle: 'Webside / Internetkilde',
     navigationVisible: false,
     materialType: MATERIAL_WEBSITE,

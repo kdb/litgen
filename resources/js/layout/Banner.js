@@ -53,7 +53,7 @@ const Banner = ({
             <div className="title">
                 <h1><span>Du har valgt: </span>{citationType.formatTitle} </h1>
             </div>
-            {description && <p>{description}</p>}
+            {description && <p dangerouslySetInnerHTML={{__html: description || ""}} /> }
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
             {options.length > 1 && (
                 <>
@@ -83,8 +83,12 @@ Brug også denne kildetype, hvis du vil registrere et enkelt kapitel i en bog me
 `
 
 const journalDescription = `Brug ‘tidsskriftartikel’ hvis du vil registrere en artikel fra et magasin eller et blad, f. eks. Gaffa, Eurowoman eller Illustreret Videnskab.`
-const websiteDescription = `Brug ‘Webside/Internetkilde’, hvis du vil registrere online materialer, som ikke kan oprettes med en af de andre kildetyper. Under ‘Format’ kan du f. eks. vælge ‘Blogkommentar’ eller ‘Wikipediartikel’. Hvis din tekst ikke er med, så vælg “andet format” og beskriv selv formatet, f.eks. abstract, kort, læserbrev, notat, powerpoint-præsentation, tale, teknisk rapport eller webinar.
-Brug ikke denne kategori hvis du f. eks. vil registrere en online avis- eller tidsskriftartikel, da de har deres egne skabeloner.`
+const websiteDescription = `Brug ‘Webside/Internetkilde’, hvis du vil registrere online materialer, som ikke kan oprettes med en af de andre kildetyper. Under "Format" kan du f.eks. vælge "Blogindlæg" eller "Side på websted". 
+<br />
+<br />
+Hvis der ikke er et specifikt format, til det indhold du ønsker at referere til, skal du vælge "Øvrige formater". Her har du selv mulighed for at navngive formatet. Eksempler på indhold der oprettes med "Øvrige formater" kan være kort, læserbreve, notater, powerpoint-præsentation, tale, teknisk rapport eller webinar. Husk kun at bruge denne kategori, hvis der ikke allerede er et specifikt format, der er dækkende for dit indhold. Online avis- eller tidsskriftartikler er eksempler på indhold, der har deres egne kildetyper. `
+
+
 
 const visualArtworkDescription = `Brug ‘Kunstværk’ hvis du skal registrere et fotografi, et maleri, en skulptur eller lignende, og har set kunstværket på et fysisk sted eller på nettet.
 Har du set kunstværket i en bog eller et tidsskrift, så registrér hele bogen eller tidsskriftsartiklen ved hjælp af disse kildetyper.`
