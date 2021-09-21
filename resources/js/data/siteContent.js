@@ -104,7 +104,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             header: "Hvad skal du ikke medtage i litteraturlisten:",
             paragraph: `
             <p>
-            Du skal ikke have indhold med på litteraturlisten, som læseren ikke har en reel mulighed for at genfinde. Personlig kommunikation som e-mail, telefonsamtaler eller sms skal ikke med i en litteraturliste, da læseren ikke kan genfinde indholdet. Du kan evt. citere fra disse i din tekst, hvis du har transskriberet teksten og vedlagt den som bilag.
+            Du skal ikke have indhold med på litteraturlisten, som læseren ikke har en reel mulighed for at genfinde. Det gælder f.eks. personlig kommunikation som e-mail, telefonsamtaler, personlige interviews og sms. Har du selv indsamlet data i form af surveys eller observationer skal disse heller ikke med på litteraturlisten. Du kan evt. citere fra disse i din tekst, hvis du transskriberer data og vedlægger transskriberingen som bilag.
             </p>
             `
         },
