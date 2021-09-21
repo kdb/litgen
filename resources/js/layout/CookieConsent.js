@@ -22,7 +22,7 @@ const CookieConsent = ({ acceptCookies, rejectCookies, resetCookies, popoutOpen,
                      style={{display: cookieState === null ? "none": "inherit"}}
                 >
                     <div>
-                        <Button onClick={() => {setOpen(resetOpen);resetCookies()}}>{ cookieState === true ? "Træk samtykke tilbage" : "Giv samtykke" }</Button>
+                        <Button tabIndex={open ? "0" : "-1"} onClick={() => {setOpen(resetOpen);resetCookies()}}>{ cookieState === true ? "Træk samtykke tilbage" : "Giv samtykke" }</Button>
                     </div>
                 </div>
                 <div className="description"
