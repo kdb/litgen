@@ -11,6 +11,7 @@ const Header = ({ popoutOpen }) => {
             <Logo color='text-color-light' />
             <ButtonIcon
                 onClick={() => { popoutOpen(help) }}
+                aria-label="Åben hjælpe sektion"
             >
                 Hjælp
             </ButtonIcon>

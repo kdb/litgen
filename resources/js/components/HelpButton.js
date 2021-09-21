@@ -28,6 +28,7 @@ export const HelpButton = (props) => {
                             className="help-button"
                             data-help-id={sectionType + "/" + citationType}
                             onClick={toggleState}
+                            aria-label="Yderligere informationer om feltet"
                         >
                             ?
                         </ButtonIcon>

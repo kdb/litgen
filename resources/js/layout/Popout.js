@@ -48,7 +48,7 @@ const Popout = ({ popoutClose, popout }) => {
         <aside  aria-modal={true} className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}  aria-expanded={popoutOpen}>
             <div className="popout" onClick={(e) => { e.stopPropagation() }} ref={ref} >
                 <div className="popout-close">
-                    {popoutOpen && <ButtonIcon onClick={popoutClose} > <IconClose width="40" height="40"/> </ButtonIcon>}
+                    {popoutOpen && <ButtonIcon onClick={popoutClose} aria-label="Luk hjælpe sektion"> <IconClose width="40" height="40"/> </ButtonIcon>}
                 </div>
                <div className="popout-content">
                 <h2 className="title">{title}</h2>
