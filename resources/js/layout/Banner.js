@@ -51,8 +51,7 @@ const Banner = ({
     return (
         <div>
             <div className="title">
-                <h2>Du har valgt: </h2>
-                <h1>{citationType.formatTitle}</h1>
+                <h1><span>Du har valgt: </span>{citationType.formatTitle} </h1>
             </div>
             {description && <p>{description}</p>}
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
