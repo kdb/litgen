@@ -135,7 +135,7 @@ const Navigation = () => {
                 <ButtonIcon
                     className='btn-color-main'
                     onClick={() => setState(initialState)}
-                    style={{ opacity: showCloseAllButton ? 1 : 0 }}
+                    style={{ opacity: showCloseAllButton ? 1 : 0, display: showCloseAllButton ? "inline-block" : "none" }}
                 >
                     Luk alle
                 </ButtonIcon>
