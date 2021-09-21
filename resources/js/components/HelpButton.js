@@ -18,9 +18,9 @@ export const HelpButton = (props) => {
     }
 
     return (
-            <div className={open ? 'help shown' : 'help hidden'} aria-expanded={open}>
+            <div className={open ? 'help shown' : 'help hidden'} >
                 {open ? (
-                        <ButtonIcon onClick={toggleState} style={{padding: "0px"}}>
+                        <ButtonIcon onClick={toggleState} style={{padding: "0px"}} aria-pressed={open}>
                             <IconClose bgColor="black" strokeColor="white" width="22" height="22"  />
                         </ButtonIcon>
                     ) : (
@@ -29,6 +29,7 @@ export const HelpButton = (props) => {
                             data-help-id={sectionType + "/" + citationType}
                             onClick={toggleState}
                             aria-label="Yderligere informationer om feltet"
+                            aria-pressed={open}
                         >
                             ?
                         </ButtonIcon>
