@@ -3,6 +3,7 @@ import { connect } from 'react-redux'
 import { popoutClose } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
+import { focusElement } from '../components/Modal'
 
 const SidebarParagraph = ({sidebarSection}) => {
     const { header, paragraph } = sidebarSection
@@ -32,15 +33,7 @@ const Popout = ({ popoutClose, popout }) => {
     }
 
     useEffect(() => {
-        if (!ref.current) return
-
-        if (popoutOpen) {
-            ref.current.tabIndex = 0
-            ref.current.focus()
-        } else {
-            ref.current.tabIndex = -1
-            ref.current.focus()
-        }
+        focusElement(ref.current)
     }, [ref, popoutOpen])
 
 
