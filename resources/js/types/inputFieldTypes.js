@@ -688,7 +688,7 @@ const FIELD_REPORT_NUMBER = {
     keyName: "FIELD_REPORT_NUMBER",
     fieldType: "input",
     name: null,
-    label: "Rapport nummer",
+    label: "Rapportnummer",
     placeholder: null
 }
 
