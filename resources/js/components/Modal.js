@@ -1,11 +1,28 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import { ButtonIcon, Button } from './Button'
 import { IconClose, IconCheckmark } from './Icons'
 
+export function focusElement (refCurrent) {
+    if (!refCurrent) return
+
+    if (refCurrent) {
+        refCurrent.tabIndex = 0
+        refCurrent.focus()
+    } else {
+        refCurrent.tabIndex = -1
+        refCurrent.focus()
+    }
+}
+
 export const ModalCopy = ({ handleModalClose, active }) => {
+    const ref = useRef(null)
+    useEffect(() => {
+        focusElement(ref.current)
+    }, [active, ref])
+
     return (
-        <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
+        <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
                 <ButtonIcon className="modal-close-icon" onClick={handleModalClose} aria-label="Luk vindue">
                     <IconClose />
@@ -22,8 +39,13 @@ export const ModalCopy = ({ handleModalClose, active }) => {
 }
 
 export const ModalConfirmation = ({ handleCitationSave, handleStay, active }) => {
+    const ref = useRef(null)
+    useEffect(() => {
+        focusElement(ref.current)
+    }, [active, ref])
+
     return (
-        <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
+        <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
                 <ButtonIcon className="modal-close-icon" onClick={handleStay}>
                     <IconClose />
@@ -45,8 +67,13 @@ export const ModalConfirmation = ({ handleCitationSave, handleStay, active }) =>
 }
 
 export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCitation, handleModalClose, active, modalMode = 'citation', citationId }) => {
+    const ref = useRef(null)
+    useEffect(() => {
+        focusElement(ref.current)
+    }, [active, ref])
+
     return (
-        <div className={`${active ? 'modal-active' : ''} modal-outer-container `}>
+        <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <div className="modal-inner-container">
                 <ButtonIcon className="modal-close-icon" onClick={handleModalClose} >
                     <IconClose />
@@ -59,10 +86,7 @@ export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCi
                         Fortryd
                     </Button>
                     <Button className="btn-danger" onClick={() => {
-                        modalMode === 'citation'
-                            ? handleModalDeleteCitation(citationId)
-                            : handleModalDeleteBibliography()
-                        handleModalClose()
+                      handleModalClose()
                     }}>
                         {`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}
                     </Button>
