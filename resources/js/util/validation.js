@@ -68,14 +68,18 @@ export function validateSection (section, citationState) {
                 }
                 return false
 
-        case COMPONENT_TYPES.INPUT_FIELD_CHECKBOX.name:
-            const { input, isChecked } = citationState[section.keyName]
+    case COMPONENT_TYPES.INPUT_FIELD_CHECKBOX.name:
+        // This is hardcoded for our one use case at the moment.
+        const { fields, checkboxes } = citationState[section.keyName]
 
-            if (isChecked || input.length > 0) return true
-            
-            return false
-        default:
-            console.warn(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
-            return false
+        const input = fields.FIELD_PUBLISHER_NAME
+        const isChecked = checkboxes.FIELD_AUTHOR_AND_PUBLISHER
+
+        if (isChecked || input.length > 0) return true
+
+        return false
+    default:
+        console.warn(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
+        return false
     }
 }

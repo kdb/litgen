@@ -534,7 +534,8 @@ const SECTION_REPORT = {
         }
     ],
     render: function (data) {
-        // TEMP
+        return (data.FIELD_REPORT_NUMBER ? ' (' + data.FIELD_REPORT_NUMBER + ')' : '') +
+            (data.FIELD_REPORT_TYPE ? ' [' + data.FIELD_REPORT_TYPE + ']' : '')
     }
 }
 
@@ -586,15 +587,18 @@ const SECTION_PUBLISHER_EDITOR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD_CHECKBOX,
     className: `section-publisher`,
     title: "Forlag / Udgiver",
-    keyName: "SECTION_PUBLISHER__EDITOR",
+    keyName: "SECTION_PUBLISHER_EDITOR",
     fields: [
         {
-            field: FIELD_AUTHOR_AND_PUBLISHER,
+            field: FIELD_PUBLISHER_NAME,
             required: true
         }
     ],
+    checkboxes: [
+        FIELD_AUTHOR_AND_PUBLISHER
+    ],
     render: function (data) {
-        // TEMP
+        return data.checkboxes.FIELD_AUTHOR_AND_PUBLISHER ? '' : data.fields.FIELD_PUBLISHER_NAME
     }
 };
 

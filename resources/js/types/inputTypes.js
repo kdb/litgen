@@ -51,50 +51,79 @@ const InputFieldType = (props) => {
 
 const InputFieldCheckboxType = (props) => {
     const { onStateUpdate, initialState, section } = props
-    const { fields } = section
+    const { fields, checkboxes } = section
     const { field, required } = fields[0]
 
-    const [isChecked, setChecked] = useState(false)
-    const [state, setState] = useState("")
+    const fieldInputs = fields.reduce((acc, element) => {
+        acc[element.field.keyName] = ''
+        return acc
+    }, {})
+    const fieldCheckbox = checkboxes.reduce((acc, element) => {
+        acc[element.keyName] = false
+        return acc
+    }, {})
+
+    const defaultState = { fields: fieldInputs, checkboxes: fieldCheckbox }
+
+    const [state, setState] = useState(initialState || defaultState)
+
+    const handleInputChange = (keyName, value) => {
+        let newState = {
+            ...state,
+            fields: {
+                ...fieldInputs,
+                [keyName]: value
+            }
+        }
+
+        setState(newState)
+    }
+
+    const handleCheckboxChange = (key) => {
+        setState({
+            ...state,
+            checkboxes: {
+                ...fieldCheckbox,
+                [key]: !state.checkboxes[key]
+            }
+        })
+    }
+
 
     useEffect(() => {
-        onStateUpdate({
-            input: state,
-            isChecked
-        })
+        onStateUpdate(state)
     })
+
     const { id, name, label, placeholder, keyName } = field
-        return (
-            <div key={id}>
-                <div className="section-input">
-                    <Input
-                        required={required}
-                        id={keyName}
-                        label={name}
-                        disabled={isChecked}
-                        placeholder={placeholder}
-                        value={state}
-                        onChange={e => {
-                            setState(e.target.value)
-                        }}
-                        className={`test-${keyName}`}
-                    />
-                </div>
-                <div className="section-checkbox" style={{marginTop: "20px"}}>
-                    <label key={keyName} >
-                        <Checkbox
-                            checked={isChecked}
-                            key={field.keyName}
-                            onChange={() => setChecked(!isChecked)}
-                            className={'test-' + keyName}
-                        />
-                        {
-                            label
-                        }
-                    </label>
-                </div> 
+    return (
+        <div key={id}>
+            <div className="section-input">
+                <Input
+                    required={required}
+                    id={keyName}
+                    label={label}
+                    disabled={state.checkboxes[checkboxes[0].keyName]}
+                    placeholder={placeholder}
+                    value={state.fields[keyName]}
+                    onChange={(e) => handleInputChange(keyName, e.target.value)}
+                    className={`test-${keyName}`}
+                />
             </div>
-        )
+            <div className="section-checkbox" style={{marginTop: "20px"}}>
+                <label key={checkboxes[0].keyName} >
+                    <Checkbox
+                        checked={state.checkboxes[checkboxes[0].keyName]}
+                        key={checkboxes[0].keyName}
+                        onChange={() => handleCheckboxChange(checkboxes[0].keyName)}
+                        className={'test-' + checkboxes[0].keyName}
+                    />
+                    {
+                        checkboxes[0].label
+                    }
+                </label>
+            </div>
+        </div>
+    )
 }
 
 

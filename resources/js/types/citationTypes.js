@@ -858,12 +858,22 @@ const reportLiteratureType = {
         SECTION_MATERIAL_ID__false
 
     ],
-    render: function (data) {
-        // TEMP
-        return "TEMP"
+    render: function (citation) {
+        const publisher = sectionRender(SECTION_PUBLISHER_EDITOR, citation)
+        return joinNames(sectionRender(SECTION_AUTHOR__alias, citation)) + ' (' +
+            sectionRender(SECTION_RELEASE_DATE__year__true, citation)[3] + '). ' +
+            '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' +
+            sectionRender(SECTION_REPORT, citation) + '. ' +
+            (publisher ? publisher + '. ' : '') +
+            sectionRender(SECTION_MATERIAL_ID__false, citation);
     },
     sortKey: function (citation) {
-        // TEMP
+        const date = sectionRender(SECTION_RELEASE_DATE__year__true, citation)
+        const title = sectionRender(SECTION_TITLE, citation)
+        const author = joinNames(sectionRender(SECTION_AUTHOR__alias, citation))
+        return author ?
+            author + ' (' + date[0] + ') ' + title :
+            title + ' (' + date[0] + ')'
     }
 }
 

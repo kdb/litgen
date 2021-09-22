@@ -27,9 +27,6 @@ describe('movieType', () => {
             SECTION_MATERIAL_ID__url_false: {
                 FIELD_URL_OR_DB: '{url}'
             },
-            SECTION_ADDTIONAL_ANNOTATIONS: {
-            }
-
         }
 
         const citation = submitCitation(citationType, data)
@@ -104,9 +101,6 @@ describe('movieType', () => {
             SECTION_MATERIAL_ID__url_false: {
                 FIELD_URL_OR_DB: '{url}'
             },
-            SECTION_ADDTIONAL_ANNOTATIONS: {
-            }
-
         }
 
         const citation = submitCitation(citationType, data)
@@ -141,9 +135,6 @@ describe('movieType', () => {
             SECTION_MATERIAL_ID__url_false: {
                 FIELD_URL_OR_DB: '{url}'
             },
-            SECTION_ADDTIONAL_ANNOTATIONS: {
-            }
-
         }
 
         const citation = submitCitation(citationType, data)
