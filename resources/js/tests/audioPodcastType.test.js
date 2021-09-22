@@ -24,7 +24,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Vært). (s.d.). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Vært). (s.d.). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     it('renders simple case with date', () => {
@@ -52,7 +52,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Vært). ({år}, {dag}. {måned}). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Vært). ({år}, {dag}. {måned}). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     // Alle obligatoriske felter + producer og vært
@@ -83,7 +83,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer) & {efternavn}, {fornavnsinitialer}. (Vært). (s.d.). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer) & {efternavn}, {fornavnsinitialer}. (Vært). (s.d.). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     it('renders with producer and no host', () => {
@@ -115,7 +115,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer). (s.d.). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer). (s.d.). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     it('renders with multiple hosts', () => {
@@ -144,7 +144,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Vært) & {efternavn2}, {fornavnsinitialer2}. (Vært). (s.d.). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{efternavn}, {fornavnsinitialer}. (Vært) & {efternavn2}, {fornavnsinitialer2}. (Vært). (s.d.). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     it('renders with host and multiple producers', () => {
@@ -179,7 +179,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer), {producer efternavn2}, {producer fornavnsinitialer2}. (Producer) & {efternavn}, {fornavnsinitialer}. (Vært). (s.d.). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer), {producer efternavn2}, {producer fornavnsinitialer2}. (Producer) & {efternavn}, {fornavnsinitialer}. (Vært). (s.d.). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     // LIT-19
@@ -221,7 +221,7 @@ describe('audioPodcastType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer), {producer efternavn2}, {producer fornavnsinitialer2}. (Producer), {efternavn}, {fornavnsinitialer}. (Vært) & {efternavn2}, {fornavnsinitialer2}. (Vært). (s.d.). {titel} [Audiopodcast]. {publisher navn}. {url}')
+        expect(citationType.render(citation.data)).toEqual('{producer efternavn}, {producer fornavnsinitialer}. (Producer), {producer efternavn2}, {producer fornavnsinitialer2}. (Producer), {efternavn}, {fornavnsinitialer}. (Vært) & {efternavn2}, {fornavnsinitialer2}. (Vært). (s.d.). <i>{titel}</i> [Audiopodcast]. {publisher navn}. {url}')
     })
 
     it('supplies a sort key', () => {
