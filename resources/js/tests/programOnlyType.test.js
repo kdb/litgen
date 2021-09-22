@@ -44,8 +44,6 @@ describe('programOnly', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
                 }]
             },
-            SECTION_PRODUCER__false: {},
-            SECTION_PROGRAM_SCRIPT_WRITER: {},
             SECTION_VERSION__release_year: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
             },
@@ -214,8 +212,6 @@ describe('programOnly', () => {
                     FIELD_AUTHOR_FIRST_NAME: '{fornavnsinitialer}'
                 }]
             },
-            SECTION_PRODUCER__false: {},
-            SECTION_PROGRAM_SCRIPT_WRITER: {},
             SECTION_VERSION__release_year: {
                 FIELD_PUBLICATION_YEAR_RELEASE: '{år}'
             },
