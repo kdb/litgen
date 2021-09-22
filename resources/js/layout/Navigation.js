@@ -90,7 +90,7 @@ const NavigationSection = (props) => {
                     const route = `/opret/${urlSlug}`
                     return (
                         <li key={urlSlug} className={`${currentRoute === route ? 'list-active' : ''}`}>
-                            <a onClick={(e) => {handleNavigation(e, route)}}>{formatTitle}</a>
+                            <button onClick={(e) => {handleNavigation(e, route)}}>{formatTitle}</button>
                             {
                                 currentRoute === route && <ButtonIcon 
                                 aria-label="Luk kilde side" 

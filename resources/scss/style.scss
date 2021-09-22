@@ -107,7 +107,7 @@
 
   > li.list-active {
     background-color: $main-color;
-    > a {
+    > button {
       color: $text-light-color;
     }
   }
@@ -119,7 +119,7 @@
     align-items: center;
     justify-content: space-between;
 
-    > a {
+    > button {
       font-size: $s;
       font-weight: 600;
       color: $main-color;
