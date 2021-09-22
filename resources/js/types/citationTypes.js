@@ -7,6 +7,7 @@ const {
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__unknown_anonymous,
+    SECTION_AUTHOR__alias,
     SECTION_VERSION__edition_release,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
@@ -20,6 +21,7 @@ const {
     SECTION_TITLE_ORIGINAL_LANGUAGE,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
+    SECTION_PUBLISHER_EDITOR,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_false,
@@ -28,6 +30,7 @@ const {
     SECTION_PUBLISHER_PERSONS,
     SECTION_PUBLISHER_PERSONS__name,
     SECTION_MATERIAL_ID,
+    SECTION_MATERIAL_ID__false,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
     SECTION_MATERIAL_ID__all_true,
@@ -82,7 +85,8 @@ const {
     SECTION_NAME_OF_PODCAST,
     SECTION_HOST,
     SECTION_TITLE_serie,
-    SECTION_TYPE_OF_RECORDINGS
+    SECTION_TYPE_OF_RECORDINGS,
+    SECTION_REPORT
 } = SECTIONS_TYPES
 
 const {
@@ -101,6 +105,7 @@ const {
     MATERIAL_SOUNDBOOK,
     MATERIAL_MUSIC,
     MATERIAL_WEBSITE,
+    MATERIAL_REPORT,
     MATERIAL_CARTOON_SERIE,
     MATERIAL_CHILDREN_BOOK,
     MATERIAL_ARTWORK,
@@ -834,6 +839,45 @@ const websiteInterviewType = {
     sortKey: websiteBlogPostType.sortKey
 }
 
+
+const reportLiteratureType = {
+    id: '20',
+    formatTitle: 'Rapport / Grå litteratur',
+    type: 'report',
+    urlSlug: 'rapport-og-grå-litteratur',
+    materialTitle: 'Rapport / Grå litteratur',
+    materialType: MATERIAL_REPORT,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_TITLE,
+        SECTION_AUTHOR__alias,
+        SECTION_RELEASE_DATE__year__true,
+        SECTION_REPORT,
+        SECTION_PUBLISHER_EDITOR,
+        SECTION_MATERIAL_ID__false
+
+    ],
+    render: function (citation) {
+        const publisher = sectionRender(SECTION_PUBLISHER_EDITOR, citation)
+        return joinNames(sectionRender(SECTION_AUTHOR__alias, citation)) + ' (' +
+            sectionRender(SECTION_RELEASE_DATE__year__true, citation)[3] + '). ' +
+            '<i>' + sectionRender(SECTION_TITLE, citation) + '</i>' +
+            sectionRender(SECTION_REPORT, citation) + '. ' +
+            (publisher ? publisher + '. ' : '') +
+            sectionRender(SECTION_MATERIAL_ID__false, citation);
+    },
+    sortKey: function (citation) {
+        const date = sectionRender(SECTION_RELEASE_DATE__year__true, citation)
+        const title = sectionRender(SECTION_TITLE, citation)
+        const author = joinNames(sectionRender(SECTION_AUTHOR__alias, citation))
+        return author ?
+            author + ' (' + date[0] + ') ' + title :
+            title + ' (' + date[0] + ')'
+    }
+}
+
+
 const movieType = {
     id: '24',
     formatTitle: 'Film',
@@ -1420,6 +1464,7 @@ const citationTypes = [
     websiteOtherformatType,
     websiteReviewType,
     websiteInterviewType,
+    reportLiteratureType,
     movieType,
     onlineRecordingsType,
     audiobookType,

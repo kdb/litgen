@@ -39,6 +39,7 @@ const {
     FIELD_AUTHOR_ANONYMOUS,
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
+    FIELD_AUTHOR_AND_PUBLISHER,
     FIELD_EDITOR_FIRST_NAME,
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
@@ -79,6 +80,8 @@ const {
     FIELD_TYPE_OF_RECORDINGS,
     FIELD_NAME_OF_SITE,
     FIELD_NAME_OF_PUBLISHER,
+    FIELD_REPORT_NUMBER,
+    FIELD_REPORT_TYPE
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -318,6 +321,25 @@ const SECTION_AUTHOR__unknown_anonymous = {
     }
 }
 
+const SECTION_AUTHOR__alias = {
+    ...SECTION_AUTHOR__base,
+    keyName: "SECTION_AUTHOR__alias",
+    fields: [
+        {
+            field: FIELD_AUTHOR_LAST_NAME,
+            required: true
+        },
+        {
+            field: FIELD_AUTHOR_FIRST_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_ALIAS,
+    ],
+    render: SECTION_AUTHOR__all_true.render
+}
+
 
 // ----------------------------------------------------------------
 
@@ -493,6 +515,31 @@ const SECTION_VERSION__releaseyear_orginalyear = {
     }
 }
 
+
+// ----------------------------------------------------------------
+
+const SECTION_REPORT = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: `section-2-col`,
+    title: "Detaljer om rapporten",
+    keyName: "SECTION_REPORT",
+    fields: [
+        {
+            field: FIELD_REPORT_NUMBER,
+            required: false
+        },
+        {
+            field: FIELD_REPORT_TYPE,
+            required: false
+        }
+    ],
+    render: function (data) {
+        return (data.FIELD_REPORT_NUMBER ? ' (' + data.FIELD_REPORT_NUMBER + ')' : '') +
+            (data.FIELD_REPORT_TYPE ? ' [' + data.FIELD_REPORT_TYPE + ']' : '')
+    }
+}
+
+
 // ----------------------------------------------------------------
 const SECTION_PUBLISHER__base = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
@@ -535,6 +582,26 @@ const SECTION_PUBLISHER__name = {
     ],
     render: data => data.FIELD_PUBLISHER_NAME
 };
+
+const SECTION_PUBLISHER_EDITOR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD_CHECKBOX,
+    className: `section-publisher`,
+    title: "Forlag / Udgiver",
+    keyName: "SECTION_PUBLISHER_EDITOR",
+    fields: [
+        {
+            field: FIELD_PUBLISHER_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [
+        FIELD_AUTHOR_AND_PUBLISHER
+    ],
+    render: function (data) {
+        return data.checkboxes.FIELD_AUTHOR_AND_PUBLISHER ? '' : data.fields.FIELD_PUBLISHER_NAME
+    }
+};
+
 
 const SECTION_PUBLISHER__name__false = {
     ...SECTION_PUBLISHER__base,
@@ -853,6 +920,32 @@ const SECTION_MATERIAL_ID = {
     }
 }
 
+
+const SECTION_MATERIAL_ID__false = {
+    keyName: "SECTION_MATERIAL_ID__false",
+    componentType: COMPONENT_TYPES.INPUT_TOGGLE_FIELD,
+    className: `section-material-id`,
+    title: "URL, databasenavn eller DOI",
+    fields: [
+        {
+            field: FIELD_URL_OR_DB,
+            required: false
+        },
+        {
+            field: FIELD_DOI,
+            required: false
+        }
+    ],
+    render: function(data) {
+        if (data.toggleIndex != 1) {
+            return data.FIELD_URL_OR_DB
+        }
+        else
+        {
+            return data.FIELD_DOI
+        }
+    }
+}
 
 const SECTION_MATERIAL_ID__url_false = {
     keyName: "SECTION_MATERIAL_ID__url_false",
@@ -1934,6 +2027,7 @@ export const SECTIONS_TYPES = {
     SECTION_AUTHOR__thesis,
     SECTION_AUTHOR__bookPart_part,
     SECTION_AUTHOR__unknown_anonymous,
+    SECTION_AUTHOR__alias,
     SECTION_VERSION__edition_release,
     SECTION_VERSION,
     SECTION_VERSION__release_year,
@@ -1947,6 +2041,7 @@ export const SECTIONS_TYPES = {
     SECTION_TITLE_ORIGINAL_LANGUAGE,
     SECTION_PART_TITLE__bookPart,
     SECTION_PUBLISHER,
+    SECTION_PUBLISHER_EDITOR,
     SECTION_PUBLISHER__eBook,
     SECTION_PUBLISHER__thesis,
     SECTION_PUBLISHER__all_false,
@@ -1955,6 +2050,7 @@ export const SECTIONS_TYPES = {
     SECTION_PUBLISHER_PERSONS,
     SECTION_PUBLISHER_PERSONS__name,
     SECTION_MATERIAL_ID,
+    SECTION_MATERIAL_ID__false,
     SECTION_MATERIAL_ID__url_false,
     SECTION_MATERIAL_ID__url_true,
     SECTION_MATERIAL_ID__all_true,
@@ -2009,4 +2105,5 @@ export const SECTIONS_TYPES = {
     SECTION_HOST,
     SECTION_TITLE_serie,
     SECTION_TYPE_OF_RECORDINGS,
+    SECTION_REPORT,
 }

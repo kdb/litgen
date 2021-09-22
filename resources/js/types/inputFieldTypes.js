@@ -356,6 +356,15 @@ const FIELD_AUTHOR_EDITOR = {
     placeholder: null
 }
 
+const FIELD_AUTHOR_AND_PUBLISHER = {
+    id: uuidv4(),
+    keyName: "FIELD_AUTHOR_AND_PUBLISHER",
+    fieldType: "checkbox",
+    name: "Navn",
+    label: "Forfatter & Forlag / Udgiver identisk",
+    placeholder: null
+}
+
 //--------------------------------------------------------------
 
 const FIELD_MOVIE_PRODUCTION_NAME = {
@@ -674,6 +683,23 @@ const FIELD_NAME_OF_PUBLISHER = {
     label: "Navn på forlag",
 }
 
+const FIELD_REPORT_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_REPORT_NUMBER",
+    fieldType: "input",
+    name: null,
+    label: "Rapport nummer",
+    placeholder: null
+}
+
+const FIELD_REPORT_TYPE = {
+    id: uuidv4(),
+    keyName: "FIELD_REPORT_TYPE",
+    fieldType: "input",
+    name: null,
+    label: "Type",
+    placeholder: null
+}
 
 
 export const INPUT_FIELD_TYPES = {
@@ -710,6 +736,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_AUTHOR_ANONYMOUS,
     FIELD_AUTHOR_ANONYMOUS_PART,
     FIELD_AUTHOR_EDITOR,
+    FIELD_AUTHOR_AND_PUBLISHER,
     FIELD_EDITOR_FIRST_NAME,
     FIELD_EDITOR_LAST_NAME,
     FIELD_NAME_SECTION_OR_APPENDIX,
@@ -749,5 +776,7 @@ export const INPUT_FIELD_TYPES = {
     FIELD_NAME_PODCAST,
     FIELD_NAME_OF_PUBLISHER,
     FIELD_PODCAST_ONLY_PRODUCER,
-    FIELD_NAME_OF_SITE
+    FIELD_NAME_OF_SITE,
+    FIELD_REPORT_NUMBER,
+    FIELD_REPORT_TYPE
 }

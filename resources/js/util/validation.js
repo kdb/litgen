@@ -54,11 +54,11 @@ export function validateSection (section, citationState) {
             return false
 
         case COMPONENT_TYPES.INPUT_TOGGLE_FIELD.name:
-                if (section.fields[0].required) {
+                return section.fields.every(field => {
+                    if (!field.required) return true
                     const citationStateSection = citationState[section.keyName]
                     return Boolean(citationStateSection[citationStateSection.currentKeyName])
-                }
-                return false;
+                })
 
         case COMPONENT_TYPES.INPUT_DROPDOWN.name:
                 const selectedDropdownItem = citationState[section.keyName]
@@ -67,8 +67,19 @@ export function validateSection (section, citationState) {
                     return true
                 }
                 return false
-        default:
-            console.warn(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
-            return false
+
+    case COMPONENT_TYPES.INPUT_FIELD_CHECKBOX.name:
+        // This is hardcoded for our one use case at the moment.
+        const { fields, checkboxes } = citationState[section.keyName]
+
+        const input = fields.FIELD_PUBLISHER_NAME
+        const isChecked = checkboxes.FIELD_AUTHOR_AND_PUBLISHER
+
+        if (isChecked || input.length > 0) return true
+
+        return false
+    default:
+        console.warn(`Couldn't validate section because componentType ${section.componentType.name} doesn't exist`);
+        return false
     }
 }
