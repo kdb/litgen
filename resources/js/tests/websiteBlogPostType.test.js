@@ -189,7 +189,7 @@ describe('websiteBlogPostType', () => {
         }
 
         const citation = submitCitation(citationType, data)
-        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). {titel}. <i>{site navn}</i>. Lokaliseret den {access dag}.{access måned} {access år} på {url}')
+        expect(citationType.render(citation.data)).toEqual('{forfatterefternavn}, {fornavns initialer}. ({pub år}, {pub dag}. {pub måned}). {titel}. <i>{site navn}</i>. Lokaliseret den {access dag}. {access måned} {access år} på {url}')
     })
 
     it('supplies a sort key', () => {
