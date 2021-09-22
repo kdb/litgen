@@ -731,15 +731,6 @@ const websiteInformationType = {
     render: citation => websiteRender(citation, null),
 }
 
-const websitePressReleaseType = {
-    id: '15',
-    type: 'websitePressRelease',
-    urlSlug: 'webside-pressemeddelse',
-    materialTitle: 'Pressemeddelse',
-    ...website_BASE,
-    render: citation => websiteRender(citation, 'Pressemeddelelse'),
-}
-
 const websiteWikipediaRender = (citation, type) => {
     const date = sectionRender(SECTION_PUBLICATION_DATE, citation)
     let author = joinNames(sectionRender(SECTION_AUTHOR__unknown_anonymous, citation))
@@ -1459,7 +1450,6 @@ const citationTypes = [
     websiteBlogPostType,
     websiteBlogCommentType,
     websiteInformationType,
-    websitePressReleaseType,
     websiteWikipediaArticleType,
     websiteOtherformatType,
     websiteReviewType,
