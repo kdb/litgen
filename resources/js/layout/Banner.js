@@ -112,6 +112,7 @@ const bannerDescriptions = {
     programSerie: programDescription,
     journalType: journalDescription,
     journalOnlineType: journalDescription,
+    report: `"Rapport/Grå litterature" bruges til at oprette referencer til rapporter f.eks. forskningsrapporter, rapporter fra myndigheder og tekniske rapporter. Derudover kan du bruge skabelonen til at oprette referencer til andre typer grå litteratur som f.eks. pressemeddelelser.`,
     newspaper: `‘Avis’ kan bruges til at oprette referencer til artikler i aviser. Brug ‘Avis’ uanset om der refereres til den trykte udgave eller online udgaven f.eks. en artikel på politiken.dk.`,
     movieType: `‘Film’ kan bruges til at oprette referencer til f.eks. spillefilm, kortfilm eller dokumentarfilm.`,
     onlineRecordingsType: `‘Online optagelse’ kan bruges til at oprette referencer til f.eks. YouTube-videoer og vlogs.`,
