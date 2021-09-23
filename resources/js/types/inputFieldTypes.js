@@ -689,8 +689,8 @@ const FIELD_REPORT_NUMBER = {
     fieldType: "input",
     name: null,
     label: "Rapportnummer",
-    placeholder: null
-}
+    placeholder: "NHI Publication Nr. 18-2424",
+};
 
 const FIELD_REPORT_TYPE = {
     id: uuidv4(),
@@ -698,8 +698,8 @@ const FIELD_REPORT_TYPE = {
     fieldType: "input",
     name: null,
     label: "Type",
-    placeholder: null
-}
+    placeholder: "pressemeddelelse",
+};
 
 
 export const INPUT_FIELD_TYPES = {
