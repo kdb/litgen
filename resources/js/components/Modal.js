@@ -86,7 +86,10 @@ export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCi
                         Fortryd
                     </Button>
                     <Button className="btn-danger" onClick={() => {
-                      handleModalClose()
+                        modalMode === 'citation'
+                            ? handleModalDeleteCitation(citationId)
+                            : handleModalDeleteBibliography()
+                        handleModalClose()
                     }}>
                         {`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}
                     </Button>
