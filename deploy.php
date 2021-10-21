@@ -9,7 +9,7 @@ require 'vendor/deployer/recipes/recipe/rsync.php';
 set('application', 'litgen');
 
 // Project repository
-set('repository', 'git@github.com:reload/litgen.git');
+set('repository', 'git@github.com:kdb/litgen.git');
 
 // Default stage to deplay.
 set('default_stage', 'staging');
