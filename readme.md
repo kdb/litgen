@@ -9,11 +9,13 @@ Codebase for http://litteraturlisteautomaten.dk/
 
 ## Development
 
-1. Run `composer install`.
-2. Run `npm install`.
-3. Serve the site with `php -S 0.0.0.0:8000 -t public/`.
-4. Run `npm run watch`.
-5. Browse at http://localhost:8000/
+1. Ensure storage is owned by the `www-data` user in the php
+   container: `sudo chown 33:33 -R storage`.
+2. Run `docker-compose up`.
+3. Run `docker-compose exec php composer install` to install PHP
+   dependencies.
+4. Run `docker-compose port web 80` to get the port assigned by docker
+   and visit `localhost:<port>`
 
 ## Deployment
 
