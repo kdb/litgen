@@ -1,5 +1,5 @@
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from 'react-dom/client';
 import { BrowserRouter as Router } from "react-router-dom";
 
 import { Provider } from 'react-redux'
@@ -17,7 +17,8 @@ import '../scss/style.scss';
 import rootReducer from './store/reducers/rootReducer'
 import { version, migrations } from './store/migrations'
 
-const root = document.getElementById("AppRoot")
+const container = document.getElementById("AppRoot")
+const root = createRoot(container)
 const persistConfig = {
     key: 'root',
     storage,
@@ -30,12 +31,15 @@ const persistedReducer = persistReducer(persistConfig, rootReducer)
 const store = createStore(persistedReducer, composeWithDevTools())
 const persistor = persistStore(store)
 
-ReactDOM.render(
+root.render(
   <Router>
-      <Provider store={store}>
-        <PersistGate loading={null} persistor={persistor}>
-          <App />
-        </PersistGate>
-     </Provider>
+    <Provider store={store}>
+      <PersistGate loading={null} persistor={persistor}>
+        <App />
+      </PersistGate>
+  </Provider>
   </Router>
-, root);
+)
+
+  
+
