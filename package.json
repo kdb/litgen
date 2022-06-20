@@ -47,7 +47,7 @@
     "enzyme": "^3.10.0",
     "enzyme-adapter-react-16": "^1.14.0",
     "file-loader": "^4.0.0",
-    "html-loader": "^0.5.5",
+    "html-loader": "^3.1.2",
     "img-loader": "^4.0.0",
     "jest": "^28.1.1",
     "mini-css-extract-plugin": "^0.8.0",
