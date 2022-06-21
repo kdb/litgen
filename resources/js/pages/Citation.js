@@ -9,7 +9,7 @@ import { saveCitation } from '../store/actions/actionsCitation'
 import { connect } from 'react-redux'
 
 import citationTypes from '../types/citationTypes'
-import uuidv4 from 'uuid/v4'
+import { v4 as uuidv4 } from 'uuid';
 
 import { Sections } from '../types/sectionsTypes'
 
