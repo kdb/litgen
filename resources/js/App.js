@@ -1,5 +1,7 @@
 import React from 'react'
 import { Route, Switch, withRouter } from "react-router-dom";
+import { CompatRoute } from "react-router-dom-v5-compat";
+
 
 import Header from './layout/Header'
 import Footer from './layout/Footer'
@@ -23,10 +25,10 @@ const App = function({ location }) {
                 <Navigation />
                 <main className="main-routes">
                     <Switch>
-                        <Route path="/" exact component={Home} />
-                        <Route path="/opret/:type" component={Citation} />
-                        <Route path="/rediger/:id" component={Citation} />
-                        <Route component={Page404}/>
+                        <CompatRoute path="/" exact element={Home} />
+                        <CompatRoute path="/opret/:type" element={Citation} />
+                        <CompatRoute path="/rediger/:id" element={Citation} />
+                        <CompatRoute element={Page404}/>
                     </Switch>
                 </main>
                 <Popout />
