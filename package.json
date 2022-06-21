@@ -64,7 +64,7 @@
     "rc-checkbox": "^2.3.2",
     "react-copy-html-to-clipboard": "^6.0.4",
     "react-helmet": "^5.2.1",
-    "react-redux": "^7.1.0",
+    "react-redux": "^8.0.2",
     "react-router-dom": "^5.1.2",
     "react-select": "^3.0.8",
     "react-toggle": "^4.1.2",
