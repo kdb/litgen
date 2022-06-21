@@ -1,6 +1,7 @@
 import React from "react";
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter as Router } from "react-router-dom";
+import { CompatRouter } from "react-router-dom-v5-compat";
 
 import { Provider } from 'react-redux'
 import { createStore } from 'redux'
@@ -33,11 +34,13 @@ const persistor = persistStore(store)
 
 root.render(
   <Router>
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <App />
-      </PersistGate>
-  </Provider>
+    <CompatRouter>
+      <Provider store={store}>
+        <PersistGate loading={null} persistor={persistor}>
+          <App />
+        </PersistGate>
+      </Provider>
+    </CompatRouter>
   </Router>
 )
 
