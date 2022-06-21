@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import Select from "react-select";
 
 function createOptionItem(item, index) {
@@ -23,14 +24,14 @@ function sortByLabel(a, b) {
 const Banner = ({
     citationType,
     materialType,
-    history,
-    match,
+    navigate,
     bibliography
 }) => {
     const options = materialType.map(createOptionItem).sort(sortByLabel);
 
-    const paramSlugType = match.params.type;
-    const paramSlugId = match.params.id;
+    const { type, id } = useParams();
+    const paramSlugType = type;
+    const paramSlugId = id;
 
     const startValue = paramSlugType
         ? materiale => materiale.urlSlug === paramSlugType
@@ -64,7 +65,7 @@ const Banner = ({
                         options={options}
                         value={seletedFormat}
                         onChange={e => {
-                            history.push(`/opret/${e.urlSlug}`);
+                            navigate(`/opret/${e.urlSlug}`);
                         }}
                         className="react-select-container"
                     />

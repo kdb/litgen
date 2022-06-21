@@ -18,12 +18,14 @@ export const getCitationType = (slug) => {
 
 export const submitCitation = (citationType, data) => {
     const {urlSlug} = citationType
-    const match = {params: {type: urlSlug, id: null}}, bibliography = [], history = {location: {'pathname': ''}, push: () => {}}
+    const match = {params: {type: urlSlug, id: null}}, bibliography = [], navigate = {location: {'pathname': ''}, push: () => {}}
+    console.log(match);
+    
     let citation
     const saveCitation = (state) => {
         citation = state
     }
-    const wrapper = mount(<Citation saveCitation={saveCitation} match={match} bibliography={bibliography} history={history}/>);
+    const wrapper = mount(<Citation saveCitation={saveCitation} match={match} bibliography={bibliography} navigate={navigate}/>);
 
     const sectionsByName = {}
     citationType.sections.forEach(section => {
