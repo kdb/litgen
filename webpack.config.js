@@ -75,9 +75,11 @@ if (process.env.NODE_ENV == 'development') {
     config.devtool = 'source-map'
 
     config.devServer = {
+        static: {
+            directory: "./public", // Which root-folder devServer should serve
+            watch: true,
+        },
         historyApiFallback: true,
-        contentBase: './public', // Which root-folder devServer should serve
-        watchContentBase: true,
         hot: true,
         stats: {
             assets: false,
