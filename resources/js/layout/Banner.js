@@ -43,7 +43,7 @@ const Banner = ({
     const ref = useRef();
 
     useEffect(() => {
-        if (ref.current) {
+        if (ref.current && ref.current.select && ref.current.select.inputRef) {
             const elem = ref.current.select.inputRef;
             elem.setAttribute("aria-label", "Vælger til kildens materialetype");
         }
