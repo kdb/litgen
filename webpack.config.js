@@ -65,9 +65,10 @@ const config = {
         ]
     },
     plugins: [
-        new CopyPlugin([
+        new CopyPlugin({
+            patterns: [
             { from: 'resources/img/favicons', to: 'img/favicons' }
-          ]),
+          ]}),
     ]
 }
 
