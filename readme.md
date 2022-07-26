@@ -5,9 +5,21 @@ Codebase for http://litteraturlisteautomaten.dk/
 ## Requirements
 
 -   Make sure you run a php version 7.2 or newer.
--   Minimum Node 14.15.0 (nvm install 14.15.0 && nvm use 14.15.0)
+-   Node version 14.15.0 or newer (nvm install 14.15.0 && nvm use 14.15.0)
 
 ## Development
+
+### Docker setup
+
+1. Ensure storage is owned by the `www-data` user in the php
+   container: `sudo chown 33:33 -R storage`.
+2. Run `docker-compose up`.
+3. Run `docker-compose exec php composer install` to install PHP
+   dependencies.
+4. Run `docker-compose port web 80` to get the port assigned by docker
+   and visit `localhost:<port>`
+
+### No-docker setup
 
 1. Run `composer install`.
 2. Run `npm install`.
@@ -18,14 +30,13 @@ Codebase for http://litteraturlisteautomaten.dk/
 `npm run watch` command everytime you make changes to your code.
 This should be addressed and fixed in the future.
 
-## Optional development setup
+### Optional development setup
 
 There is a .nvmrc file in the repository. This file lets developers
 that have set up Node Version Manager to automatically switch to
-the project specific Node version (based on the .nvmrc file content).
-Since there is a need to use a specific node version in this project,
-we introduce the file here.
-
+the project specific Node version upon entering the project folder
+(based on the .nvmrc file content). Since there is a need to use a
+specific node version in this project, we introduce the file here.
 If you would like to set up your Node Version Manager, please follow
 this article at:
 https://www.richardhuf.com.au/using-node-version-manager-and-nvmrc-to-automatically-switch-node-versions-per-project/
