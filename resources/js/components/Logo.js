@@ -1,13 +1,13 @@
 import React from 'react'
-import { useHistory } from 'react-router-dom'
+import { useNavigate } from "react-router-dom";
 import { IconLogoBurger } from './Icons'
 
 const Logo = ({ color = "text-color-light" }) => {
-    const history = useHistory()
+    const navigate = useNavigate();
 
     const handleClick = (e) => {
         e.preventDefault()
-        history.push("/")
+        navigate("/")
     }
 
     return (

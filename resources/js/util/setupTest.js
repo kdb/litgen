@@ -1,8 +1,4 @@
 
-// Setup enzyme for React.
-import { configure } from 'enzyme';
-import Adapter from 'enzyme-adapter-react-16';
-
 // Kill a warning.
 console.warn = jest.fn((string) => {
     if (!string.match(/^Warning: componentWill(ReceiveProps|Mount) has been renamed/)) {
@@ -11,4 +7,12 @@ console.warn = jest.fn((string) => {
     }
 });
 
-configure({ adapter: new Adapter() });
+// The uuid package uses crypto, which isn't defined per default in
+// jsdom. So polyfill it.
+const crypto = require('crypto');
+
+Object.defineProperty(global.self, 'crypto', {
+  value: {
+    getRandomValues: arr => crypto.randomBytes(arr.length)
+  }
+});

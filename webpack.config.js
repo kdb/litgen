@@ -6,6 +6,14 @@ const webpack = require('webpack')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
 const CopyPlugin = require('copy-webpack-plugin');
 
+// Environment
+let isProd = false;
+if(process.env.NODE_ENV == 'development'){
+    isProd = false;
+}else{
+    isProd = true
+}
+
 /* ------------------------------------------------------ */
 // COMMON
 
@@ -19,6 +27,7 @@ const config = {
         publicPath: '/',
         filename: 'js/bundle.js'
     },
+    devtool: isProd ? false : 'source-map',
     module: {
         rules: [
             {
@@ -34,7 +43,7 @@ const config = {
             },
             {
                 test: /\.(scss|sass|css)$/,
-                use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader']
+                use: ['css-loader', 'sass-loader']
             },
             {
                 test: /\.html$/,
@@ -56,15 +65,10 @@ const config = {
         ]
     },
     plugins: [
-        new MiniCssExtractPlugin({
-            // Options similar to the same options in webpackOptions.output
-            // both options are optional
-            filename: 'css/[name].css',
-            chunkFilename: 'css/[id].css'
-        }),
-        new CopyPlugin([
+        new CopyPlugin({
+            patterns: [
             { from: 'resources/img/favicons', to: 'img/favicons' }
-          ]),
+          ]}),
     ]
 }
 
@@ -72,12 +76,12 @@ const config = {
 // DEVELOPMENT
 
 if (process.env.NODE_ENV == 'development') {
-    config.devtool = 'source-map'
-
     config.devServer = {
+        static: {
+            directory: "./public", // Which root-folder devServer should serve
+            watch: true,
+        },
         historyApiFallback: true,
-        contentBase: './public', // Which root-folder devServer should serve
-        watchContentBase: true,
         hot: true,
         stats: {
             assets: false,

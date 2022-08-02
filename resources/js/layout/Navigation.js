@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Link, useHistory, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import { IconFoldout, IconClose } from '../components/Icons'
 import { ButtonIcon } from '../components/Button'
@@ -63,16 +63,16 @@ Object.keys(menuSections).forEach(menuKey => {
 })
 
 const NavigationSection = (props) => {
-    const { section, toggleMenu, show, currentRoute, history } = props
+    const { section, toggleMenu, show, currentRoute, navigate } = props
 
     const handleClose = (e) => {
         e.preventDefault()
-        history.push("/")
+        navigate("/")
     }
 
     const handleNavigation = (e, route) => {
         e.preventDefault()
-        history.push(route)
+        navigate(route)
     }
 
     return (
@@ -108,7 +108,7 @@ const NavigationSection = (props) => {
 
 const Navigation = () => {
     const {pathname} = useLocation()
-    const history = useHistory()
+    const navigate = useNavigate();
     
     const initialState = {
         menuImagery: false,
@@ -148,7 +148,7 @@ const Navigation = () => {
                         toggleMenu={() => toggleNavMenu(section.id)}
                         show={state[section.id]}
                         currentRoute={currentRoute}
-                        history={history}
+                        navigate={navigate}
                     />
                 ))}
             </ul>

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
-import { motion } from "framer-motion"
+import { motion } from "framer-motion/dist/framer-motion"
 import { useDispatch, useSelector } from 'react-redux'
 import { setSurveyStatus } from '../store/actions/actionsPopout'
 

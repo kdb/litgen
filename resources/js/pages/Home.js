@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
-import { withRouter, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
-
+import { useNavigate } from "react-router-dom";
 import { IconPencil, IconTrash } from '../components/Icons'
 
 import HeroBackground from '../../img/heroillustration.svg'
@@ -16,7 +16,7 @@ import { removeCitation, removeBibliography } from '../store/actions/actionsCita
 import CopyToClipboard from 'react-copy-html-to-clipboard';
 import { ModalCopy, ModalDelete } from '../components/Modal'
 
-const BibliographyItem = ({ listItem,  history, handleDelete }) => {
+const BibliographyItem = ({ listItem,  navigate, handleDelete }) => {
     const { materialTitle, formatTitle, validation, data, id } = listItem
     const citationType = citationTypes.find(({type}) => type === listItem.type)
     const citationReference = citationType && citationType.render && citationType.render(data)
@@ -44,7 +44,7 @@ const BibliographyItem = ({ listItem,  history, handleDelete }) => {
                 )}
             </div>
             <div className='main-list-buttons'>
-                <ButtonIcon onClick={() => { history.push(`/rediger/${id}`) }} aria-label="Rediger reference">
+                <ButtonIcon onClick={() => { navigate(`/rediger/${id}`) }} aria-label="Rediger reference">
                     <IconPencil />
                 </ButtonIcon>
                 <ButtonIcon onClick={handleDelete} aria-label="Slet reference">
@@ -55,9 +55,9 @@ const BibliographyItem = ({ listItem,  history, handleDelete }) => {
     )
 }
 
-const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
+const Home = ({bibliography, removeCitation, removeBibliography}) => {
     const [state, setState] = useState({modalCopy: false, modalDelete: false, modalMode: null})
-
+    const navigate = useNavigate();
     const renderCitations = () => {
         const validCitations = Object.values(bibliography).filter(item => item.validation)
         const bibliographyFormatted = citationsSort(validCitations)
@@ -122,7 +122,7 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
                         <BibliographyItem
                             key={listItem.id}
                             listItem={listItem}
-                            history={history}
+                            navigate={navigate}
                             handleDelete={() => setModalOpen("modalDelete", "citation", listItem.id)}
                         />
                     ))}
@@ -141,4 +141,4 @@ const Home = ({bibliography, removeCitation, removeBibliography, history}) => {
 
 const mapStateToProps = ({reducerBibliography}) => ({bibliography: reducerBibliography})
 
-export default connect(mapStateToProps, { removeCitation, removeBibliography })(withRouter(Home))
+export default connect(mapStateToProps, { removeCitation, removeBibliography })(Home)

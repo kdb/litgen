@@ -1,26 +1,28 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { Helmet } from 'react-helmet'
-
 import Page404 from './Page404'
 import Button from '../components/Button'
 import { ModalConfirmation } from '../components/Modal'
-
 import { saveCitation } from '../store/actions/actionsCitation'
 import { connect } from 'react-redux'
-
 import citationTypes from '../types/citationTypes'
-import uuidv4 from 'uuid/v4'
-
+import { v4 as uuidv4 } from 'uuid';
 import { Sections } from '../types/sectionsTypes'
-
 import Banner from '../layout/Banner'
-
 import { validateCitations } from '../util/validation'
+import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom'
 
 export const Citation = (props) => {
-    const { match, saveCitation, bibliography, history } = props
-    const { type, id } = match.params
+    // const { match, saveCitation, bibliography, navigate } = props
+    // const { type, id } = match.params
     
+    const { saveCitation, bibliography } = props
+    const navigate = useNavigate();
+    
+    const location = useLocation();
+    // const match = useMatch(location.pathname);
+    const { type, id } = useParams();
+
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
 
@@ -69,7 +71,7 @@ export const Citation = (props) => {
             newCitationState.id = bibliography[id].id
         }
         saveCitation(newCitationState)
-        history.push('/')
+        navigate('/')
     }
 
     const handleButtonSave = () => {
@@ -85,10 +87,10 @@ export const Citation = (props) => {
     
     useEffect(() => {
         window.scrollTo(0,0)
-        if (match.path === "/opret/:type") {
+        if (location.pathname === "/opret/:type") {
             handleShowWarning(false)
         }
-    }, [match.url])
+    }, [location.pathname])
     const materialType = citationTypes
           .filter(({materialType}) => materialType === citationType.materialType)
           
@@ -99,8 +101,7 @@ export const Citation = (props) => {
                 <Banner
                     citationType={citationType}
                     materialType={materialType}
-                    match={match}
-                    history={history}
+                    navigate={navigate}
                     bibliography={bibliography}
                 />
             </div>
@@ -109,7 +110,7 @@ export const Citation = (props) => {
                     onStateUpdate={handleCitationChange}
                     citationType={citationType}
                     initialCitationState={citationState}
-                    pathname={history.location.pathname}
+                    pathname={location.pathname}
                 />
             </div>
             <div className="citation-cta">
