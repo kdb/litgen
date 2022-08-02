@@ -22,7 +22,6 @@ export const Citation = (props) => {
     const location = useLocation();
     // const match = useMatch(location.pathname);
     const { type, id } = useParams();
-    console.log(location); // problem is that match doesn't have type and id property
 
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
