@@ -27,7 +27,9 @@
     "moduleNameMapper": {
       "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/resources/js/util/mocks/fileMock.js",
       "\\.(css|less)$": "<rootDir>/resources/js/util/mocks/styleMock.js"
-    }
+    },
+    "transformIgnorePatterns": ["node_modules/(?!uuid/)"],
+    "testEnvironment": "jsdom"
   },
   "keywords": [],
   "author": "",
@@ -40,16 +42,16 @@
     "@babel/polyfill": "^7.12.1",
     "@babel/preset-env": "^7.18.9",
     "@babel/preset-react": "^7.18.6",
+    "@testing-library/react": "^13.3.0",
     "babel-loader": "^8.2.5",
     "clean-webpack-plugin": "^4.0.0",
     "copy-webpack-plugin": "^11.0.0",
     "css-loader": "^6.7.1",
-    "enzyme": "^3.11.0",
-    "enzyme-adapter-react-16": "^1.15.6",
     "file-loader": "^6.2.0",
     "html-loader": "^4.1.0",
     "img-loader": "^4.0.0",
     "jest": "^28.1.3",
+    "jest-environment-jsdom": "^28.1.3",
     "mini-css-extract-plugin": "^2.6.1",
     "node-sass": "^7.0.1",
     "react": "^18.2.0",

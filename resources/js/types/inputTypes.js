@@ -40,7 +40,7 @@ const InputFieldType = (props) => {
                                 [keyName]: e.target.value
                             })
                         }}
-                        className={`test-${keyName}`}
+                        data-testid={`field-${keyName}`}
                     />
                 </div>
             )
@@ -106,16 +106,17 @@ const InputFieldCheckboxType = (props) => {
                     placeholder={placeholder}
                     value={state.fields[keyName]}
                     onChange={(e) => handleInputChange(keyName, e.target.value)}
-                    className={`test-${keyName}`}
+                    data-testid={`field-${keyName}`}
                 />
             </div>
-            <div className="section-checkbox" style={{marginTop: "20px"}}>
+            <div className="section-checkbox" style={{ marginTop: "20px" }}>
                 <label key={checkboxes[0].keyName} >
                     <Checkbox
                         checked={state.checkboxes[checkboxes[0].keyName]}
                         key={checkboxes[0].keyName}
                         onChange={() => handleCheckboxChange(checkboxes[0].keyName)}
                         className={'test-' + checkboxes[0].keyName}
+                        data-testid={'checkbox-' + checkboxes[0].keyName}
                     />
                     {
                         checkboxes[0].label
@@ -221,7 +222,7 @@ const InputListType = (props) => {
                                                             placeholder={placeholder}
                                                             value={inputrow[keyName]}
                                                             onChange={(e) => handleInputChange(inputRowIndex, keyName, e.target.value)}
-                                                            className={'test-' + keyName + '-' + inputRowIndex}
+                                                            data-testid={'field-' + keyName + '-' + inputRowIndex}
                                                             aria-label={label}
                                                         />
                                                     </div>
@@ -243,10 +244,11 @@ const InputListType = (props) => {
                     <div>
                         {
                             state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") &&
-                                <label className='test-FIELD_AUTHOR_ALIAS'>
+                                <label>
                                     <Toggle
                                         checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
-                                        onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")} />
+                                        onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")}
+                                        data-testid='checkbox-FIELD_AUTHOR_ALIAS' />
                                     <span>Alias</span>
                                 </label>
                         }
@@ -267,7 +269,7 @@ const InputListType = (props) => {
                                     checked={state.checkboxes[field.keyName]}
                                     key={field.keyName}
                                     onChange={() => handleCheckboxChange(field.keyName)}
-                                    className={'test-' + field.keyName}
+                                    data-testid={'checkbox-' + field.keyName}
                                 />
                                 {
                                     field.label
@@ -320,13 +322,16 @@ const InputToggleType = (props) => {
                         })
                     }}
                     className={'test-' + keyName}
+                    data-testid={'field-' + keyName}
                 />
             }
             <label className="section-toggle-btn">
                 <Toggle
                     checked={Boolean(state.toggleIndex)}
-                    onChange={handleToggle} />
-                <span>Skift til { fields[Number(!state.toggleIndex)].field.label  }</span>
+                    onChange={handleToggle}
+                    data-testid={'toggle-' + section.keyName}
+                />
+                <span>Skift til {fields[Number(!state.toggleIndex)].field.label}</span>
             </label>
         </div>
     )

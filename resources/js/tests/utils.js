@@ -1,38 +1,54 @@
 import React from 'react';
 
-import { mount } from 'enzyme';
+import { cleanup, render, fireEvent, waitFor, screen, getByTestId, queryByTestId, getByRole } from '@testing-library/react'
 
 import citationTypes from '../types/citationTypes'
 
-import { INPUT_FIELD_TYPES } from '../types/inputFieldTypes'
 import { COMPONENT_TYPES } from '../types/inputTypes'
 
+// jsdom doesn't have window.scrollTo, so we'll mock it.
 window.scrollTo = jest.fn()
+
+// useNavigate and useLocation requires a router, but we're not testing those parts.
+const mockedUsedNavigate = jest.fn()
+// We'll update this mock with the required values in submitCitation.
+const mockedUsedParams = jest.fn()
+
+jest.mock('react-router-dom', () => ({
+    ...jest.requireActual('react-router-dom'),
+    useNavigate: () => mockedUsedNavigate,
+    useLocation: () => mockedUsedNavigate,
+    useParams: () => mockedUsedParams(),
+}))
 
 // Note that the braces means we're importing the unwrapped component.
 import { Citation } from '../pages/Citation'
 
 export const getCitationType = (slug) => {
-    return citationTypes.find(({urlSlug}) => urlSlug === slug)
+    return citationTypes.find(({ urlSlug }) => urlSlug === slug)
 }
 
 export const submitCitation = (citationType, data) => {
-    const {urlSlug} = citationType
-    const match = {params: {type: urlSlug, id: null}}, bibliography = [], navigate = {location: {'pathname': ''}, push: () => {}}
-    console.log(match);
-    
+    const { urlSlug } = citationType
+    const bibliography = []
+
+    mockedUsedParams.mockReturnValue({ type: urlSlug, id: null });
+
     let citation
     const saveCitation = (state) => {
         citation = state
     }
-    const wrapper = mount(<Citation saveCitation={saveCitation} match={match} bibliography={bibliography} navigate={navigate}/>);
+
+    // If called multiple times in a single test, we need to clean up before re-rendering.
+    cleanup()
+    render(<Citation saveCitation={saveCitation} bibliography={bibliography} />);
 
     const sectionsByName = {}
     citationType.sections.forEach(section => {
         sectionsByName[section.keyName] = section
     })
 
-    Object.keys(data).forEach(sectionName =>  {
+    Object.keys(data).forEach(sectionName => {
         if (!sectionsByName[sectionName]) {
             console.log('Unknown section ' + sectionName)
             return
@@ -46,97 +62,61 @@ export const submitCitation = (citationType, data) => {
         // implementation.
 
         //handleSection is the new implementation, the content of the if block is the old.
-        if (!handleSection(wrapper, sectionName, sectionsByName[sectionName], section)) {
-            // Handle input list component.
-            if (section.fields || section.checkboxes) {
-                if (section.fields) {
-                    // Click the add button to add enough rows to fill.
-                    for (var i = 1; i < section.fields.length; i++) {
-                        let addMore =  wrapper.find('.test-' + sectionName + ' .section-add-inputrow button')
-                        addMore.simulate('click')
-                    }
-                    // Handle InputToggleType toggle for alias.
-                    if (section.test_toggle) {
-                        const toggler = wrapper.find('.test-' + sectionName + ' Toggle input')
-                        toggler.simulate('change', { target: { value: true }})
-                    }
-                    Object.keys(section.fields).forEach(index => {
-                        Object.keys(section.fields[index]).forEach(fieldName => {
-                            populateInput(wrapper, sectionName, fieldName + '-' + index, section.fields[index][fieldName]);
-                        })
-                    })
-                }
-                if (section.checkboxes) {
-                    Object.keys(section.checkboxes).forEach(fieldName => {
-                        populateCheckbox(wrapper, sectionName, fieldName, section.checkboxes[fieldName]);
-                    })
-                }
-            }
-            // Handle input field type.
-            else {
-                Object.keys(section).forEach(fieldName => {
-                    // Handle InputToggleType toggle.
-                    if (fieldName == 'test_toggle') {
-                        const toggler = wrapper.find('.test-' + sectionName + ' Toggle input')
-                        toggler.simulate('change', { target: { value: true }})
-                    }
-                    else {
-                        populateInput(wrapper, sectionName, fieldName, section[fieldName]);
-                    }
-                })
-            }}
+        if (!handleSection(sectionName, sectionsByName[sectionName], section)) {
+            throw "Unknown section"
+        }
     })
 
     // Find the submit button and click it.
-    const submitButton = wrapper.find('.citation-cta button')
-    submitButton.simulate('click')
+    fireEvent.click(screen.getByRole('button', { name: /gem$/i }))
     if (!citation) {
         throw citationType + " didn't validate. Check the supplied data"
     }
     return citation
 }
 
-const populateInput = (wrapper, sectionName, fieldName, value) => {
-    // Use "input.{className}" in order to avoid hitting the
-    // Input component as well as the input element.
-    const element = wrapper.find('.test-' + sectionName + ' input.test-' + fieldName)
-    if (!element.exists()) {
-        console.log('Could not find .test-' + sectionName + ' input.test-' + fieldName)
-        return
-    }
-    element.simulate('change', { target: { value: value}})
-}
-
-const populateCheckbox = (wrapper, sectionName, fieldName, value) => {
-    // Use "input.{className}" in order to avoid hitting the
-    // Input component as well as the input element.
-    const element = wrapper.find('.test-' + sectionName + ' .test-' + fieldName + ' input')
-    if (!element.exists()) {
-        console.log('Could not find .test-' + sectionName + ' .test-' + fieldName + ' input')
-        return
-    }
-    element.simulate('change', { target: { value: value}})
-}
-
-// This is the new system. The old code relies only on the supplied test data to try and figure out
-// what fields and how to populate, while this also leans on the citation definitions, which makes it
-// smarter.
-const handleSection = (wrapper, sectionName, sectionType, section) => {
-    if (sectionType.componentType == COMPONENT_TYPES.INPUT_FIELD_CHECKBOX) {
-        const sectionWrapper = wrapper.find('.test-' + sectionName)
+const handleSection = (sectionName, sectionType, section) => {
+    if (sectionType.componentType == COMPONENT_TYPES.INPUT_LIST) {
+        const sectionContainer = screen.getByTestId('section-' + sectionName)
         if (section.fields) {
-            handleFields(sectionWrapper, sectionType.fields, section.fields)
+            handleMultipleFields(sectionContainer, sectionType.fields, section.fields)
+        }
+
+        if (section.checkboxes) {
+            handleCheckboxes(sectionContainer, sectionType.checkboxes, section.checkboxes)
+        }
+
+        return true
+    } else if (sectionType.componentType == COMPONENT_TYPES.INPUT_FIELD) {
+        const sectionContainer = screen.getByTestId('section-' + sectionName)
+        handleFields(sectionContainer, sectionType.fields, section)
+
+        return true
+    } else if (sectionType.componentType == COMPONENT_TYPES.INPUT_FIELD_CHECKBOX) {
+        const sectionContainer = screen.getByTestId('section-' + sectionName)
+        if (section.fields) {
+            handleFields(sectionContainer, sectionType.fields, section.fields)
         }
         if (section.checkboxes) {
-            handleCheckboxes(sectionWrapper, sectionType.checkboxes, section.checkboxes)
+            handleCheckboxes(sectionContainer, sectionType.checkboxes, section.checkboxes)
         }
+        return true
+    } else if (sectionType.componentType == COMPONENT_TYPES.INPUT_TOGGLE_FIELD) {
+        const sectionContainer = screen.getByTestId('section-' + sectionName)
+        const sectionValues = section
+        if (section.test_toggle) {
+            const toggle = getByTestId(sectionContainer, 'toggle-' + sectionName)
+            fireEvent.click(toggle)
+            delete sectionValues.test_toggle
+        }
+        handleFields(sectionContainer, sectionType.fields, sectionValues)
         return true
     }
 
     return false
 }
 
-const handleFields = (wrapper, fieldDefs, fields) => {
+const handleFields = (container, fieldDefs, fields) => {
     const fieldsByName = {}
     fieldDefs.forEach(field => {
         fieldsByName[field.field.keyName] = field.field
@@ -148,24 +128,41 @@ const handleFields = (wrapper, fieldDefs, fields) => {
             return
         }
 
-        handleField(wrapper, fieldsByName[fieldName], fields[fieldName])
+        handleField(container, fieldsByName[fieldName].keyName, fields[fieldName])
     })
 }
 
-// Todo: should look at fieldDef.fieldType to figure out the proper
-// handling of the field, but right now it only supports "input".
-const handleField = (wrapper, fieldDef, data) => {
-    // Use "input.{className}" in order to avoid hitting the Input
-    // component as well as the input element.
-    const element = wrapper.find('input.test-' + fieldDef.keyName)
-    if (!element.exists()) {
-        console.log('Could not find input.test-' + fieldDef.keyName)
-        return
-    }
-    element.simulate('change', { target: { value: data}})
+const handleMultipleFields = (container, fieldDefs, fields) => {
+    const fieldsByName = {}
+    fieldDefs.forEach(field => {
+        fieldsByName[field.field.keyName] = field.field
+    })
+
+    var index = 0
+    fields.forEach(field => {
+        Object.keys(field).forEach(fieldName => {
+            if (!fieldsByName[fieldName]) {
+                console.log('Unknown field ' + fieldName)
+                return
+            }
+
+            handleField(container, fieldsByName[fieldName].keyName + '-' + index, field[fieldName])
+        })
+        index++
+    })
 }
 
-const handleCheckboxes = (wrapper, checkboxesDef, checkboxes) => {
+const handleField = (container, keyName, data) => {
+    if (!queryByTestId(container, 'field-' + keyName)) {
+        // Try to add another row.
+        const addMore = getByRole(container, 'button', { name: /tilføj/i })
+        fireEvent.click(addMore)
+    }
+    const field = getByTestId(container, 'field-' + keyName)
+    fireEvent.change(field, { target: { value: data } })
+}
+
+const handleCheckboxes = (container, checkboxesDef, checkboxes) => {
     const checkboxesByName = {}
     checkboxesDef.forEach(checkbox => {
         checkboxesByName[checkbox.keyName] = checkbox
@@ -177,17 +174,11 @@ const handleCheckboxes = (wrapper, checkboxesDef, checkboxes) => {
             return
         }
 
-        handleCheckbox(wrapper, checkboxesByName[checkboxName], checkboxes[checkboxName])
+        handleCheckbox(container, checkboxesByName[checkboxName].keyName, checkboxes[checkboxName])
     })
 }
 
-const handleCheckbox = (wrapper, checkboxDef, data) => {
-    // Use "input.{className}" in order to avoid hitting the
-    // Input component as well as the input element.
-    const element = wrapper.find('.test-' + checkboxDef.keyName + ' input')
-    if (!element.exists()) {
-        console.log('Could not find .test-' + checkboxDef.keyName + ' input')
-        return
-    }
-    element.simulate('change', { target: { value: data}})
+const handleCheckbox = (container, keyName, data) => {
+    const field = getByTestId(container, 'checkbox-' + keyName)
+    fireEvent.click(field)
 }
