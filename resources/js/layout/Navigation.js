@@ -75,6 +75,7 @@ const NavigationSection = (props) => {
         navigate(route)
     }
 
+    const decodedCurrentRoute = decodeURIComponent(currentRoute)
     return (
         <li className='menu-list-item'>
             <ButtonIcon className='menu-item-header' onClick={toggleMenu} aria-expanded={show}>
@@ -86,16 +87,16 @@ const NavigationSection = (props) => {
                 className='navigation-list'
                 style={{ display: show ? 'flex' : 'none' }}
             >
-                {section.bibliographies.map(({formatTitle, urlSlug}) => {
+                {section.bibliographies.map(({ formatTitle, urlSlug }) => {
                     const route = `/opret/${urlSlug}`
                     return (
-                        <li key={urlSlug} className={`${currentRoute === route ? 'list-active' : ''}`}>
-                            <button onClick={(e) => {handleNavigation(e, route)}}>{formatTitle}</button>
+                        <li key={urlSlug} className={`${decodedCurrentRoute === route ? 'list-active' : ''}`}>
+                            <button onClick={(e) => { handleNavigation(e, route) }}>{formatTitle}</button>
                             {
-                                currentRoute === route && <ButtonIcon 
-                                aria-label="Luk kilde side" 
-                                    onClick={handleClose} > 
-                                    <IconClose bgColor="black" strokeColor="white" /> 
+                                decodedCurrentRoute === route && <ButtonIcon
+                                    aria-label="Luk kilde side"
+                                    onClick={handleClose} >
+                                    <IconClose bgColor="black" strokeColor="white" />
                                 </ButtonIcon>
                             }
                         </li>
@@ -109,7 +110,7 @@ const NavigationSection = (props) => {
 const Navigation = () => {
     const {pathname} = useLocation()
     const navigate = useNavigate();
-    
+
     const initialState = {
         menuImagery: false,
         menuAudible: false,
@@ -140,7 +141,7 @@ const Navigation = () => {
                     Luk alle
                 </ButtonIcon>
             </div>
-            <ul className='menu-list'> 
+            <ul className='menu-list'>
                 {Object.values(menuSections).map(section => (
                     <NavigationSection
                         key={section.id}
