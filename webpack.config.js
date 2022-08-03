@@ -43,7 +43,7 @@ const config = {
             },
             {
                 test: /\.(scss|sass|css)$/,
-                use: ['css-loader', 'sass-loader']
+                use: [MiniCssExtractPlugin.loader,  'css-loader', 'sass-loader']
             },
             {
                 test: /\.html$/,
@@ -65,10 +65,17 @@ const config = {
         ]
     },
     plugins: [
+        new MiniCssExtractPlugin({
+            // Options similar to the same options in webpackOptions.output
+            // both options are optional
+            filename: 'css/[name].css',
+            chunkFilename: 'css/[id].css'
+        }),
         new CopyPlugin({
             patterns: [
-            { from: 'resources/img/favicons', to: 'img/favicons' }
-          ]}),
+                { from: 'resources/img/favicons', to: 'img/favicons' }
+            ]
+        }),
     ]
 }
 
