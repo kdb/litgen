@@ -7,16 +7,33 @@ name: app
 # The type of the application to build.
 type: php:7.3
 build:
-    flavor: composer
+  flavor: composer
+
+# The build-time dependencies of the app.
+dependencies:
+  php:
+    "composer/composer": '^2.0'
+  nodejs:
+    n: "*"
 
 # runtime:
 #   extensions:
 #     - redis
 
+variables:
+  env:
+    N_PREFIX: /app/.global
+
 # The hooks that will be performed when the package is build or deployed.
 hooks:
   build: |
     set -e
+
+    # Set proper nodejs version, as per
+    # https://docs.platform.sh/languages/nodejs/node-version.html#use-n
+    n auto
+    hash -r
+
     npm install
     npm run build
 #   deploy: |
