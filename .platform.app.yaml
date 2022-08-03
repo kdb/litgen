@@ -51,15 +51,13 @@ disk: 2048
 
 # The mounts that will be performed when the package is deployed.
 mounts:
-  'storage':
-    source: local
-    source_path: 'storage'
-  'bootstrap/cache':
-    source: local
-    source_path: 'cache'
-  '/.config':
-      source: local
-      source_path: 'config'
+  "storage/app/public": "shared:files/public"
+  "storage/framework/views": "shared:files/views"
+  "storage/framework/sessions": "shared:files/sessions"
+  "storage/framework/cache": "shared:files/cache"
+  "storage/logs": "shared:files/logs"
+  "bootstrap/cache": "shared:files/bootstrap/cache"
+  "/.config": "shared:files/config"
 
 # The configuration of app when it is exposed to the web.
 web:
