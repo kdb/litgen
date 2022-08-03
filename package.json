@@ -28,7 +28,9 @@
       "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/resources/js/util/mocks/fileMock.js",
       "\\.(css|less)$": "<rootDir>/resources/js/util/mocks/styleMock.js"
     },
-    "transformIgnorePatterns": ["node_modules/(?!uuid/)"],
+    "transformIgnorePatterns": [
+      "node_modules/(?!uuid/)"
+    ],
     "testEnvironment": "jsdom"
   },
   "keywords": [],
