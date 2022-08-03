@@ -1,5 +1,5 @@
 
-*:80 {
+:80 {
     # Resolve the root directory for the app
     root * /var/www/public
 

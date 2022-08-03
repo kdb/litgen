@@ -30,7 +30,7 @@ services:
       # discover_client_host: "0"
 
   node:
-    image: node:10-slim
+    image: node:14
     user: node
     volumes:
       - 'cache:/npm-cache'
