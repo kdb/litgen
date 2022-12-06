@@ -64,7 +64,7 @@
     "webpack-dev-server": "^4.9.3"
   },
   "dependencies": {
-    "framer-motion": "^7.6.9",
+    "framer-motion": "^7.6.19",
     "rc-checkbox": "^2.3.2",
     "react-copy-html-to-clipboard": "^6.0.4",
     "react-helmet": "^6.1.0",
