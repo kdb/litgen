@@ -350,6 +350,7 @@ const InputDropdownType = (props) => {
     return (
             <div className="section-inputdropdown" key={"a"}>
                 <Select
+                    aria-label="Vælger en projekt type"
                     options={items}
                     onChange={(e) => { setItem(e) }}
                     isSearchable={false}
