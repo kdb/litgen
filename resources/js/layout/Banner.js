@@ -60,6 +60,7 @@ const Banner = ({
                 <>
                     <h3>Format</h3>
                     <Select
+                        aria-label="Vælger til kildens materialetype"
                         ref={ref}
                         isSearchable={false}
                         options={options}
