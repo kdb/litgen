@@ -23,7 +23,7 @@ const Popout = ({ popoutClose, popout }) => {
         if (key === "Escape") {
             popoutClose();
         }
-      };
+    };
 
     if (popoutOpen) {
         const scrollableContainer = document.querySelector('.popout-content')
