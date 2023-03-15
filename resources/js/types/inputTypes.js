@@ -341,7 +341,6 @@ const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const items = section.fields.items.map(i => ({value: i, label: i}))
     const defaultValue = items[0]
-
     const [selectedItem, setItem] = useState(initialState || defaultValue)
 
     useEffect(() => {
@@ -351,6 +350,7 @@ const InputDropdownType = (props) => {
     return (
             <div className="section-inputdropdown" key={"a"}>
                 <Select
+                    aria-label="Vælger en projekt type"
                     options={items}
                     onChange={(e) => { setItem(e) }}
                     isSearchable={false}

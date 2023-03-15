@@ -60,6 +60,7 @@ const Banner = ({
                 <>
                     <h3>Format</h3>
                     <Select
+                        aria-label="Vælger til kildens materialetype"
                         ref={ref}
                         isSearchable={false}
                         options={options}
@@ -84,7 +85,7 @@ Brug også denne kildetype, hvis du vil registrere et enkelt kapitel i en bog me
 `
 
 const journalDescription = `Brug ‘tidsskriftartikel’ hvis du vil registrere en artikel fra et magasin eller et blad, f. eks. Gaffa, Eurowoman eller Illustreret Videnskab.`
-const websiteDescription = `Brug ‘Webside/Internetkilde’, hvis du vil registrere online materialer, som ikke kan oprettes med en af de andre kildetyper. Under "Format" kan du f.eks. vælge "Blogindlæg" eller "Side på websted". 
+const websiteDescription = `Brug ‘Webside/Internetkilde’, hvis du vil registrere online materialer, som ikke kan oprettes med en af de andre kildetyper. Under "Format" kan du f.eks. vælge "Blogindlæg" eller "Side på websted".
 <br />
 <br />
 Hvis der ikke er et specifikt format, til det indhold du ønsker at referere til, skal du vælge "Øvrige formater". Her har du selv mulighed for at navngive formatet. Eksempler på indhold der oprettes med "Øvrige formater" kan være kort, læserbreve, notater, powerpoint-præsentation, tale, teknisk rapport eller webinar. Husk kun at bruge denne kategori, hvis der ikke allerede er et specifikt format, der er dækkende for dit indhold. Online avis- eller tidsskriftartikler er eksempler på indhold, der har deres egne kildetyper. `
