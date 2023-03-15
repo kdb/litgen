@@ -1,13 +1,13 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { connect } from 'react-redux'
 import { popoutClose } from '../store/actions/actionsPopout'
 import { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
-import { focusElement } from '../components/Modal'
+import FocusTrap from "focus-trap-react";
 
 const SidebarParagraph = ({sidebarSection}) => {
     const { header, paragraph } = sidebarSection
-    
+
     return (
         <div>
            {header && <h2>{header}</h2>}
@@ -19,7 +19,12 @@ const SidebarParagraph = ({sidebarSection}) => {
 const Popout = ({ popoutClose, popout }) => {
     const ref = useRef(null)
     const { popoutOpen, popoutData } = popout
-    
+    const onKeyDown = (key) => {
+        if (key === "Escape") {
+            popoutClose();
+        }
+    };
+
     if (popoutOpen) {
         const scrollableContainer = document.querySelector('.popout-content')
         if (scrollableContainer) {
@@ -27,30 +32,27 @@ const Popout = ({ popoutClose, popout }) => {
         }
     }
     const { title, data } = popoutData
-    
-    if (!data) {
+
+    if (!data || !popoutOpen) {
         return null
     }
 
-    useEffect(() => {
-        focusElement(ref.current)
-    }, [ref, popoutOpen])
-
-
     return (
-        <aside  aria-modal={true} className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}  aria-expanded={popoutOpen}>
-            <div className="popout" onClick={(e) => { e.stopPropagation() }} ref={ref} >
-                <div className="popout-close">
-                    {popoutOpen && <ButtonIcon onClick={popoutClose} aria-label="Luk hjælpe sektion"> <IconClose width="40" height="40"/> </ButtonIcon>}
+        <FocusTrap active={popoutOpen}>
+            <aside aria-modal={true} className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}  aria-expanded={popoutOpen}>
+                <div className="popout" onClick={(e) => { e.stopPropagation() }} ref={ref} onKeyDown={(e) => {onKeyDown(e.key)}} >
+                    <div className="popout-close">
+                        {popoutOpen && <ButtonIcon onClick={popoutClose} aria-label="Luk hjælpe sektion"> <IconClose width="40" height="40"/> </ButtonIcon>}
+                    </div>
+                    <div className="popout-content">
+                    <h2 className="title">{title}</h2>
+                    {
+                        popoutOpen && data.map((sidebarSection, index) => <SidebarParagraph sidebarSection={sidebarSection} key={index} />)
+                    }
+                    </div>
                 </div>
-               <div className="popout-content">
-                <h2 className="title">{title}</h2>
-                {
-                    popoutOpen && data.map((sidebarSection, index) => <SidebarParagraph sidebarSection={sidebarSection} key={index} />)
-                }
-               </div>
-            </div>
-        </aside>
+            </aside>
+        </FocusTrap>
     )
 }
 

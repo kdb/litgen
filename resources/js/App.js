@@ -17,6 +17,7 @@ const App = function() {
     const currentLocation = location.pathname;
     return (
         <>
+            <CookieConsent />
             <a className="offscreen skip-to-content" href="#content">Gå til hovedindhold</a>
             <Header />
             <Webtrekk path={currentLocation}/>
@@ -31,7 +32,6 @@ const App = function() {
                     </Routes>
                 </main>
                 <Popout />
-                <CookieConsent />
             </div>
             {/* <Survey/> */}
             <div className="mobile-fallback" aria-hidden="true">
