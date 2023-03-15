@@ -87,6 +87,9 @@ export const help = {
                 <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder, og du kan kopiere den ind i din opgave.</li>
             </ol>
             <p>
+            Se videovejledning til Litteraturlisteautomaten på <a href="https://www.ekurser.nu/kursus/753?s=1" target="_blank">ekurser.nu</a>
+            </p>
+            <p>
             Ved valg af kildetype skelnes der ikke mellem en fysisk tekst eller en tekst på nettet.
 Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bog eller tidsskriftartikel uanset om bogen eller tidsskriftartiklen er trykt eller ligger online. Brug kun webside/internetkilde, hvis du registrerer hjemmesider eller andre teksttyper, der ikke hører hjemme i en anden kategori.
             </p>
