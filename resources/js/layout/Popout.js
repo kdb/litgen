@@ -7,7 +7,7 @@ import { focusElement } from '../components/Modal'
 
 const SidebarParagraph = ({sidebarSection}) => {
     const { header, paragraph } = sidebarSection
-    
+
     return (
         <div>
            {header && <h2>{header}</h2>}
@@ -19,7 +19,7 @@ const SidebarParagraph = ({sidebarSection}) => {
 const Popout = ({ popoutClose, popout }) => {
     const ref = useRef(null)
     const { popoutOpen, popoutData } = popout
-    
+
     if (popoutOpen) {
         const scrollableContainer = document.querySelector('.popout-content')
         if (scrollableContainer) {
@@ -27,7 +27,7 @@ const Popout = ({ popoutClose, popout }) => {
         }
     }
     const { title, data } = popoutData
-    
+
     if (!data) {
         return null
     }
