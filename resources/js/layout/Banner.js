@@ -45,7 +45,7 @@ const Banner = ({
     useEffect(() => {
         if (ref.current && ref.current.select && ref.current.select.inputRef) {
             const elem = ref.current.select.inputRef;
-            elem.setAttribute("aria-label", "Vælger til kildens materialetype");
+            elem.setAttribute("aria-label", "Vælg format");
         }
     }, []);
 
@@ -60,7 +60,7 @@ const Banner = ({
                 <>
                     <h3>Format</h3>
                     <Select
-                        aria-label="Vælger til kildens materialetype"
+                        aria-label="Vælg format"
                         ref={ref}
                         isSearchable={false}
                         options={options}
