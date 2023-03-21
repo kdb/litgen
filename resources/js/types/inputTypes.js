@@ -340,9 +340,8 @@ const InputToggleType = (props) => {
 const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const items = section.fields.items.map(i => ({value: i, label: i}))
-    const defaultValue = items[0]
+    const defaultValue = items[section.fields.initialState] || items[0]
     const [selectedItem, setItem] = useState(initialState || defaultValue)
-
     useEffect(() => {
         onStateUpdate(selectedItem)
     })
