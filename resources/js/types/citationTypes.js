@@ -125,9 +125,9 @@ const bibType = {
     type                => type of bibliography
     urlSlug             => slug getting showed in the url
     materialTitle       => format title visible in Banner dropdown
-    materialType        => which bibliograpies should be grouped on the /create page
+    materialType        => which bibliographies should be grouped on the /create page
     navigationType      => which menu section in the navigation the bibliography reside
-    navigationVisible   => whether the bibliography should be visbile
+    navigationVisible   => whether the bibliography should be visible
     sections            => which sections a citation consist of
 }
 */
