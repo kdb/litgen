@@ -783,13 +783,22 @@ const FIELD_LAW_PARAGRAPH_NUMBER = {
     placeholder: "F.eks. 1",
 };
 
+const FIELD_LAW_PAGE_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_PAGE_NUMBER",
+    fieldType: "input",
+    name: null,
+    label: "Side",
+    placeholder: "F.eks. 3",
+};
+
 const FIELD_LAW_RELEASE_YEAR = {
     id: uuidv4(),
     keyName: "FIELD_LAW_RELEASE_YEAR",
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
-    placeholder: "F.eks. 2001",
+    placeholder: "F.eks. 1939",
 };
 
 const FIELD_LAW_URL = {
@@ -799,6 +808,24 @@ const FIELD_LAW_URL = {
     name: null,
     label: "URL",
     placeholder: "F.eks. https://www.retsinformation.dk/eli/lta/2023/242",
+};
+
+const FIELD_LAW_PUBLISHING_MEDIA = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_PUBLISHING_MEDIA",
+    fieldType: "input",
+    name: null,
+    label: "Publiceringsmedie",
+    placeholder: "F.eks. Lovtidende",
+};
+
+const FIELD_LAW_DEPARTMENT = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_DEPARTMENT",
+    fieldType: "input",
+    name: null,
+    label: "Tillæg/Afdeling",
+    placeholder: "F.eks. Tillæg A",
 };
 
 export const INPUT_FIELD_TYPES = {
@@ -887,6 +914,9 @@ export const INPUT_FIELD_TYPES = {
     FIELD_LAW_SIGNATURE_YEAR,
     FIELD_LAW_CHAPTER_NUMBER,
     FIELD_LAW_PARAGRAPH_NUMBER,
+    FIELD_LAW_PAGE_NUMBER,
     FIELD_LAW_RELEASE_YEAR,
-    FIELD_LAW_URL
+    FIELD_LAW_URL,
+    FIELD_LAW_PUBLISHING_MEDIA,
+    FIELD_LAW_DEPARTMENT
 }
