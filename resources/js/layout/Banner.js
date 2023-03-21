@@ -95,6 +95,8 @@ Hvis der ikke er et specifikt format, til det indhold du ønsker at referere til
 const visualArtworkDescription = `Brug ‘Kunstværk’ hvis du skal registrere et fotografi, et maleri, en skulptur eller lignende, og har set kunstværket på et fysisk sted eller på nettet.
 Har du set kunstværket i en bog eller et tidsskrift, så registrér hele bogen eller tidsskriftsartiklen ved hjælp af disse kildetyper.`
 
+const lawDescription = "‘Lov og andre retskilder’ bruges til at oprette referencer til love, lovbekendtgørelser, anordninger, bekendtgørelser, cirkulærer, cirkulærebeskrivelser, vejledninger og skrivelser.";
+
 const bannerDescriptions = {
     websiteReview: websiteDescription,
     websiteWikipediaArticle: websiteDescription,
@@ -109,6 +111,8 @@ const bannerDescriptions = {
     eBook: bookDescription,
     bookPart: bookPartDescription,
     eBookPart: bookPartDescription,
+    lawOnline: lawDescription,
+    lawPrinted: lawDescription,
     programOnly: programDescription,
     programEpisode: programDescription,
     programSerie: programDescription,
