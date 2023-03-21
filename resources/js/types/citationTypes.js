@@ -1442,6 +1442,59 @@ const programEpisode = {
     }
 }
 
+const lawOnlineType = {
+    id: '63',
+    formatTitle: 'Lov og andre retskilder',
+    type: 'lawOnline',
+    urlSlug: 'lov-og-andre-retskilder',
+    materialTitle: 'Online: Lov og andre retskilder',
+    materialType: MATERIAL_LAW,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_LAW_NAME,
+        SECTION_LAW_ALIAS,
+        SECTION_LAW_DOCUMENT_TYPE,
+        SECTION_LAW_DOCUMENT_NUMBER,
+        SECTION_LAW_SIGNATURE_DATE,
+        SECTION_LAW_CHAPTER_PARAGRAPH,
+        SECTION_LAW_RELEASE_YEAR,
+        SECTION_LAW_URL
+    ],
+    render: function (citation) {
+        const name = sectionRender(SECTION_LAW_NAME, citation);
+        const alias = sectionRender(SECTION_LAW_ALIAS, citation);
+        const materialTypes = {
+            Anordning : "AND",
+            Bekendtgørelse : "BEK",
+            Cirkulære: "CIR",
+            Cirkulærebeskrivelse: "CIS",
+            Lov: "LOV",
+            Lovbekendtgørelse: "LBK",
+            Skrivelse: "SKR",
+            Vejledning: "VEJ"
+        }
+        const materialType = materialTypes[sectionRender(SECTION_LAW_DOCUMENT_TYPE, citation)];
+        const documentNumber = sectionRender(SECTION_LAW_DOCUMENT_NUMBER, citation);
+        const date = sectionRender(SECTION_LAW_SIGNATURE_DATE, citation);
+        const signatureDate = `${(date.day && date.month) ? `${date.day}/` : ""}
+            ${date.month ? `${date.month}/` : ""}${date.year ? date.year : ""}`;
+        const chapterParagraph = sectionRender(SECTION_LAW_CHAPTER_PARAGRAPH, citation);
+        const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
+        const url = sectionRender(SECTION_LAW_URL, citation);
+
+        return `${name}${alias? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
+            ${date.year ? `af ${signatureDate}` : ""}
+            ${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}
+            ${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}.` : ""}
+            ${` (${releaseYear}). ${url}`}`;
+
+    },
+    sortKey: citation => {
+        return citation;
+    }
+}
+
 // -----------------------------------
 
 
@@ -1479,6 +1532,8 @@ const citationTypes = [
     programOnly,
     programSerie,
     programEpisode,
+    lawOnlineType,
+
 ]
 
 export default citationTypes
