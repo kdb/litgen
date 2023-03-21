@@ -700,6 +700,106 @@ const FIELD_REPORT_TYPE = {
     placeholder: "pressemeddelelse",
 };
 
+const FIELD_LAW_NAME = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_NAME",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "F.eks. Lov om butikstid",
+};
+
+const FIELD_LAW_ALIAS = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_ALIAS",
+    fieldType: "input",
+    name: null,
+    label: "Kaldenavn / populærtitel",
+    placeholder: "F.eks. Lukkeloven",
+};
+
+const FIELD_LAW_DOCUMENT_TYPE = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_DOCUMENT_TYPE",
+    fieldType: "dropdown",
+    name: null,
+    items: ["Anordning", "Bekendtgørelse", "Cirkulære", "Cirkulærebeskrivelse", "Lov", "Lovbekendtgørelse",
+    "Skrivelse", "Vejledning"],
+    initialState: 4,
+    placeholder: "Vælg en dokumenttype",
+}
+
+const FIELD_LAW_DOCUMENT_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_DOCUMENT_NUMBER",
+    fieldType: "input",
+    name: null,
+    label: "Dokumentnummer",
+    placeholder: "F.eks. 874",
+};
+
+const FIELD_LAW_SIGNATURE_DAY = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_SIGNATURE_DAY",
+    fieldType: "input",
+    name: null,
+    label: "Dag",
+    placeholder: "F.eks. 2",
+};
+
+const FIELD_LAW_SIGNATURE_MONTH = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_SIGNATURE_MONTH",
+    fieldType: "input",
+    name: null,
+    label: "Måned",
+    placeholder: "F.eks. 10",
+};
+
+const FIELD_LAW_SIGNATURE_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_SIGNATURE_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "År",
+    placeholder: "F.eks. 2001",
+};
+
+const FIELD_LAW_CHAPTER_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_CHAPTER_NUMBER",
+    fieldType: "input",
+    name: null,
+    label: "Kapitelnummer",
+    placeholder: "F.eks. 2",
+};
+
+const FIELD_LAW_PARAGRAPH_NUMBER = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_PARAGRAPH_NUMBER",
+    fieldType: "input",
+    name: null,
+    label: "Paragrafnummer",
+    placeholder: "F.eks. 1",
+};
+
+const FIELD_LAW_RELEASE_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_RELEASE_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "Udgivelsesår",
+    placeholder: "F.eks. 2001",
+};
+
+const FIELD_LAW_URL = {
+    id: uuidv4(),
+    keyName: "FIELD_LAW_URL",
+    fieldType: "input",
+    name: null,
+    label: "URL",
+    placeholder: "F.eks. https://www.retsinformation.dk/eli/lta/2023/242",
+};
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ORIGINAL_YEAR,
@@ -777,5 +877,16 @@ export const INPUT_FIELD_TYPES = {
     FIELD_PODCAST_ONLY_PRODUCER,
     FIELD_NAME_OF_SITE,
     FIELD_REPORT_NUMBER,
-    FIELD_REPORT_TYPE
+    FIELD_REPORT_TYPE,
+    FIELD_LAW_NAME,
+    FIELD_LAW_ALIAS,
+    FIELD_LAW_DOCUMENT_TYPE,
+    FIELD_LAW_DOCUMENT_NUMBER,
+    FIELD_LAW_SIGNATURE_DAY,
+    FIELD_LAW_SIGNATURE_MONTH,
+    FIELD_LAW_SIGNATURE_YEAR,
+    FIELD_LAW_CHAPTER_NUMBER,
+    FIELD_LAW_PARAGRAPH_NUMBER,
+    FIELD_LAW_RELEASE_YEAR,
+    FIELD_LAW_URL
 }
