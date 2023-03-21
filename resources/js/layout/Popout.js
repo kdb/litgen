@@ -39,8 +39,8 @@ const Popout = ({ popoutClose, popout }) => {
 
     return (
         <FocusTrap active={popoutOpen}>
-            <aside aria-modal={true} className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}  aria-expanded={popoutOpen}>
-                <div className="popout" onClick={(e) => { e.stopPropagation() }} ref={ref} onKeyDown={(e) => {onKeyDown(e.key)}} >
+            <aside className={`popout-container ${popoutOpen ? "popout-open" : ""}`} onClick={popoutClose}>
+                <div className="popout" onClick={(e) => { e.stopPropagation() }} ref={ref} onKeyDown={(e) => {onKeyDown(e.key)}} role="dialog" aria-modal={true} aria-expanded={popoutOpen}>
                     <div className="popout-close">
                         {popoutOpen && <ButtonIcon onClick={popoutClose} aria-label="Luk hjælpe sektion"> <IconClose width="40" height="40"/> </ButtonIcon>}
                     </div>
