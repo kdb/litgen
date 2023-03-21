@@ -2139,6 +2139,34 @@ const SECTION_LAW_CHAPTER_PARAGRAPH = {
     }
 }
 
+const SECTION_LAW_CHAPTER_PARAGRAPH_PAGE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-3-col",
+    title: null,
+    keyName: "SECTION_LAW_CHAPTER_PARAGRAPH_PAGE",
+    fields: [
+        {
+            field: FIELD_LAW_CHAPTER_NUMBER,
+            required: false
+        },
+        {
+            field: FIELD_LAW_PARAGRAPH_NUMBER,
+            required: false
+        },
+        {
+            field: FIELD_LAW_PAGE_NUMBER,
+            required: false
+        }
+    ],
+    render: data => {
+        return {
+            chapter: data.FIELD_LAW_CHAPTER_NUMBER,
+            paragraph: data.FIELD_LAW_PARAGRAPH_NUMBER,
+            page: data.FIELD_LAW_PAGE_NUMBER
+        }
+    }
+}
+
 const SECTION_LAW_RELEASE_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
@@ -2165,6 +2193,26 @@ const SECTION_LAW_URL = {
         }
     ],
     render: data => data.FIELD_LAW_URL,
+}
+
+const SECTION_LAW_MEDIA_DEPARTMENT = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: null,
+    keyName: "SECTION_LAW_MEDIA_DEPARTMENT",
+    fields: [
+        {
+            field: FIELD_LAW_PUBLISHING_MEDIA,
+            required: true
+        },
+        {
+            field: FIELD_LAW_DEPARTMENT,
+            required: false
+        }
+    ],
+    render: data => {
+        return `${data.FIELD_LAW_PUBLISHING_MEDIA}${data.FIELD_LAW_DEPARTMENT ? `: ${data.FIELD_LAW_DEPARTMENT}`: ""}`
+    }
 }
 
 export const SECTIONS_TYPES = {
@@ -2258,6 +2306,8 @@ export const SECTIONS_TYPES = {
     SECTION_LAW_DOCUMENT_NUMBER,
     SECTION_LAW_SIGNATURE_DATE,
     SECTION_LAW_CHAPTER_PARAGRAPH,
+    SECTION_LAW_CHAPTER_PARAGRAPH_PAGE,
     SECTION_LAW_RELEASE_YEAR,
-    SECTION_LAW_URL
+    SECTION_LAW_URL,
+    SECTION_LAW_MEDIA_DEPARTMENT
 }
