@@ -706,7 +706,7 @@ const FIELD_LAW_NAME = {
     fieldType: "input",
     name: null,
     label: "Navn",
-    placeholder: "F.eks. Lov om butikstid",
+    placeholder: "Lov om butikstid",
 };
 
 const FIELD_LAW_ALIAS = {
@@ -715,7 +715,7 @@ const FIELD_LAW_ALIAS = {
     fieldType: "input",
     name: null,
     label: "Kaldenavn / populærtitel",
-    placeholder: "F.eks. Lukkeloven",
+    placeholder: "Lukkeloven",
 };
 
 const FIELD_LAW_DOCUMENT_TYPE = {
@@ -735,7 +735,7 @@ const FIELD_LAW_DOCUMENT_NUMBER = {
     fieldType: "input",
     name: null,
     label: "Dokumentnummer",
-    placeholder: "F.eks. 874",
+    placeholder: "874",
 };
 
 const FIELD_LAW_SIGNATURE_DAY = {
@@ -744,7 +744,7 @@ const FIELD_LAW_SIGNATURE_DAY = {
     fieldType: "input",
     name: null,
     label: "Dag",
-    placeholder: "F.eks. 2",
+    placeholder: "2",
 };
 
 const FIELD_LAW_SIGNATURE_MONTH = {
@@ -753,7 +753,7 @@ const FIELD_LAW_SIGNATURE_MONTH = {
     fieldType: "input",
     name: null,
     label: "Måned",
-    placeholder: "F.eks. 10",
+    placeholder: "10",
 };
 
 const FIELD_LAW_SIGNATURE_YEAR = {
@@ -762,7 +762,7 @@ const FIELD_LAW_SIGNATURE_YEAR = {
     fieldType: "input",
     name: null,
     label: "År",
-    placeholder: "F.eks. 2001",
+    placeholder: "2001",
 };
 
 const FIELD_LAW_CHAPTER_NUMBER = {
@@ -771,7 +771,7 @@ const FIELD_LAW_CHAPTER_NUMBER = {
     fieldType: "input",
     name: null,
     label: "Kapitelnummer",
-    placeholder: "F.eks. 2",
+    placeholder: "2",
 };
 
 const FIELD_LAW_PARAGRAPH_NUMBER = {
@@ -780,7 +780,7 @@ const FIELD_LAW_PARAGRAPH_NUMBER = {
     fieldType: "input",
     name: null,
     label: "Paragrafnummer",
-    placeholder: "F.eks. 1",
+    placeholder: "1",
 };
 
 const FIELD_LAW_PAGE_NUMBER = {
@@ -789,7 +789,7 @@ const FIELD_LAW_PAGE_NUMBER = {
     fieldType: "input",
     name: null,
     label: "Side",
-    placeholder: "F.eks. 3",
+    placeholder: "3",
 };
 
 const FIELD_LAW_RELEASE_YEAR = {
@@ -798,7 +798,7 @@ const FIELD_LAW_RELEASE_YEAR = {
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
-    placeholder: "F.eks. 1939",
+    placeholder: "1939",
 };
 
 const FIELD_LAW_URL = {
@@ -807,7 +807,7 @@ const FIELD_LAW_URL = {
     fieldType: "input",
     name: null,
     label: "URL",
-    placeholder: "F.eks. https://www.retsinformation.dk/eli/lta/2023/242",
+    placeholder: "https://www.retsinformation.dk/eli/lta/2023/242",
 };
 
 const FIELD_LAW_PUBLISHING_MEDIA = {
@@ -816,7 +816,7 @@ const FIELD_LAW_PUBLISHING_MEDIA = {
     fieldType: "input",
     name: null,
     label: "Publiceringsmedie",
-    placeholder: "F.eks. Lovtidende",
+    placeholder: "Lovtidende",
 };
 
 const FIELD_LAW_DEPARTMENT = {
@@ -825,7 +825,7 @@ const FIELD_LAW_DEPARTMENT = {
     fieldType: "input",
     name: null,
     label: "Tillæg/Afdeling",
-    placeholder: "F.eks. Tillæg A",
+    placeholder: "Tillæg A",
 };
 
 export const INPUT_FIELD_TYPES = {
