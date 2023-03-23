@@ -714,7 +714,7 @@ const FIELD_LAW_ALIAS = {
     keyName: "FIELD_LAW_ALIAS",
     fieldType: "input",
     name: null,
-    label: "Kaldenavn / populærtitel",
+    label: "Kaldenavn / Populærtitel",
     placeholder: "Lukkeloven",
 };
 
