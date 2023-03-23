@@ -824,7 +824,7 @@ const FIELD_LAW_DEPARTMENT = {
     keyName: "FIELD_LAW_DEPARTMENT",
     fieldType: "input",
     name: null,
-    label: "Tillæg/Afdeling",
+    label: "Tillæg / Afdeling",
     placeholder: "Tillæg A",
 };
 
