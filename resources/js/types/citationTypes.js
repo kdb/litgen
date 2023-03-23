@@ -1480,8 +1480,8 @@ const lawOnlineType = {
         const materialType = lawMaterialTypes[sectionRender(SECTION_LAW_DOCUMENT_TYPE, citation)];
         const documentNumber = sectionRender(SECTION_LAW_DOCUMENT_NUMBER, citation);
         const date = sectionRender(SECTION_LAW_SIGNATURE_DATE, citation);
-        const signatureDate = `${(date.day && date.month) ? `${date.day}/` : ""}
-            ${date.month ? `${date.month}/` : ""}${date.year ? date.year : ""}`;
+        const signatureDate =
+            `${(date.day && date.month) ? `${date.day}/` : ""}${date.month ? `${date.month}/` : ""}${date.year ? date.year : ""}`;
         const chapterParagraph = sectionRender(SECTION_LAW_CHAPTER_PARAGRAPH, citation);
         const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
         const url = sectionRender(SECTION_LAW_URL, citation);
@@ -1535,7 +1535,6 @@ const lawPrintedType = {
             ${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}
             ${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}.` : ""}
             ${` ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
-
     },
     sortKey: citation => {
         const name = sectionRender(SECTION_LAW_NAME, citation);
