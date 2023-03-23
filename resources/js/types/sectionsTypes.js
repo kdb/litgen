@@ -2068,7 +2068,7 @@ const SECTION_LAW_ALIAS = {
 const SECTION_LAW_DOCUMENT_TYPE = {
     componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
     className: "",
-    title: null,
+    title: "Dokumenttype",
     keyName: "SECTION_LAW_DOCUMENT_TYPE",
     fields: FIELD_LAW_DOCUMENT_TYPE,
     render: data => data.value,
