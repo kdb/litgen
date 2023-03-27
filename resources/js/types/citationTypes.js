@@ -1489,7 +1489,7 @@ const lawOnlineType = {
         return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
             ${date.year ? `af ${signatureDate}` : ""}
             ${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}
-            ${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}.` : ""} (${releaseYear}). ${url}`;
+            ${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""} (${releaseYear}). ${url}`;
     },
     sortKey: (citation) => {
         const name = sectionRender(SECTION_LAW_NAME, citation);
@@ -1533,7 +1533,7 @@ const lawPrintedType = {
         return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
             ${date.year ? `af ${signatureDate}` : ""}
             ${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}
-            ${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}.` : ""}
+            ${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}
             ${` ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
     },
     sortKey: citation => {
