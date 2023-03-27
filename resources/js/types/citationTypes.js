@@ -1472,7 +1472,7 @@ const lawOnlineType = {
         SECTION_LAW_DOCUMENT_NUMBER,
         SECTION_LAW_SIGNATURE_DATE,
         SECTION_LAW_CHAPTER_PARAGRAPH,
-        SECTION_LAW_RELEASE_YEAR,
+        SECTION_LAW_MEDIA_RELEASE_YEAR,
         SECTION_LAW_URL
     ],
     render: function (citation) {
@@ -1484,13 +1484,16 @@ const lawOnlineType = {
         const signatureDate =
             `${(date.day && date.month) ? `${date.day}/` : ""}${date.month ? `${date.month}/` : ""}${date.year ? date.year : ""}`;
         const chapterParagraph = sectionRender(SECTION_LAW_CHAPTER_PARAGRAPH, citation);
-        const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
+        const publisherReleaseYear = sectionRender(SECTION_LAW_MEDIA_RELEASE_YEAR, citation);
+        const releaseYear = publisherReleaseYear.year;
+        const publisher = publisherReleaseYear.publisher;
         const url = sectionRender(SECTION_LAW_URL, citation);
 
         return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
-            ${date.year ? `af ${signatureDate}` : ""}
-            ${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}
-            ${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""} (${releaseYear}). ${url}`;
+            ${date.year ? `af ${signatureDate}` : ""}`+
+            `${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}`+
+            `${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""}`+
+            `${publisher ? `. ${publisher}` : ""} (${releaseYear}). ${url}`;
     },
     sortKey: (citation) => {
         const name = sectionRender(SECTION_LAW_NAME, citation);
