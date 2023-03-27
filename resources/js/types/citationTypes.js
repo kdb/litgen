@@ -1531,9 +1531,9 @@ const lawPrintedType = {
         const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
 
         return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
-            ${date.year ? `af ${signatureDate}` : ""}
-            ${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}
-            ${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}
+            ${date.year ? `af ${signatureDate}` : ""}${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}`+
+            `${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}`+
+            `${!chapterParagraphPage.chapter.le && !chapterParagraphPage.paragraph ? "." : ""}
             ${` ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
     },
     sortKey: citation => {
