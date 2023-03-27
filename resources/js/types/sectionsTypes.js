@@ -2181,6 +2181,29 @@ const SECTION_LAW_RELEASE_YEAR = {
     render: data => data.FIELD_LAW_RELEASE_YEAR,
 }
 
+const SECTION_LAW_MEDIA_RELEASE_YEAR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: null,
+    keyName: "SECTION_LAW_RELEASE_YEAR",
+    fields: [
+        {
+            field: FIELD_LAW_PUBLISHING_MEDIA,
+            required: false
+        },
+        {
+            field: FIELD_LAW_RELEASE_YEAR,
+            required: true
+        }
+    ],
+    render: data => {
+        return {
+            year: data.FIELD_LAW_RELEASE_YEAR,
+            publisher: data.FIELD_LAW_PUBLISHING_MEDIA
+        }
+    },
+}
+
 const SECTION_LAW_URL = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "",
@@ -2308,6 +2331,7 @@ export const SECTIONS_TYPES = {
     SECTION_LAW_CHAPTER_PARAGRAPH,
     SECTION_LAW_CHAPTER_PARAGRAPH_PAGE,
     SECTION_LAW_RELEASE_YEAR,
+    SECTION_LAW_MEDIA_RELEASE_YEAR,
     SECTION_LAW_URL,
     SECTION_LAW_MEDIA_DEPARTMENT
 }
