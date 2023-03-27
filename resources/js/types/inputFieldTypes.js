@@ -722,7 +722,7 @@ const FIELD_LAW_DOCUMENT_TYPE = {
     id: uuidv4(),
     keyName: "FIELD_LAW_DOCUMENT_TYPE",
     fieldType: "dropdown",
-    name: null,
+    name: "Dokumenttype",
     items: ["Anordning", "Bekendtgørelse", "Cirkulære", "Cirkulærebeskrivelse", "Lov", "Lovbekendtgørelse",
     "Skrivelse", "Vejledning"],
     initialState: 4,
