@@ -351,7 +351,7 @@ const InputDropdownType = (props) => {
     return (
             <div className="section-inputdropdown" key={"a"}>
                 {label && (
-                    <label for={id}>
+                    <label htmlFor={id}>
                         <span>{label}</span>
                     </label>
                 )}
