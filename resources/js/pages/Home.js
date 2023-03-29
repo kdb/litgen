@@ -104,12 +104,12 @@ const Home = ({bibliography, removeCitation, removeBibliography}) => {
             <div id="content">
                 <div className='main-nav'>
                     <div className='nav-header'>
-                        <ButtonIcon onClick={ () => setModalOpen("modalDelete", "list") } aria-label="Ryd din litteraturliste" >
-                            <IconTrash/>
-                        </ButtonIcon>
-                        <h3>Din liste</h3>
+                        <h3>Din litteraturliste</h3>
                     </div>
                     <div className='nav-buttons'>
+                        {Object.keys(bibliography).length > 0 && (<Button aria-label="Ryd din litteraturliste" outline onClick={() => setModalOpen("modalDelete", "list") } >
+                            Slet liste
+                        </Button>)}
                         <CopyToClipboard text={renderCitations} options={{asHtml: true, onlyHtml: true, canUsePrompt: true}} onCopy={() => setModalOpen("modalCopy")}>
                             <Button aria-label="Kopier din litteraturliste">
                                 Kopier liste
