@@ -1489,8 +1489,8 @@ const lawOnlineType = {
         const publisher = publisherReleaseYear.publisher;
         const url = sectionRender(SECTION_LAW_URL, citation);
 
-        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
-            ${date.year ? `af ${signatureDate}` : ""}`+
+        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}`+
+            `${date.year ? ` af ${signatureDate}` : ""}`+
             `${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}`+
             `${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""}`+
             `${publisher ? `. ${publisher}` : ""} (${releaseYear}). ${url}`;
@@ -1498,7 +1498,8 @@ const lawOnlineType = {
     sortKey: (citation) => {
         const name = sectionRender(SECTION_LAW_NAME, citation);
         const alias = sectionRender(SECTION_LAW_ALIAS, citation);
-        const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
+        const publisherReleaseYear = sectionRender(SECTION_LAW_MEDIA_RELEASE_YEAR, citation);
+        const releaseYear = publisherReleaseYear.year;
         return `${name}${alias ? ` ${alias}` : ""} ${releaseYear}`;
     }
 }
@@ -1534,17 +1535,17 @@ const lawPrintedType = {
         const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
         const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
 
-        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}
-            ${date.year ? `af ${signatureDate}` : ""}${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}`+
+        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}`+
+            `${date.year ? ` af ${signatureDate}` : ""}${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}`+
             `${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}`+
-            `${!chapterParagraphPage.chapter.le && !chapterParagraphPage.paragraph ? "." : ""}
-            ${` ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
+            `${`. ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
     },
     sortKey: citation => {
         const name = sectionRender(SECTION_LAW_NAME, citation);
         const alias = sectionRender(SECTION_LAW_ALIAS, citation);
         const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
-        return `${name}${alias ? ` ${alias}` : ""} ${releaseYear}`;
+        const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
+        return `${name}${alias ? ` ${alias}` : ""} ${releaseYear} ${publishingMedia}`;
     }
 }
 

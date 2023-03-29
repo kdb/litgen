@@ -2185,7 +2185,7 @@ const SECTION_LAW_MEDIA_RELEASE_YEAR = {
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: "section-2-col",
     title: null,
-    keyName: "SECTION_LAW_RELEASE_YEAR",
+    keyName: "SECTION_LAW_MEDIA_RELEASE_YEAR",
     fields: [
         {
             field: FIELD_LAW_PUBLISHING_MEDIA,
