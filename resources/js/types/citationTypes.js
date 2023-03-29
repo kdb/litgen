@@ -1588,7 +1588,6 @@ const citationTypes = [
     programEpisode,
     lawOnlineType,
     lawPrintedType
-
 ]
 
 export default citationTypes
