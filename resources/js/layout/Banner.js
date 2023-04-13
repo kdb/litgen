@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Select from "react-select";
+import ImportUsingIsbn from "../components/ImportUsingIsbn";
 
 function createOptionItem(item, index) {
     return {
@@ -25,7 +26,8 @@ const Banner = ({
     citationType,
     materialType,
     navigate,
-    bibliography
+    bibliography,
+    setIsbnImportedData
 }) => {
     const options = materialType.map(createOptionItem).sort(sortByLabel);
 
@@ -72,14 +74,19 @@ const Banner = ({
                     />
                 </>
             )}
+            {citationType.materialTitle === "Trykt bog" && (
+                <ImportUsingIsbn
+                    setIsbnImportedData={setIsbnImportedData}
+                />
+            )}
         </div>
     );
 };
 
 const programDescription = `Det kan være nyhedsudsendelser (f.eks.” Deadline”), underholdningsprogrammer (f.eks. "Kender du typen") eller serier (f.eks. "Game of Thrones").`
-const musicDescription =  `‘Musik’ kan bruges til at oprette referencer til et helt album eller et enkelt nummer indenfor klassisk eller moderne musik. Sidstnævnte forstås som alle typer musik der ikke er klassisk musik f.eks. pop, rock, jazz eller verdensmusik.`
+const musicDescription = `‘Musik’ kan bruges til at oprette referencer til et helt album eller et enkelt nummer indenfor klassisk eller moderne musik. Sidstnævnte forstås som alle typer musik der ikke er klassisk musik f.eks. pop, rock, jazz eller verdensmusik.`
 
-const bookPartDescription =  `Brug ‘del af bog’, hvis du vil registrere en del af en antologi, eller hvis bogen består af bidrag fra forskellige forfattere.`
+const bookPartDescription = `Brug ‘del af bog’, hvis du vil registrere en del af en antologi, eller hvis bogen består af bidrag fra forskellige forfattere.`
 const bookDescription = `Brug ‘Bog’ både hvis du vil registrere fysiske bøger, e- eller i-bøger eller bøger, der ligger som pdf.
 Brug også denne kildetype, hvis du vil registrere et enkelt kapitel i en bog med kun én forfatter.
 `
