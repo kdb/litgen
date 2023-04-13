@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react'
+import React from 'react'
 
 import { COMPONENT_TYPES } from './inputTypes'
 import { INPUT_FIELD_TYPES } from './inputFieldTypes'
@@ -85,14 +85,14 @@ const {
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
-    const { onStateUpdate, initialCitationState, citationType, pathname } = props
+    const { onStateUpdate, initialCitationState, citationType, pathname, isbnImportedData } = props;
 
     return (
         citationType.sections.map(section => {
             const { componentType, className } = section
             const SectionComponent = componentType
             const onStateChange = (state) => {
-                onStateUpdate({[section.keyName]: state})
+                onStateUpdate({ [section.keyName]: state });
             }
 
             return (
@@ -103,6 +103,7 @@ export const Sections = (props) => {
                             section={section}
                             onStateUpdate={onStateChange}
                             initialState={initialCitationState[section.keyName]}
+                            isbnImportedData={isbnImportedData}
                         />
                         <HelpButton key={pathname} sectionType={section.keyName} citationType={citationType.type} />
                     </div>

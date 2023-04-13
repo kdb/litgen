@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import Page404 from './Page404'
 import Button from '../components/Button'
@@ -10,7 +10,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { Sections } from '../types/sectionsTypes'
 import Banner from '../layout/Banner'
 import { validateCitations } from '../util/validation'
-import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 export const Citation = (props) => {
     // const { match, saveCitation, bibliography, navigate } = props
@@ -25,6 +25,7 @@ export const Citation = (props) => {
     const EDIT_MODE = Boolean(id)
     const [modalActive, handleModalState] = useState(false)
     const [showInputWarnings, handleShowWarning] = useState(EDIT_MODE)
+    const [isbnImportedData, setIsbnImportedData] = useState(null);
 
     let citationState = {}
     let citationType = null
@@ -100,6 +101,7 @@ export const Citation = (props) => {
                     materialType={materialType}
                     navigate={navigate}
                     bibliography={bibliography}
+                    setIsbnImportedData={setIsbnImportedData}
                 />
             </div>
             <div className={`citation-element ${showInputWarnings ? "input-warnings" : ""}`}>
@@ -108,6 +110,7 @@ export const Citation = (props) => {
                     citationType={citationType}
                     initialCitationState={citationState}
                     pathname={location.pathname}
+                    isbnImportedData={isbnImportedData}
                 />
             </div>
             <div className="citation-cta">

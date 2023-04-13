@@ -11,9 +11,8 @@ import 'rc-checkbox/assets/index.css';
 import "react-toggle/style.css" // for ES6 modules
 
 const InputFieldType = (props) => {
-    const { onStateUpdate, initialState, section } = props
+    const { onStateUpdate, initialState, section, isbnImportedData } = props
     const { fields } = section
-
     const [state, setState] = useState(initialState || fields.reduce((acc, element) => {
         acc[element.field.keyName] = '';
         return acc
@@ -21,11 +20,22 @@ const InputFieldType = (props) => {
 
     useEffect(() => {
         onStateUpdate(state)
-    })
+    }, [state, isbnImportedData]);
 
     return (
         fields.map(element => {
-            const { id, name, label, placeholder, keyName } = element.field
+            const { id, name, label, placeholder, keyName, autofillAPIField } = element.field
+            useEffect(() => {
+                if (isbnImportedData) {
+                    setState((prev) => {
+                        return {
+                            ...prev,
+                            [keyName]: autofillAPIField(isbnImportedData)
+                        }
+                    })
+                }
+            }, [isbnImportedData]);
+
             return (
                 <div className="section-inputfieldtype" key={id}>
                     <Input
