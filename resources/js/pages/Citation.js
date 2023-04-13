@@ -15,17 +15,14 @@ import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom'
 export const Citation = (props) => {
     // const { match, saveCitation, bibliography, navigate } = props
     // const { type, id } = match.params
-    
+
     const { saveCitation, bibliography } = props
     const navigate = useNavigate();
-    
     const location = useLocation();
     // const match = useMatch(location.pathname);
     const { type, id } = useParams();
-
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
-
     const [modalActive, handleModalState] = useState(false)
     const [showInputWarnings, handleShowWarning] = useState(EDIT_MODE)
 
@@ -41,7 +38,7 @@ export const Citation = (props) => {
             return <Page404 />
         }
 
-        citationType = citationTypes.find(({type}) => type === bibliography[id].type)
+        citationType = citationTypes.find(({ type }) => type === bibliography[id].type)
         citationState = bibliography[id].data
     }
 
@@ -50,7 +47,7 @@ export const Citation = (props) => {
     }
 
     const handleCitationChange = (elementState) => {
-        citationState = {...citationState, ...elementState}
+        citationState = { ...citationState, ...elementState }
     }
 
     const handleCitationSave = () => {
@@ -84,16 +81,16 @@ export const Citation = (props) => {
         handleModalState(false)
         handleShowWarning(true)
     }
-    
+
     useEffect(() => {
-        window.scrollTo(0,0)
+        window.scrollTo(0, 0)
         if (location.pathname === "/opret/:type") {
             handleShowWarning(false)
         }
     }, [location.pathname])
     const materialType = citationTypes
-          .filter(({materialType}) => materialType === citationType.materialType)
-          
+        .filter(({ materialType }) => materialType === citationType.materialType)
+
     return (
         <div className="citation-container">
             <Helmet><title>{CREATE_MODE ? "Litteraturlisteautomaten - Opret reference" : "Litteraturlisteautomaten - Rediger reference"}</title></Helmet>
@@ -125,5 +122,5 @@ export const Citation = (props) => {
     )
 }
 
-const mapStateToProps = ({ reducerBibliography }) => ({bibliography: reducerBibliography})
+const mapStateToProps = ({ reducerBibliography }) => ({ bibliography: reducerBibliography })
 export default connect(mapStateToProps, { saveCitation })(Citation)

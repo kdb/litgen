@@ -53,7 +53,6 @@ const InputFieldCheckboxType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { fields, checkboxes } = section
     const { field, required } = fields[0]
-
     const fieldInputs = fields.reduce((acc, element) => {
         acc[element.field.keyName] = ''
         return acc
@@ -62,11 +61,8 @@ const InputFieldCheckboxType = (props) => {
         acc[element.keyName] = false
         return acc
     }, {})
-
     const defaultState = { fields: fieldInputs, checkboxes: fieldCheckbox }
-
     const [state, setState] = useState(initialState || defaultState)
-
     const handleInputChange = (keyName, value) => {
         let newState = {
             ...state,
@@ -75,10 +71,8 @@ const InputFieldCheckboxType = (props) => {
                 [keyName]: value
             }
         }
-
         setState(newState)
     }
-
     const handleCheckboxChange = (key) => {
         setState({
             ...state,
@@ -88,7 +82,6 @@ const InputFieldCheckboxType = (props) => {
             }
         })
     }
-
 
     useEffect(() => {
         onStateUpdate(state)
@@ -141,7 +134,7 @@ const InputListType = (props) => {
         return acc
     }, {})
 
-    const defaultState = { inputrows: [{...fieldInputs}], checkboxes: fieldCheckbox }
+    const defaultState = { inputrows: [{ ...fieldInputs }], checkboxes: fieldCheckbox }
 
     const [state, setState] = useState(initialState || defaultState)
 
@@ -162,7 +155,7 @@ const InputListType = (props) => {
     const handleCheckboxChange = (key) => {
         setState({
             ...state,
-            checkboxes: {...fieldCheckbox, [key]: !state.checkboxes[key]}
+            checkboxes: { ...fieldCheckbox, [key]: !state.checkboxes[key] }
         })
     }
 
@@ -232,7 +225,7 @@ const InputListType = (props) => {
                                     </div>
                                     <div className="list-close">
                                         {
-                                            (state.inputrows.length > 1) && <ButtonIcon onClick={() => handleRemoveInputRow(inputRowIndex)} aria-label="Fjern række" > <IconClose/> </ButtonIcon>
+                                            (state.inputrows.length > 1) && <ButtonIcon onClick={() => handleRemoveInputRow(inputRowIndex)} aria-label="Fjern række" > <IconClose /> </ButtonIcon>
                                         }
                                     </div>
                                 </div>
@@ -244,13 +237,13 @@ const InputListType = (props) => {
                     <div>
                         {
                             state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") &&
-                                <label>
-                                    <Toggle
-                                        checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
-                                        onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")}
-                                        data-testid='checkbox-FIELD_AUTHOR_ALIAS' />
-                                    <span>Alias</span>
-                                </label>
+                            <label>
+                                <Toggle
+                                    checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
+                                    onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")}
+                                    data-testid='checkbox-FIELD_AUTHOR_ALIAS' />
+                                <span>Alias</span>
+                            </label>
                         }
                     </div>
                     <Button outline onClick={handleAddInputRow}>Tilføj {title}</Button>
@@ -287,7 +280,7 @@ const InputToggleType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const { fields } = section
     const defaultState = fields.map(i => i.field.keyName)
-        .reduce((acc, i) => { acc[i] = ""; return acc }, {toggleIndex: 0, currentKeyName: fields[0].field.keyName })
+        .reduce((acc, i) => { acc[i] = ""; return acc }, { toggleIndex: 0, currentKeyName: fields[0].field.keyName })
     const [state, setState] = useState(initialState || defaultState)
 
     const handleToggle = () => {
@@ -339,7 +332,7 @@ const InputToggleType = (props) => {
 
 const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
-    const items = section.fields.items.map(i => ({value: i, label: i}))
+    const items = section.fields.items.map(i => ({ value: i, label: i }))
     const defaultValue = items[0]
     const [selectedItem, setItem] = useState(initialState || defaultValue)
 
@@ -348,16 +341,16 @@ const InputDropdownType = (props) => {
     })
 
     return (
-            <div className="section-inputdropdown" key={"a"}>
-                <Select
-                    aria-label="Vælger en projekt type"
-                    options={items}
-                    onChange={(e) => { setItem(e) }}
-                    isSearchable={false}
-                    defaultValue={selectedItem}
-                    className="react-select-container"
-                />
-            </div>
+        <div className="section-inputdropdown" key={"a"}>
+            <Select
+                aria-label="Vælger en projekt type"
+                options={items}
+                onChange={(e) => { setItem(e) }}
+                isSearchable={false}
+                defaultValue={selectedItem}
+                className="react-select-container"
+            />
+        </div>
     )
 }
 

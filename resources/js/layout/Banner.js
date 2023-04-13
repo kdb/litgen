@@ -54,7 +54,7 @@ const Banner = ({
             <div className="title">
                 <h1><span>Du har valgt: </span>{citationType.formatTitle} </h1>
             </div>
-            {description && <p dangerouslySetInnerHTML={{__html: description || ""}} /> }
+            {description && <p dangerouslySetInnerHTML={{ __html: description || "" }} />}
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
             {options.length > 1 && (
                 <>
