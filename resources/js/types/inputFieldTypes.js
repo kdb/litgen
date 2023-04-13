@@ -6,7 +6,11 @@ const FIELD_ORIGINAL_YEAR = {
     fieldType: "input",
     name: null,
     label: "Originalår",
-    placeholder: "2006"
+    placeholder: "2006",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData.dateFirstEdition?.display ||
+            isbnImportedData.workYear || "";
+    }
 }
 
 const FIELD_DAY = {
@@ -42,7 +46,10 @@ const FIELD_PUBLICATION_YEAR_RELEASE = {
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
-    placeholder: "1990"
+    placeholder: "1990",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData.edition.publicationYear.display || "";
+    }
 }
 
 const FIELD_PUBLICATION_EDITION = {
@@ -51,7 +58,12 @@ const FIELD_PUBLICATION_EDITION = {
     fieldType: "input",
     name: null,
     label: "Udgave",
-    placeholder: "3"
+    placeholder: "3",
+    autofillAPIField: (isbnImportedData) => {
+        const editionFullText = isbnImportedData.edition.edition;
+        const editionInDigits = editionFullText.match(/\d+/g)
+        return editionInDigits[0] || "";
+    }
 }
 
 const FIELD_PUBLICATION_SERIE = {
@@ -60,7 +72,12 @@ const FIELD_PUBLICATION_SERIE = {
     fieldType: "input",
     name: null,
     label: "Bindnummer",
-    placeholder: "1"
+    placeholder: "1",
+    autofillAPIField: (isbnImportedData) => {
+        // TODO: Add the return if this field is ever added to the FBI API data spec.
+        // https://fbi-api.dbc.dk/schema
+        return "";
+    }
 }
 
 const FIELD_PUBLISHER_NAME = {
@@ -69,7 +86,10 @@ const FIELD_PUBLISHER_NAME = {
     fieldType: "input",
     name: "Forlag",
     label: "Navn",
-    placeholder: "Dansklærerforeningens Forlag"
+    placeholder: "Dansklærerforeningens Forlag",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData.publisher.join(", ");
+    }
 }
 
 const FIELD_PUBLISHER_COUNTRY = {
@@ -114,7 +134,10 @@ const FIELD_SOURCE_TITLE = {
     fieldType: "input",
     name: null,
     label: "Titel",
-    placeholder: "Faglige forbindelser i dansk"
+    placeholder: "Faglige forbindelser i dansk",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData.titles.main[0] || "";
+    }
 }
 
 const FIELD_SERIE_TITLE = {
@@ -132,7 +155,12 @@ const FIELD_UNDER_TITLE = {
     fieldType: "input",
     name: null,
     label: "Undertitel",
-    placeholder: "Fra den ny verden"
+    placeholder: "Fra den ny verden",
+    autofillAPIField: (isbnImportedData) => {
+        const title = isbnImportedData.titles.main[0];
+        const subtitle = isbnImportedData.titles.full[0].replace(title, "")
+        return subtitle || "";
+    }
 }
 
 const FIELD_PART_TITLE = {
@@ -262,7 +290,10 @@ const FIELD_EDITOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B, B. P eller H.-C"
+    placeholder: "B, B. P eller H.-C",
+    autofillAPIField: (isbnImportedData) => {
+        return "placeholder";
+    }
 }
 
 const FIELD_EDITOR_LAST_NAME = {
@@ -271,7 +302,10 @@ const FIELD_EDITOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Schultz Jørgensen eller Larsen-Ledet"
+    placeholder: "Schultz Jørgensen eller Larsen-Ledet",
+    autofillAPIField: (isbnImportedData) => {
+        return "placeholder";
+    }
 }
 
 const FIELD_AUTHOR_FIRST_NAME = {
@@ -280,7 +314,10 @@ const FIELD_AUTHOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B, B. P eller H.-C"
+    placeholder: "B, B. P eller H.-C",
+    autofillAPIField: (isbnImportedData) => {
+        return "placeholder";
+    }
 }
 
 const FIELD_AUTHOR_LAST_NAME = {
@@ -289,7 +326,10 @@ const FIELD_AUTHOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Schultz Jørgensen eller Larsen-Ledet"
+    placeholder: "Schultz Jørgensen eller Larsen-Ledet",
+    autofillAPIField: (isbnImportedData) => {
+        return "placeholder";
+    }
 }
 
 const FIELD_AUTHOR_ALIAS = {
