@@ -41,7 +41,7 @@ button {
     color: $text-main-color-dark;
 }
 
-.btn-danger {
+.btn--danger {
     background-color: $btn-danger;
     border-color: $btn-danger;
 
@@ -49,4 +49,15 @@ button {
         background-color: $btn-danger-dark;
         border-color: $btn-danger-dark;
     }
+}
+
+.btn--disabled {
+  background-color: $btn-disabled-color;
+  border: none;
+
+  &:hover {
+    background-color: $btn-disabled-color;
+    border: none;
+    cursor: wait;
+  }
 }
