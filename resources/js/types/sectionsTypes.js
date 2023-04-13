@@ -91,24 +91,22 @@ export const Sections = (props) => {
         citationType.sections.map(section => {
             const { componentType, className } = section
             const SectionComponent = componentType
-
             const onStateChange = (state) => {
                 onStateUpdate({[section.keyName]: state})
             }
 
             return (
                 <div className="section-container" key={section.keyName}>
-                    { section.title && <h2>{section.title}</h2> }
+                    {section.title && <h2>{section.title}</h2>}
                     <div key={section.keyName} className={`${className}`} data-testid={`section-${section.keyName}`}>
                         <SectionComponent
                             section={section}
                             onStateUpdate={onStateChange}
                             initialState={initialCitationState[section.keyName]}
                         />
-                    <HelpButton key={pathname} sectionType={section.keyName} citationType={citationType.type}/>
+                        <HelpButton key={pathname} sectionType={section.keyName} citationType={citationType.type} />
                     </div>
                 </div>
-
             )
         })
     )
@@ -250,7 +248,7 @@ const SECTION_AUTHOR__thesis = {
         },
     ],
     checkboxes: [],
-    render: function(data) {
+    render: function (data) {
         return formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1)
     }
 }
@@ -875,7 +873,7 @@ const SECTION_PAGE_NR__list = {
         }
     ],
     checkboxes: [],
-    render: function(data, esses = true) {
+    render: function (data, esses = true) {
         const es = esses ? 's. ' : ''
         return data.inputrows.map(item => {
             if (item.FIELD_PAGENR_FROM && item.FIELD_PAGENR_TO) {
@@ -886,7 +884,7 @@ const SECTION_PAGE_NR__list = {
                     return es + item.FIELD_PAGENR_FROM + '-' + item.FIELD_PAGENR_TO
                 }
             }
-            return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && es + val ) || last, null)
+            return [item.FIELD_PAGENR_FROM, item.FIELD_PAGENR_TO].reduce((last, val) => (val && es + val) || last, null)
         }).filter(item => !!item).join(', ')
     }
 }
@@ -909,12 +907,11 @@ const SECTION_MATERIAL_ID = {
             required: true
         }
     ],
-    render: function(data) {
+    render: function (data) {
         if (data.toggleIndex != 1) {
             return data.FIELD_URL_OR_DB
         }
-        else
-        {
+        else {
             return data.FIELD_DOI
         }
     }
@@ -936,12 +933,11 @@ const SECTION_MATERIAL_ID__false = {
             required: false
         }
     ],
-    render: function(data) {
+    render: function (data) {
         if (data.toggleIndex != 1) {
             return data.FIELD_URL_OR_DB
         }
-        else
-        {
+        else {
             return data.FIELD_DOI
         }
     }
@@ -1062,10 +1058,10 @@ const SECTION_EDUCATION_AND_INSTITUTION = {
             required: false
         },
     ],
-    render: function(data) {
+    render: function (data) {
         return data.FIELD_EDUCATION_AND_INSTITUTION_NAME +
             (data.FIELD_EDUCATION_AND_INSTITUTION_CITY ? ', ' +
-             data.FIELD_EDUCATION_AND_INSTITUTION_CITY : '')
+                data.FIELD_EDUCATION_AND_INSTITUTION_CITY : '')
     }
 }
 
@@ -1107,7 +1103,7 @@ const SECTION_THESIS_TYPES = {
     className: `section-thesis-types`,
     title: "Type",
     fields: FIELD_THESIS_ITEMS,
-    render: function(data) {
+    render: function (data) {
         return data.value
     }
 }
@@ -1125,7 +1121,7 @@ const SECTION_NAME_OF_SECTION_OR_APPENDIX = {
             required: false
         },
     ],
-    render: function(data) {
+    render: function (data) {
         return data.FIELD_NAME_SECTION_OR_APPENDIX ? ', ' + data.FIELD_NAME_SECTION_OR_APPENDIX : ''
     }
 }
@@ -1141,7 +1137,7 @@ const SECTION_NAME_OF_NEWSPAPER = {
             required: true
         },
     ],
-    render: function(data) {
+    render: function (data) {
         return data.FIELD_NAME_NEWSPAPER
     }
 }
@@ -1173,8 +1169,8 @@ const SECTION_RELEASE_DATE = {
         data.FIELD_MONTH,
         data.FIELD_YEAR ?
             data.FIELD_YEAR + (data.FIELD_MONTH ?
-                               ', ' + (data.FIELD_DAY ? data.FIELD_DAY + '. ' : '') + data.FIELD_MONTH
-                               : '')
+                ', ' + (data.FIELD_DAY ? data.FIELD_DAY + '. ' : '') + data.FIELD_MONTH
+                : '')
             : 's.d.'
     ]
 }
@@ -1200,7 +1196,7 @@ const SECTION_RELEASE_DATE__true = {
     ],
     render: function (data) {
         return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH,
-                data.FIELD_YEAR + ', ' + data.FIELD_DAY + '. ' + data.FIELD_MONTH]
+        data.FIELD_YEAR + ', ' + data.FIELD_DAY + '. ' + data.FIELD_MONTH]
     }
 }
 
@@ -1226,7 +1222,7 @@ const SECTION_RELEASE_DATE__year__true = {
     render: SECTION_RELEASE_DATE.render
 }
 
-const SECTION_LOCALIZATION_DATE= {
+const SECTION_LOCALIZATION_DATE = {
     keyName: "SECTION_LOCALIZATION_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-3-col`,
@@ -1247,13 +1243,13 @@ const SECTION_LOCALIZATION_DATE= {
     ],
     render: function (data) {
         return [data.FIELD_YEAR, data.FIELD_DAY, data.FIELD_MONTH,
-                (data.FIELD_DAY ? data.FIELD_DAY + '. ' : '') +
-                (data.FIELD_MONTH ? data.FIELD_MONTH + ' ' : '') +
-                (data.FIELD_YEAR ? data.FIELD_YEAR : '')]
+        (data.FIELD_DAY ? data.FIELD_DAY + '. ' : '') +
+        (data.FIELD_MONTH ? data.FIELD_MONTH + ' ' : '') +
+        (data.FIELD_YEAR ? data.FIELD_YEAR : '')]
     }
 }
 
-const SECTION_PUBLICATION_DATE= {
+const SECTION_PUBLICATION_DATE = {
     keyName: "SECTION_PUBLICATION_DATE",
     componentType: COMPONENT_TYPES.INPUT_FIELD,
     className: `section-3-col`,
@@ -1447,7 +1443,7 @@ const SECTION_INSTRUCTOR__with_checkbox = {
         if (data.checkboxes.FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER) {
             return
         }
-        return SECTION_AUTHOR__all_true.render(data, false, ( plain ? '' : '(Instruktør)'))
+        return SECTION_AUTHOR__all_true.render(data, false, (plain ? '' : '(Instruktør)'))
     }
 }
 
@@ -1501,7 +1497,7 @@ const SECTION_PRODUCER = {
             return joinNames(names, '') + suffix
         } else {
             return SECTION_AUTHOR__all_true.render(data, firstNameFirst,
-                                                   (noSuffix ? '' : '(Producer)'))
+                (noSuffix ? '' : '(Producer)'))
         }
     }
 }
@@ -1925,7 +1921,7 @@ const SECTION_YEAR_AND_NUMBER = {
     ],
     render: data => [
         (data.FIELD_YEAR_PERIOD ? data.FIELD_YEAR_PERIOD : '') + '</i>' +
-            (data.FIELD_NUMBER ? '(' + data.FIELD_NUMBER + ')' : ''),
+        (data.FIELD_NUMBER ? '(' + data.FIELD_NUMBER + ')' : ''),
         data.FIELD_YEAR_PERIOD,
         data.FIELD_NUMBER,
     ]

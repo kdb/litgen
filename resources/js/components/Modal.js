@@ -3,7 +3,7 @@ import FocusTrap from "focus-trap-react";
 import { ButtonIcon, Button } from './Button'
 import { IconClose, IconCheckmark } from './Icons'
 
-export function focusElement (refCurrent) {
+export function focusElement(refCurrent) {
     if (!refCurrent) return
 
     if (refCurrent) {
@@ -30,7 +30,7 @@ export const ModalCopy = ({ handleModalClose, active }) => {
     return (
         <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <FocusTrap active={active}>
-                <div className="modal-inner-container" onKeyDown={(e) => {onKeyDown(e.key)}}>
+                <div className="modal-inner-container" onKeyDown={(e) => { onKeyDown(e.key) }}>
                     <ButtonIcon className="modal-close-icon" onClick={handleModalClose} aria-label="Luk vindue">
                         <IconClose />
                     </ButtonIcon>
@@ -61,7 +61,7 @@ export const ModalConfirmation = ({ handleCitationSave, handleStay, active }) =>
     return (
         <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
             <FocusTrap active={active}>
-                <div className="modal-inner-container" onKeyDown={(e) => {onKeyDown(e.key)}}>
+                <div className="modal-inner-container" onKeyDown={(e) => { onKeyDown(e.key) }}>
                     <ButtonIcon className="modal-close-icon" onClick={handleStay}>
                         <IconClose />
                     </ButtonIcon>
@@ -96,16 +96,16 @@ export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCi
 
     return (
 
-            <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
-                <FocusTrap active={active}>
-                <div className="modal-inner-container" onKeyDown={(e) => {onKeyDown(e.key)}}>
+        <div ref={ref} className={`${active ? 'modal-active' : ''} modal-outer-container `}>
+            <FocusTrap active={active}>
+                <div className="modal-inner-container" onKeyDown={(e) => { onKeyDown(e.key) }}>
                     <ButtonIcon className="modal-close-icon" onClick={handleModalClose} >
                         <IconClose />
                     </ButtonIcon>
                     <h2>{`Slet ${modalMode === 'citation' ? "reference" : 'litteraturliste'}`}</h2>
                     <p>{`Vil du virkelig slette ${modalMode === 'citation' ? "referencen" : 'litteraturlisten'}?`}</p>
                     <p>Du kan <strong>ikke</strong> fortryde handlingen.</p>
-                <div className="buttons">
+                    <div className="buttons">
                         <Button outline onClick={handleModalClose}>
                             Fortryd
                         </Button>
@@ -119,8 +119,8 @@ export const ModalDelete = ({ handleModalDeleteBibliography, handleModalDeleteCi
                         </Button>
                     </div>
                 </div>
-                </FocusTrap>
-            </div>
+            </FocusTrap>
+        </div>
 
     )
 }
