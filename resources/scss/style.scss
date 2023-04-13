@@ -496,6 +496,25 @@
   }
 }
 
+/* ISBN INPUT ----------------------------------------- */
+
+.isbn-import {
+  margin-top: $xs;
+  display: flex;
+  flex-direction: row;
+
+  &__input {
+    width: 350px;
+    border-radius: $xxxl 0 0 $xxxl;
+    padding-left: $m;
+  }
+
+  &__submit {
+    width: 230px;
+    border-radius: 0 $xxxl $xxxl 0;
+  }
+}
+
 /* FOOTER -------------------------------------------- */
 
 .footer {
@@ -669,3 +688,4 @@ $COOKIE_CONTAINER_HEIGHT: 160px;
     font-size: $xxxxl;
   }
 }
+

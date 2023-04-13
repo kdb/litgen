@@ -84,3 +84,11 @@ label {
 .lock-bodyscroll {
   overflow: hidden;
 }
+
+.warning-message {
+  font-size: $xs;
+  font-weight: 600;
+  color: $btn-danger-dark !important;
+  margin-top: $spacing--tiny;
+  display: block;
+}
