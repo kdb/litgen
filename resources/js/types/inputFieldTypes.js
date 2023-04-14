@@ -1,4 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
+import { getRoleFromCreators, getPersonFirstNames, getPersonLastName } from '../util/helper';
+import { creatorRoles } from '../util/FBI/types';
 
 const FIELD_ORIGINAL_YEAR = {
     id: uuidv4(),
@@ -292,7 +294,13 @@ const FIELD_EDITOR_FIRST_NAME = {
     label: "Fornavnsinitial",
     placeholder: "B, B. P eller H.-C",
     autofillAPIField: (isbnImportedData) => {
-        return "placeholder";
+        const editors = getRoleFromCreators(isbnImportedData.creators, creatorRoles.editor);
+        if (editors) {
+            const editorFirstNames = getPersonFirstNames(editors[0]);
+            const firstNameInitial = editorFirstNames.map((name) => name.charAt(0));
+            return firstNameInitial.join(", ") || "";
+        }
+        return "";
     }
 }
 
@@ -304,7 +312,12 @@ const FIELD_EDITOR_LAST_NAME = {
     label: "Efternavn",
     placeholder: "Schultz Jørgensen eller Larsen-Ledet",
     autofillAPIField: (isbnImportedData) => {
-        return "placeholder";
+        const editors = getRoleFromCreators(isbnImportedData.creators, creatorRoles.editor);
+        if (editors) {
+            const editorLastName = getPersonLastName(editors[0]);
+            return editorLastName || "";
+        }
+        return "";
     }
 }
 
@@ -316,7 +329,18 @@ const FIELD_AUTHOR_FIRST_NAME = {
     label: "Fornavnsinitial",
     placeholder: "B, B. P eller H.-C",
     autofillAPIField: (isbnImportedData) => {
-        return "placeholder";
+        const authors = getRoleFromCreators(isbnImportedData.creators, creatorRoles.author);
+        if (authors && authors.length) {
+            const authorFirstNames = getPersonFirstNames(authors[0]);
+            const firstNameInitial = authorFirstNames.map((name) => name.charAt(0));
+            return firstNameInitial || "";
+        }
+        const contributorFirstNames = getPersonFirstNames(isbnImportedData.contributors[0]);
+        if (contributorFirstNames) {
+            const firstNameInitials = contributorFirstNames.map((name) => name.charAt(0));
+            return firstNameInitials.join(", ") || "";
+        }
+        return "";
     }
 }
 
@@ -328,7 +352,14 @@ const FIELD_AUTHOR_LAST_NAME = {
     label: "Efternavn",
     placeholder: "Schultz Jørgensen eller Larsen-Ledet",
     autofillAPIField: (isbnImportedData) => {
-        return "placeholder";
+        const authors = getRoleFromCreators(isbnImportedData.creators, creatorRoles.author);
+        if (authors && authors.length) {
+            const authorLastName = getPersonLastName(authors[0]);
+            return authorLastName || "";
+        }
+        const contributorLastName = getPersonLastName(isbnImportedData.contributors[0]);
+        console.log(isbnImportedData.contributors[0]);
+        return contributorLastName || "";
     }
 }
 
