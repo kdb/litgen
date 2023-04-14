@@ -3,12 +3,11 @@ import Input from '../components/Input'
 import Checkbox from 'rc-checkbox';
 import Toggle from 'react-toggle'
 import Select from 'react-select'
-
 import Button, { ButtonIcon } from '../components/Button'
 import { IconClose } from '../components/Icons'
-
 import 'rc-checkbox/assets/index.css';
 import "react-toggle/style.css" // for ES6 modules
+import InputListField from '../components/InputListField';
 
 const InputFieldType = (props) => {
     const { onStateUpdate, initialState, section, isbnImportedData } = props
@@ -194,44 +193,19 @@ const InputListType = (props) => {
                                     <div className={`list-inputs ${ALIAS_MODE_ACTIVE ? 'list-alias-active' : ''}`}>
                                         {
                                             fields.map((field, index) => {
-                                                let { keyName, label, placeholder, autofillAPIField } = field.field
-
-                                                useEffect(() => {
-                                                    if (isbnImportedData) {
-                                                        setState((prev) => {
-                                                            const inputrows = prev.inputrows;
-                                                            inputrows[0][keyName] = autofillAPIField(isbnImportedData);
-                                                            return {
-                                                                ...prev,
-                                                                ...inputrows,
-                                                            }
-                                                        })
-                                                    }
-                                                }, [isbnImportedData]);
-
-                                                // This might not be the best solution. The list usually consist of
-                                                // a last-name followed up by a first-name
-                                                if (ALIAS_MODE_ACTIVE) {
-                                                    if (index !== 1) {
-                                                        return
-                                                    }
-                                                    label = "Alias"
-                                                }
-
                                                 return (
-                                                    <div key={keyName}>
-                                                        <Input
-                                                            required={field.required}
-                                                            disabled={inputDisabled}
-                                                            id={keyName + '-' + inputRowIndex}
-                                                            label={label}
-                                                            placeholder={placeholder}
-                                                            value={inputrow[keyName]}
-                                                            onChange={(e) => handleInputChange(inputRowIndex, keyName, e.target.value)}
-                                                            data-testid={'field-' + keyName + '-' + inputRowIndex}
-                                                            aria-label={label}
-                                                        />
-                                                    </div>
+                                                    <InputListField
+                                                        key={field.field.id}
+                                                        field={field}
+                                                        index={index}
+                                                        inputRow={inputrow}
+                                                        inputRowIndex={inputRowIndex}
+                                                        isDisabled={inputDisabled}
+                                                        isbnImportedData={isbnImportedData}
+                                                        setState={setState}
+                                                        isAliasMode={ALIAS_MODE_ACTIVE}
+                                                        handleInputChange={handleInputChange}
+                                                    />
                                                 )
                                             })
                                         }
