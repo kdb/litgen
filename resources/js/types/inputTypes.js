@@ -132,66 +132,56 @@ const InputFieldCheckboxType = (props) => {
 
 
 const InputListType = (props) => {
-    const { onStateUpdate, initialState, section } = props
-    const { title, fields, checkboxes } = section
-
+    const { onStateUpdate, initialState, section, isbnImportedData } = props;
+    const { title, fields, checkboxes } = section;
     const fieldInputs = fields.reduce((acc, element) => {
         acc[element.field.keyName] = ''
         return acc
-    }, {})
+    }, {});
     const fieldCheckbox = checkboxes.reduce((acc, element) => {
         acc[element.keyName] = false
         return acc
-    }, {})
-
-    const defaultState = { inputrows: [{ ...fieldInputs }], checkboxes: fieldCheckbox }
-
-    const [state, setState] = useState(initialState || defaultState)
-
+    }, {});
+    const defaultState = { inputrows: [{ ...fieldInputs }], checkboxes: fieldCheckbox };
+    const [state, setState] = useState(initialState || defaultState);
     const handleInputChange = (inputRowIndex, inputItemIndex, value) => {
-
         let newState = {
             ...state,
             inputrows: [
                 ...state.inputrows
             ]
         }
-
         newState.inputrows[inputRowIndex][inputItemIndex] = value
-
         setState(newState)
-    }
-
+    };
     const handleCheckboxChange = (key) => {
         setState({
             ...state,
             checkboxes: { ...fieldCheckbox, [key]: !state.checkboxes[key] }
         })
-    }
-
+    };
     const handleRemoveInputRow = (inputrowIndex) => {
         setState({
             ...state,
             inputrows: state.inputrows.filter((i, index) => index !== inputrowIndex)
         })
-    }
-
+    };
     const handleAddInputRow = () => {
         setState({
             ...state,
             inputrows: [...state.inputrows, fieldInputs]
         })
-    }
+    };
 
     useEffect(() => {
         onStateUpdate(state)
-    })
+    });
 
-    const ALIAS_MODE_ACTIVE = state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && state.checkboxes["FIELD_AUTHOR_ALIAS"]
+    const ALIAS_MODE_ACTIVE = state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && state.checkboxes["FIELD_AUTHOR_ALIAS"];
     const inputDisabled = Object.entries(state.checkboxes).some(([key, value]) => {
         if (key === "FIELD_AUTHOR_ALIAS") { return false }
         return value
-    })
+    });
 
     return (
         <div className="section-inputlisttype">
@@ -204,7 +194,20 @@ const InputListType = (props) => {
                                     <div className={`list-inputs ${ALIAS_MODE_ACTIVE ? 'list-alias-active' : ''}`}>
                                         {
                                             fields.map((field, index) => {
-                                                let { keyName, label, placeholder } = field.field
+                                                let { keyName, label, placeholder, autofillAPIField } = field.field
+
+                                                useEffect(() => {
+                                                    if (isbnImportedData) {
+                                                        setState((prev) => {
+                                                            const inputrows = prev.inputrows;
+                                                            inputrows[0][keyName] = autofillAPIField(isbnImportedData);
+                                                            return {
+                                                                ...prev,
+                                                                ...inputrows,
+                                                            }
+                                                        })
+                                                    }
+                                                }, [isbnImportedData]);
 
                                                 // This might not be the best solution. The list usually consist of
                                                 // a last-name followed up by a first-name
@@ -283,7 +286,7 @@ const InputListType = (props) => {
                 }
             </div>
         </div>
-    )
+    );
 }
 
 const InputToggleType = (props) => {
