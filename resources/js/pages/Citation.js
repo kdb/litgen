@@ -102,6 +102,7 @@ export const Citation = (props) => {
                     navigate={navigate}
                     bibliography={bibliography}
                     setIsbnImportedData={setIsbnImportedData}
+                    isbnImportedData={isbnImportedData}
                 />
             </div>
             <div className={`citation-element ${showInputWarnings ? "input-warnings" : ""}`}>

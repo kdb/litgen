@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import Button from "./Button";
-import fakeResponse from "../data/fakeData.json"
+import fakeResponse from "../data/fakeData.json";
+import { HelpButton } from '../components/HelpButton'
 
-function ImportUsingIsbn({ setIsbnImportedData }) {
+
+function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData }) {
     const [isbn, setIsbn] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [failedToFetch, setFailedToFetch] = useState(false);
@@ -42,27 +44,33 @@ function ImportUsingIsbn({ setIsbnImportedData }) {
     }
 
     return (
-        <>
-            <div className="isbn-import">
-                <input
-                    type="text"
-                    name="isbn-import-input"
-                    className={`isbn-import__input ${failedToFetch ? "warning" : ""}`}
-                    placeholder="F.eks. 9788741263779"
-                    value={isbn}
-                    onChange={(e) => { setIsbn(e.target.value) }}
-                />
-                <Button
-                    className={`isbn-import__submit ${isLoading ? "btn--disabled" : ""}`}
-                    onClick={() => { handleSubmit(isbn) }}
-                >
-                    {!isLoading ? "Udfyld med ISBN" : "Loading"}
-                </Button>
-            </div >
+        <div className="isbn-import">
+            <input
+                type="text"
+                name="isbn-import-input"
+                className={`isbn-import__input ${failedToFetch ? "warning" : ""}`}
+                placeholder="F.eks. 9788741263779"
+                value={isbn}
+                onChange={(e) => { setIsbn(e.target.value) }}
+            />
+            <Button
+                className={`isbn-import__submit ${isLoading ? "btn--disabled" : ""}`}
+                onClick={() => { handleSubmit(isbn) }}
+            >
+                {!isLoading ? "Udfyld med ISBN" : "Loading"}
+            </Button>
             {failedToFetch && (
-                <span className="warning-message">Vi kunne desværre ikke finde værket. Dobble tjek dit ISBN # og prøv igen. </span>
+                <span className="warning-message warning-message--error">
+                    Vi kunne desværre ikke finde værket. Dobble tjek ISBN og prøv igen.
+                </span>
             )}
-        </>
+            {isbnImportedData && (
+                <span className="warning-message warning-message--success">
+                    Vi udfyldt formularen for dig. Gerne tjekke om alt ser korrekt ud.
+                </span>
+            )}
+            <HelpButton sectionType={"GENERAL"} citationType={"isbnImport"} nonCitation />
+        </div >
     );
 }
 
