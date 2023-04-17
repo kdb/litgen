@@ -27,6 +27,7 @@ const Banner = ({
     materialType,
     navigate,
     bibliography,
+    isbnImportedData,
     setIsbnImportedData
 }) => {
     const options = materialType.map(createOptionItem).sort(sortByLabel);
@@ -56,8 +57,17 @@ const Banner = ({
             <div className="title">
                 <h1><span>Du har valgt: </span>{citationType.formatTitle} </h1>
             </div>
-            {description && <p dangerouslySetInnerHTML={{ __html: description || "" }} />}
+            {description && <p className="citation-banner__text" dangerouslySetInnerHTML={{ __html: description || "" }} />}
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
+            {["Trykt bog", "E-bog / online"].includes(citationType.materialTitle) && (
+                <>
+                    <h3>Udfyld med ISBN</h3>
+                    <ImportUsingIsbn
+                        setIsbnImportedData={setIsbnImportedData}
+                        isbnImportedData={isbnImportedData}
+                    />
+                </>
+            )}
             {options.length > 1 && (
                 <>
                     <h3>Format</h3>
@@ -73,11 +83,6 @@ const Banner = ({
                         className="react-select-container"
                     />
                 </>
-            )}
-            {citationType.materialTitle === "Trykt bog" && (
-                <ImportUsingIsbn
-                    setIsbnImportedData={setIsbnImportedData}
-                />
             )}
         </div>
     );

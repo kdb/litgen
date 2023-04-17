@@ -314,6 +314,10 @@
     }
   }
 
+  h3 {
+    margin-bottom: $spacing--tiny;
+  }
+
   h4 {
     font-size: $xs;
     font-weight: 700;
@@ -326,7 +330,7 @@
     color: $text-accent-color;
   }
 
-  p {
+ &__text {
     color: $text-main-color-dark;
     width: 700px;
     font-size: $s;
@@ -499,9 +503,11 @@
 /* ISBN INPUT ----------------------------------------- */
 
 .isbn-import {
-  margin-top: $xs;
+  margin-bottom: $spacing;
   display: flex;
   flex-direction: row;
+  max-width: 700px;
+  position: relative;
 
   &__input {
     width: 350px;
