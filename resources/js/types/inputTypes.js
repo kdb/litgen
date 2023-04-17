@@ -265,7 +265,7 @@ const InputListType = (props) => {
 }
 
 const InputToggleType = (props) => {
-    const { onStateUpdate, initialState, section } = props
+    const { onStateUpdate, initialState, section, isbnImportedData } = props
     const { fields } = section
     const defaultState = fields.map(i => i.field.keyName)
         .reduce((acc, i) => { acc[i] = ""; return acc }, { toggleIndex: 0, currentKeyName: fields[0].field.keyName })
@@ -282,10 +282,21 @@ const InputToggleType = (props) => {
 
     useEffect(() => {
         onStateUpdate(state)
-    })
+    }, [state])
 
     const selectedField = fields[state.toggleIndex]
-    const { id, name, label, placeholder, keyName } = selectedField.field
+    const { id, name, label, placeholder, keyName, autofillAPIField } = selectedField.field
+
+    useEffect(() => {
+        if (isbnImportedData) {
+            setState((prev) => {
+                return {
+                    ...prev,
+                    [prev.currentKeyName]: autofillAPIField(isbnImportedData)
+                }
+            })
+        }
+    }, [isbnImportedData]);
 
     return (
         <div className="section-inputtoggletype" key={id}>
@@ -302,7 +313,7 @@ const InputToggleType = (props) => {
                             [keyName]: e.target.value
                         })
                     }}
-                    className={'test-' + keyName}
+                    className={`test-${keyName} ${(isbnImportedData && state[keyName]) ? "input--filled-out" : ""}`}
                     data-testid={'field-' + keyName}
                 />
             }
