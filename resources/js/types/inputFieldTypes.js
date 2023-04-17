@@ -358,7 +358,6 @@ const FIELD_AUTHOR_LAST_NAME = {
             return authorLastName || "";
         }
         const contributorLastName = getPersonLastName(isbnImportedData.contributors[0]);
-        console.log(isbnImportedData.contributors[0]);
         return contributorLastName || "";
     }
 }
