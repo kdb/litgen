@@ -50,6 +50,7 @@ const InputFieldType = (props) => {
                             })
                         }}
                         data-testid={`field-${keyName}`}
+                        className={(isbnImportedData && state[keyName]) ? "input--filled-out" : ""}
                     />
                 </div>
             )

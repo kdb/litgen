@@ -61,6 +61,10 @@ input[disabled] {
   box-shadow: 0 0 2px rgba($btn-danger-dark, 0.5);
 }
 
+.input--filled-out {
+  background-color: $filled-input-color;
+}
+
 input[required].validated {
   border-color: $main-color;
   outline-color: $main-color;
@@ -86,9 +90,18 @@ label {
 }
 
 .warning-message {
+  position: absolute;
+  top: 50px;
+  left: $spacing--small;
   font-size: $xs;
   font-weight: 600;
-  color: $btn-danger-dark !important;
   margin-top: $spacing--tiny;
-  display: block;
+
+  &.warning-message--error {
+    color: $btn-danger-dark !important;
+  }
+
+  &.warning-message--success {
+    color: $text-sky-color !important;
+  }
 }
