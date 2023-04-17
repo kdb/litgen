@@ -295,7 +295,7 @@ const FIELD_EDITOR_FIRST_NAME = {
     placeholder: "B, B. P eller H.-C",
     autofillAPIField: (isbnImportedData) => {
         const editors = getRoleFromCreators(isbnImportedData.creators, creatorRoles.editor);
-        if (editors) {
+        if (editors && editors.length) {
             const editorFirstNames = getPersonFirstNames(editors[0]);
             const firstNameInitial = editorFirstNames.map((name) => name.charAt(0));
             return firstNameInitial.join(", ") || "";
@@ -313,7 +313,7 @@ const FIELD_EDITOR_LAST_NAME = {
     placeholder: "Schultz Jørgensen eller Larsen-Ledet",
     autofillAPIField: (isbnImportedData) => {
         const editors = getRoleFromCreators(isbnImportedData.creators, creatorRoles.editor);
-        if (editors) {
+        if (editors && editors.length) {
             const editorLastName = getPersonLastName(editors[0]);
             return editorLastName || "";
         }
