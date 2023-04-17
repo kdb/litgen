@@ -3,6 +3,7 @@ import Input from './Input';
 
 const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isbnImportedData, setState, isAliasMode, handleInputChange }) => {
     let { keyName, label, placeholder, autofillAPIField } = field.field
+
     useEffect(() => {
         if (isbnImportedData && Object.keys(isbnImportedData).length > 0) {
             setState((prev) => {
@@ -25,6 +26,7 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
         label = "Alias"
     }
 
+
     return (
         <div key={keyName}>
             <Input
@@ -37,6 +39,7 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
                 onChange={(e) => handleInputChange(inputRowIndex, keyName, e.target.value)}
                 data-testid={'field-' + keyName + '-' + inputRowIndex}
                 aria-label={label}
+                className={isbnImportedData && inputRow[keyName] ? "input--filled-out" : ""}
             />
         </div>
     )
