@@ -217,7 +217,11 @@ const FIELD_URL_OR_DB = {
     fieldType: "input",
     name: null,
     label: "URL eller databasenavn",
-    placeholder: "https://www.dr.dk"
+    placeholder: "https://www.dr.dk",
+    autofillAPIField: (isbnImportedData) => {
+        const link = isbnImportedData.access.find((singleAccess) => singleAccess.url);
+        return link.url || "";
+    }
 }
 
 const FIELD_EDUCATION_AND_INSTITUTION_CITY = {
