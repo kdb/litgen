@@ -31,7 +31,6 @@ const Banner = ({
     setIsbnImportedData
 }) => {
     const options = materialType.map(createOptionItem).sort(sortByLabel);
-
     const { type, id } = useParams();
     const paramSlugType = type;
     const paramSlugId = id;
@@ -81,7 +80,7 @@ const Banner = ({
                         onChange={e => {
                             navigate(`/opret/${e.urlSlug}`);
                         }}
-                        className="react-select-container"
+                        className={`react-select-container ${isbnImportedData ? "input--filled-out" : ""}`}
                     />
                 </>
             )}
