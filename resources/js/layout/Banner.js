@@ -65,6 +65,7 @@ const Banner = ({
                     <ImportUsingIsbn
                         setIsbnImportedData={setIsbnImportedData}
                         isbnImportedData={isbnImportedData}
+                        citationType={citationType}
                     />
                 </>
             )}
