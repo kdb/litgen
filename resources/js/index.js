@@ -42,15 +42,15 @@ const fbiApiClient = new ApolloClient({
 });
 
 root.render(
-    <ApolloProvider client={fbiApiClient}>
-        <Router>
-            <Provider store={store}>
-                <PersistGate loading={null} persistor={persistor}>
+    <Router>
+        <Provider store={store}>
+            <PersistGate loading={null} persistor={persistor}>
+                <ApolloProvider client={fbiApiClient}>
                     <App />
-                </PersistGate>
-            </Provider>
-        </Router>
-    </ApolloProvider>
+                </ApolloProvider>
+            </PersistGate>
+        </Provider>
+    </Router>
 )
 
 
