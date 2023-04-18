@@ -87,13 +87,13 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                 {!isLoading ? "Udfyld med ISBN" : "Loading"}
             </Button>
             {failedToFetch && (
-                <span className="warning-message warning-message--error">
+                <span className="warning-message warning-message--error" role="alert">
                     Vi kunne desværre ikke finde værket. Dobble tjek ISBN og prøv igen.
                 </span>
             )}
             {isbnImportedData && !failedToFetch && (
-                <span className="warning-message warning-message--success">
-                    Success! Gerne tjekke markeret felter om alt ser korrekt ud.
+                <span className="warning-message warning-message--success" role="alert">
+                    Success! Gerne tjekke om markeret felter ser korrekt ud.
                 </span>
             )}
             <HelpButton sectionType={"GENERAL"} citationType={"isbnImport"} nonCitation />
