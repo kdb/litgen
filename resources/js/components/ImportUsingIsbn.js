@@ -1,10 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Button from "./Button";
 import fakeResponse from "../data/fakeData.json";
 import { HelpButton } from '../components/HelpButton'
+import { useLocation } from "react-router-dom";
+import { apiMaterialTypeNameUrlSlugs } from "../util/FBI/types";
 
 
-function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData }) {
+function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }) {
+    const currentLocation = useLocation();
     const [isbn, setIsbn] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [failedToFetch, setFailedToFetch] = useState(false);
@@ -33,8 +36,20 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData }) {
                         return manifestationIdentifier.value === identifier;
                     })
                 })
+                const materialType = matchingManifestation?.materialTypes
+                    .find((type) => type.specific !== citationType.apiMaterialTypeName);
+                // We want to redirect to the correct citation url if we're not already there.
+                if (materialType
+                    && !currentLocation.pathname !== `/opret/${apiMaterialTypeNameUrlSlugs[materialType?.specific]}`) {
+                    const redirectUrl = new URL(window.location.href);
+                    redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[materialType.specific]}`;
+                    redirectUrl.search = `?ISBN=${isbn}`;
+                    window.location.replace(redirectUrl);
+                    return;
+                }
+
                 setIsbnImportedData(matchingManifestation);
-                setFailedToFetch(false)
+                setFailedToFetch(false);
                 setIsLoading(false);
             } else {
                 setIsLoading(false)
@@ -42,6 +57,18 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData }) {
             }
         }, 1000));
     }
+
+    useEffect(() => {
+        if (!currentLocation?.search) {
+            return;
+        }
+        const searchParams = new URLSearchParams(currentLocation.search);
+        if (!searchParams.get("ISBN")) {
+            return;
+        }
+        setIsbn(searchParams.get("ISBN"));
+        handleSubmit(searchParams.get("ISBN"));
+    }, [currentLocation?.search]);
 
     return (
         <div className="isbn-import">
@@ -66,7 +93,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData }) {
             )}
             {isbnImportedData && (
                 <span className="warning-message warning-message--success">
-                    Vi udfyldt formularen for dig. Gerne tjekke om alt ser korrekt ud.
+                    Success! Gerne tjekke markeret felter om alt ser korrekt ud.
                 </span>
             )}
             <HelpButton sectionType={"GENERAL"} citationType={"isbnImport"} nonCitation />
