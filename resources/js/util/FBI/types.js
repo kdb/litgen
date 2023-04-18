@@ -4,4 +4,8 @@ export const creatorRoles = {
     editor: "edt"
 }
 
+export const apiMaterialTypeNameUrlSlugs = {
+    bog: "bog",
+    ebog: "ebog-eller-online"
+}
 export default {};
