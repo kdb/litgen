@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
 import { getRoleFromCreators, getPersonFirstNames, getPersonLastName } from '../util/helper';
-import { creatorRoles } from '../util/FBI/types';
+import { creatorRoles } from '../fbi-api/types';
 
 const FIELD_ORIGINAL_YEAR = {
     id: uuidv4(),
@@ -220,7 +220,7 @@ const FIELD_URL_OR_DB = {
     placeholder: "https://www.dr.dk",
     autofillAPIField: (isbnImportedData) => {
         const link = isbnImportedData.access.find((singleAccess) => singleAccess.url);
-        return link.url || "";
+        return link?.url || "";
     }
 }
 

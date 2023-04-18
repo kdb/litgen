@@ -3,8 +3,7 @@ import Button from "./Button";
 import fakeResponse from "../data/fakeData.json";
 import { HelpButton } from '../components/HelpButton'
 import { useLocation } from "react-router-dom";
-import { apiMaterialTypeNameUrlSlugs } from "../util/FBI/types";
-
+import { apiMaterialTypeNameUrlSlugs } from "../fbi-api/types";
 
 function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }) {
     const currentLocation = useLocation();
