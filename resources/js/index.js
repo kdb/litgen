@@ -9,6 +9,7 @@ import { persistStore, persistReducer, createMigrate } from 'redux-persist'
 import { PersistGate } from 'redux-persist/integration/react'
 import storage from 'redux-persist/lib/storage'
 import reconciler from 'redux-persist/lib/stateReconciler/autoMergeLevel2'
+import { ApolloClient, InMemoryCache, ApolloProvider } from '@apollo/client'
 
 import App from './App'
 
@@ -31,15 +32,26 @@ const persistedReducer = persistReducer(persistConfig, rootReducer)
 const store = createStore(persistedReducer, composeWithDevTools())
 const persistor = persistStore(store)
 
+const fbiApiClient = new ApolloClient({
+    uri: 'https://fbi-api.dbc.dk/opac/graphql',
+    cache: new InMemoryCache(),
+    headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer 27b008bd226dc6e1d8bea01ade2be41e62591839"
+    }
+});
+
 root.render(
-  <Router>
-    <Provider store={store}>
-      <PersistGate loading={null} persistor={persistor}>
-        <App />
-      </PersistGate>
-    </Provider>
-  </Router>
+    <ApolloProvider client={fbiApiClient}>
+        <Router>
+            <Provider store={store}>
+                <PersistGate loading={null} persistor={persistor}>
+                    <App />
+                </PersistGate>
+            </Provider>
+        </Router>
+    </ApolloProvider>
 )
 
-  
+
 
