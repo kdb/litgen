@@ -153,6 +153,7 @@ const bookType = {
     formatTitle: 'Bog',
     type: 'book',
     urlSlug: 'bog',
+    apiMaterialTypeName: "bog",
     materialTitle: 'Trykt bog',
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
@@ -208,6 +209,7 @@ const eBookType = {
     formatTitle: 'Bog',
     type: 'eBook',
     urlSlug: 'ebog-eller-online',
+    apiMaterialTypeName: "ebog",
     materialTitle: 'E-bog / online',
     materialType: MATERIAL_BOOK,
     navigationType: NAVIGATION_TEXT,
@@ -437,7 +439,7 @@ const newspaperType = {
                 sectionRender(SECTION_NAME_OF_SECTION_OR_APPENDIX, data) +
                 '</i>' +
                 (pageNr ? ', ' + pageNr : '') + '.' +
-            (url ? ' ' + url : '')
+                (url ? ' ' + url : '')
 
         }
     },
