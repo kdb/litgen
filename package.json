@@ -64,8 +64,10 @@
     "webpack-dev-server": "^4.13.3"
   },
   "dependencies": {
+    "@apollo/client": "^3.7.12",
     "focus-trap-react": "^10.1.1",
-    "framer-motion": "^10.12.3",
+    "framer-motion": "^10.9.2",
+    "graphql": "^16.6.0",
     "rc-checkbox": "^3.0.0",
     "react-copy-html-to-clipboard": "^6.0.4",
     "react-helmet": "^6.1.0",
