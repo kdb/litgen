@@ -91,7 +91,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                     Vi kunne desværre ikke finde værket. Dobble tjek ISBN og prøv igen.
                 </span>
             )}
-            {isbnImportedData && (
+            {isbnImportedData && !failedToFetch && (
                 <span className="warning-message warning-message--success">
                     Success! Gerne tjekke markeret felter om alt ser korrekt ud.
                 </span>
