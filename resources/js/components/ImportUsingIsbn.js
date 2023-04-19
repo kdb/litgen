@@ -17,7 +17,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
         offset: 0,
         limit: 100
     };
-    const { data, loading, error } = useQuery(GET_MANIFESTATIONS_BY_ISBN, { variables: queryVariables, skip: skipQuery });
+    const { data, loading, error } = useQuery(GET_MANIFESTATIONS_BY_ISBN, { variables: queryVariables, skip: skipQuery, errorPolicy: "all" });
     const handleSubmit = () => {
         if (loading) {
             return;
@@ -68,6 +68,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             setSkipQuery(true);
             setIsbnImportedData(matchingManifestation);
         }
+        setSkipQuery(true);
     }, [data]);
 
     return (
