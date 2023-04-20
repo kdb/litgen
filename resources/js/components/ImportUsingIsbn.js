@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 import { useQuery } from '@apollo/client';
 import { apiMaterialTypeNameUrlSlugs } from "../fbi-api/types";
 import { GET_MANIFESTATIONS_BY_ISBN } from "../fbi-api/helper";
+import { Loading } from "./Loading";
 
 function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }) {
     const currentLocation = useLocation();
@@ -85,7 +86,8 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                 className={`isbn-import__submit ${loading ? "btn--disabled" : ""}`}
                 onClick={() => { handleSubmit() }}
             >
-                {!loading ? "Udfyld med ISBN" : "Loading"}
+                {loading && <Loading type="button" color="#ffffff" />}
+                {!loading && "Udfyld med ISBN"}
             </Button>
             {error || (data && !data.search.works.length) && (
                 <span className="warning-message warning-message--error" role="alert">
