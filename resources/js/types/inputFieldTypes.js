@@ -63,6 +63,9 @@ const FIELD_PUBLICATION_EDITION = {
     placeholder: "3",
     autofillAPIField: (isbnImportedData) => {
         const editionFullText = isbnImportedData.edition.edition;
+        if (!editionInDigits) {
+            return "";
+        }
         const editionInDigits = editionFullText.match(/\d+/g)
         return editionInDigits[0] || "";
     }
