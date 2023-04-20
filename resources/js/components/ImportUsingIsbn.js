@@ -30,13 +30,13 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     const filteredResponse = data?.search.works.find((work) => {
         return work.manifestations.all.find((manifestation) => {
             return manifestation.identifiers.find((manifestationIdentifier) => {
-                return manifestationIdentifier.value === isbn;
+                return Number(manifestationIdentifier.value.replace(/\D/g, "")) === Number(isbn);
             })
         })
     });
     const matchingManifestation = filteredResponse?.manifestations.all.find((manifestation) => {
         return manifestation.identifiers.find((manifestationIdentifier) => {
-            return manifestationIdentifier.value === isbn;
+            return Number(manifestationIdentifier.value.replace(/\D/g, "")) === Number(isbn);
         })
     })
     const materialType = matchingManifestation?.materialTypes
