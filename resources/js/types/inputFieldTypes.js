@@ -160,7 +160,7 @@ const FIELD_UNDER_TITLE = {
     placeholder: "Fra den ny verden",
     autofillAPIField: (isbnImportedData) => {
         const title = isbnImportedData.titles.main[0];
-        const subtitle = isbnImportedData.titles.full[0].replace(title, "")
+        const subtitle = isbnImportedData.titles.full[0].replace(title, "").replace(": ");
         return subtitle || "";
     }
 }
