@@ -2,8 +2,8 @@ import React from 'react';
 import { cleanup, render, fireEvent, waitFor, screen, getByTestId, queryByTestId, getByRole } from '@testing-library/react'
 import citationTypes from '../types/citationTypes'
 import { COMPONENT_TYPES } from '../types/inputTypes'
-import { ApolloProvider } from '@apollo/client'
-import { fbiApiClient } from '../util/apolloCielnts';
+import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client';
+import fetch from "cross-fetch"
 
 // jsdom doesn't have window.scrollTo, so we'll mock it.
 window.scrollTo = jest.fn()
@@ -40,6 +40,15 @@ export const submitCitation = (citationType, data) => {
 
     // If called multiple times in a single test, we need to clean up before re-rendering.
     cleanup()
+    const fbiApiClient = new ApolloClient({
+        link: new HttpLink({
+            uri: 'https://fbi-api.dbc.dk/opac/graphql', fetch, headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer`
+            }
+        }),
+        cache: new InMemoryCache(),
+    });
     render(<ApolloProvider client={fbiApiClient}><Citation saveCitation={saveCitation} bibliography={bibliography} /></ApolloProvider>);
 
     const sectionsByName = {}
