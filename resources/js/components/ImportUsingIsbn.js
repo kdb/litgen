@@ -69,8 +69,14 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             setSkipQuery(true);
             setIsbnImportedData(matchingManifestation);
         }
-        setSkipQuery(true);
     }, [data]);
+
+    useEffect(() => {
+        if (error && (error.length || Object.keys(error).length)) {
+            setIsbnImportedData(null);
+            setSkipQuery(true);
+        }
+    }, [error]);
 
     return (
         <div className="isbn-import">
@@ -94,7 +100,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                     Vi kunne desværre ikke finde værket. Dobble tjek ISBN og prøv igen.
                 </span>
             )}
-            {isbnImportedData && !error && (
+            {(isbnImportedData && !error) && !(data && !data.search.works.length) && (
                 <span className="warning-message warning-message--success" role="alert">
                     Success! Gerne tjekke om markeret felter ser korrekt ud.
                 </span>
