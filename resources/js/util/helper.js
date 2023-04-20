@@ -5,27 +5,26 @@ export const getRoleFromCreators = (creators, desiredRole) => {
     return authors;
 }
 
-export const getPersonFirstName = (person) => {
-    return person.display.split(" ").shift();
+export const removeAllButNames = (name) => {
+    const allWordsFromName = name.split(" ");
+    const filteredWords = allWordsFromName.filter((word) => {
+        return /^[A-Za-z]+$/.test(word);
+    })
+    return filteredWords.join(" ");
 }
 
 // Returns all but the last name.
 export const getPersonFirstNames = (person) => {
-    const personNames = person.display.split(" ");
+    const personOnlyNames = removeAllButNames(person.display);
+    const personNames = personOnlyNames.split(" ");
     const personLastName = personNames.pop();
     return personNames;
 }
 
 export const getPersonLastName = (person) => {
-    const personNames = person.display.split(" ");
+    const personOnlyNames = removeAllButNames(person.display);
+    const personNames = personOnlyNames.split(" ");
     return personNames.pop();
-}
-
-// Returns all but the first name.
-export const getPersonLastNames = (person) => {
-    const personNames = person.display.split(" ");
-    const personFirstName = personNames.shift();
-    return personNames;
 }
 
 export default {};
