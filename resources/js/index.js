@@ -8,12 +8,10 @@ import { persistStore, persistReducer, createMigrate } from 'redux-persist';
 import { PersistGate } from 'redux-persist/integration/react';
 import storage from 'redux-persist/lib/storage';
 import reconciler from 'redux-persist/lib/stateReconciler/autoMergeLevel2';
-import { ApolloProvider } from '@apollo/client';
 import App from './App';
 import '../scss/style.scss';
 import rootReducer from './store/reducers/rootReducer';
 import { version, migrations } from './store/migrations';
-import { fbiApiClient } from "./util/apolloCielnts";
 
 const container = document.getElementById("AppRoot")
 const root = createRoot(container)
@@ -32,9 +30,7 @@ root.render(
     <Router>
         <Provider store={store}>
             <PersistGate loading={null} persistor={persistor}>
-                <ApolloProvider client={fbiApiClient}>
-                    <App />
-                </ApolloProvider>
+                <App />
             </PersistGate>
         </Provider>
     </Router>
