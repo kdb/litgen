@@ -31,10 +31,6 @@ const App = function () {
         getFbiToken(setFbiToken);
     }, [getFbiToken]);
 
-    useEffect(() => {
-        console.log(fbiToken);
-    }, [fbiToken]);
-
     return (
         <>
             <CookieConsent />
