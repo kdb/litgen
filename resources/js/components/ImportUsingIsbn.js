@@ -11,6 +11,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     const currentLocation = useLocation();
     const [isbn, setIsbn] = useState("");
     const [skipQuery, setSkipQuery] = useState(true);
+    const [zeroResults, setZeroResults] = useState(false);
     const queryVariables = {
         q: {
             all: `ISBN${isbn}`
@@ -72,8 +73,13 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
 
     useEffect(() => {
         if (data && matchingManifestation) {
-            setSkipQuery(true);
             setIsbnImportedData(matchingManifestation);
+            setZeroResults(false);
+            setSkipQuery(true);
+        }
+        if (data && !data.search.works.length) {
+            setSkipQuery(true);
+            setZeroResults(true);
         }
     }, [data]);
 
@@ -103,12 +109,12 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                 {loading && <Loading type="button" color="#ffffff" />}
                 {!loading && "Udfyld med ISBN"}
             </Button>
-            {error || (data && !data.search.works.length) && (
+            {error || (data && !data.search.works.length) || zeroResults && (
                 <span className="warning-message warning-message--error" role="alert">
                     Vi kunne desværre ikke finde værket. Dobble tjek ISBN og prøv igen.
                 </span>
             )}
-            {(isbnImportedData && !error) && !(data && !data.search.works.length) && (
+            {(isbnImportedData && !error && !zeroResults) && !(data && !data.search.works.length && !zeroResults) && (
                 <span className="warning-message warning-message--success" role="alert">
                     Success! Gerne tjekke om markeret felter ser korrekt ud.
                 </span>
