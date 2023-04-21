@@ -25,6 +25,12 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
         }
         setSkipQuery(false);
     }
+    const handleKeyUp = (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            handleSubmit()
+        }
+    };
     // There is a possibility that a 10-digit ISBN the user specified matches
     // multiple materials (e.g. is a part of a different 13-digit ISBN number).
     const filteredResponse = data?.search.works.find((work) => {
@@ -87,10 +93,12 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                 placeholder="F.eks. 9788741263779"
                 value={isbn}
                 onChange={(e) => { setIsbn(e.target.value) }}
+                onKeyUp={() => { handleKeyUp(event) }}
             />
             <Button
                 className={`isbn-import__submit ${loading ? "btn--disabled" : ""}`}
                 onClick={() => { handleSubmit() }}
+                onKeyUp={() => { handleKeyUp(event) }}
             >
                 {loading && <Loading type="button" color="#ffffff" />}
                 {!loading && "Udfyld med ISBN"}
