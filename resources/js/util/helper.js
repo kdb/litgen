@@ -27,4 +27,22 @@ export const getPersonLastName = (person) => {
     return personNames.pop();
 }
 
+export const filterManifestationsByIsbn = (data, isbn) => {
+    return data?.search.works.find((work) => {
+        return work.manifestations.all.find((manifestation) => {
+            return manifestation.identifiers.find((manifestationIdentifier) => {
+                return Number(manifestationIdentifier.value.replace(/\D/g, "")) === Number(isbn);
+            })
+        })
+    });
+};
+
+export const findManifestationByIsbn = (data, isbn) => {
+    return data?.manifestations.all.find((manifestation) => {
+        return manifestation.identifiers.find((manifestationIdentifier) => {
+            return Number(manifestationIdentifier.value.replace(/\D/g, "")) === Number(isbn);
+        })
+    });
+};
+
 export default {};
