@@ -63,11 +63,11 @@ const FIELD_PUBLICATION_EDITION = {
     placeholder: "3",
     autofillAPIField: (isbnImportedData) => {
         const editionFullText = isbnImportedData.edition.edition;
-        if (!editionInDigits) {
+        if (!editionFullText) {
             return "";
         }
-        const editionInDigits = editionFullText.match(/\d+/g)
-        return editionInDigits[0] || "";
+        const editionInDigits = editionFullText.replace(/\D/g, "");
+        return editionInDigits || "";
     }
 }
 
@@ -163,7 +163,7 @@ const FIELD_UNDER_TITLE = {
     placeholder: "Fra den ny verden",
     autofillAPIField: (isbnImportedData) => {
         const title = isbnImportedData.titles.main[0];
-        const subtitle = isbnImportedData.titles.full[0].replace(title, "").replace(": ");
+        const subtitle = isbnImportedData.titles.full[0].replace(title, "").replace(": ", "");
         return subtitle || "";
     }
 }
@@ -340,12 +340,12 @@ const FIELD_AUTHOR_FIRST_NAME = {
         if (authors && authors.length) {
             const authorFirstNames = getPersonFirstNames(authors[0]);
             const firstNameInitial = authorFirstNames.map((name) => name.charAt(0));
-            return firstNameInitial || "";
+            return firstNameInitial.join(". ") || "";
         }
         const contributorFirstNames = getPersonFirstNames(isbnImportedData.contributors[0]);
         if (contributorFirstNames) {
             const firstNameInitials = contributorFirstNames.map((name) => name.charAt(0));
-            return firstNameInitials.join(", ") || "";
+            return firstNameInitials.join(". ") || "";
         }
         return "";
     }
