@@ -1,0 +1,140 @@
+{
+    "data": {
+        "search": {
+            "works": [
+                {
+                    "manifestations": {
+                        "all": [
+                            {
+                                "identifiers": [
+                                    {
+                                        "value": "9788775332106"
+                                    }
+                                ],
+                                "materialTypes": [
+                                    {
+                                        "specific": "bog"
+                                    }
+                                ],
+                                "titles": {
+                                    "main": ["Hærværk (Ved Torben Jelsbak)"],
+                                    "full": [
+                                        "Hærværk (Ved Torben Jelsbak): Undertitel"
+                                    ]
+                                },
+                                "creators": [
+                                    {
+                                        "display": "Tom Kristensen (f. 1893)",
+                                        "__typename": "Person",
+                                        "roles": [
+                                            {
+                                                "functionCode": "aut",
+                                                "function": {
+                                                    "singular": "forfatter"
+                                                }
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "display": "Tom Kristensen (f. 1893)",
+                                        "__typename": "Person",
+                                        "roles": [
+                                            {
+                                                "functionCode": "edt",
+                                                "function": {
+                                                    "singular": "redaktør"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "publisher": [
+                                    "Det Danske Sprog- og Litteraturselskab",
+                                    "Gyldendal"
+                                ],
+                                "contributors": [
+                                    {
+                                        "display": "Torben Jelsbak"
+                                    },
+                                    {
+                                        "display": "Det Danske Sprog- og Litteraturselskab"
+                                    }
+                                ],
+                                "edition": {
+                                    "edition": "1. udgave",
+                                    "publicationYear": {
+                                        "display": "2013"
+                                    }
+                                },
+                                "dateFirstEdition": {
+                                    "display": "1930"
+                                },
+                                "workYear": {
+                                    "year": 1930
+                                },
+                                "access": [
+                                    {
+                                        "__typename": "InterLibraryLoan"
+                                    }
+                                ]
+                            },
+                            {
+                                "identifiers": [
+                                    {
+                                        "value": "9788740054521"
+                                    },
+                                    {
+                                        "value": "9788740054521"
+                                    }
+                                ],
+                                "materialTypes": [
+                                    {
+                                        "specific": "ebog"
+                                    }
+                                ],
+                                "titles": {
+                                    "main": ["Vinterland"],
+                                    "full": ["Vinterland : krimi"]
+                                },
+                                "creators": [
+                                    {
+                                        "display": "Kim Faber",
+                                        "__typename": "Person",
+                                        "roles": [
+                                            {
+                                                "functionCode": "aut",
+                                                "function": {
+                                                    "singular": "forfatter"
+                                                }
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "publisher": ["Politiken"],
+                                "contributors": [],
+                                "edition": {
+                                    "edition": "1. E-bogs-udgave",
+                                    "publicationYear": {
+                                        "display": "2019"
+                                    }
+                                },
+                                "dateFirstEdition": {
+                                    "display": "2019"
+                                },
+                                "workYear": {
+                                    "year": 2019
+                                },
+                                "access": [
+                                    {
+                                        "__typename": "Ereol",
+                                        "url": "https://ereolen.dk/ting/object/870970-basis:46282728"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+}
