@@ -6,6 +6,7 @@ import { useQuery } from '@apollo/client';
 import { apiMaterialTypeNameUrlSlugs } from "../fbi-api/types";
 import { GET_MANIFESTATIONS_BY_ISBN } from "../fbi-api/helper";
 import { Loading } from "./Loading";
+import { filterManifestationsByIsbn, findManifestationByIsbn } from "../util/helper";
 
 function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }) {
     const currentLocation = useLocation();
@@ -25,27 +26,17 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             return;
         }
         setSkipQuery(false);
-    }
+    };
     const handleKeyUp = (e) => {
         if (e.key === "Enter") {
             e.preventDefault();
-            handleSubmit()
+            handleSubmit();
         }
     };
     // There is a possibility that a 10-digit ISBN the user specified matches
     // multiple materials (e.g. is a part of a different 13-digit ISBN number).
-    const filteredResponse = data?.search.works.find((work) => {
-        return work.manifestations.all.find((manifestation) => {
-            return manifestation.identifiers.find((manifestationIdentifier) => {
-                return Number(manifestationIdentifier.value.replace(/\D/g, "")) === Number(isbn);
-            })
-        })
-    });
-    const matchingManifestation = filteredResponse?.manifestations.all.find((manifestation) => {
-        return manifestation.identifiers.find((manifestationIdentifier) => {
-            return Number(manifestationIdentifier.value.replace(/\D/g, "")) === Number(isbn);
-        })
-    })
+    const filteredResponse = filterManifestationsByIsbn(data, isbn);
+    const matchingManifestation = findManifestationByIsbn(filteredResponse, isbn);
     const materialType = matchingManifestation?.materialTypes
         .find((type) => type.specific !== citationType.apiMaterialTypeName);
 
@@ -57,7 +48,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
         redirectUrl.search = `?ISBN=${isbn}`;
         setSkipQuery(true);
         window.location.replace(redirectUrl);
-    }
+    };
 
     useEffect(() => {
         if (!currentLocation?.search) {
