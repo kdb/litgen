@@ -3,7 +3,8 @@ import { cleanup, render, fireEvent, waitFor, screen, getByTestId, queryByTestId
 import citationTypes from '../types/citationTypes'
 import { COMPONENT_TYPES } from '../types/inputTypes'
 import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client';
-import fetch from "cross-fetch"
+import fetch from "cross-fetch";
+import { INPUT_FIELD_TYPES } from "../../../resources/js/types/inputFieldTypes";
 
 // jsdom doesn't have window.scrollTo, so we'll mock it.
 window.scrollTo = jest.fn()
@@ -24,7 +25,11 @@ jest.mock('react-router-dom', () => ({
 import { Citation } from '../pages/Citation'
 
 export const getCitationType = (slug) => {
-    return citationTypes.find(({ urlSlug }) => urlSlug === slug)
+    return citationTypes.find(({ urlSlug }) => urlSlug === slug);
+}
+
+export const getInputFieldType = (name) => {
+    return INPUT_FIELD_TYPES[name];
 }
 
 export const submitCitation = (citationType, data) => {
