@@ -9,6 +9,14 @@ Codebase for http://litteraturlisteautomaten.dk/
 
 ## Development
 
+Create an `.env` file with the credentials for the FBI service:
+
+```
+LITGEN_FBI_CLIENT_ID=<client_id>
+LITGEN_FBI_CLIENT_SECRET=<client_secret>
+
+```
+
 ### Docker setup
 
 1. Ensure storage is owned by the `www-data` user in the php

@@ -17,6 +17,8 @@ $router->get('/', function () {
 
 $router->get('/help-data/{section}/{citation}', 'HelpDataController@get');
 
+$router->get('/token', 'TokenController@get');
+
 // Just return the React frontend for everything else and let React try to
 // route it. The any parameter is just to match the whole path.
 $router->get('/{any:.+}', function () {
