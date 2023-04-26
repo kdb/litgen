@@ -68,7 +68,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             setZeroResults(false);
             setSkipQuery(true);
         }
-        if (data && !data.search.works.length) {
+        if ((data && !data.search.works.length) || (data && !matchingManifestation)) {
             setSkipQuery(true);
             setZeroResults(true);
         }
