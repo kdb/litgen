@@ -1,19 +1,32 @@
 import React, { useEffect } from 'react'
 import Input from './Input';
 
-const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isbnImportedData, setState, isAliasMode, handleInputChange }) => {
+const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isbnImportedData, setState, isAliasMode, handleInputChange, checkboxes }) => {
     let { keyName, label, placeholder, autofillAPIField } = field.field
 
     useEffect(() => {
-        if (isbnImportedData && Object.keys(isbnImportedData).length > 0) {
+        if (!(isbnImportedData && Object.keys(isbnImportedData).length > 0)) {
+            return;
+        }
+        setState((prev) => {
+            const inputRows = prev.inputrows;
+            inputRows[0][keyName] = autofillAPIField(isbnImportedData);
+            return {
+                ...prev,
+                ...inputRows,
+            }
+        });
+        // If this field was successfully filled out we just exit, perfect.
+        if (field.field.autofillAPIField(isbnImportedData) !== "") {
+            return;
+        }
+        // If it wasn't filled out and is author last name, the work is anonymous.
+        if (field.field.keyName === "FIELD_AUTHOR_LAST_NAME") {
             setState((prev) => {
-                const inputRows = prev.inputrows;
-                inputRows[0][keyName] = autofillAPIField(isbnImportedData);
-                return {
-                    ...prev,
-                    ...inputRows,
-                }
-            })
+                const newState = prev;
+                newState.checkboxes["FIELD_AUTHOR_UNKNOWN"] = true;
+                return { ...newState }
+            });
         }
     }, [isbnImportedData]);
 
