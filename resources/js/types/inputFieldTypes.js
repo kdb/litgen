@@ -364,6 +364,9 @@ const FIELD_AUTHOR_LAST_NAME = {
             const authorLastName = getPersonLastName(authors[0]);
             return authorLastName || "";
         }
+        if (!isbnImportedData.contributors || !isbnImportedData.contributors.length) {
+            return "";
+        }
         const contributorLastName = getPersonLastName(isbnImportedData.contributors[0]);
         return contributorLastName || "";
     }

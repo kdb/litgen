@@ -6,6 +6,9 @@ export const getRoleFromCreators = (creators, desiredRole) => {
 }
 
 export const removeAllButNames = (name) => {
+    if (!name || name === "") {
+        return "";
+    };
     const allWordsFromName = name.split(" ");
     const filteredWords = allWordsFromName.filter((word) => {
         // We exclude words based on characters, instead of whitelisting based on specific
@@ -17,14 +20,14 @@ export const removeAllButNames = (name) => {
 
 // Returns all but the last name.
 export const getPersonFirstNames = (person) => {
-    const personOnlyNames = removeAllButNames(person.display);
+    const personOnlyNames = removeAllButNames(person?.display);
     const personNames = personOnlyNames.split(" ");
     const personLastName = personNames.pop();
     return personNames;
 }
 
 export const getPersonLastName = (person) => {
-    const personOnlyNames = removeAllButNames(person.display);
+    const personOnlyNames = removeAllButNames(person?.display);
     const personNames = personOnlyNames.split(" ");
     return personNames.pop();
 }
