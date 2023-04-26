@@ -1,5 +1,5 @@
 export const getRoleFromCreators = (creators, desiredRole) => {
-    const authors = creators.filter((creator) => {
+    const authors = creators?.filter((creator) => {
         return creator.roles.find((role) => role.functionCode === desiredRole);
     })
     return authors;
