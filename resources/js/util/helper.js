@@ -8,8 +8,8 @@ export const getRoleFromCreators = (creators, desiredRole) => {
 export const removeAllButNames = (name) => {
     const allWordsFromName = name.split(" ");
     const filteredWords = allWordsFromName.filter((word) => {
-        return /^[A-Za-z]+$/.test(word);
-    })
+        return !/[().0-9]/.test(word);
+    });
     return filteredWords.join(" ");
 }
 
