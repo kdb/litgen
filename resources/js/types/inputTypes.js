@@ -25,7 +25,7 @@ const InputFieldType = (props) => {
         fields.map(element => {
             const { id, name, label, placeholder, keyName, autofillAPIField } = element.field
             useEffect(() => {
-                if (isbnImportedData) {
+                if (isbnImportedData && autofillAPIField) {
                     setState((prev) => {
                         return {
                             ...prev,
@@ -174,13 +174,17 @@ const InputListType = (props) => {
     };
 
     useEffect(() => {
-        onStateUpdate(state)
-    });
+        // If we ever don't have a state set for specific fields.
+        if (!state) {
+            window.location.reload(false);
+        };
+        onStateUpdate(state);
+    }, [state]);
 
-    const ALIAS_MODE_ACTIVE = state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && state.checkboxes["FIELD_AUTHOR_ALIAS"];
-    const inputDisabled = Object.entries(state.checkboxes).some(([key, value]) => {
+    const ALIAS_MODE_ACTIVE = state?.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") && state?.checkboxes["FIELD_AUTHOR_ALIAS"];
+    const inputDisabled = Object.entries(state?.checkboxes || {}).some(([key, value]) => {
         if (key === "FIELD_AUTHOR_ALIAS") { return false }
-        return value
+        return value;
     });
 
     return (
@@ -188,7 +192,7 @@ const InputListType = (props) => {
             <div className="section-inputs">
                 <div>
                     {
-                        state.inputrows.map((inputrow, inputRowIndex) => {
+                        state?.inputrows.map((inputrow, inputRowIndex) => {
                             return (
                                 <div className="list-row-container" key={inputRowIndex}>
                                     <div className={`list-inputs ${ALIAS_MODE_ACTIVE ? 'list-alias-active' : ''}`}>
@@ -225,10 +229,10 @@ const InputListType = (props) => {
                 <div className="section-add-inputrow">
                     <div>
                         {
-                            state.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") &&
+                            state?.checkboxes.hasOwnProperty("FIELD_AUTHOR_ALIAS") &&
                             <label>
                                 <Toggle
-                                    checked={state.checkboxes["FIELD_AUTHOR_ALIAS"]}
+                                    checked={state?.checkboxes["FIELD_AUTHOR_ALIAS"]}
                                     onChange={() => handleCheckboxChange("FIELD_AUTHOR_ALIAS")}
                                     data-testid='checkbox-FIELD_AUTHOR_ALIAS' />
                                 <span>Alias</span>
