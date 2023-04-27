@@ -42,7 +42,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     // We want to redirect to the correct citation url if we're not already there.
     if (matchingMaterialType
         && matchingMaterialType !== citationType.apiMaterialTypeName
-        && !currentLocation.pathname !== `/opret/${apiMaterialTypeNameUrlSlugs[matchingMaterialType?.specific]}`
+        && !currentLocation.pathname.includes(`/opret/${apiMaterialTypeNameUrlSlugs[matchingMaterialType?.specific]}`)
         && apiMaterialTypeNameUrlSlugs[matchingMaterialType?.specific]) {
         const redirectUrl = new URL(window.location.href);
         redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[matchingMaterialType.specific]}`;
@@ -74,10 +74,12 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             setIsbnImportedData(matchingManifestation);
             setZeroResults(false);
             setSkipQuery(true);
+            return;
         }
         if ((data && !data.search.works.length) || (data && !matchingManifestation)) {
             setSkipQuery(true);
             setZeroResults(true);
+            return;
         }
     }, [data]);
 
