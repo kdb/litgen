@@ -29,6 +29,13 @@ export const GET_MANIFESTATIONS_BY_ISBN = gql`
                         publisher
                         contributors {
                             display
+                            __typename
+                            roles {
+                                functionCode
+                                function {
+                                    singular
+                                }
+                            }
                         }
                         edition {
                             edition
