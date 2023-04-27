@@ -37,14 +37,15 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     // multiple materials (e.g. is a part of a different 13-digit ISBN number).
     const filteredResponse = filterManifestationsByIsbn(data, isbn);
     const matchingManifestation = findManifestationByIsbn(filteredResponse, isbn);
-    const materialType = matchingManifestation?.materialTypes
-        .find((type) => type.specific !== citationType.apiMaterialTypeName);
-
+    const matchingMaterialType = matchingManifestation?.materialTypes
+        .find((type) => type.specific === citationType.apiMaterialTypeName);
     // We want to redirect to the correct citation url if we're not already there.
-    if (materialType
-        && !currentLocation.pathname !== `/opret/${apiMaterialTypeNameUrlSlugs[materialType?.specific]}`) {
+    if (matchingMaterialType
+        && matchingMaterialType !== citationType.apiMaterialTypeName
+        && !currentLocation.pathname !== `/opret/${apiMaterialTypeNameUrlSlugs[matchingMaterialType?.specific]}`
+        && apiMaterialTypeNameUrlSlugs[matchingMaterialType?.specific]) {
         const redirectUrl = new URL(window.location.href);
-        redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[materialType.specific]}`;
+        redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[matchingMaterialType.specific]}`;
         redirectUrl.search = `?ISBN=${isbn}`;
         setSkipQuery(true);
         window.location.replace(redirectUrl);
@@ -63,6 +64,12 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     }, [currentLocation?.search]);
 
     useEffect(() => {
+        if (data && matchingManifestation && !matchingMaterialType) {
+            setSkipQuery(true);
+            setZeroResults(true);
+            setIsbnImportedData(null);
+            return;
+        }
         if (data && matchingManifestation) {
             setIsbnImportedData(matchingManifestation);
             setZeroResults(false);
