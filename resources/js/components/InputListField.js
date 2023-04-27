@@ -19,7 +19,15 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
                 ...inputRows,
             }
         });
-        // If this field was successfully filled out we just exit, perfect.
+        // The FIELD_AUTHOR_LAST_NAME If this field was successfully filled out make .
+        if (autofillAPIField && autofillAPIField(isbnImportedData) && keyName === "FIELD_AUTHOR_LAST_NAME") {
+            setState((prev) => {
+                const newState = prev;
+                newState.checkboxes["FIELD_AUTHOR_UNKNOWN"] = false;
+                return { ...newState }
+            });
+        }
+        // perfect if everything was filled out.
         if (autofillAPIField && autofillAPIField(isbnImportedData) !== "") {
             return;
         }
