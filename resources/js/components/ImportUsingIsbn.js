@@ -95,6 +95,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             <input
                 type="text"
                 name="isbn-import-input"
+                aria-label="Udfyld med ISBN indtastningsfelt"
                 className={`isbn-import__input ${error ? "warning" : ""}`}
                 placeholder="F.eks. 9788741263779"
                 value={isbn}
