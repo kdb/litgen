@@ -108,16 +108,16 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
                 onKeyUp={() => { handleKeyUp(event) }}
             >
                 {loading && <Loading type="button" color="#ffffff" />}
-                {!loading && "Udfyld med ISBN"}
+                {!loading && "Hent oplysninger"}
             </Button>
             {error || (data && !data.search.works.length) || zeroResults && (
                 <span className="warning-message warning-message--error" role="alert">
-                    Vi kunne desværre ikke finde værket. Dobble tjek ISBN og prøv igen.
+                    Vi kan desværre ikke finde oplysninger på materialet. Tjek at du har indtastet korrekt ISBN.
                 </span>
             )}
             {(isbnImportedData && !error && !zeroResults) && !(data && !data.search.works.length && !zeroResults) && (
                 <span className="warning-message warning-message--success" role="alert">
-                    Success! Gerne tjekke om markeret felter ser korrekt ud.
+                    Succes. Vi fandt oplysninger på materialet. Gennemgå felterne og tilføj hvis det er nødvendigt.
                 </span>
             )}
             <HelpButton sectionType={"GENERAL"} citationType={"isbnImport"} nonCitation />

@@ -60,7 +60,7 @@ const Banner = ({
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
             {["Trykt bog", "E-bog / online"].includes(citationType.materialTitle) && (
                 <>
-                    <h3>Udfyld med ISBN</h3>
+                    <h3>ISBN på materialet</h3>
                     <ImportUsingIsbn
                         setIsbnImportedData={setIsbnImportedData}
                         isbnImportedData={isbnImportedData}
