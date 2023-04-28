@@ -13,7 +13,7 @@ export const removeAllButNames = (name) => {
     const filteredWords = allWordsFromName.filter((word) => {
         // We exclude words based on characters, instead of whitelisting based on specific
         // character inclusion, because there are too many valid characters (æ, å, ', ñ, ...).
-        return !/[().0-9]/.test(word);
+        return !/[()0-9]/.test(word);
     });
     return filteredWords.join(" ");
 }
