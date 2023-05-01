@@ -210,7 +210,7 @@ const InputListType = (props) => {
                                                         setState={setState}
                                                         isAliasMode={ALIAS_MODE_ACTIVE}
                                                         handleInputChange={handleInputChange}
-                                                        checkboxes={state.checkboxes}
+                                                        state={state}
                                                     />
                                                 )
                                             })

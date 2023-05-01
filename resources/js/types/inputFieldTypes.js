@@ -300,14 +300,17 @@ const FIELD_EDITOR_FIRST_NAME = {
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
     placeholder: "B, B. P eller H.-C",
-    autofillAPIField: (isbnImportedData) => {
+    autofillAPIField: (isbnImportedData, currentState) => {
         const editors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.editor);
-        if (editors && editors.length) {
-            const editorFirstNames = getPersonFirstNames(editors[0]);
-            const firstNameInitial = editorFirstNames.map((name) => name.charAt(0));
-            return firstNameInitial.join(", ") || "";
+        if (!editors || !editors.length) {
+            return currentState;
         }
-        return "";
+        return editors.map((editor, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_EDITOR_FIRST_NAME: getPersonFirstNames(editor).map((name) => name.charAt(0)).join(". ")
+            };
+        });
     }
 }
 
@@ -318,13 +321,17 @@ const FIELD_EDITOR_LAST_NAME = {
     name: "Efternavn",
     label: "Efternavn",
     placeholder: "Schultz Jørgensen eller Larsen-Ledet",
-    autofillAPIField: (isbnImportedData) => {
+    autofillAPIField: (isbnImportedData, currentState) => {
         const editors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.editor);
-        if (editors && editors.length) {
-            const editorLastName = getPersonLastName(editors[0]);
-            return editorLastName || "";
+        if (!editors || !editors.length) {
+            return currentState;
         }
-        return "";
+        return editors.map((editor, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_EDITOR_LAST_NAME: getPersonFirstNames(editor).map((name) => name.charAt(0)).join(". ")
+            };
+        });
     }
 }
 
@@ -335,21 +342,19 @@ const FIELD_AUTHOR_FIRST_NAME = {
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
     placeholder: "B, B. P eller H.-C",
-    autofillAPIField: (isbnImportedData) => {
+    autofillAPIField: (isbnImportedData, currentState) => {
         const authors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.author);
-        if (authors && authors.length) {
-            const authorFirstNames = getPersonFirstNames(authors[0]);
-            const firstNameInitial = authorFirstNames.map((name) => name.charAt(0));
-            return firstNameInitial.join(". ") || "";
+        if (!authors || !authors.length) {
+            return currentState;
         }
-        const contributorFirstNames = getPersonFirstNames(isbnImportedData?.contributors[0]);
-        if (contributorFirstNames) {
-            const firstNameInitials = contributorFirstNames.map((name) => name.charAt(0));
-            return firstNameInitials.join(". ") || "";
-        }
-        return "";
+        return authors.map((author, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_AUTHOR_FIRST_NAME: getPersonFirstNames(author).map((name) => name.charAt(0)).join(". ")
+            };
+        });
     }
-}
+};
 
 const FIELD_AUTHOR_LAST_NAME = {
     id: uuidv4(),
@@ -358,17 +363,17 @@ const FIELD_AUTHOR_LAST_NAME = {
     name: "Efternavn",
     label: "Efternavn",
     placeholder: "Schultz Jørgensen eller Larsen-Ledet",
-    autofillAPIField: (isbnImportedData) => {
+    autofillAPIField: (isbnImportedData, currentState) => {
         const authors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.author);
-        if (authors && authors.length) {
-            const authorLastName = getPersonLastName(authors[0]);
-            return authorLastName || "";
+        if (!authors || !authors.length) {
+            return currentState;
         }
-        if (!isbnImportedData?.contributors || !isbnImportedData?.contributors.length) {
-            return "";
-        }
-        const contributorLastName = getPersonLastName(isbnImportedData?.contributors[0]);
-        return contributorLastName || "";
+        return authors.map((author, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_AUTHOR_LAST_NAME: getPersonLastName(author)
+            };
+        });
     }
 }
 

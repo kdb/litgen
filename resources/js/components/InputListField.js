@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import Input from './Input';
 
-const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isbnImportedData, setState, isAliasMode, handleInputChange, checkboxes }) => {
+const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isbnImportedData, setState, isAliasMode, handleInputChange, state }) => {
     let { keyName, label, placeholder, autofillAPIField } = field.field;
 
     useEffect(() => {
@@ -12,32 +12,34 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
             if (!autofillAPIField) {
                 return;
             }
-            const inputRows = prev.inputrows;
-            inputRows[0][keyName] = autofillAPIField(isbnImportedData);
-            return {
-                ...prev,
-                ...inputRows,
-            }
+            const inputRows = autofillAPIField(isbnImportedData, prev.inputrows);
+            const newState = { ...prev };
+            newState.inputrows = [...inputRows];
+            return newState;
         });
-        // The FIELD_AUTHOR_LAST_NAME If this field was successfully filled out make .
-        if (autofillAPIField && autofillAPIField(isbnImportedData) && keyName === "FIELD_AUTHOR_LAST_NAME") {
+        const isAuthorLastNameField =
+            autofillAPIField
+            && autofillAPIField(isbnImportedData, state.inputrows)
+            && keyName === "FIELD_AUTHOR_LAST_NAME"
+        // If FIELD_AUTHOR_LAST_NAME was successfully filled out make sure to remove unknown author checkmark.
+        if (isAuthorLastNameField && autofillAPIField(isbnImportedData, state.inputrows)[0].FIELD_AUTHOR_LAST_NAME !== "") {
             setState((prev) => {
-                const newState = prev;
+                const newState = { ...prev };
                 newState.checkboxes["FIELD_AUTHOR_UNKNOWN"] = false;
                 return { ...newState }
             });
         }
-        // perfect if everything was filled out.
-        if (autofillAPIField && autofillAPIField(isbnImportedData) !== "") {
-            return;
-        }
-        // If it wasn't filled out and is author last name, the work is anonymous.
-        if (keyName === "FIELD_AUTHOR_LAST_NAME") {
+        // If FIELD_AUTHOR_LAST_NAME wasn't filled out and is author last name, the work is anonymous.
+        if (isAuthorLastNameField && autofillAPIField(isbnImportedData, state.inputrows)[0].FIELD_AUTHOR_LAST_NAME === "") {
             setState((prev) => {
                 const newState = prev;
                 newState.checkboxes["FIELD_AUTHOR_UNKNOWN"] = true;
                 return { ...newState }
             });
+        }
+        // For rest of the fields filled out.
+        if (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows) !== "") {
+            return;
         }
     }, [isbnImportedData]);
 
