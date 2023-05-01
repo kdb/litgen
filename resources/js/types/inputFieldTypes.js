@@ -329,7 +329,7 @@ const FIELD_EDITOR_LAST_NAME = {
         return editors.map((editor, index) => {
             return { // If this row already exist, use it, else make a new row.
                 ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
-                FIELD_EDITOR_LAST_NAME: getPersonFirstNames(editor).map((name) => name.charAt(0)).join(". ")
+                FIELD_EDITOR_LAST_NAME: getPersonLastName(editor)
             };
         });
     }
