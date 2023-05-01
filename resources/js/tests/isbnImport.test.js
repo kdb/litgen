@@ -25,22 +25,22 @@ describe("ISBN import fields", () => {
 
     it("Correctly maps FIELD_AUTHOR_LAST_NAME from FBI API data", () => {
         const inputField = getInputFieldType("FIELD_AUTHOR_LAST_NAME");
-        expect(inputField.autofillAPIField(manifestationBook)).toEqual("Kristensen");
+        expect(inputField.autofillAPIField(manifestationBook, [{ "FIELD_AUTHOR_LAST_NAME": "" }])[0]["FIELD_AUTHOR_LAST_NAME"]).toEqual("Kristensen");
     });
 
     it("Correctly maps FIELD_AUTHOR_FIRST_NAME from FBI API data", () => {
         const inputField = getInputFieldType("FIELD_AUTHOR_FIRST_NAME");
-        expect(inputField.autofillAPIField(manifestationBook)).toEqual("T");
+        expect(inputField.autofillAPIField(manifestationBook, [{ "FIELD_AUTHOR_FIRST_NAME": "" }])[0]["FIELD_AUTHOR_FIRST_NAME"]).toEqual("T");
     });
 
     it("Correctly maps FIELD_EDITOR_LAST_NAME from FBI API data", () => {
         const inputField = getInputFieldType("FIELD_EDITOR_LAST_NAME");
-        expect(inputField.autofillAPIField(manifestationBook)).toEqual("Kristensen");
+        expect(inputField.autofillAPIField(manifestationBook, [{ "FIELD_EDITOR_LAST_NAME": "" }])[0]["FIELD_EDITOR_LAST_NAME"]).toEqual("Kristensen");
     });
 
     it("Correctly maps FIELD_EDITOR_FIRST_NAME from FBI API data", () => {
         const inputField = getInputFieldType("FIELD_EDITOR_FIRST_NAME");
-        expect(inputField.autofillAPIField(manifestationBook)).toEqual("T");
+        expect(inputField.autofillAPIField(manifestationBook, [{ "FIELD_EDITOR_FIRST_NAME": "" }])[0]["FIELD_EDITOR_FIRST_NAME"]).toEqual("T");
     });
 
     it("Correctly maps FIELD_PUBLICATION_EDITION from FBI API data", () => {
