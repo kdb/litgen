@@ -86,7 +86,18 @@ const {
     SECTION_HOST,
     SECTION_TITLE_serie,
     SECTION_TYPE_OF_RECORDINGS,
-    SECTION_REPORT
+    SECTION_REPORT,
+    SECTION_LAW_NAME,
+    SECTION_LAW_ALIAS,
+    SECTION_LAW_DOCUMENT_TYPE,
+    SECTION_LAW_DOCUMENT_NUMBER,
+    SECTION_LAW_SIGNATURE_DATE,
+    SECTION_LAW_CHAPTER_PARAGRAPH,
+    SECTION_LAW_CHAPTER_PARAGRAPH_PAGE,
+    SECTION_LAW_RELEASE_YEAR,
+    SECTION_LAW_MEDIA_RELEASE_YEAR,
+    SECTION_LAW_URL,
+    SECTION_LAW_MEDIA_DEPARTMENT
 } = SECTIONS_TYPES
 
 const {
@@ -105,6 +116,7 @@ const {
     MATERIAL_SOUNDBOOK,
     MATERIAL_MUSIC,
     MATERIAL_WEBSITE,
+    MATERIAL_LAW,
     MATERIAL_REPORT,
     MATERIAL_CARTOON_SERIE,
     MATERIAL_CHILDREN_BOOK,
@@ -124,9 +136,9 @@ const bibType = {
     type                => type of bibliography
     urlSlug             => slug getting showed in the url
     materialTitle       => format title visible in Banner dropdown
-    materialType        => which bibliograpies should be grouped on the /create page
+    materialType        => which bibliographies should be grouped on the /create page
     navigationType      => which menu section in the navigation the bibliography reside
-    navigationVisible   => whether the bibliography should be visbile
+    navigationVisible   => whether the bibliography should be visible
     sections            => which sections a citation consist of
 }
 */
@@ -1433,6 +1445,110 @@ const programEpisode = {
     }
 }
 
+const lawMaterialTypes = {
+    Anordning : "AND",
+    Bekendtgørelse : "BEK",
+    Cirkulære: "CIR",
+    Cirkulærebeskrivelse: "CIS",
+    Lov: "LOV",
+    Lovbekendtgørelse: "LBK",
+    Skrivelse: "SKR",
+    Vejledning: "VEJ"
+}
+
+const lawOnlineType = {
+    id: '63',
+    formatTitle: 'Lov og andre retskilder',
+    type: 'lawOnline',
+    urlSlug: 'lov-og-andre-retskilder',
+    materialTitle: 'Online',
+    materialType: MATERIAL_LAW,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: true,
+    sections: [
+        SECTION_LAW_NAME,
+        SECTION_LAW_ALIAS,
+        SECTION_LAW_DOCUMENT_TYPE,
+        SECTION_LAW_DOCUMENT_NUMBER,
+        SECTION_LAW_SIGNATURE_DATE,
+        SECTION_LAW_CHAPTER_PARAGRAPH,
+        SECTION_LAW_MEDIA_RELEASE_YEAR,
+        SECTION_LAW_URL
+    ],
+    render: function (citation) {
+        const name = sectionRender(SECTION_LAW_NAME, citation);
+        const alias = sectionRender(SECTION_LAW_ALIAS, citation);
+        const materialType = lawMaterialTypes[sectionRender(SECTION_LAW_DOCUMENT_TYPE, citation)];
+        const documentNumber = sectionRender(SECTION_LAW_DOCUMENT_NUMBER, citation);
+        const date = sectionRender(SECTION_LAW_SIGNATURE_DATE, citation);
+        const signatureDate =
+            `${(date.day && date.month) ? `${date.day}/` : ""}${date.month ? `${date.month}/` : ""}${date.year ? date.year : ""}`;
+        const chapterParagraph = sectionRender(SECTION_LAW_CHAPTER_PARAGRAPH, citation);
+        const publisherReleaseYear = sectionRender(SECTION_LAW_MEDIA_RELEASE_YEAR, citation);
+        const releaseYear = publisherReleaseYear.year;
+        const publisher = publisherReleaseYear.publisher;
+        const url = sectionRender(SECTION_LAW_URL, citation);
+
+        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}`+
+            `${date.year ? ` af ${signatureDate}` : ""}`+
+            `${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}`+
+            `${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""}`+
+            `${publisher ? `. ${publisher}` : ""} (${releaseYear}). ${url}`;
+    },
+    sortKey: (citation) => {
+        const name = sectionRender(SECTION_LAW_NAME, citation);
+        const alias = sectionRender(SECTION_LAW_ALIAS, citation);
+        const publisherReleaseYear = sectionRender(SECTION_LAW_MEDIA_RELEASE_YEAR, citation);
+        const releaseYear = publisherReleaseYear.year;
+        return `${name}${alias ? ` ${alias}` : ""} ${releaseYear}`;
+    }
+}
+
+const lawPrintedType = {
+    id: '64',
+    formatTitle: 'Lov og andre retskilder',
+    type: 'lawPrinted',
+    urlSlug: 'lov-og-andre-retskilder-trykt',
+    materialTitle: 'Trykt',
+    materialType: MATERIAL_LAW,
+    navigationType: NAVIGATION_TEXT,
+    navigationVisible: false,
+    sections: [
+        SECTION_LAW_NAME,
+        SECTION_LAW_ALIAS,
+        SECTION_LAW_DOCUMENT_TYPE,
+        SECTION_LAW_DOCUMENT_NUMBER,
+        SECTION_LAW_SIGNATURE_DATE,
+        SECTION_LAW_CHAPTER_PARAGRAPH_PAGE,
+        SECTION_LAW_MEDIA_DEPARTMENT,
+        SECTION_LAW_RELEASE_YEAR
+    ],
+    render: function (citation) {
+        const name = sectionRender(SECTION_LAW_NAME, citation);
+        const alias = sectionRender(SECTION_LAW_ALIAS, citation);
+        const materialType = lawMaterialTypes[sectionRender(SECTION_LAW_DOCUMENT_TYPE, citation)];
+        const documentNumber = sectionRender(SECTION_LAW_DOCUMENT_NUMBER, citation);
+        const date = sectionRender(SECTION_LAW_SIGNATURE_DATE, citation);
+        const signatureDate =
+            `${(date.day && date.month) ? `${date.day}/` : ""}${date.month ? `${date.month}/` : ""}${date.year ? date.year : ""}`;
+        const chapterParagraphPage = sectionRender(SECTION_LAW_CHAPTER_PARAGRAPH_PAGE, citation);
+        const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
+        const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
+
+        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}`+
+            `${date.year ? ` af ${signatureDate}` : ""}${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}`+
+            `${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}`+
+            `${`. ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
+    },
+    sortKey: citation => {
+        const name = sectionRender(SECTION_LAW_NAME, citation);
+        const alias = sectionRender(SECTION_LAW_ALIAS, citation);
+        const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
+        const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
+        return `${name}${alias ? ` ${alias}` : ""} ${releaseYear} ${publishingMedia}`;
+    }
+}
+
 // -----------------------------------
 
 
@@ -1470,6 +1586,8 @@ const citationTypes = [
     programOnly,
     programSerie,
     programEpisode,
+    lawOnlineType,
+    lawPrintedType
 ]
 
 export default citationTypes

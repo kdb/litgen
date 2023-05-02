@@ -81,7 +81,21 @@ const {
     FIELD_NAME_OF_SITE,
     FIELD_NAME_OF_PUBLISHER,
     FIELD_REPORT_NUMBER,
-    FIELD_REPORT_TYPE
+    FIELD_REPORT_TYPE,
+    FIELD_LAW_NAME,
+    FIELD_LAW_ALIAS,
+    FIELD_LAW_DOCUMENT_TYPE,
+    FIELD_LAW_DOCUMENT_NUMBER,
+    FIELD_LAW_SIGNATURE_DAY,
+    FIELD_LAW_SIGNATURE_MONTH,
+    FIELD_LAW_SIGNATURE_YEAR,
+    FIELD_LAW_CHAPTER_NUMBER,
+    FIELD_LAW_PARAGRAPH_NUMBER,
+    FIELD_LAW_PAGE_NUMBER,
+    FIELD_LAW_RELEASE_YEAR,
+    FIELD_LAW_URL,
+    FIELD_LAW_PUBLISHING_MEDIA,
+    FIELD_LAW_DEPARTMENT
 } = INPUT_FIELD_TYPES
 
 export const Sections = (props) => {
@@ -2021,6 +2035,209 @@ const SECTION_TYPE_OF_RECORDINGS = {
     render: data => data.FIELD_TYPE_OF_RECORDINGS
 }
 
+const SECTION_LAW_NAME = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_LAW_NAME",
+    fields: [
+        {
+            field: FIELD_LAW_NAME,
+            required: true
+        }
+    ],
+    checkboxes: [],
+    render: data => data.FIELD_LAW_NAME
+}
+
+const SECTION_LAW_ALIAS = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_LAW_ALIAS",
+    fields: [
+        {
+            field: FIELD_LAW_ALIAS,
+            required: false
+        }
+    ],
+    checkboxes: [],
+    render: data => data.FIELD_LAW_ALIAS
+}
+
+const SECTION_LAW_DOCUMENT_TYPE = {
+    componentType: COMPONENT_TYPES.INPUT_DROPDOWN,
+    className: "",
+    title: null,
+    keyName: "SECTION_LAW_DOCUMENT_TYPE",
+    fields: FIELD_LAW_DOCUMENT_TYPE,
+    render: data => data.value,
+}
+
+const SECTION_LAW_DOCUMENT_NUMBER = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_LAW_DOCUMENT_NUMBER",
+    fields: [
+        {
+            field: FIELD_LAW_DOCUMENT_NUMBER,
+            required: true
+        }
+    ],
+    render: data => data.FIELD_LAW_DOCUMENT_NUMBER,
+}
+
+const SECTION_LAW_SIGNATURE_DATE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-3-col",
+    title: "Dato for underskrift / vedtagelse",
+    keyName: "SECTION_LAW_SIGNATURE_DATE",
+    fields: [
+        {
+            field: FIELD_LAW_SIGNATURE_DAY,
+            required: false
+        },
+        {
+            field: FIELD_LAW_SIGNATURE_MONTH,
+            required: false
+        },
+        {
+            field: FIELD_LAW_SIGNATURE_YEAR,
+            required: false
+        }
+    ],
+    render: data => {
+        return {
+            day: data.FIELD_LAW_SIGNATURE_DAY,
+            month: data.FIELD_LAW_SIGNATURE_MONTH,
+            year: data.FIELD_LAW_SIGNATURE_YEAR,
+        }
+    }
+}
+
+const SECTION_LAW_CHAPTER_PARAGRAPH = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: null,
+    keyName: "SECTION_LAW_CHAPTER_PARAGRAPH",
+    fields: [
+        {
+            field: FIELD_LAW_CHAPTER_NUMBER,
+            required: false
+        },
+        {
+            field: FIELD_LAW_PARAGRAPH_NUMBER,
+            required: false
+        }
+    ],
+    render: data => {
+        return {
+            chapter: data.FIELD_LAW_CHAPTER_NUMBER,
+            paragraph: data.FIELD_LAW_PARAGRAPH_NUMBER
+        }
+    }
+}
+
+const SECTION_LAW_CHAPTER_PARAGRAPH_PAGE = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-3-col",
+    title: null,
+    keyName: "SECTION_LAW_CHAPTER_PARAGRAPH_PAGE",
+    fields: [
+        {
+            field: FIELD_LAW_CHAPTER_NUMBER,
+            required: false
+        },
+        {
+            field: FIELD_LAW_PARAGRAPH_NUMBER,
+            required: false
+        },
+        {
+            field: FIELD_LAW_PAGE_NUMBER,
+            required: false
+        }
+    ],
+    render: data => {
+        return {
+            chapter: data.FIELD_LAW_CHAPTER_NUMBER,
+            paragraph: data.FIELD_LAW_PARAGRAPH_NUMBER,
+            page: data.FIELD_LAW_PAGE_NUMBER
+        }
+    }
+}
+
+const SECTION_LAW_RELEASE_YEAR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_LAW_RELEASE_YEAR",
+    fields: [
+        {
+            field: FIELD_LAW_RELEASE_YEAR,
+            required: true
+        }
+    ],
+    render: data => data.FIELD_LAW_RELEASE_YEAR,
+}
+
+const SECTION_LAW_MEDIA_RELEASE_YEAR = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: null,
+    keyName: "SECTION_LAW_MEDIA_RELEASE_YEAR",
+    fields: [
+        {
+            field: FIELD_LAW_PUBLISHING_MEDIA,
+            required: false
+        },
+        {
+            field: FIELD_LAW_RELEASE_YEAR,
+            required: true
+        }
+    ],
+    render: data => {
+        return {
+            year: data.FIELD_LAW_RELEASE_YEAR,
+            publisher: data.FIELD_LAW_PUBLISHING_MEDIA
+        }
+    },
+}
+
+const SECTION_LAW_URL = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_LAW_URL",
+    fields: [
+        {
+            field: FIELD_LAW_URL,
+            required: true
+        }
+    ],
+    render: data => data.FIELD_LAW_URL,
+}
+
+const SECTION_LAW_MEDIA_DEPARTMENT = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: null,
+    keyName: "SECTION_LAW_MEDIA_DEPARTMENT",
+    fields: [
+        {
+            field: FIELD_LAW_PUBLISHING_MEDIA,
+            required: true
+        },
+        {
+            field: FIELD_LAW_DEPARTMENT,
+            required: false
+        }
+    ],
+    render: data => {
+        return `${data.FIELD_LAW_PUBLISHING_MEDIA}${data.FIELD_LAW_DEPARTMENT ? `: ${data.FIELD_LAW_DEPARTMENT}`: ""}`
+    }
+}
+
 export const SECTIONS_TYPES = {
     SECTION_AUTHOR__all_true,
     SECTION_AUTHOR__eBook,
@@ -2106,4 +2323,15 @@ export const SECTIONS_TYPES = {
     SECTION_TITLE_serie,
     SECTION_TYPE_OF_RECORDINGS,
     SECTION_REPORT,
+    SECTION_LAW_NAME,
+    SECTION_LAW_ALIAS,
+    SECTION_LAW_DOCUMENT_TYPE,
+    SECTION_LAW_DOCUMENT_NUMBER,
+    SECTION_LAW_SIGNATURE_DATE,
+    SECTION_LAW_CHAPTER_PARAGRAPH,
+    SECTION_LAW_CHAPTER_PARAGRAPH_PAGE,
+    SECTION_LAW_RELEASE_YEAR,
+    SECTION_LAW_MEDIA_RELEASE_YEAR,
+    SECTION_LAW_URL,
+    SECTION_LAW_MEDIA_DEPARTMENT
 }

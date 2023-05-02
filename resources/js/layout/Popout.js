@@ -33,7 +33,7 @@ const Popout = ({ popoutClose, popout }) => {
     }
     const { title, data } = popoutData
 
-    if (!data || !popoutOpen) {
+    if (!data) {
         return null
     }
 
