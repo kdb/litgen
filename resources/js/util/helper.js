@@ -1,8 +1,8 @@
 export const getRoleFromCreators = (creators, desiredRole) => {
-    const authors = creators?.filter((creator) => {
-        return creator.roles.find((role) => role.functionCode === desiredRole);
+    const ofDesiredRole = creators?.filter((creator) => {
+        return creator?.roles.find((role) => role.functionCode === desiredRole);
     })
-    return authors;
+    return ofDesiredRole;
 }
 
 export const removeAllButNames = (name) => {
@@ -20,13 +20,19 @@ export const removeAllButNames = (name) => {
 
 // Returns all but the last name.
 export const getPersonFirstNames = (person) => {
+    if (person?.firstName) {
+        return person.firstName.split(" ");
+    }
     const personOnlyNames = removeAllButNames(person?.display);
     const personNames = personOnlyNames.split(" ");
     const personLastName = personNames.pop();
     return personNames;
 }
 
-export const getPersonLastName = (person) => {
+export const getPersonLastNames = (person) => {
+    if (person?.lastName) {
+        return person.lastName.split(" ");
+    }
     const personOnlyNames = removeAllButNames(person?.display);
     const personNames = personOnlyNames.split(" ");
     return personNames.pop();

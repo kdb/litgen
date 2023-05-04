@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from 'uuid';
-import { getRoleFromCreators, getPersonFirstNames, getPersonLastName } from '../util/helper';
+import { getRoleFromCreators, getPersonFirstNames, getPersonLastNames } from '../util/helper';
 import { creatorRoles } from '../fbi-api/types';
 
 const FIELD_ORIGINAL_YEAR = {
@@ -301,7 +301,9 @@ const FIELD_EDITOR_FIRST_NAME = {
     label: "Fornavnsinitial",
     placeholder: "B, B. P eller H.-C",
     autofillAPIField: (isbnImportedData, currentState) => {
-        const editors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.editor);
+        const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
+        const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
+        console.log({ editors });
         if (!editors || !editors.length) {
             return currentState;
         }
@@ -322,14 +324,15 @@ const FIELD_EDITOR_LAST_NAME = {
     label: "Efternavn",
     placeholder: "Schultz Jørgensen eller Larsen-Ledet",
     autofillAPIField: (isbnImportedData, currentState) => {
-        const editors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.editor);
+        const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
+        const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
         if (!editors || !editors.length) {
             return currentState;
         }
         return editors.map((editor, index) => {
             return { // If this row already exist, use it, else make a new row.
                 ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
-                FIELD_EDITOR_LAST_NAME: getPersonLastName(editor)
+                FIELD_EDITOR_LAST_NAME: getPersonLastNames(editor)
             };
         });
     }
@@ -371,7 +374,7 @@ const FIELD_AUTHOR_LAST_NAME = {
         return authors.map((author, index) => {
             return { // If this row already exist, use it, else make a new row.
                 ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
-                FIELD_AUTHOR_LAST_NAME: getPersonLastName(author)
+                FIELD_AUTHOR_LAST_NAME: getPersonLastNames(author)
             };
         });
     }
