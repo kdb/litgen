@@ -337,17 +337,24 @@ const InputToggleType = (props) => {
 const InputDropdownType = (props) => {
     const { onStateUpdate, initialState, section } = props
     const items = section.fields.items.map(i => ({ value: i, label: i }))
-    const defaultValue = items[0]
+    const defaultValue = items[section.fields.initialState] || items[0]
     const [selectedItem, setItem] = useState(initialState || defaultValue)
-
+    const label = section.fields.name;
+    const { id } = section.fields;
     useEffect(() => {
         onStateUpdate(selectedItem)
     })
 
     return (
         <div className="section-inputdropdown" key={"a"}>
+            {label && (
+                <label htmlFor={id}>
+                    <span>{label}</span>
+                </label>
+            )}
             <Select
-                aria-label="Vælger en projekt type"
+                id={id}
+                aria-label={`Vælger en ${label ? label : "projekt type"}`}
                 options={items}
                 onChange={(e) => { setItem(e) }}
                 isSearchable={false}

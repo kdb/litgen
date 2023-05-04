@@ -13,13 +13,9 @@ import { validateCitations } from '../util/validation'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 export const Citation = (props) => {
-    // const { match, saveCitation, bibliography, navigate } = props
-    // const { type, id } = match.params
-
     const { saveCitation, bibliography } = props
     const navigate = useNavigate();
     const location = useLocation();
-    // const match = useMatch(location.pathname);
     const { type, id } = useParams();
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)

@@ -9,6 +9,7 @@
   "scripts": {
     "test": "jest",
     "test-watch": "jest --watch",
+    "test-debug": "jest --no-silent",
     "watch": "NODE_ENV=development webpack --watch",
     "build": "NODE_ENV=production webpack",
     "serve": "serve ./public"
@@ -60,7 +61,7 @@
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "sass-loader": "^13.2.2",
-    "webpack": "^5.79.0",
+    "webpack": "^5.80.0",
     "webpack-cli": "^5.0.2",
     "webpack-dev-server": "^4.13.3"
   },
