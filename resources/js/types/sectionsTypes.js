@@ -194,16 +194,16 @@ const SECTION_AUTHOR__all_true = {
         FIELD_AUTHOR_ALIAS
     ],
     render: function (data, firstNameFirst = false, suffix = '') {
-        if (data.checkboxes.FIELD_AUTHOR_ANONYMOUS) {
+        if (data?.checkboxes?.FIELD_AUTHOR_ANONYMOUS) {
             return "Anonym."
         }
-        if (data.checkboxes.FIELD_AUTHOR_UNKNOWN) {
+        if (data?.checkboxes?.FIELD_AUTHOR_UNKNOWN) {
             return
         }
-        if (data.checkboxes.FIELD_AUTHOR_ALIAS) {
+        if (data?.checkboxes?.FIELD_AUTHOR_ALIAS) {
             return formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME'], '', 0, suffix)
         }
-        if (data.checkboxes.FIELD_AUTHOR_EDITOR) {
+        if (data?.checkboxes?.FIELD_AUTHOR_EDITOR) {
             return
         }
 
