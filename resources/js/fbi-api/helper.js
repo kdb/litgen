@@ -25,6 +25,13 @@ export const GET_MANIFESTATIONS_BY_ISBN = gql`
                                     singular
                                 }
                             }
+                            ... on Person {
+                                firstName
+                                lastName
+                                aliases {
+                                    display
+                                }
+                            }
                         }
                         publisher
                         contributors {
@@ -34,6 +41,13 @@ export const GET_MANIFESTATIONS_BY_ISBN = gql`
                                 functionCode
                                 function {
                                     singular
+                                }
+                            }
+                            ... on Person {
+                                firstName
+                                lastName
+                                aliases {
+                                    display
                                 }
                             }
                         }
