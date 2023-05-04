@@ -303,7 +303,6 @@ const FIELD_EDITOR_FIRST_NAME = {
     autofillAPIField: (isbnImportedData, currentState) => {
         const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
         const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
-        console.log({ editors });
         if (!editors || !editors.length) {
             return currentState;
         }
