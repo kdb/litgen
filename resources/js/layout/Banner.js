@@ -58,7 +58,7 @@ const Banner = ({
             </div>
             {description && <p className="citation-banner__text" dangerouslySetInnerHTML={{ __html: description || "" }} />}
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
-            {["Trykt bog", "E-bog / online"].includes(citationType.materialTitle) && (
+            {["1", "2"].includes(citationType.id) && (
                 <>
                     <h3>ISBN på materialet</h3>
                     <ImportUsingIsbn
