@@ -18,7 +18,7 @@ export const removeAllButNames = (name) => {
     return filteredWords.join(" ");
 }
 
-// Returns all but the last name.
+// Returns all but the last name in an array.
 export const getPersonFirstNames = (person) => {
     if (person?.firstName) {
         return person.firstName.split(" ");
@@ -31,7 +31,7 @@ export const getPersonFirstNames = (person) => {
 
 export const getPersonLastNames = (person) => {
     if (person?.lastName) {
-        return person.lastName.split(" ");
+        return person.lastName;
     }
     const personOnlyNames = removeAllButNames(person?.display);
     const personNames = personOnlyNames.split(" ");
