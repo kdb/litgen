@@ -67,7 +67,7 @@
   "dependencies": {
     "focus-trap-react": "^10.1.1",
     "framer-motion": "^10.12.4",
-    "rc-checkbox": "^3.0.0",
+    "rc-checkbox": "^3.0.1",
     "react-copy-html-to-clipboard": "^6.0.4",
     "react-helmet": "^6.1.0",
     "react-redux": "^8.0.5",
