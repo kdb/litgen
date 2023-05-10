@@ -5,7 +5,7 @@ export const about = {
             header: "Om Litteraturlisteautomaten",
             paragraph: `
 <p>
-Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste. Den er gratis at bruge og er udarbejdet med støtte fra Danskernes Digitale Bibliotek.
+Litteraturlisteautomaten er bibliotekernes hjælp til din litteraturliste. Den er gratis at bruge og oprindeligt udviklet af Københavns Biblioteker og Gentofte Bibliotekerne med støtte fra Det Digitale Folkebibliotek. Københavns Biblioteker står for den løbende drift og videreudvikling af Litteraturlisteautomaten.
 </p>
 <p>
 Med Litteraturlisteautomaten kan du fra din computer eller tablet nemt og enkelt lave en konsistent og korrekt formateret litteraturliste. Du behøver ikke vide noget om, hvordan de forskellige typer af kilder skal opstilles på forhånd. Du vælger blot en kildetype fra venstremenuen og udfylder de tilknyttede felter. Automaten klarer resten og sorterer litteraturlisten alfabetisk, når du kopierer den over i din opgave. Litteraturlisteautomaten sikrer, at dine kilder står korrekt, og at du får alle nødvendige oplysninger med.
@@ -45,7 +45,7 @@ Du kan derfor arbejde på Litteraturlisteautomaten, lukke din browser og komme t
 Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit.
 </p>
 <p>
-Hvis du ønsker at slette en litteraturliste fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk.
+For at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du knappen “Slet liste” i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk.
 </p>
 <p>
 Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet.
@@ -169,7 +169,7 @@ Er der tale om en bog eller tidsskriftartikel, skal du anvende skabelonen for bo
             Du kan dog altid vælge at gemme en litteraturliste lokalt (vælg “kopier liste”) og indsætte listen (PC: ctrl+v, Mac: cmd+v) i et passende dokument, som kan deles frit.
             </p>
             <p>
-            Hvis du ønsker at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du skraldespands-ikonet i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk.
+            For at slette en litteraturliste fuldstændig fra Litteraturlisteautomaten, vælger du knappen “Slet liste” i toppen af litteraturlisten. Vi anbefaler altid, at du kopierer litteraturlisten over i dit slutdokument efter endt arbejde på litteraturlisteautomaten.dk.
             </p>
             <p>
             Bemærk at hvis du bruger en browser i privatlivs- eller inkognitotilstand, vil litteraturlisten forsvinde, når du lukker browservinduet.
@@ -237,7 +237,7 @@ En cookie er en datafil, som lægges på din computer, mobil eller tablet. Den g
             header: "Cookies på Litteraturlisteautomaten",
             paragraph: `
 <p>
-Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Webtrekk. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
+Vi bruger cookies til statistik. Statistikcookies registrerer trafikken på Litteraturlisteautomaten og er et nyttigt redskab til at optimere hjemmesiden på. Vi bruger webstatistikprogrammet Mapp. Cookies herfra bruges kun til at spore dit besøg på litteraturlisteautomaten.dk. Der registreres kun anonyme data.
 </p>
             `
         },
