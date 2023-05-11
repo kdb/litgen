@@ -241,11 +241,12 @@ const eBookType = {
         }
         const edition = sectionRender(SECTION_VERSION, citation)
         const editionRender = edition[1] ? ' (' + edition[1] + ')' : ''
-        const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation)
-        return author + ' ('
-            + edition[0] + '). <i>'
-            + sectionRender(SECTION_TITLE, citation) + '</i>' + editionRender + '. ' +
-            (publisher ? publisher + '. ' : '') +
+        const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation);
+        return (author && !author.includes("undefined") ? author + ' ('
+            + edition[0] + ').' : '') + '<i>'
+            + sectionRender(SECTION_TITLE, citation) + '.</i>'
+            + (!author || author.includes("undefined") ? " (" + edition[0] + ")" : "")
+            + editionRender + '. ' + (publisher ? publisher + '. ' : '') +
             sectionRender(SECTION_MATERIAL_ID, citation) + edition[2]
     },
     sortKey: function (citation) {
@@ -1448,8 +1449,8 @@ const programEpisode = {
 }
 
 const lawMaterialTypes = {
-    Anordning : "AND",
-    Bekendtgørelse : "BEK",
+    Anordning: "AND",
+    Bekendtgørelse: "BEK",
     Cirkulære: "CIR",
     Cirkulærebeskrivelse: "CIS",
     Lov: "LOV",
@@ -1491,10 +1492,10 @@ const lawOnlineType = {
         const publisher = publisherReleaseYear.publisher;
         const url = sectionRender(SECTION_LAW_URL, citation);
 
-        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}`+
-            `${date.year ? ` af ${signatureDate}` : ""}`+
-            `${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}`+
-            `${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""}`+
+        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}` +
+            `${date.year ? ` af ${signatureDate}` : ""}` +
+            `${chapterParagraph.chapter ? ` Kapitel ${chapterParagraph.chapter}` : ""}` +
+            `${chapterParagraph.paragraph ? ` § ${chapterParagraph.paragraph}` : ""}` +
             `${publisher ? `. ${publisher}` : ""} (${releaseYear}). ${url}`;
     },
     sortKey: (citation) => {
@@ -1537,9 +1538,9 @@ const lawPrintedType = {
         const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
         const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
 
-        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}`+
-            `${date.year ? ` af ${signatureDate}` : ""}${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}`+
-            `${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}`+
+        return `${name}${alias ? ` [${alias}]` : ""}, ${materialType} nr. ${documentNumber}` +
+            `${date.year ? ` af ${signatureDate}` : ""}${chapterParagraphPage.chapter ? ` Kapitel ${chapterParagraphPage.chapter}` : ""}` +
+            `${chapterParagraphPage.paragraph ? ` § ${chapterParagraphPage.paragraph}` : ""}` +
             `${`. ${publishingMedia}`}${chapterParagraphPage.page ? `, s.${chapterParagraphPage.page}` : ""} (${releaseYear})`;
     },
     sortKey: citation => {

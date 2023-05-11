@@ -136,7 +136,8 @@ export const formatNames = (names, order, separator, firstNameFirst = 0, suffix 
         return name[order[0]] + (firstNameFirst == 0 ? '.' : '') + separator + name[order[1]] +
             (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '')
     }
-    if (!names) {
+
+    if (!names || Object.values(names[0]).includes("")) {
         return
     }
 
@@ -222,8 +223,8 @@ const SECTION_AUTHOR__all_true = {
         }
 
         return firstNameFirst ?
-            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) :
-            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix)
+            formatNames(data.inputrows, ['FIELD_AUTHOR_FIRST_NAME', 'FIELD_AUTHOR_LAST_NAME'], ' ', 0, suffix) || '' :
+            formatNames(data.inputrows, ['FIELD_AUTHOR_LAST_NAME', 'FIELD_AUTHOR_FIRST_NAME'], ', ', 1, suffix) || ''
     }
 }
 
@@ -2231,7 +2232,7 @@ const SECTION_LAW_MEDIA_DEPARTMENT = {
         }
     ],
     render: data => {
-        return `${data.FIELD_LAW_PUBLISHING_MEDIA}${data.FIELD_LAW_DEPARTMENT ? `: ${data.FIELD_LAW_DEPARTMENT}`: ""}`
+        return `${data.FIELD_LAW_PUBLISHING_MEDIA}${data.FIELD_LAW_DEPARTMENT ? `: ${data.FIELD_LAW_DEPARTMENT}` : ""}`
     }
 }
 
