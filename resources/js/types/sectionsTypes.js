@@ -137,7 +137,7 @@ export const formatNames = (names, order, separator, firstNameFirst = 0, suffix 
             (firstNameFirst == 1 ? '.' : '') + (suffix ? ' ' + suffix : '')
     }
 
-    if (!names || Object.values(names[0]).includes("")) {
+    if (!names) {
         return
     }
 

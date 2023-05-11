@@ -243,8 +243,8 @@ const eBookType = {
         const editionRender = edition[1] ? ' (' + edition[1] + ')' : ''
         const publisher = sectionRender(SECTION_PUBLISHER__eBook, citation);
         return (author && !author.includes("undefined") ? author + ' ('
-            + edition[0] + ').' : '') + '<i>'
-            + sectionRender(SECTION_TITLE, citation) + '.</i>'
+            + edition[0] + '). ' : '') + '<i>' + sectionRender(SECTION_TITLE, citation)
+            + (!author || author.includes("undefined") ? '. ' : "") + "</i>"
             + (!author || author.includes("undefined") ? " (" + edition[0] + ")" : "")
             + editionRender + '. ' + (publisher ? publisher + '. ' : '') +
             sectionRender(SECTION_MATERIAL_ID, citation) + edition[2]
