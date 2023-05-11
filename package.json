@@ -65,7 +65,7 @@
     "webpack-dev-server": "^4.13.3"
   },
   "dependencies": {
-    "focus-trap-react": "^10.1.1",
+    "focus-trap-react": "^10.1.2",
     "framer-motion": "^10.12.4",
     "rc-checkbox": "^3.0.0",
     "react-copy-html-to-clipboard": "^6.0.4",
