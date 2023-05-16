@@ -308,10 +308,6 @@ const FIELD_EDITOR_FIRST_NAME = {
         if (!editors || !editors.length) {
             return currentState;
         }
-        // If there are no authors, but editors exist, the editors become authors > we don't fill out the editor fields
-        if ((!authors || !authors.length) && (editors && editors.length)) {
-            return currentState;
-        }
         return editors.map((editor, index) => {
             return { // If this row already exist, use it, else make a new row.
                 ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
@@ -335,10 +331,6 @@ const FIELD_EDITOR_LAST_NAME = {
         if (!editors || !editors.length) {
             return currentState;
         }
-        // If there are no authors, but editors exist, the editors become authors > we don't fill out the editor fields
-        if ((!authors || !authors.length) && (editors && editors.length)) {
-            return currentState;
-        }
         return editors.map((editor, index) => {
             return { // If this row already exist, use it, else make a new row.
                 ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
@@ -359,20 +351,11 @@ const FIELD_AUTHOR_FIRST_NAME = {
         const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
         const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
         const authors = getRoleFromCreators(allContributors, creatorRoles.author);
-        if ((!authors || !authors.length) && (!editors || !editors.length)) {
+        if (!authors || !authors.length) {
             return [{
                 ...{ ...currentState[0] },
                 FIELD_AUTHOR_FIRST_NAME: ""
             }];
-        }
-        // If there are no authors, but we have (an) editor/s we use them as authors
-        if ((!authors || !authors.length) && editors && editors.length) {
-            return editors.map((editor, index) => {
-                return {
-                    ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
-                    FIELD_AUTHOR_FIRST_NAME: getPersonFirstNames(editor).map((name) => name.charAt(0)).join(". ")
-                }
-            })
         }
         return authors.map((author, index) => {
             return { // If this row already exist, use it, else make a new row.
@@ -394,20 +377,11 @@ const FIELD_AUTHOR_LAST_NAME = {
         const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
         const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
         const authors = getRoleFromCreators(allContributors, creatorRoles.author);
-        if ((!authors || !authors.length) && (!editors || !editors.length)) {
+        if (!authors || !authors.length) {
             return [{
                 ...{ ...currentState[0] },
                 FIELD_AUTHOR_LAST_NAME: ""
             }];
-        }
-        // If there are no authors, but we have (an) editor/s we use them as authors
-        if ((!authors || !authors.length) && editors && editors.length) {
-            return editors.map((editor, index) => {
-                return {
-                    ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
-                    FIELD_AUTHOR_LAST_NAME: getPersonLastNames(editor)
-                }
-            })
         }
         return authors.map((author, index) => {
             return { // If this row already exist, use it, else make a new row.

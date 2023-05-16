@@ -25,6 +25,8 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
             && keyName === "FIELD_AUTHOR_LAST_NAME";
         const authors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.author)
             .concat(getRoleFromCreators(isbnImportedData?.contributors, creatorRoles.author));
+        const editors = getRoleFromCreators(isbnImportedData?.creators, creatorRoles.editor)
+            .concat(getRoleFromCreators(isbnImportedData?.contributors, creatorRoles.editor));
         // If FIELD_AUTHOR_LAST_NAME was successfully filled out make sure to remove unknown author checkmark.
         if (isAuthorLastNameField && (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows))
             && (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows) !== "") && authors.length) {
@@ -35,6 +37,17 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
                 return { ...newState }
             });
         }
+        // If FIELD_AUTHOR_LAST_NAME wasn't filled out, but there are editors in the data, the work has editor as an author
+        if (isAuthorLastNameField && (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows))
+            && (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows) !== "") && !authors.length && editors.length) {
+            setState((prev) => {
+                const newState = prev;
+                newState.checkboxes["FIELD_AUTHOR_UNKNOWN"] = false;
+                newState.checkboxes["FIELD_AUTHOR_EDITOR"] = true;
+                return { ...newState }
+            });
+            return;
+        }
         // If FIELD_AUTHOR_LAST_NAME wasn't filled out, the work is anonymous.
         if (isAuthorLastNameField && (autofillAPIField(isbnImportedData, state.inputrows) && autofillAPIField(isbnImportedData, state.inputrows)[0].FIELD_AUTHOR_LAST_NAME === "")) {
             setState((prev) => {
@@ -44,16 +57,6 @@ const InputListField = ({ field, index, inputRow, inputRowIndex, isDisabled, isb
                 return { ...newState }
             });
             return;
-        }
-        // If FIELD_AUTHOR_LAST_NAME was filled out, but there are no authors in the data, the work has editor as an author
-        if (isAuthorLastNameField && (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows))
-            && (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows) !== "") && !authors.length) {
-            setState((prev) => {
-                const newState = prev;
-                newState.checkboxes["FIELD_AUTHOR_UNKNOWN"] = false;
-                newState.checkboxes["FIELD_AUTHOR_EDITOR"] = true;
-                return { ...newState }
-            });
         }
         // For rest of the fields filled out.
         if (autofillAPIField && autofillAPIField(isbnImportedData, state.inputrows) !== "") {
