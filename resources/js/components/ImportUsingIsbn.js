@@ -25,6 +25,11 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
         if (loading) {
             return;
         }
+        wts.push(['send', 'click',
+            {
+                customClickParameter: { 10: `SPA Event : ISBN data import (${isbn})` }
+            }
+        ]);
         setSkipQuery(false);
     };
     const handleKeyUp = (e) => {
