@@ -20,7 +20,7 @@ export const removeAllButNames = (name) => {
 
 // Returns all but the last name in an array.
 export const getPersonFirstNames = (person) => {
-    if (person?.firstName) {
+    if (person?.firstName && person?.lastName) {
         return person.firstName.split(" ");
     }
     const personOnlyNames = removeAllButNames(person?.display);
@@ -30,7 +30,7 @@ export const getPersonFirstNames = (person) => {
 }
 
 export const getPersonLastNames = (person) => {
-    if (person?.lastName) {
+    if (person?.lastName && person?.firstName) {
         return person.lastName;
     }
     const personOnlyNames = removeAllButNames(person?.display);
