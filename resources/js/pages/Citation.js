@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import Page404 from './Page404'
 import Button from '../components/Button'
@@ -23,7 +23,7 @@ export const Citation = (props) => {
     const [showInputWarnings, handleShowWarning] = useState(EDIT_MODE)
     const [isbnImportedData, setIsbnImportedData] = useState(null);
 
-    let citationState = {}
+    let citationState = useRef({});
     let citationType = null
 
     if (CREATE_MODE) {
@@ -36,7 +36,7 @@ export const Citation = (props) => {
         }
 
         citationType = citationTypes.find(({ type }) => type === bibliography[id].type)
-        citationState = bibliography[id].data
+        citationState.current = bibliography[id].data
     }
 
     if (!citationType) {
@@ -44,21 +44,21 @@ export const Citation = (props) => {
     }
 
     const handleCitationChange = (elementState) => {
-        citationState = { ...citationState, ...elementState }
+        citationState.current = { ...citationState.current, ...elementState }
     }
 
     const handleCitationSave = () => {
         const { type, materialTitle, formatTitle } = citationType
-        const valid = validateCitations(citationState, citationType)
+        const valid = validateCitations(citationState.current, citationType)
 
         const newCitationState = {
             id: uuidv4(),
             type,
             materialTitle,
             formatTitle,
-            data: citationState,
+            data: citationState.current,
             validation: valid,
-            sortKey: (valid && citationType.sortKey ? citationType.sortKey(citationState) : null)
+            sortKey: (valid && citationType.sortKey ? citationType.sortKey(citationState.current) : null)
         }
 
         if (EDIT_MODE) {
@@ -69,7 +69,7 @@ export const Citation = (props) => {
     }
 
     const handleButtonSave = () => {
-        validateCitations(citationState, citationType)
+        validateCitations(citationState.current, citationType)
             ? handleCitationSave()
             : handleModalState(true)
     }
@@ -105,7 +105,7 @@ export const Citation = (props) => {
                 <Sections
                     onStateUpdate={handleCitationChange}
                     citationType={citationType}
-                    initialCitationState={citationState}
+                    initialCitationState={citationState.current}
                     pathname={location.pathname}
                     isbnImportedData={isbnImportedData}
                 />
