@@ -11,7 +11,7 @@ const FIELD_ORIGINAL_YEAR = {
     placeholder: "2006",
     autofillAPIField: (isbnImportedData) => {
         return isbnImportedData?.dateFirstEdition?.display ||
-            isbnImportedData?.workYear || "";
+            isbnImportedData?.workYear?.year || "";
     }
 }
 
