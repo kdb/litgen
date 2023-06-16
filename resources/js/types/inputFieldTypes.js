@@ -144,7 +144,7 @@ const FIELD_SOURCE_TITLE = {
         const title = isbnImportedData?.titles.full[0];
         let finalTitle = null;
         if (title && title.includes(":")) {
-            const dividedTitle = title.replace(" : ", ":").split(":");
+            const dividedTitle = title.replace(" : ", ":").replace(": ", ":").split(":");
             dividedTitle[1] = dividedTitle[1].charAt(0).toUpperCase() + dividedTitle[1].slice(1);
             finalTitle = dividedTitle.join(": ")
         }
