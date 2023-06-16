@@ -141,7 +141,14 @@ const FIELD_SOURCE_TITLE = {
     label: "Titel",
     placeholder: "Faglige forbindelser i dansk",
     autofillAPIField: (isbnImportedData) => {
-        return isbnImportedData?.titles.full[0] || "";
+        const title = isbnImportedData?.titles.full[0];
+        let finalTitle = null;
+        if (title && title.includes(":")) {
+            const dividedTitle = title.replace(" : ", ":").split(":");
+            dividedTitle[1] = dividedTitle[1].charAt(0).toUpperCase() + dividedTitle[1].slice(1);
+            finalTitle = dividedTitle.join(": ")
+        }
+        return finalTitle || title || "";
     }
 }
 
