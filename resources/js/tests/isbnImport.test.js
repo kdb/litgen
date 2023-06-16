@@ -15,12 +15,12 @@ describe("ISBN import fields", () => {
 
     it("Correctly maps FIELD_SOURCE_TITLE from FBI API data", () => {
         const inputField = getInputFieldType("FIELD_SOURCE_TITLE");
-        expect(inputField.autofillAPIField(manifestationBook)).toEqual("Hærværk (Ved Torben Jelsbak)");
+        expect(inputField.autofillAPIField(manifestationBook)).toEqual("Hærværk (Ved Torben Jelsbak): Undertitel");
     });
 
     it("Correctly maps FIELD_UNDER_TITLE from FBI API data", () => {
         const inputField = getInputFieldType("FIELD_UNDER_TITLE");
-        expect(inputField.autofillAPIField(manifestationBook)).toEqual("Undertitel");
+        expect(inputField.autofillAPIField(manifestationBook)).toEqual("");
     });
 
     it("Correctly maps FIELD_AUTHOR_LAST_NAME from FBI API data", () => {

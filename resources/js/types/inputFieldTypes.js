@@ -141,7 +141,7 @@ const FIELD_SOURCE_TITLE = {
     label: "Titel",
     placeholder: "Faglige forbindelser i dansk",
     autofillAPIField: (isbnImportedData) => {
-        return isbnImportedData?.titles.main[0] || "";
+        return isbnImportedData?.titles.full[0] || "";
     }
 }
 
@@ -162,10 +162,7 @@ const FIELD_UNDER_TITLE = {
     label: "Undertitel",
     placeholder: "Fra den ny verden",
     autofillAPIField: (isbnImportedData) => {
-        const title = isbnImportedData?.titles.main[0];
-        const subtitle = isbnImportedData?.titles.full[0].replace(title, "").replace(": ", "").trimStart();
-        const subtitleCapitalized = subtitle.charAt(0).toUpperCase() + subtitle.slice(1);
-        return subtitleCapitalized || "";
+        return "";
     }
 }
 
