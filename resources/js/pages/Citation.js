@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet'
 import Page404 from './Page404'
 import Button from '../components/Button'
@@ -10,21 +10,20 @@ import { v4 as uuidv4 } from 'uuid';
 import { Sections } from '../types/sectionsTypes'
 import Banner from '../layout/Banner'
 import { validateCitations } from '../util/validation'
-import { useLocation, useMatch, useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 export const Citation = (props) => {
     const { saveCitation, bibliography } = props
     const navigate = useNavigate();
     const location = useLocation();
     const { type, id } = useParams();
-
     const CREATE_MODE = Boolean(type)
     const EDIT_MODE = Boolean(id)
-
     const [modalActive, handleModalState] = useState(false)
     const [showInputWarnings, handleShowWarning] = useState(EDIT_MODE)
+    const [isbnImportedData, setIsbnImportedData] = useState(null);
 
-    let citationState = {}
+    let citationState = useRef({});
     let citationType = null
 
     if (CREATE_MODE) {
@@ -36,8 +35,8 @@ export const Citation = (props) => {
             return <Page404 />
         }
 
-        citationType = citationTypes.find(({type}) => type === bibliography[id].type)
-        citationState = bibliography[id].data
+        citationType = citationTypes.find(({ type }) => type === bibliography[id].type)
+        citationState.current = bibliography[id].data
     }
 
     if (!citationType) {
@@ -45,21 +44,21 @@ export const Citation = (props) => {
     }
 
     const handleCitationChange = (elementState) => {
-        citationState = {...citationState, ...elementState}
+        citationState.current = { ...citationState.current, ...elementState }
     }
 
     const handleCitationSave = () => {
         const { type, materialTitle, formatTitle } = citationType
-        const valid = validateCitations(citationState, citationType)
+        const valid = validateCitations(citationState.current, citationType)
 
         const newCitationState = {
             id: uuidv4(),
             type,
             materialTitle,
             formatTitle,
-            data: citationState,
+            data: citationState.current,
             validation: valid,
-            sortKey: (valid && citationType.sortKey ? citationType.sortKey(citationState) : null)
+            sortKey: (valid && citationType.sortKey ? citationType.sortKey(citationState.current) : null)
         }
 
         if (EDIT_MODE) {
@@ -70,7 +69,7 @@ export const Citation = (props) => {
     }
 
     const handleButtonSave = () => {
-        validateCitations(citationState, citationType)
+        validateCitations(citationState.current, citationType)
             ? handleCitationSave()
             : handleModalState(true)
     }
@@ -81,13 +80,13 @@ export const Citation = (props) => {
     }
 
     useEffect(() => {
-        window.scrollTo(0,0)
+        window.scrollTo(0, 0)
         if (location.pathname === "/opret/:type") {
             handleShowWarning(false)
         }
     }, [location.pathname])
     const materialType = citationTypes
-          .filter(({materialType}) => materialType === citationType.materialType)
+        .filter(({ materialType }) => materialType === citationType.materialType)
 
     return (
         <div className="citation-container">
@@ -98,14 +97,17 @@ export const Citation = (props) => {
                     materialType={materialType}
                     navigate={navigate}
                     bibliography={bibliography}
+                    setIsbnImportedData={setIsbnImportedData}
+                    isbnImportedData={isbnImportedData}
                 />
             </div>
             <div className={`citation-element ${showInputWarnings ? "input-warnings" : ""}`}>
                 <Sections
                     onStateUpdate={handleCitationChange}
                     citationType={citationType}
-                    initialCitationState={citationState}
+                    initialCitationState={citationState.current}
                     pathname={location.pathname}
+                    isbnImportedData={isbnImportedData}
                 />
             </div>
             <div className="citation-cta">
@@ -120,5 +122,5 @@ export const Citation = (props) => {
     )
 }
 
-const mapStateToProps = ({ reducerBibliography }) => ({bibliography: reducerBibliography})
+const mapStateToProps = ({ reducerBibliography }) => ({ bibliography: reducerBibliography })
 export default connect(mapStateToProps, { saveCitation })(Citation)

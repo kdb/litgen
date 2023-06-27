@@ -1,4 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
+import { getRoleFromCreators, getPersonFirstNames, getPersonLastNames } from '../util/helper';
+import { creatorRoles } from '../fbi-api/types';
 
 const FIELD_ORIGINAL_YEAR = {
     id: uuidv4(),
@@ -6,7 +8,11 @@ const FIELD_ORIGINAL_YEAR = {
     fieldType: "input",
     name: null,
     label: "Originalår",
-    placeholder: "2006"
+    placeholder: "2006",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData?.dateFirstEdition?.display ||
+            isbnImportedData?.workYear?.year || "";
+    }
 }
 
 const FIELD_DAY = {
@@ -42,7 +48,10 @@ const FIELD_PUBLICATION_YEAR_RELEASE = {
     fieldType: "input",
     name: null,
     label: "Udgivelsesår",
-    placeholder: "1990"
+    placeholder: "1990",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData?.edition.publicationYear.display || "";
+    }
 }
 
 const FIELD_PUBLICATION_EDITION = {
@@ -51,7 +60,15 @@ const FIELD_PUBLICATION_EDITION = {
     fieldType: "input",
     name: null,
     label: "Udgave",
-    placeholder: "3"
+    placeholder: "3",
+    autofillAPIField: (isbnImportedData) => {
+        const editionFullText = isbnImportedData?.edition.edition;
+        if (!editionFullText) {
+            return "";
+        }
+        const editionInDigits = editionFullText.replace(/\D/g, "");
+        return editionInDigits || "";
+    }
 }
 
 const FIELD_PUBLICATION_SERIE = {
@@ -60,7 +77,12 @@ const FIELD_PUBLICATION_SERIE = {
     fieldType: "input",
     name: null,
     label: "Bindnummer",
-    placeholder: "1"
+    placeholder: "1",
+    autofillAPIField: (isbnImportedData) => {
+        // TODO: Add the return if this field is ever added to the FBI API data spec.
+        // https://fbi-api.dbc.dk/schema
+        return "";
+    }
 }
 
 const FIELD_PUBLISHER_NAME = {
@@ -69,7 +91,10 @@ const FIELD_PUBLISHER_NAME = {
     fieldType: "input",
     name: "Forlag",
     label: "Navn",
-    placeholder: "Dansklærerforeningens Forlag"
+    placeholder: "Dansklærerforeningens Forlag",
+    autofillAPIField: (isbnImportedData) => {
+        return isbnImportedData?.publisher.join(", ");
+    }
 }
 
 const FIELD_PUBLISHER_COUNTRY = {
@@ -114,7 +139,17 @@ const FIELD_SOURCE_TITLE = {
     fieldType: "input",
     name: null,
     label: "Titel",
-    placeholder: "Faglige forbindelser i dansk"
+    placeholder: "Faglige forbindelser i dansk",
+    autofillAPIField: (isbnImportedData) => {
+        const title = isbnImportedData?.titles.full[0];
+        let finalTitle = null;
+        if (title && title.includes(":")) {
+            const dividedTitle = title.replace(" : ", ":").replace(": ", ":").split(":");
+            dividedTitle[1] = dividedTitle[1].charAt(0).toUpperCase() + dividedTitle[1].slice(1);
+            finalTitle = dividedTitle.join(": ")
+        }
+        return finalTitle || title || "";
+    }
 }
 
 const FIELD_SERIE_TITLE = {
@@ -132,7 +167,10 @@ const FIELD_UNDER_TITLE = {
     fieldType: "input",
     name: null,
     label: "Undertitel",
-    placeholder: "Fra den ny verden"
+    placeholder: "Fra den ny verden",
+    autofillAPIField: (isbnImportedData) => {
+        return "";
+    }
 }
 
 const FIELD_PART_TITLE = {
@@ -187,7 +225,11 @@ const FIELD_URL_OR_DB = {
     fieldType: "input",
     name: null,
     label: "URL eller databasenavn",
-    placeholder: "https://www.dr.dk"
+    placeholder: "https://www.dr.dk",
+    autofillAPIField: (isbnImportedData) => {
+        const link = isbnImportedData?.access.find((singleAccess) => singleAccess.url);
+        return link?.url || "";
+    }
 }
 
 const FIELD_EDUCATION_AND_INSTITUTION_CITY = {
@@ -262,7 +304,21 @@ const FIELD_EDITOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B, B. P eller H.-C"
+    placeholder: "B, B. P eller H.-C",
+    autofillAPIField: (isbnImportedData, currentState) => {
+        const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
+        const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
+        const authors = getRoleFromCreators(allContributors, creatorRoles.author);
+        if (!editors || !editors.length) {
+            return currentState;
+        }
+        return editors.map((editor, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_EDITOR_FIRST_NAME: getPersonFirstNames(editor).map((name) => name.charAt(0)).join(". ")
+            };
+        });
+    }
 }
 
 const FIELD_EDITOR_LAST_NAME = {
@@ -271,7 +327,21 @@ const FIELD_EDITOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Schultz Jørgensen eller Larsen-Ledet"
+    placeholder: "Schultz Jørgensen eller Larsen-Ledet",
+    autofillAPIField: (isbnImportedData, currentState) => {
+        const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
+        const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
+        const authors = getRoleFromCreators(allContributors, creatorRoles.author);
+        if (!editors || !editors.length) {
+            return currentState;
+        }
+        return editors.map((editor, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_EDITOR_LAST_NAME: getPersonLastNames(editor)
+            };
+        });
+    }
 }
 
 const FIELD_AUTHOR_FIRST_NAME = {
@@ -280,8 +350,25 @@ const FIELD_AUTHOR_FIRST_NAME = {
     fieldType: "input",
     name: "Fornavnsinitial",
     label: "Fornavnsinitial",
-    placeholder: "B, B. P eller H.-C"
-}
+    placeholder: "B, B. P eller H.-C",
+    autofillAPIField: (isbnImportedData, currentState) => {
+        const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
+        const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
+        const authors = getRoleFromCreators(allContributors, creatorRoles.author);
+        if (!authors || !authors.length) {
+            return [{
+                ...{ ...currentState[0] },
+                FIELD_AUTHOR_FIRST_NAME: ""
+            }];
+        }
+        return authors.map((author, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_AUTHOR_FIRST_NAME: getPersonFirstNames(author).map((name) => name.charAt(0)).join(". ")
+            };
+        });
+    }
+};
 
 const FIELD_AUTHOR_LAST_NAME = {
     id: uuidv4(),
@@ -289,7 +376,24 @@ const FIELD_AUTHOR_LAST_NAME = {
     fieldType: "input",
     name: "Efternavn",
     label: "Efternavn",
-    placeholder: "Schultz Jørgensen eller Larsen-Ledet"
+    placeholder: "Schultz Jørgensen eller Larsen-Ledet",
+    autofillAPIField: (isbnImportedData, currentState) => {
+        const allContributors = [].concat(isbnImportedData?.contributors, isbnImportedData?.creators);
+        const editors = getRoleFromCreators(allContributors, creatorRoles.editor);
+        const authors = getRoleFromCreators(allContributors, creatorRoles.author);
+        if (!authors || !authors.length) {
+            return [{
+                ...{ ...currentState[0] },
+                FIELD_AUTHOR_LAST_NAME: ""
+            }];
+        }
+        return authors.map((author, index) => {
+            return { // If this row already exist, use it, else make a new row.
+                ...{ ...currentState[index] } || { ...currentState[currentState.length - 1] } || {},
+                FIELD_AUTHOR_LAST_NAME: getPersonLastNames(author)
+            };
+        });
+    }
 }
 
 const FIELD_AUTHOR_ALIAS = {
@@ -724,7 +828,7 @@ const FIELD_LAW_DOCUMENT_TYPE = {
     fieldType: "dropdown",
     name: "Dokumenttype",
     items: ["Anordning", "Bekendtgørelse", "Cirkulære", "Cirkulærebeskrivelse", "Lov", "Lovbekendtgørelse",
-    "Skrivelse", "Vejledning"],
+        "Skrivelse", "Vejledning"],
     initialState: 4,
     placeholder: "Vælg en dokumenttype",
 }

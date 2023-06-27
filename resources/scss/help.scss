@@ -5,6 +5,11 @@
   top: 35px;
   right: -100px;
 
+  &.help--non-citation {
+    top: 15px;
+    right: 20px;
+  }
+
   .text {
     display: none;
     border: solid 1px #979797;

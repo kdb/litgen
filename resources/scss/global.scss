@@ -51,7 +51,7 @@ input[disabled] {
     border-width: 1px !important;
   }
 }
-  
+
 .warning {
   border-color: $btn-danger-dark;
   outline-color: $btn-danger-dark;
@@ -59,6 +59,10 @@ input[disabled] {
 
 .warning[type="text"]:focus {
   box-shadow: 0 0 2px rgba($btn-danger-dark, 0.5);
+}
+
+.input--filled-out {
+  background-color: $filled-input-color;
 }
 
 input[required].validated {
@@ -83,4 +87,21 @@ label {
 
 .lock-bodyscroll {
   overflow: hidden;
+}
+
+.warning-message {
+  position: absolute;
+  top: 50px;
+  left: $spacing--small;
+  font-size: $xs;
+  font-weight: 600;
+  margin-top: $spacing--tiny;
+
+  &.warning-message--error {
+    color: $btn-danger-dark !important;
+  }
+
+  &.warning-message--success {
+    color: $main-color !important;
+  }
 }
