@@ -13,7 +13,7 @@ import { validateCitations } from '../util/validation'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 export const Citation = (props) => {
-    const { saveCitation, bibliography } = props
+    const { saveCitation, bibliography, fbiToken } = props;
     const navigate = useNavigate();
     const location = useLocation();
     const { type, id } = useParams();
@@ -99,6 +99,7 @@ export const Citation = (props) => {
                     bibliography={bibliography}
                     setIsbnImportedData={setIsbnImportedData}
                     isbnImportedData={isbnImportedData}
+                    fbiToken={fbiToken}
                 />
             </div>
             <div className={`citation-element ${showInputWarnings ? "input-warnings" : ""}`}>
