@@ -28,7 +28,8 @@ const Banner = ({
     navigate,
     bibliography,
     isbnImportedData,
-    setIsbnImportedData
+    setIsbnImportedData,
+    fbiToken
 }) => {
     const options = materialType.map(createOptionItem).sort(sortByLabel);
     const { type, id } = useParams();
@@ -58,7 +59,7 @@ const Banner = ({
             </div>
             {description && <p className="citation-banner__text" dangerouslySetInnerHTML={{ __html: description || "" }} />}
             <h4>Alle felter med * skal som minimum udfyldes.</h4>
-            {["1", "2"].includes(citationType.id) && (
+            {["1", "2"].includes(citationType.id) && fbiToken !== "error" && (
                 <>
                     <h3>ISBN på materialet</h3>
                     <ImportUsingIsbn

@@ -45,8 +45,8 @@ const App = function () {
                         <main className="main-routes">
                             <Routes>
                                 <Route path="/" element={<Home />} />
-                                <Route path="/opret/:type" element={<Citation />} />
-                                <Route path="/rediger/:id" element={<Citation />} />
+                                <Route path="/opret/:type" element={<Citation fbiToken={fbiToken} />} />
+                                <Route path="/rediger/:id" element={<Citation fbiToken={fbiToken} />} />
                                 <Route element={<Page404 />} />
                             </Routes>
                         </main>
