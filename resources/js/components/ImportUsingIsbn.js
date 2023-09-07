@@ -15,7 +15,7 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     const [zeroResults, setZeroResults] = useState(false);
     const queryVariables = {
         q: {
-            all: `ISBN${isbn}`
+            all: isbn
         },
         offset: 0,
         limit: 100
