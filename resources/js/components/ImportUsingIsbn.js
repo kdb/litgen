@@ -25,11 +25,15 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
         if (loading) {
             return;
         }
-        wts?.push(['send', 'click',
-            {
-                customClickParameter: { 10: `SPA Event : ISBN data import (${isbn})` }
-            }
-        ]);
+        // Only track behavior if we have agreement from the user.
+        // Otherwise the wts object doesn't exist and we never trigger skipQuery.
+        if (window.wts) {
+            wts?.push(['send', 'click',
+                {
+                    customClickParameter: { 10: `SPA Event : ISBN data import (${isbn})` }
+                }
+            ]);
+        }
         setSkipQuery(false);
     };
     const handleKeyUp = (e) => {
