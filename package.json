@@ -73,7 +73,7 @@
     "rc-checkbox": "^3.1.0",
     "react-copy-html-to-clipboard": "^6.0.4",
     "react-helmet": "^6.1.0",
-    "react-redux": "^8.1.2",
+    "react-redux": "^9.0.1",
     "react-router-dom": "^6.17.0",
     "react-select": "^5.7.4",
     "react-spinners": "^0.13.8",
