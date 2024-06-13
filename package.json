@@ -70,7 +70,7 @@
     "focus-trap-react": "^10.2.3",
     "framer-motion": "^10.16.4",
     "graphql": "^16.8.1",
-    "rc-checkbox": "^3.1.0",
+    "rc-checkbox": "^3.3.0",
     "react-copy-html-to-clipboard": "^6.0.4",
     "react-helmet": "^6.1.0",
     "react-redux": "^9.1.2",
