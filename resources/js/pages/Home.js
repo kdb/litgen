@@ -10,6 +10,8 @@ import citationTypes, { citationsSort } from '../types/citationTypes'
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { ModalCopy, ModalDelete } from '../components/Modal';
+import { convert } from 'html-to-text';
+
 
 const BibliographyItem = ({ listItem, navigate, handleDelete }) => {
     const { materialTitle, formatTitle, validation, data, id } = listItem
@@ -60,11 +62,16 @@ const Home = ({ bibliography, removeCitation, removeBibliography }) => {
                 const citationType = citationTypes.find(({ type }) => type === listItem.type)
                 return citationType.render && citationType.render(listItem.data)
             })
-        // Copying HTML to clipboard as rich text
-        const type = "text/html";
-        const blob = new Blob([bibliographyFormatted.join("<br /><br />")], { type });
-        const data = [new ClipboardItem({ [type]: blob })];
-        navigator.clipboard.write(data);
+        // Using the ClipboardItem from Clipboard API requires a secure context
+        if (window.isSecureContext) {
+            // Copying HTML to clipboard as rich text
+            const type = "text/html";
+            const blob = new Blob([bibliographyFormatted.join("<br /><br />")], { type });
+            const data = new ClipboardItem({ [type]: blob });
+            navigator.clipboard.write(data);
+        } else {
+            return convert(bibliographyFormatted.join("<br /><br />"));
+        }
     }
 
 
