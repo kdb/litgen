@@ -68,7 +68,7 @@ const Home = ({ bibliography, removeCitation, removeBibliography }) => {
             const type = "text/html";
             const blob = new Blob([bibliographyFormatted.join("<br /><br />")], { type });
             const data = new ClipboardItem({ [type]: blob });
-            navigator.clipboard.write(data);
+            navigator.clipboard.write([data]);
         } else {
             return convert(bibliographyFormatted.join("<br /><br />"));
         }
