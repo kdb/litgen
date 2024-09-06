@@ -10,7 +10,6 @@ import citationTypes, { citationsSort } from '../types/citationTypes'
 import { removeCitation, removeBibliography } from '../store/actions/actionsCitation'
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import { ModalCopy, ModalDelete } from '../components/Modal';
-import { convert } from 'html-to-text';
 
 
 const BibliographyItem = ({ listItem, navigate, handleDelete }) => {
@@ -62,16 +61,21 @@ const Home = ({ bibliography, removeCitation, removeBibliography }) => {
                 const citationType = citationTypes.find(({ type }) => type === listItem.type)
                 return citationType.render && citationType.render(listItem.data)
             })
-        // Using the ClipboardItem from Clipboard API requires a secure context
-        if (window.isSecureContext) {
-            // Copying HTML to clipboard as rich text
-            const type = "text/html";
-            const blob = new Blob([bibliographyFormatted.join("<br /><br />")], { type });
-            const data = new ClipboardItem({ [type]: blob });
-            navigator.clipboard.write([data]);
-        } else {
-            return convert(bibliographyFormatted.join("<br /><br />"));
-        }
+        // Copying to clipboard below doesn't use the Clipboard API
+        // (https://developer.mozilla.org/en-US/docs/Web/API/Clipboard_API)
+        // because it doesn't yet work on Windows devices. This could be adjusted in the future.
+        let container = document.createElement('div')
+        container.innerHTML = bibliographyFormatted.join("<br /><br />");
+        container.style.position = 'fixed';
+        container.style.pointerEvents = 'none';
+        container.style.opacity = 0;
+        document.body.appendChild(container);
+        window.getSelection().removeAllRanges();
+        let range = document.createRange();
+        range.selectNode(container);
+        window.getSelection().addRange(range);
+        document.execCommand('copy');
+        document.body.removeChild(container);
     }
 
 
@@ -133,7 +137,7 @@ const Home = ({ bibliography, removeCitation, removeBibliography }) => {
                     ))}
                 </ul>
                 <div className='main-bottom'>
-                    <CopyToClipboard text={renderCitations()} options={{ asHtml: true, onlyHtml: true, canUsePrompt: true }} onCopy={() => setModalOpen("modalCopy")}>
+                    <CopyToClipboard text={renderCitations()} onCopy={() => setModalOpen("modalCopy")}>
                         <Button>
                             Kopier liste
                         </Button>
