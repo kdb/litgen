@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter as Router } from "react-router-dom";
 import { Provider } from 'react-redux';
 import { createStore } from 'redux';
-import { composeWithDevTools } from "redux-devtools-extension";
 import { persistStore, persistReducer, createMigrate } from 'redux-persist';
 import { PersistGate } from 'redux-persist/integration/react';
 import storage from 'redux-persist/lib/storage';
@@ -23,7 +22,7 @@ const persistConfig = {
     version: version,
 }
 const persistedReducer = persistReducer(persistConfig, rootReducer)
-const store = createStore(persistedReducer, composeWithDevTools())
+const store = createStore(persistedReducer)
 const persistor = persistStore(store)
 
 root.render(

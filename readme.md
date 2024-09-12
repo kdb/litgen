@@ -5,7 +5,7 @@ Codebase for http://litteraturlisteautomaten.dk/
 ## Requirements
 
 -   Make sure you run a php version 7.2 or newer.
--   Node version 14.15.0 or newer (nvm install 14.15.0 && nvm use 14.15.0)
+-   Node version 18.12.0 or newer (nvm install 18.12.0 && nvm use 18.12.0)
 
 ## Development
 
