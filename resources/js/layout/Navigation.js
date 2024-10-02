@@ -7,11 +7,11 @@ import { ButtonIcon } from '../components/Button'
 import citationTypes from '../types/citationTypes'
 import { NAVIGATION_MENU_TYPES } from '../types/navigationTypes'
 
-function sortByTitle( a, b ) {
-    if ( a.formatTitle < b.formatTitle ){
+function sortByTitle(a, b) {
+    if (a.formatTitle < b.formatTitle) {
         return -1;
     }
-    if ( a.formatTitle > b.formatTitle ){
+    if (a.formatTitle > b.formatTitle) {
         return 1;
     }
     return 0;
@@ -21,32 +21,39 @@ const {
     NAVIGATION_IMAGERY,
     NAVIGATION_AUDIBLE,
     NAVIGATION_TEXT,
-    NAVIGATION_VISUAL
+    NAVIGATION_VISUAL,
+    NAVIGATION_AI,
 } = NAVIGATION_MENU_TYPES
 
 let menuSections = {
     [NAVIGATION_IMAGERY]: {
         id: NAVIGATION_IMAGERY,
         title: 'levende billeder',
-        description: 'F.eks.: film, serier, YouTube, nyheder og andre programmer.',
+        description: 'film, serier, YouTube, nyheder og andre programmer.',
         bibliographies: []
     },
     [NAVIGATION_AUDIBLE]: {
         id: NAVIGATION_AUDIBLE,
         title: 'lyd',
-        description: 'F.eks.: musik, lydbog og podcast.',
+        description: 'musik, lydbog og podcast.',
         bibliographies: []
     },
     [NAVIGATION_TEXT]: {
         id: NAVIGATION_TEXT,
         title: 'tekst og node',
-        description: 'F.eks.: bog, node, blogpost og andre typer webtekst.',
+        description: 'bog, node, blogpost og andre typer webtekst.',
         bibliographies: []
     },
     [NAVIGATION_VISUAL]: {
         id: NAVIGATION_VISUAL,
         title: 'visuelt',
-        description: 'F.eks.: kunstværk (foto, maleri og skulptur), tegneserier og børnebilledbog.',
+        description: 'kunstværk (foto, maleri og skulptur), tegneserier og børnebilledbog.',
+        bibliographies: []
+    },
+    [NAVIGATION_AI]: {
+        id: NAVIGATION_AI,
+        title: 'AI',
+        description: 'AI genereret billeder, ...',
         bibliographies: []
     }
 }
@@ -108,7 +115,7 @@ const NavigationSection = (props) => {
 }
 
 const Navigation = () => {
-    const {pathname} = useLocation()
+    const { pathname } = useLocation()
     const navigate = useNavigate();
 
     const initialState = {
