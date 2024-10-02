@@ -2242,6 +2242,78 @@ const SECTION_LAW_MEDIA_DEPARTMENT = {
     }
 }
 
+const SECTION_COMPANY = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_COMPANY",
+    fields: [
+        {
+            field: FIELD_COMPANY_BEHIND_AI_SOLUTION,
+            required: true
+        }
+    ],
+    render: data => {
+        return data.FIELD_COMPANY_BEHIND_AI_SOLUTION;
+    }
+};
+
+const SECTION_LANGUAGE_MODEL = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "section-2-col",
+    title: "Sprogmodel",
+    keyName: "SECTION_LANGUAGE_MODEL",
+    fields: [
+        {
+            field: FIELD_NAME_OF_LANGUAGE_MODEL,
+            required: true
+        },
+        {
+            field: FIELD_VERSION,
+            required: false
+        },
+        {
+            field: FIELD_RELEASE_YEAR,
+            required: true
+        }
+    ],
+    render: data => {
+        return { name: data.FIELD_NAME_OF_LANGUAGE_MODEL, version: data.FIELD_VERSION, year: data.FIELD_RELEASE_YEAR };
+    }
+};
+
+const SECTION_DESCRIPTION = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_DESCRIPTION",
+    fields: [
+        {
+            field: FIELD_DESCRIPTION,
+            required: false
+        }
+    ],
+    render: data => {
+        return data.FIELD_DESCRIPTION;
+    }
+};
+
+const SECTION_URL = {
+    componentType: COMPONENT_TYPES.INPUT_FIELD,
+    className: "",
+    title: null,
+    keyName: "SECTION_URL",
+    fields: [
+        {
+            field: FIELD_URL,
+            required: true
+        }
+    ],
+    render: data => {
+        return data.FIELD_URL;
+    }
+};
+
 export const SECTIONS_TYPES = {
     SECTION_ABOUT_INTERVIEW,
     SECTION_ABOUT_REVIEW,
