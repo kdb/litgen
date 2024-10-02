@@ -131,6 +131,7 @@ const {
     MATERIAL_TV_PROGRAM,
     MATERIAL_PODCAST,
     MATERIAL_OTHER_RECORDINGS,
+    MATERIAL_AI,
 } = MATERIAL_TYPES
 
 
@@ -1554,6 +1555,36 @@ const lawPrintedType = {
         const releaseYear = sectionRender(SECTION_LAW_RELEASE_YEAR, citation);
         const publishingMedia = sectionRender(SECTION_LAW_MEDIA_DEPARTMENT, citation);
         return `${name}${alias ? ` ${alias}` : ""} ${releaseYear} ${publishingMedia}`;
+    }
+}
+
+const AIType = {
+    id: '65',
+    formatTitle: 'Alle AI kilder',
+    type: 'ai',
+    urlSlug: 'ai',
+    materialTitle: 'AI',
+    materialType: MATERIAL_AI,
+    navigationType: NAVIGATION_AI,
+    navigationVisible: true,
+    sections: [
+        SECTION_COMPANY,
+        SECTION_LANGUAGE_MODEL,
+        SECTION_DESCRIPTION,
+        SECTION_URL
+    ],
+    render: function (citation) {
+        const company = sectionRender(SECTION_COMPANY, citation);
+        const model = sectionRender(SECTION_LANGUAGE_MODEL, citation);
+        const description = sectionRender(SECTION_DESCRIPTION, citation);
+        const url = sectionRender(SECTION_URL, citation);
+        return `${company}. ${model.year}. <i>${model.name}</i>${model.version ? ` (${model.version})` : ""}${description ? ` [${description}]` : ""}. ${url}`;
+    },
+    sortKey: function (citation) {
+        const company = sectionRender(SECTION_COMPANY, citation);
+        const model = sectionRender(SECTION_LANGUAGE_MODEL, citation);
+        const url = sectionRender(SECTION_URL, citation);
+        return `${company} ${model.year} ${model.name} ${url}`;
     }
 }
 
