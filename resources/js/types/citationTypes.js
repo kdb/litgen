@@ -1578,7 +1578,7 @@ const AIType = {
         const model = sectionRender(SECTION_LANGUAGE_MODEL, citation);
         const description = sectionRender(SECTION_DESCRIPTION, citation);
         const url = sectionRender(SECTION_URL, citation);
-        return `${company}. ${model.year}. <i>${model.name}</i>${model.version ? ` (${model.version})` : ""}${description ? ` [${description}]` : ""}. ${url}`;
+        return `${company}. (${model.year}). <i>${model.name}</i>${model.version ? ` (${model.version})` : ""}${description ? ` [${description}]` : ""}. ${url}`;
     },
     sortKey: function (citation) {
         const company = sectionRender(SECTION_COMPANY, citation);
