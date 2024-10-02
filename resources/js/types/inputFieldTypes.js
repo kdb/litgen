@@ -296,7 +296,7 @@ const FIELD_NAME_PODCAST = {
 }
 
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- AUTHOR RELATED
 
 const FIELD_EDITOR_FIRST_NAME = {
     id: uuidv4(),
@@ -468,7 +468,7 @@ const FIELD_AUTHOR_AND_PUBLISHER = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- PLAYS
 
 const FIELD_MOVIE_PRODUCTION_NAME = {
     id: uuidv4(),
@@ -515,7 +515,7 @@ const FIELD_MOVIE_INSTRUCTOR_UNKNOWN = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- AUDIO
 
 
 const FIELD_MUSIC_COMPOSER_UKNOWN = {
@@ -599,7 +599,7 @@ const FIELD_PODCAST_ONLY_PRODUCER = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- TEXT & NODE
 
 
 const FIELD_DESCRIBE_FORMAT = {
@@ -630,7 +630,7 @@ const FIELD_INTERVIEW = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- VISUAL
 
 
 const FIELD_TYPE_OF_ART = {
@@ -931,6 +931,64 @@ const FIELD_LAW_DEPARTMENT = {
     label: "Tillæg / Afdeling",
     placeholder: "Tillæg A",
 };
+
+//-------------------------------------------------------------- AI
+
+const FIELD_COMPANY_BEHIND_AI_SOLUTION = {
+    id: uuidv4(),
+    keyName: "FIELD_COMPANY_BEHIND_AI_SOLUTION",
+    fieldType: "input",
+    name: null,
+    label: "Firma bag AI-løsnignen",
+    placeholder: "OpenAI, Microsoft eller Google",
+};
+
+const FIELD_NAME_OF_LANGUAGE_MODEL = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_OF_LANGUAGE_MODEL",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "ChatGPT, Gemini eller Copilot",
+};
+
+const FIELD_VERSION = {
+    id: uuidv4(),
+    keyName: "FIELD_VERSION",
+    fieldType: "input",
+    name: null,
+    label: "Version",
+    placeholder: "feb 7 eller 4.2",
+};
+
+const FIELD_RELEASE_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_RELEASE_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "Udgivelsesår",
+    placeholder: "2023",
+};
+
+const FIELD_DESCRIPTION = {
+    id: uuidv4(),
+    keyName: "FIELD_DESCRIPTION",
+    fieldType: "input",
+    name: null,
+    label: "Beskrivelse",
+    placeholder: "stor sprogsmodel",
+};
+
+const FIELD_URL = {
+    id: uuidv4(),
+    keyName: "FIELD_URL",
+    fieldType: "input",
+    name: null,
+    label: "URL",
+    placeholder: "https://chatgpt.com",
+};
+
+
 
 export const INPUT_FIELD_TYPES = {
     FIELD_ADDITIONAL_ANNOTATIONS,
