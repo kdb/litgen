@@ -1,5 +1,4 @@
 export const NAVIGATION_MENU_TYPES = {
-    NAVIGATION_AI: 'menuAI',
     NAVIGATION_AUDIBLE: 'menuAudible',
     NAVIGATION_IMAGERY: 'menuImagery',
     NAVIGATION_TEXT: 'menuText',

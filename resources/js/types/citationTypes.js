@@ -109,7 +109,6 @@ const {
     NAVIGATION_AUDIBLE,
     NAVIGATION_TEXT,
     NAVIGATION_VISUAL,
-    NAVIGATION_AI,
 } = NAVIGATION_MENU_TYPES
 
 const {
@@ -1560,12 +1559,12 @@ const lawPrintedType = {
 
 const AIType = {
     id: '65',
-    formatTitle: 'Alle AI kilder',
+    formatTitle: 'AI',
     type: 'ai',
     urlSlug: 'ai',
     materialTitle: 'AI',
     materialType: MATERIAL_AI,
-    navigationType: NAVIGATION_AI,
+    navigationType: NAVIGATION_TEXT,
     navigationVisible: true,
     sections: [
         SECTION_COMPANY,

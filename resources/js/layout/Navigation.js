@@ -22,7 +22,6 @@ const {
     NAVIGATION_AUDIBLE,
     NAVIGATION_TEXT,
     NAVIGATION_VISUAL,
-    NAVIGATION_AI,
 } = NAVIGATION_MENU_TYPES
 
 let menuSections = {
@@ -48,12 +47,6 @@ let menuSections = {
         id: NAVIGATION_VISUAL,
         title: 'visuelt',
         description: 'kunstværk (foto, maleri og skulptur), tegneserier og børnebilledbog.',
-        bibliographies: []
-    },
-    [NAVIGATION_AI]: {
-        id: NAVIGATION_AI,
-        title: 'AI',
-        description: 'AI genereret billeder, ...',
         bibliographies: []
     }
 }
