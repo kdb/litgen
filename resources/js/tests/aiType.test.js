@@ -1,6 +1,6 @@
 import { submitCitation, getCitationType } from './utils'
 
-describe('audiobookType', () => {
+describe('aiType', () => {
     const citationType = getCitationType('ai')
     const completeData = {
         SECTION_COMPANY: {
