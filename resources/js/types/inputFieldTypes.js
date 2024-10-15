@@ -939,7 +939,7 @@ const FIELD_COMPANY_BEHIND_AI_SOLUTION = {
     keyName: "FIELD_COMPANY_BEHIND_AI_SOLUTION",
     fieldType: "input",
     name: null,
-    label: "Firma bag AI-løsnignen",
+    label: "Firma bag AI-løsningen",
     placeholder: "OpenAI, Microsoft eller Google",
 };
 
