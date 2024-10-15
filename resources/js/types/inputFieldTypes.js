@@ -976,7 +976,7 @@ const FIELD_DESCRIPTION = {
     fieldType: "input",
     name: null,
     label: "Beskrivelse",
-    placeholder: "stor sprogsmodel",
+    placeholder: "Stor sprogmodel",
 };
 
 const FIELD_URL = {

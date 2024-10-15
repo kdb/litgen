@@ -111,7 +111,7 @@ Har du set kunstværket i en bog eller et tidsskrift, så registrér hele bogen 
 const lawDescription = "‘Lov og andre retskilder’ bruges til at oprette referencer til love, lovbekendtgørelser, anordninger, bekendtgørelser, cirkulærer, cirkulærebeskrivelser, vejledninger og skrivelser.";
 
 const bannerDescriptions = {
-    ai: `AI kan bruges til at oprette referencer til alle typer af AI indhold.`,
+    ai: `AI kan bruges til at oprette referencer til alle typer af AI-indhold.`,
     audioType: `‘Lydbog’ kan bruges til at oprette referencer til alle typer af lydbøger.`,
     book: bookDescription,
     bookPart: bookPartDescription,
