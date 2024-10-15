@@ -8,10 +8,10 @@ import citationTypes from '../types/citationTypes'
 import { NAVIGATION_MENU_TYPES } from '../types/navigationTypes'
 
 function sortByTitle(a, b) {
-    if (a.formatTitle < b.formatTitle) {
+    if (a.formatTitle.toLowerCase() < b.formatTitle.toLowerCase()) {
         return -1;
     }
-    if (a.formatTitle > b.formatTitle) {
+    if (a.formatTitle.toLowerCase() > b.formatTitle.toLowerCase()) {
         return 1;
     }
     return 0;
