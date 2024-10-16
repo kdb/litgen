@@ -296,7 +296,7 @@ const FIELD_NAME_PODCAST = {
 }
 
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- AUTHOR RELATED
 
 const FIELD_EDITOR_FIRST_NAME = {
     id: uuidv4(),
@@ -468,7 +468,7 @@ const FIELD_AUTHOR_AND_PUBLISHER = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- PLAYS
 
 const FIELD_MOVIE_PRODUCTION_NAME = {
     id: uuidv4(),
@@ -515,7 +515,7 @@ const FIELD_MOVIE_INSTRUCTOR_UNKNOWN = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- AUDIO
 
 
 const FIELD_MUSIC_COMPOSER_UKNOWN = {
@@ -599,7 +599,7 @@ const FIELD_PODCAST_ONLY_PRODUCER = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- TEXT & NODE
 
 
 const FIELD_DESCRIBE_FORMAT = {
@@ -630,7 +630,7 @@ const FIELD_INTERVIEW = {
     placeholder: null
 }
 
-//--------------------------------------------------------------
+//-------------------------------------------------------------- VISUAL
 
 
 const FIELD_TYPE_OF_ART = {
@@ -932,95 +932,159 @@ const FIELD_LAW_DEPARTMENT = {
     placeholder: "Tillæg A",
 };
 
+//-------------------------------------------------------------- AI
+
+const FIELD_COMPANY_BEHIND_AI_SOLUTION = {
+    id: uuidv4(),
+    keyName: "FIELD_COMPANY_BEHIND_AI_SOLUTION",
+    fieldType: "input",
+    name: null,
+    label: "Firma bag AI-løsningen",
+    placeholder: "OpenAI, Microsoft eller Google",
+};
+
+const FIELD_NAME_OF_LANGUAGE_MODEL = {
+    id: uuidv4(),
+    keyName: "FIELD_NAME_OF_LANGUAGE_MODEL",
+    fieldType: "input",
+    name: null,
+    label: "Navn",
+    placeholder: "ChatGPT, Gemini eller Copilot",
+};
+
+const FIELD_VERSION = {
+    id: uuidv4(),
+    keyName: "FIELD_VERSION",
+    fieldType: "input",
+    name: null,
+    label: "Version",
+    placeholder: "feb 7 eller 4.2",
+};
+
+const FIELD_RELEASE_YEAR = {
+    id: uuidv4(),
+    keyName: "FIELD_RELEASE_YEAR",
+    fieldType: "input",
+    name: null,
+    label: "Udgivelsesår",
+    placeholder: "2023",
+};
+
+const FIELD_DESCRIPTION = {
+    id: uuidv4(),
+    keyName: "FIELD_DESCRIPTION",
+    fieldType: "input",
+    name: null,
+    label: "Beskrivelse",
+    placeholder: "Stor sprogmodel",
+};
+
+const FIELD_URL = {
+    id: uuidv4(),
+    keyName: "FIELD_URL",
+    fieldType: "input",
+    name: null,
+    label: "URL",
+    placeholder: "https://chatgpt.com",
+};
+
+
+
 export const INPUT_FIELD_TYPES = {
-    FIELD_ORIGINAL_YEAR,
-    FIELD_DAY,
-    FIELD_MONTH,
-    FIELD_YEAR,
-    FIELD_PUBLICATION_YEAR_RELEASE,
-    FIELD_PUBLICATION_EDITION,
-    FIELD_PUBLICATION_SERIE,
-    FIELD_PUBLISHER_NAME,
-    FIELD_PUBLISHER_COUNTRY,
-    FIELD_PUBLISHER_CITY,
-    FIELD_PAGENR_FROM,
-    FIELD_PAGENR_TO,
-    FIELD_SOURCE_TITLE,
-    FIELD_UNDER_TITLE,
-    FIELD_PART_TITLE,
-    FIELD_SERIE_TITLE,
-    FIELD_JOURNAL_TITLE,
-    FIELD_ARTICLE_TITLE,
-    FIELD_DOI,
-    FIELD_URL_OR_DB,
-    FIELD_EDUCATION_AND_INSTITUTION_CITY,
-    FIELD_EDUCATION_AND_INSTITUTION_NAME,
-    FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
     FIELD_ADDITIONAL_ANNOTATIONS,
+    FIELD_ART_VISITED,
+    FIELD_ARTICLE_TITLE,
+    FIELD_ARTIST_UNKNOWN,
+    FIELD_AUTHOR_ALIAS,
+    FIELD_AUTHOR_AND_PUBLISHER,
+    FIELD_AUTHOR_ANONYMOUS_PART,
+    FIELD_AUTHOR_ANONYMOUS,
+    FIELD_AUTHOR_EDITOR,
     FIELD_AUTHOR_FIRST_NAME,
     FIELD_AUTHOR_LAST_NAME,
-    FIELD_AUTHOR_ALIAS,
-    FIELD_AUTHOR_UNKNOWN,
     FIELD_AUTHOR_UNKNOWN_PART,
-    FIELD_ARTIST_UNKNOWN,
-    FIELD_AUTHOR_ANONYMOUS,
-    FIELD_AUTHOR_ANONYMOUS_PART,
-    FIELD_AUTHOR_EDITOR,
-    FIELD_AUTHOR_AND_PUBLISHER,
+    FIELD_AUTHOR_UNKNOWN,
+    FIELD_CITY,
+    FIELD_COMPANY_BEHIND_AI_SOLUTION,
+    FIELD_COUNTRY,
+    FIELD_DAY,
+    FIELD_DESCRIBE_FORMAT,
+    FIELD_DESCRIPTION,
+    FIELD_DOI,
     FIELD_EDITOR_FIRST_NAME,
     FIELD_EDITOR_LAST_NAME,
-    FIELD_NAME_SECTION_OR_APPENDIX,
-    FIELD_NAME_NEWSPAPER,
-    FIELD_NAME,
-    FIELD_MOVIE_PRODUCTION_NAME,
-    FIELD_MOVIE_PRODUCTION_CITY,
-    FIELD_MOVIE_PRODUCTION_COUNTRY,
-    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
-    FIELD_MOVIE_INSTRUCTOR_UNKNOWN,
-    FIELD_MUSIC_COMPOSER_UKNOWN,
-    FIELD_MUSIC_RECORD_NAME,
-    FIELD_MUSIC_RECORD_CITY,
-    FIELD_MUSIC_RECORD_COUNTRY,
-    FIELD_MUSIC_SONG_TITLE,
-    FIELD_MUSIC_TITLE_OF_ALBUM,
-    FIELD_EPISODE_TITLE,
-    FIELD_MUSIC_YEAR_COPYRIGHT,
-    FIELD_MUSIC_YEAR_RECORDING,
-    FIELD_DESCRIBE_FORMAT,
-    FIELD_REVIEW,
-    FIELD_INTERVIEW,
-    FIELD_TYPE_OF_ART,
-    FIELD_TYPE_OF_RECORDINGS,
-    FIELD_COUNTRY,
-    FIELD_CITY,
-    FIELD_LOCATION,
-    FIELD_PRODUCTION_YEAR,
-    FIELD_ART_VISITED,
-    FIELD_THESIS_ITEMS,
-    FIELD_NUMBER,
-    FIELD_YEAR_PERIOD,
-    FIELD_NODETYPE,
-    FIELD_WORK_NUMBER,
+    FIELD_EDUCATION_AND_INSTITUTION_CITY,
+    FIELD_EDUCATION_AND_INSTITUTION_COUNTRY,
+    FIELD_EDUCATION_AND_INSTITUTION_NAME,
     FIELD_EPISODE_NR,
-    FIELD_SEASON_NR,
-    FIELD_NAME_PODCAST,
-    FIELD_NAME_OF_PUBLISHER,
-    FIELD_PODCAST_ONLY_PRODUCER,
-    FIELD_NAME_OF_SITE,
-    FIELD_REPORT_NUMBER,
-    FIELD_REPORT_TYPE,
-    FIELD_LAW_NAME,
+    FIELD_EPISODE_TITLE,
+    FIELD_INTERVIEW,
+    FIELD_JOURNAL_TITLE,
     FIELD_LAW_ALIAS,
-    FIELD_LAW_DOCUMENT_TYPE,
+    FIELD_LAW_CHAPTER_NUMBER,
+    FIELD_LAW_DEPARTMENT,
     FIELD_LAW_DOCUMENT_NUMBER,
+    FIELD_LAW_DOCUMENT_TYPE,
+    FIELD_LAW_NAME,
+    FIELD_LAW_PAGE_NUMBER,
+    FIELD_LAW_PARAGRAPH_NUMBER,
+    FIELD_LAW_PUBLISHING_MEDIA,
+    FIELD_LAW_RELEASE_YEAR,
     FIELD_LAW_SIGNATURE_DAY,
     FIELD_LAW_SIGNATURE_MONTH,
     FIELD_LAW_SIGNATURE_YEAR,
-    FIELD_LAW_CHAPTER_NUMBER,
-    FIELD_LAW_PARAGRAPH_NUMBER,
-    FIELD_LAW_PAGE_NUMBER,
-    FIELD_LAW_RELEASE_YEAR,
     FIELD_LAW_URL,
-    FIELD_LAW_PUBLISHING_MEDIA,
-    FIELD_LAW_DEPARTMENT
+    FIELD_LOCATION,
+    FIELD_MONTH,
+    FIELD_MOVIE_INSTRUCTOR_IS_PRODUCER,
+    FIELD_MOVIE_INSTRUCTOR_UNKNOWN,
+    FIELD_MOVIE_PRODUCTION_CITY,
+    FIELD_MOVIE_PRODUCTION_COUNTRY,
+    FIELD_MOVIE_PRODUCTION_NAME,
+    FIELD_MUSIC_COMPOSER_UKNOWN,
+    FIELD_MUSIC_RECORD_CITY,
+    FIELD_MUSIC_RECORD_COUNTRY,
+    FIELD_MUSIC_RECORD_NAME,
+    FIELD_MUSIC_SONG_TITLE,
+    FIELD_MUSIC_TITLE_OF_ALBUM,
+    FIELD_MUSIC_YEAR_COPYRIGHT,
+    FIELD_MUSIC_YEAR_RECORDING,
+    FIELD_NAME_NEWSPAPER,
+    FIELD_NAME_OF_LANGUAGE_MODEL,
+    FIELD_NAME_OF_PUBLISHER,
+    FIELD_NAME_OF_SITE,
+    FIELD_NAME_PODCAST,
+    FIELD_NAME_SECTION_OR_APPENDIX,
+    FIELD_NAME,
+    FIELD_NODETYPE,
+    FIELD_NUMBER,
+    FIELD_ORIGINAL_YEAR,
+    FIELD_PAGENR_FROM,
+    FIELD_PAGENR_TO,
+    FIELD_PART_TITLE,
+    FIELD_PODCAST_ONLY_PRODUCER,
+    FIELD_PRODUCTION_YEAR,
+    FIELD_PUBLICATION_EDITION,
+    FIELD_PUBLICATION_SERIE,
+    FIELD_PUBLICATION_YEAR_RELEASE,
+    FIELD_PUBLISHER_CITY,
+    FIELD_PUBLISHER_COUNTRY,
+    FIELD_PUBLISHER_NAME,
+    FIELD_RELEASE_YEAR,
+    FIELD_REPORT_NUMBER,
+    FIELD_REPORT_TYPE,
+    FIELD_REVIEW,
+    FIELD_SEASON_NR,
+    FIELD_SERIE_TITLE,
+    FIELD_SOURCE_TITLE,
+    FIELD_THESIS_ITEMS,
+    FIELD_TYPE_OF_ART,
+    FIELD_TYPE_OF_RECORDINGS,
+    FIELD_UNDER_TITLE,
+    FIELD_URL,
+    FIELD_URL_OR_DB,
+    FIELD_VERSION,
+    FIELD_WORK_NUMBER,
+    FIELD_YEAR_PERIOD,
+    FIELD_YEAR,
 }
