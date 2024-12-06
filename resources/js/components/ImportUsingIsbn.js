@@ -47,14 +47,14 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     const filteredResponse = filterManifestationsByIsbn(data, isbn);
     const matchingManifestation = findManifestationByIsbn(filteredResponse, isbn);
     const matchingMaterialType = matchingManifestation?.materialTypes
-        .find((type) => type.specific === citationType.apiMaterialTypeName);
+        .find((type) => type.materialTypeSpecific.code === citationType.apiMaterialTypeName);
     const notMatchingMaterialType = matchingManifestation?.materialTypes
-        .find((type) => type.specific !== citationType.apiMaterialTypeName);
+        .find((type) => type.materialTypeSpecific.code !== citationType.apiMaterialTypeName);
 
     // We want to redirect to the correct citation url if we're not already there.
     if (notMatchingMaterialType
-        && !currentLocation.pathname.includes(`/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.specific]}`)
-        && apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.specific]) {
+        && !currentLocation.pathname.includes(`/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.materialTypeSpecific.code]}`)
+        && apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.materialTypeSpecific.code]) {
         const redirectUrl = new URL(window.location.href);
         redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType.specific]}`;
         redirectUrl.search = `?ISBN=${isbn}`;
