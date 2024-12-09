@@ -1,5 +1,5 @@
 
-import {submitCitation, getCitationType } from './utils'
+import { submitCitation, getCitationType } from './utils'
 
 describe('eBookType', () => {
     const citationType = getCitationType('ebog-eller-online')
