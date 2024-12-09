@@ -5,7 +5,7 @@ export const creatorRoles = {
 }
 
 export const apiMaterialTypeNameUrlSlugs = {
-    bog: "bog",
-    ebog: "ebog-eller-online"
+    BOOK: "bog",
+    EBOOK: "ebog-eller-online"
 }
 export default {};
