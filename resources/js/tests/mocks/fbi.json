@@ -13,7 +13,10 @@
                                 ],
                                 "materialTypes": [
                                     {
-                                        "specific": "bog"
+                                        "materialTypeSpecific": {
+                                            "code": "BOG",
+                                            "displauy": "bog"
+                                        }
                                     }
                                 ],
                                 "titles": {
@@ -89,7 +92,10 @@
                                 ],
                                 "materialTypes": [
                                     {
-                                        "specific": "ebog"
+                                        "materialTypeSpecific": {
+                                            "code": "EBOG",
+                                            "displauy": "ebog"
+                                        }
                                     }
                                 ],
                                 "titles": {

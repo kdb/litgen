@@ -1,7 +1,7 @@
 import { gql } from '@apollo/client';
 
 export const GET_MANIFESTATIONS_BY_ISBN = gql`
-    query basicSearch($q: SearchQuery!, $offset: Int!, $limit: PaginationLimit!) {
+    query basicSearch($q: SearchQueryInput!, $offset: Int!, $limit: PaginationLimitScalar!) {
         search(q: $q) {
             works(offset: $offset, limit: $limit) {
                 manifestations {
@@ -10,7 +10,10 @@ export const GET_MANIFESTATIONS_BY_ISBN = gql`
                             value
                         }
                         materialTypes {
-                            specific
+                            materialTypeSpecific {
+                                code
+                                display
+                            }
                         }
                         titles {
                             main

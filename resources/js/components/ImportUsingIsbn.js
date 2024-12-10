@@ -42,25 +42,6 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
             handleSubmit();
         }
     };
-    // There is a possibility that a 10-digit ISBN the user specified matches
-    // multiple materials (e.g. is a part of a different 13-digit ISBN number).
-    const filteredResponse = filterManifestationsByIsbn(data, isbn);
-    const matchingManifestation = findManifestationByIsbn(filteredResponse, isbn);
-    const matchingMaterialType = matchingManifestation?.materialTypes
-        .find((type) => type.specific === citationType.apiMaterialTypeName);
-    const notMatchingMaterialType = matchingManifestation?.materialTypes
-        .find((type) => type.specific !== citationType.apiMaterialTypeName);
-
-    // We want to redirect to the correct citation url if we're not already there.
-    if (notMatchingMaterialType
-        && !currentLocation.pathname.includes(`/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.specific]}`)
-        && apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.specific]) {
-        const redirectUrl = new URL(window.location.href);
-        redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType.specific]}`;
-        redirectUrl.search = `?ISBN=${isbn}`;
-        setSkipQuery(true);
-        window.location.replace(redirectUrl);
-    };
 
     useEffect(() => {
         if (!currentLocation?.search) {
@@ -75,6 +56,27 @@ function ImportUsingIsbn({ setIsbnImportedData, isbnImportedData, citationType }
     }, [currentLocation?.search]);
 
     useEffect(() => {
+        // Redirect to the correct citation url if we're not already there.
+        // There is a possibility that a 10-digit ISBN the user specified matches multiple
+        // materials (e.g. is a part of a different 13-digit ISBN number) - filter API response
+        const filteredResponse = filterManifestationsByIsbn(data, isbn);
+        const matchingManifestation = findManifestationByIsbn(filteredResponse, isbn);
+        const matchingMaterialType = matchingManifestation?.materialTypes
+            .find((type) => type.materialTypeSpecific.code === citationType.apiMaterialTypeName);
+        const notMatchingMaterialType = matchingManifestation?.materialTypes
+            .find((type) => type.materialTypeSpecific.code !== citationType.apiMaterialTypeName);
+        // Redirect
+        if (notMatchingMaterialType
+            && !currentLocation.pathname.includes(`/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.materialTypeSpecific.code]}`)
+            && apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.materialTypeSpecific.code]) {
+            const redirectUrl = new URL(window.location.href);
+            redirectUrl.pathname = `/opret/${apiMaterialTypeNameUrlSlugs[notMatchingMaterialType?.materialTypeSpecific.code]}`;
+            redirectUrl.search = `?ISBN=${isbn}`;
+            setSkipQuery(true);
+            window.location.replace(redirectUrl);
+            return;
+        };
+
         if (data && matchingManifestation && !matchingMaterialType) {
             setSkipQuery(true);
             setZeroResults(true);
