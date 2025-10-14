@@ -22,14 +22,15 @@ services:
       - 'projectroot:/var/www/'
 
   node:
-    image: node:14
-    user: node
+    # This should match the version in `.nvmrc`.
+    image: node:18
+    user: '${UID:-501}:${GID:-20}'
     volumes:
-      - 'cache:/npm-cache'
       - '${PWD}:/var/www/'
     working_dir: /var/www/
     environment:
       PATH: '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'
+      npm_config_cache: '/tmp/npm-cache'
     command: bash -c "npm install && npm run watch"
 
 volumes:
@@ -42,4 +43,3 @@ volumes:
 
   caddy_data:
   caddy_config:
-  cache:
