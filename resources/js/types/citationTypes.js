@@ -1456,6 +1456,7 @@ const programEpisode = {
 const lawMaterialTypes = {
     Anordning: "AND",
     Bekendtgørelse: "BEK",
+    "Betænkning til lovforslag": "BTL",
     Cirkulære: "CIR",
     Cirkulærebeskrivelse: "CIS",
     Lov: "LOV",
