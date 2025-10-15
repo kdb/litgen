@@ -48,8 +48,3 @@ specific node version in this project, we introduce the file here.
 If you would like to set up your Node Version Manager, please follow
 this article at:
 https://www.richardhuf.com.au/using-node-version-manager-and-nvmrc-to-automatically-switch-node-versions-per-project/
-
-## Deployment
-
-`./vendor/bin/dep deploy staging`
-`./vendor/bin/dep deploy production`

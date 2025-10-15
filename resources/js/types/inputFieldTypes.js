@@ -827,9 +827,11 @@ const FIELD_LAW_DOCUMENT_TYPE = {
     keyName: "FIELD_LAW_DOCUMENT_TYPE",
     fieldType: "dropdown",
     name: "Dokumenttype",
-    items: ["Anordning", "Bekendtgørelse", "Cirkulære", "Cirkulærebeskrivelse", "Lov", "Lovbekendtgørelse",
-        "Skrivelse", "Vejledning"],
-    initialState: 4,
+    items: ["Anordning", "Bekendtgørelse", "Betænkning til lovforslag", "Cirkulære",
+            "Cirkulærebeskrivelse", "Lov", "Lovbekendtgørelse",
+            "Skrivelse", "Vejledning"],
+    // Default should be "Lov"
+    initialState: 5,
     placeholder: "Vælg en dokumenttype",
 }
 
