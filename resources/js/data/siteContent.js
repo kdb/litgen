@@ -87,7 +87,7 @@ export const help = {
                 <li>Vælg “Kopier liste”. Litteraturlisten gemmes i alfabetiseret form i din udklipsholder, og du kan kopiere den ind i din opgave.</li>
             </ol>
             <p>
-            <a href="https://www.ekurser.nu/kursus/753?s=1" target="_blank">Se videovejledning til Litteraturlisteautomaten på ekurser.nu</a>
+            <a href="https://www.ekurser.nu/kursus/litteraturliste-automaten" target="_blank">Se videovejledning til Litteraturlisteautomaten på ekurser.nu</a>
             </p>
             <p>
             Ved valg af kildetype skelnes der ikke mellem en fysisk tekst eller en tekst på nettet.
