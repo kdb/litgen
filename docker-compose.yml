@@ -14,7 +14,7 @@ services:
       VIRTUAL_HOST: litgen
 
   php:
-    image: ghcr.io/reload/php-fpm:8.1
+    image: ghcr.io/reload/php-fpm:8.2
     user: >-
       ${UID:-501}:${GID:-20}
     working_dir: /var/www
