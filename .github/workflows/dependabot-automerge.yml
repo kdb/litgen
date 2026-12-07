@@ -1,11 +1,10 @@
 name: Dependabot auto-merge
 
-# Disabled until the e2e/Argos setup has proven itself. To enable, replace
-# the workflow_dispatch trigger with the pull_request one below, and make
-# sure "Allow auto-merge" and the required status checks are set up.
+# Requires "Allow auto-merge" in the repo settings, and branch protection on
+# main requiring the Node CI, e2e and Argos checks. Without required checks,
+# `gh pr merge --auto` merges right away.
 on:
-  workflow_dispatch:
-  # pull_request:
+  pull_request:
 
 permissions:
   contents: write
