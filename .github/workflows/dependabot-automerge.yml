@@ -1,0 +1,29 @@
+name: Dependabot auto-merge
+
+# Disabled until the e2e/Argos setup has proven itself. To enable, replace
+# the workflow_dispatch trigger with the pull_request one below, and make
+# sure "Allow auto-merge" and the required status checks are set up.
+on:
+  workflow_dispatch:
+  # pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    steps:
+      - name: Fetch Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@v2
+
+      # Only patch and minor updates. Majors still get a human review.
+      - name: Enable auto-merge
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

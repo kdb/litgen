@@ -1,0 +1,52 @@
+name: End-to-end tests
+
+on:
+  pull_request:
+  # Runs on main give Argos its baseline screenshots.
+  push:
+    branches: [main]
+
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --no-progress
+
+      - name: Configure app
+        # No FBI credentials on purpose: /token fails and the app still
+        # works for manually entered references.
+        run: cp .env.example .env
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install npm dependencies and build
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        run: npx playwright test
+        env:
+          # For Dependabot PRs this must also be added as a Dependabot secret.
+          ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7

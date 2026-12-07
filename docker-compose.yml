@@ -33,6 +33,31 @@ services:
       npm_config_cache: "/tmp/npm-cache"
     command: bash -c "npm install && npm run watch"
 
+  # End-to-end tests. Run with `docker compose run --rm playwright`; extra
+  # arguments are passed on to `playwright test`.
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    profiles: [test]
+    depends_on:
+      - web
+    # Share web's network, so the site is on http://localhost:80.
+    network_mode: "service:web"
+    user: "${UID:-501}:${GID:-20}"
+    volumes:
+      - "${PWD}:/work"
+    working_dir: /work
+    environment:
+      HOME: /tmp
+      BASE_URL: http://localhost
+      # Browsers are cached in the project, so the version always matches
+      # the installed @playwright/test, whatever the image tag is.
+      PLAYWRIGHT_BROWSERS_PATH: /work/.cache/ms-playwright
+    entrypoint:
+      - sh
+      - -c
+      - 'npx playwright install chromium && npx playwright test "$$@"'
+      - --
+
 volumes:
   projectroot:
     driver: local
