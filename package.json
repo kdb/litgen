@@ -13,6 +13,7 @@
     "test": "jest",
     "test-watch": "jest --watch",
     "test-debug": "jest --no-silent",
+    "test:e2e": "playwright test",
     "watch": "NODE_ENV=development webpack --watch",
     "build": "NODE_ENV=production webpack",
     "serve": "serve ./public"
@@ -42,9 +43,11 @@
   "license": "MIT",
   "homepage": "https://github.com/reload/litgen#readme",
   "devDependencies": {
+    "@argos-ci/playwright": "^8.0.3",
     "@babel/core": "^7.25.2",
     "@babel/preset-env": "^7.25.3",
     "@babel/preset-react": "^7.24.7",
+    "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/react": "^16.3.0",
     "babel-loader": "^9.1.3",

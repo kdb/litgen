@@ -10,3 +10,6 @@ public/img
 # Ignore overridden help texts.
 resources/help/**.overridden.html
 build
+/test-results
+/playwright-report
+/.cache
