@@ -10,7 +10,8 @@ import Home from './pages/Home'
 import Citation from './pages/Citation'
 import Page404 from './pages/Page404'
 import { getFbiToken } from './util/apolloCielnts';
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client';
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
+import { ApolloProvider } from '@apollo/client/react';
 import { Loading } from './components/Loading';
 
 const App = function () {

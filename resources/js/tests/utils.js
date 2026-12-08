@@ -2,7 +2,8 @@ import React from 'react';
 import { cleanup, render, fireEvent, screen, getByTestId, queryByTestId, getByRole } from '@testing-library/react';
 import citationTypes from '../types/citationTypes';
 import { COMPONENT_TYPES } from '../types/inputTypes';
-import { ApolloClient, ApolloProvider, HttpLink, InMemoryCache } from '@apollo/client';
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
+import { ApolloProvider } from '@apollo/client/react';
 import fetch from "cross-fetch";
 import { INPUT_FIELD_TYPES } from "../../../resources/js/types/inputFieldTypes";
 
