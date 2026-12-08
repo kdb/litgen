@@ -44,7 +44,7 @@ jobs:
           # For Dependabot PRs this must also be added as a Dependabot secret.
           ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-results
