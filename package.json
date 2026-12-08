@@ -70,7 +70,7 @@
     "webpack-dev-server": "^6.2.0"
   },
   "dependencies": {
-    "@apollo/client": "^3.11.2",
+    "@apollo/client": "^4.3.9",
     "focus-trap-react": "^10.2.3",
     "framer-motion": "^11.3.21",
     "graphql": "^16.11.0",
