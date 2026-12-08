@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Helmet } from 'react-helmet'
 import { useNavigate } from "react-router-dom";
 import { IconPencil, IconTrash } from '../components/Icons'
 import HeroBackground from '../../img/heroillustration.svg'
@@ -89,7 +88,7 @@ const Home = ({ bibliography, removeCitation, removeBibliography }) => {
 
     return (
         <div className='main-home'>
-            <Helmet><title>Litteraturlisteautomaten</title></Helmet>
+            <title>Litteraturlisteautomaten</title>
             <ModalCopy active={state.modalCopy} handleModalClose={() => setModalClose("modalCopy")} />
             <ModalDelete
                 active={state.modalDelete}
