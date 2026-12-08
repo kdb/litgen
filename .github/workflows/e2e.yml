@@ -20,11 +20,6 @@ jobs:
       - name: Install Composer dependencies
         run: composer install --no-interaction --no-progress
 
-      - name: Configure app
-        # No FBI credentials on purpose: /token fails and the app still
-        # works for manually entered references.
-        run: cp .env.example .env
-
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -43,6 +38,10 @@ jobs:
         env:
           # For Dependabot PRs this must also be added as a Dependabot secret.
           ARGOS_TOKEN: ${{ secrets.ARGOS_TOKEN }}
+          # For the ISBN import test, which calls the FBI service. Same
+          # Dependabot caveat as above.
+          LITGEN_FBI_CLIENT_ID: ${{ secrets.LITGEN_FBI_CLIENT_ID }}
+          LITGEN_FBI_CLIENT_SECRET: ${{ secrets.LITGEN_FBI_CLIENT_SECRET }}
 
       - uses: actions/upload-artifact@v7
         if: failure()

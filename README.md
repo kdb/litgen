@@ -55,13 +55,15 @@ The citation formatting is tested with Jest: `npm test`, or
 
 The end-to-end tests in `e2e/` use [Playwright](https://playwright.dev/).
 They create some references and check that "Kopier liste" puts the right
-data in the clipboard, and check the message shown on mobile. Screenshots
+data in the clipboard, check that ISBN import fills in the book form, and
+check the message shown on mobile. Screenshots
 are taken with [Argos](https://argos-ci.com/), which compares them against
 `main` on pull requests. Locally the screenshots aren't uploaded, only saved
 in the HTML report.
 
-The tests don't need the FBI credentials, as they only use manually entered
-references.
+The ISBN import test (`e2e/isbn.spec.js`) calls the FBI service, so it needs
+the FBI credentials in `.env`. The other tests only use manually entered
+references and don't.
 
 With the Docker setup, `task install`, `task build` and `task test` do the
 steps below (see `task --list`). By hand:
