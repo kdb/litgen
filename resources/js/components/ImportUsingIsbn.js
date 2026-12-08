@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Button from "./Button";
 import { HelpButton } from '../components/HelpButton'
 import { useLocation } from "react-router-dom";
-import { useQuery } from '@apollo/client';
+import { useQuery } from '@apollo/client/react';
 import { apiMaterialTypeNameUrlSlugs } from "../fbi-api/types";
 import { GET_MANIFESTATIONS_BY_ISBN } from "../fbi-api/helper";
 import { Loading } from "./Loading";
