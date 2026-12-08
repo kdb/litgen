@@ -16,3 +16,8 @@ Object.defineProperty(global.self, 'crypto', {
     getRandomValues: arr => crypto.randomBytes(arr.length)
   }
 });
+
+// React Router 7 uses TextEncoder when loaded, which jsdom doesn't provide.
+// Browsers do, so this is only needed in tests.
+const { TextEncoder, TextDecoder } = require('util');
+Object.assign(global, { TextEncoder, TextDecoder });
