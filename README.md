@@ -63,7 +63,8 @@ in the HTML report.
 The tests don't need the FBI credentials, as they only use manually entered
 references.
 
-With the Docker setup:
+With the Docker setup, `task install`, `task build` and `task test` do the
+steps below (see `task --list`). By hand:
 
 1. Build the frontend: `docker compose run --rm node npm run build` (not
    needed if the `node` service is running `npm run watch`).

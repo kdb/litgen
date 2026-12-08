@@ -1,0 +1,35 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  install:
+    desc: Install PHP and npm dependencies
+    cmds:
+      - docker compose run --rm php composer install
+      - docker compose run --rm node npm install
+
+  build:
+    desc: Build the frontend
+    cmds:
+      - docker compose run --rm node npm run build
+
+  test:
+    desc: Run unit and end-to-end tests
+    cmds:
+      - task: test:unit
+      - task: test:e2e
+
+  test:unit:
+    desc: Run the Jest tests
+    cmds:
+      - docker compose run --rm node npm test
+
+  test:e2e:
+    desc: Run the Playwright tests (pass arguments after --, e.g. `task test:e2e -- --project mobile`)
+    deps: [build]
+    cmds:
+      - docker compose run --rm playwright {{.CLI_ARGS}}
