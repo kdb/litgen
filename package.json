@@ -44,7 +44,7 @@
   "homepage": "https://github.com/reload/litgen#readme",
   "devDependencies": {
     "@argos-ci/playwright": "^8.0.3",
-    "@babel/core": "^7.25.2",
+    "@babel/core": "^8.1.5",
     "@babel/preset-env": "^7.25.3",
     "@babel/preset-react": "^7.24.7",
     "@playwright/test": "^1.65.2",
