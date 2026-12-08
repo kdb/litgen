@@ -28,5 +28,12 @@ updates:
     time: '04:00'
     timezone: Europe/Copenhagen
   open-pull-requests-limit: 10
+  # Jest's packages must be on the same version, so update them together.
+  groups:
+    jest:
+      patterns:
+        - "jest"
+        - "jest-*"
+        - "@jest/*"
   reviewers:
   - "kdb/reload-developers"
