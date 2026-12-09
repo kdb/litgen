@@ -6,6 +6,19 @@ tasks:
       - task --list
     silent: true
 
+  dev:dotenv:generate:
+    desc: "Generate/replace the central .env from 1Password (.env.1pass)."
+    sources:
+      - '.env.1pass'
+    generates:
+      - '.env'
+    cmds:
+      - op inject --account reloadas.1password.com --force --in-file .env.1pass --out-file .env
+    preconditions:
+      - sh: which op
+        msg: '1Password CLI command required'
+
+
   install:
     desc: Install PHP and npm dependencies
     cmds:
