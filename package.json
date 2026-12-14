@@ -72,7 +72,7 @@
   "dependencies": {
     "@apollo/client": "^4.3.9",
     "focus-trap-react": "^10.2.3",
-    "framer-motion": "^11.3.21",
+    "framer-motion": "^15.0.2",
     "graphql": "^17.1.0",
     "html-to-text": "^9.0.5",
     "rc-checkbox": "^3.3.0",
