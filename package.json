@@ -77,7 +77,7 @@
     "html-to-text": "^9.0.5",
     "rc-checkbox": "^3.3.0",
     "react-copy-to-clipboard": "^5.1.0",
-    "react-redux": "^9.1.2",
+    "react-redux": "^9.3.1",
     "react-router-dom": "^7.18.7",
     "react-select": "^5.10.2",
     "react-spinners": "^0.17.1",
