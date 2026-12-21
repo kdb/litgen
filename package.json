@@ -43,7 +43,7 @@
   "license": "MIT",
   "homepage": "https://github.com/reload/litgen#readme",
   "devDependencies": {
-    "@argos-ci/playwright": "^8.0.3",
+    "@argos-ci/playwright": "^8.3.0",
     "@babel/core": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-react": "^8.1.5",
